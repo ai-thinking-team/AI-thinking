@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import translation
 
 from apps.math_quiz.ai_prompts import LANGUAGE_INSTRUCTIONS
 from apps.math_quiz.models import ConceptMastery, MasteryState, Section, Unit
@@ -51,6 +52,11 @@ class CoreRouteTests(TestCase):
 
 
 class SettingsTests(TestCase):
+    def setUp(self):
+        # A request leaves its language active for the thread, which would leak
+        # into whichever test runs next in the same process.
+        self.addCleanup(translation.activate, settings.LANGUAGE_CODE)
+
     def test_home_offers_theme_text_size_motion_and_every_language(self):
         response = self.client.get(reverse('core:home'))
 

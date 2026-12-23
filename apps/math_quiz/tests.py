@@ -1,6 +1,7 @@
 import datetime
 from unittest.mock import patch
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.test import Client, TestCase
 from django.urls import reverse
@@ -2568,6 +2569,10 @@ class MathI18nTests(TestCase):
     (django.conf.urls.i18n's set_language view). Translation itself is
     Django's own gettext/gettext_lazy machinery; these tests only check
     the switch works end-to-end, not the completeness of the wordlist."""
+
+    def setUp(self):
+        # Requests leave their language active; don't leak it to later tests.
+        self.addCleanup(translation.activate, settings.LANGUAGE_CODE)
 
     def test_english_is_the_default_language(self):
         # LANGUAGE_CODE = 'en' (see config/settings.py) — a fresh visitor
