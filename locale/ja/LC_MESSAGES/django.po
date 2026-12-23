@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -384,30 +385,17 @@ msgstr "診断質問に回答してから進んでください。"
 msgid "診断質問はこのステップでは利用できません。"
 msgstr "診断質問はこのステップでは利用できません。"
 
-
 msgid "この科目にはまだセクションがありません。科目にセクションが追加されると診断クイズが出題されます。"
 msgstr "この科目にはまだセクションがありません。科目にセクションが追加されると診断クイズが出題されます。"
 
-msgid ""
-"%(total)s問すべて正解でした。この科目の基礎はすでに身についているようです。"
-"発展的なセクションから取り組んでみましょう。"
-msgstr ""
-"%(total)s問すべて正解でした。この科目の基礎はすでに身についているようです。"
-"発展的なセクションから取り組んでみましょう。"
+msgid "%(total)s問すべて正解でした。この科目の基礎はすでに身についているようです。発展的なセクションから取り組んでみましょう。"
+msgstr "%(total)s問すべて正解でした。この科目の基礎はすでに身についているようです。発展的なセクションから取り組んでみましょう。"
 
-msgid ""
-"%(total)s問中%(correct)s問正解でした。理解度は「普通」です。"
-"間違えた問題に対応するセクションを優先的に復習しましょう。"
-msgstr ""
-"%(total)s問中%(correct)s問正解でした。理解度は「普通」です。"
-"間違えた問題に対応するセクションを優先的に復習しましょう。"
+msgid "%(total)s問中%(correct)s問正解でした。理解度は「普通」です。間違えた問題に対応するセクションを優先的に復習しましょう。"
+msgstr "%(total)s問中%(correct)s問正解でした。理解度は「普通」です。間違えた問題に対応するセクションを優先的に復習しましょう。"
 
-msgid ""
-"%(total)s問中%(correct)s問正解でした。理解度は「要復習」です。"
-"基礎のセクションから順番に進めることをおすすめします。"
-msgstr ""
-"%(total)s問中%(correct)s問正解でした。理解度は「要復習」です。"
-"基礎のセクションから順番に進めることをおすすめします。"
+msgid "%(total)s問中%(correct)s問正解でした。理解度は「要復習」です。基礎のセクションから順番に進めることをおすすめします。"
+msgstr "%(total)s問中%(correct)s問正解でした。理解度は「要復習」です。基礎のセクションから順番に進めることをおすすめします。"
 
 msgid "Skip to main content"
 msgstr "本文へスキップ"
@@ -424,7 +412,9 @@ msgstr "ホーム"
 msgid "Progress"
 msgstr "進捗"
 
-msgid "Trellis is an AI tutor that makes you think<br class=\"tagline-break\"> before it helps."
+msgid ""
+"Trellis is an AI tutor that makes you think<br class=\"tagline-break\"> "
+"before it helps."
 msgstr "Trellisは、答えを教える前に<br class=\"tagline-break\">まず考えさせるAIチューターです。"
 
 msgid "Learning areas"
@@ -514,7 +504,9 @@ msgstr "特大"
 msgid "Reduce motion"
 msgstr "動きを減らす"
 
-msgid "Applies to the home page, menus, Mathematics and the Coding exercise list. Other sections are not translated yet."
+msgid ""
+"Applies to the home page, menus, Mathematics and the Coding exercise list. "
+"Other sections are not translated yet."
 msgstr "ホーム、メニュー、数学、プログラミングの問題一覧に適用されます。その他のページはまだ翻訳されていません。"
 
 msgid "Coding exercises"
@@ -603,3 +595,226 @@ msgstr "画面の幅を調整"
 
 msgid "Tab indents. Press Esc, then Tab, to leave the editor."
 msgstr "Tabで字下げします。エディタから出るにはEsc、Tabの順に押してください。"
+
+msgid "Write code"
+msgstr "コードを書く"
+
+msgid "Fix it with the AI coach"
+msgstr "AIコーチと直す"
+
+msgid "Explain it"
+msgstr "説明する"
+
+msgid "Steps"
+msgstr "ステップ"
+
+msgid "Start again"
+msgstr "最初からやり直す"
+
+msgid "AI coach"
+msgstr "AIコーチ"
+
+msgid "Solution"
+msgstr "解答"
+
+msgid ""
+"Read it, close it, then write the code again yourself. The editor starts "
+"empty on purpose."
+msgstr "読んで理解したら閉じて、自分でもう一度書いてみましょう。エディターが最初の状態に戻るのは意図的です。"
+
+msgid "Show the solution"
+msgstr "解答を見る"
+
+msgid "Give me a hint"
+msgstr "ヒントを見る"
+
+#, python-format
+msgid ""
+"%(used)s of 4 hints used. Each new hint opens after you change your code and"
+" submit again."
+msgstr "ヒントを4つ中%(used)s個使いました。次のヒントは、コードを変えて再提出すると開きます。"
+
+msgid "Challenge"
+msgstr "チャレンジ"
+
+msgid ""
+"Same idea, new task. No hints here: this shows what you can do on your own."
+msgstr "考え方は同じ、課題は新しいものです。ヒントなしで、自分の力を確かめましょう。"
+
+msgid "Example"
+msgstr "例"
+
+msgid "Starter code"
+msgstr "最初のコード"
+
+msgid "Your submissions"
+msgstr "提出履歴"
+
+msgid "Expected"
+msgstr "正しい結果"
+
+msgid "Your result"
+msgstr "あなたの結果"
+
+msgid "Submit"
+msgstr "提出"
+
+msgid "Submit challenge"
+msgstr "チャレンジを提出"
+
+msgid "Why does your code work?"
+msgstr "なぜこのコードは正しく動くのでしょう？"
+
+msgid ""
+"Explain it in one to three sentences, as if to a classmate: what happens to "
+"one value, step by step?"
+msgstr "クラスメートに話すつもりで1〜3文で説明してください。1つの値は、順番にどう処理されますか？"
+
+msgid "Check my explanation"
+msgstr "説明を確認する"
+
+msgid "Exercise solved"
+msgstr "問題クリア"
+
+msgid "Your code works. Compare your explanation with this one:"
+msgstr "コードは正しく動きます。あなたの説明とこの説明を比べてみましょう："
+
+msgid "Challenge passed: you can use this idea on your own."
+msgstr "チャレンジ成功！この考え方を自分で使えるようになりました。"
+
+msgid "Challenge not passed yet."
+msgstr "チャレンジはまだクリアしていません。"
+
+msgid ""
+"Want to be sure it stuck? Try the same idea on a new task, without hints."
+msgstr "身についたか確かめたいですか？同じ考え方を新しい課題で、ヒントなしで試しましょう。"
+
+msgid "Take the challenge"
+msgstr "チャレンジする"
+
+msgid "Choose another exercise"
+msgstr "別の問題を選ぶ"
+
+msgid "See everything you did"
+msgstr "これまでの記録を見る"
+
+msgid "Starting Python… the first time takes a few seconds."
+msgstr "Pythonを起動しています…初回は数秒かかります。"
+
+msgid "Running…"
+msgstr "実行中…"
+
+msgid ""
+"Python could not start in this browser. Check your connection and reload the"
+" page. You can still submit to save your code."
+msgstr "このブラウザーでPythonを起動できませんでした。接続を確認してページを再読み込みしてください。提出すればコードは保存されます。"
+
+msgid "Works for the example. Submit to run every test."
+msgstr "例では正しく動きました。提出するとすべてのテストを実行します。"
+
+msgid "Does not match the example yet."
+msgstr "まだ例と一致しません。"
+
+msgid "Input"
+msgstr "入力"
+
+msgid "Printed output"
+msgstr "出力された内容"
+
+msgid "The code did not finish. Look for a loop that never ends."
+msgstr "コードが終わりませんでした。終わらないループがないか探してください。"
+
+msgid "Define this function first:"
+msgstr "まずこの関数を定義してください："
+
+msgid "Submitting…"
+msgstr "提出中…"
+
+msgid "Note your idea (optional)"
+msgstr "考えをメモする（任意）"
+
+msgid "Run"
+msgstr "実行"
+
+msgid "Please review the form."
+msgstr "入力内容を確認してください。"
+
+msgid "This field is required."
+msgstr "この項目は必須です。"
+
+msgid "Python code"
+msgstr "Pythonコード"
+
+msgid "Your idea in one or two sentences (optional)"
+msgstr "考えを1〜2文で（任意）"
+
+msgid "Your explanation"
+msgstr "あなたの説明"
+
+msgid "All tests passed. One last step: explain why it works."
+msgstr "すべてのテストに合格しました。最後に、なぜ動くのかを説明しましょう。"
+
+msgid "Your code is saved but could not be checked. You can submit it again."
+msgstr "コードは保存されましたが、確認できませんでした。もう一度提出できます。"
+
+msgid "Passed"
+msgstr "合格"
+
+msgid "Every test passed."
+msgstr "すべてのテストに合格しました。"
+
+msgid "Output mismatch"
+msgstr "結果が違います"
+
+msgid ""
+"The result is not what the test expects. Follow one small input through your"
+" code by hand."
+msgstr "結果がテストと違います。小さな入力を使って、コードを手で追ってみましょう。"
+
+msgid "Logic or boundary error"
+msgstr "ロジックまたは境界のエラー"
+
+msgid ""
+"The example works, but another case does not. Try an empty, zero or very "
+"small input."
+msgstr "例では動きますが、別のケースで失敗します。空、0、とても小さい入力を試してください。"
+
+msgid "Tests did not pass"
+msgstr "テストに合格していません"
+
+msgid "Compare the expected result with yours, then change one thing."
+msgstr "正しい結果と自分の結果を比べて、1か所ずつ直しましょう。"
+
+msgid "Syntax error"
+msgstr "構文エラー"
+
+msgid ""
+"Python could not read the code. Check brackets, colons and indentation on "
+"that line."
+msgstr "Pythonがコードを読めませんでした。その行の括弧、コロン、インデントを確認してください。"
+
+msgid "Runtime error"
+msgstr "実行時エラー"
+
+msgid ""
+"The code stopped while running. Read the error name: it tells you what went "
+"wrong."
+msgstr "実行中に止まりました。エラー名を読むと、何が問題かわかります。"
+
+msgid "Timed out"
+msgstr "時間切れ"
+
+msgid "Runner error"
+msgstr "採点システムのエラー"
+
+msgid ""
+"The code is saved, but the checking service did not answer. Submit it again."
+msgstr "コードは保存されましたが、採点サービスから応答がありません。もう一度提出してください。"
+
+msgid "Not executed"
+msgstr "未実行"
+
+msgid ""
+"The code is saved but was not checked. Check your connection, reload the "
+"page and submit again."
+msgstr "コードは保存されましたが、確認されていません。接続を確認し、ページを再読み込みしてもう一度提出してください。"

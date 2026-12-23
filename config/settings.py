@@ -253,6 +253,11 @@ CODE_RUNNER_REQUIRED = env_bool('CODE_RUNNER_REQUIRED', IS_PRODUCTION)
 CODE_RUNNER_TIMEOUT_SECONDS = int(os.environ.get('CODE_RUNNER_TIMEOUT_SECONDS', '40'))
 CODE_RUNNER_AUTOSTART = env_bool('CODE_RUNNER_AUTOSTART', not IS_PRODUCTION)
 CODE_RUNNER_AUTOSTART_TIMEOUT_SECONDS = int(os.environ.get('CODE_RUNNER_AUTOSTART_TIMEOUT_SECONDS', '75'))
+# Python for the learner's own browser (Pyodide). It powers "Run" everywhere, and grading
+# where no isolated runner is configured. Must end with a slash.
+BROWSER_PYTHON_URL = os.environ.get(
+    'BROWSER_PYTHON_URL', 'https://cdn.jsdelivr.net/npm/pyodide@314.0.8/',
+)
 if IS_PRODUCTION and CODE_RUNNER_REQUIRED:
     CODE_RUNNER_URL = require_env('CODE_RUNNER_URL')
     CODE_RUNNER_AUTH_TOKEN = require_env('CODE_RUNNER_AUTH_TOKEN')

@@ -23,7 +23,7 @@ AIに聞けば、考えなくてもすぐ答えが返ってくる。その結果
 <td width="50%">
 
 **コーディング**
-トピックを選んでコードを書く → テストを実行（Docker隔離環境） → AIが誤解を診断し段階的にヒントを出す → 自分の言葉で説明（Teach-Back） → 別の問題で応用できるか確認 → 習得判定
+コードを書いて実行 → 間違えたらAIコーチの質問と段階的なヒントで直す → 自分の言葉で説明 →（任意）ヒントなしのチャレンジで習得判定
 
 <img src="static/img/screenshots/coding.png" alt="コーディング教科のトピック選択画面" width="380">
 
@@ -155,7 +155,7 @@ Design a learning experience that lets students think, judge, and grow for thems
 <td width="50%">
 
 **Coding**
-Pick a topic, write code → run tests in an isolated Docker sandbox → AI diagnoses the misconception and gives step-by-step hints → explain the fix in your own words (Teach-Back) → confirm the concept transfers to a new problem → mastery decision
+Write code and run it → if it fails, fix it with the AI coach's question and step-by-step hints → explain it in your own words → optional challenge without hints for the mastery decision
 
 <img src="static/img/screenshots/coding.png" alt="Coding topic selection screen" width="380">
 
@@ -274,7 +274,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 ### Local isolated Coding runner
 
-The Coding workflow requires a separate Docker-backed HTTP runner before a revision can be verified as `PASSED`. See [`runner_service/README.md`](runner_service/README.md). Without that service, submissions safely remain `NOT_EXECUTED` and cannot unlock Teach-Back or Mastery.
+Coding submissions are graded by a separate Docker-backed HTTP runner when `CODE_RUNNER_URL` is set. See [`runner_service/README.md`](runner_service/README.md). Where it is not set, as on the free Render deployment, Python runs in the learner's own browser ([Pyodide](https://pyodide.org), loaded from `BROWSER_PYTHON_URL`) and Django only compares the returned values with the expected ones. Learner code never runs inside Django. Browser results could be forged by the learner, so use the isolated runner if grades must be trusted. In development `CODE_RUNNER_URL` defaults to the local runner; set it to an empty value to try the browser mode.
 
 For the reproducible local demo, start the runner in one PowerShell and Django in another:
 
@@ -381,19 +381,18 @@ expected to exercise the curated fallback path without blocking the workflow:
 
 ```powershell
 $env:RUN_LIVE_CODING_INTEGRATION='1'
-venv\Scripts\python.exe manage.py test apps.coding_quiz.tests.LiveCodingIntegrationTests --settings=config.settings_test
+venv\Scripts\python.exe manage.py test apps.coding_quiz.test_workflow.LiveCodingIntegrationTests --settings=config.settings_test
 Remove-Item Env:RUN_LIVE_CODING_INTEGRATION
 ```
 
 Do not commit or paste either key into source code. When `AI_PROVIDER_CLASS` is omitted, Django
 selects DeepSeek when `DEEPSEEK_API_KEY` is present, otherwise Gemini when `GEMINI_API_KEY` is
-present. The Coding Diagnosis sends only privacy-minimized
-signals: the target concept, confidence, execution category, aggregate test counts, and boolean
+present. The Coding coach sends only privacy-minimized
+signals: the target concept, execution category, aggregate test counts, and boolean
 code-structure features. Raw learner source code and reasoning are not sent to the provider. Provider
 failure or invalid structured output falls back to the curated diagnostic question.
-The Coding page shows whether the session is using a live provider, a configured-but-workflow-locked
-provider, or the always-available curated fallback. This status is local configuration only and does
-not make a network health request.
+The Coding exercise list shows whether a live provider or the always-available curated fallback is in
+use. This status is local configuration only and does not make a network health request.
 
 ---
 
@@ -414,7 +413,7 @@ Trong thời đại AI được sử dụng như một điều hiển nhiên, h�
 <td width="50%">
 
 **Lập trình (Coding)**
-Chọn chủ đề, viết code → chạy kiểm thử trong môi trường Docker cách ly → AI chẩn đoán hiểu lầm và đưa gợi ý từng bước → giải thích cách sửa bằng lời của mình (Teach-Back) → xác nhận khái niệm áp dụng được cho bài toán mới → quyết định thành thạo
+Viết code và chạy thử → nếu sai, sửa cùng câu hỏi và gợi ý từng bước của gia sư AI → giải thích lại bằng lời của mình → thử thách không gợi ý (tự chọn) để xác nhận thành thạo
 
 <img src="static/img/screenshots/coding.png" alt="Màn hình chọn chủ đề lập trình" width="380">
 

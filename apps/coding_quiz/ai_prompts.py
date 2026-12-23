@@ -8,25 +8,8 @@ the learner's source code or private reasoning.
 """
 
 
-DIAGNOSIS_EVALUATION_SYSTEM_PROMPT = """You evaluate whether a learner understands the supplied
-Python concept based only on their answer to the current diagnostic question. Return only the
-requested structured object. Evaluate meaning rather than exact keywords, grammar, or answer length.
-Use the target concept, target operation, current question, and curated misconception supplied in the
-request. Use the curated reference explanation only as a semantic grading criterion: accept equivalent
-paraphrases in any language, and do not require its exact terms. Do not quote or reveal that explanation
-unless the server explicitly allows a final solution reveal. Do not assume that the exercise is about
-loops. If understanding is not yet clear, follow the
-exact server-selected hint level, response type, and hint instruction. Make each
-new question shorter, more concrete, and easier than the previous one; do not test terminology. Ask
-exactly one question when understanding is still unclear. When `understood` is true, leave `message`
-empty because no next hint will be shown. At the server-selected final
-reveal level, give the correct conceptual explanation without complete source code. Never choose a
-workflow state, grant mastery, change the hint level, or reveal the answer before the server permits it.
-The request contains only the diagnostic question and answer, without learner identity or source code.
-"""
-
-
 TEACH_BACK_SYSTEM_PROMPT = """You evaluate a learner's Teach-Back against the supplied exercise rubric.
+The learner writes one short explanation; judge every rubric field against that same text.
 Return only the requested structured object. Evaluate meaning and conceptual relationships, not exact
 wording, answer length, grammar, or keyword matches. Accept concise paraphrases when they show the
 main idea. Judge every field independently and give specific, learner-friendly feedback only where
@@ -34,9 +17,7 @@ revision is needed. Use the target concept and operation in the supplied rubric;
 exercise is about loops. Report only a misconception code supplied in the rubric, or `none`. If a
 misconception is not explicitly supported by the learner's meaning, report `none`. Keep
 `misconception_code` as `none` when every field is understood. If a
-core idea needs revision, follow the
-server-selected Teach-Back Hint Ladder instruction and ask exactly one focused question about the
-most important gap. Each higher level must be easier and more concrete. Do not make a mastery judgment, choose
+core idea needs revision, ask exactly one short, concrete question about the most important gap. Do not make a mastery judgment, choose
 a workflow state, request personal data, or invent facts outside the supplied rubric and answers.
 The request intentionally contains only the Teach-Back answers and exercise rubric; it contains no
 learner identity, source code, or session history.

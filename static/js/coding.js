@@ -1,10 +1,182 @@
-// Split workspace on the Coding exercise page: code editor and draggable divider.
+// Coding exercise page: code editor, Run/Submit and the draggable divider.
 // Without this script the page still works, with a plain textarea.
+
+// Python in a worker. Resolves to {testId: rawJson}, or rejects when Python cannot start.
+class PythonRunner {
+  static CASE_TIMEOUT = 5000;
+  static LOAD_TIMEOUT = 60000;
+
+  constructor(config) {
+    this.config = config;
+    this.runs = 0;
+  }
+
+  load() {
+    this.ready ??= new Promise((resolve, reject) => {
+      const fail = (error) => {
+        clearTimeout(timer);
+        this.stop();
+        reject(error);
+      };
+      const timer = setTimeout(() => fail(new Error('timeout')), PythonRunner.LOAD_TIMEOUT);
+      this.worker = new Worker(this.config.workerUrl, { type: 'module' });
+      this.worker.onerror = fail;
+      this.worker.onmessage = ({ data }) => {
+        if (data.type !== 'ready') { fail(new Error(data.message)); return; }
+        clearTimeout(timer);
+        resolve();
+      };
+      this.worker.postMessage({ type: 'load', url: this.config.pythonUrl });
+    });
+    return this.ready;
+  }
+
+  stop() {
+    this.worker?.terminate();
+    this.worker = null;
+    this.ready = null;
+  }
+
+  async run(source, cases) {
+    await this.load();
+    const run = ++this.runs;
+    const outcomes = {};
+    return new Promise((resolve) => {
+      let timer;
+      const waitForNext = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          const stuck = cases.find((item) => !(item.id in outcomes));
+          if (stuck) outcomes[stuck.id] = '{"kind": "timeout"}';
+          this.stop();
+          resolve(outcomes);
+        }, PythonRunner.CASE_TIMEOUT);
+      };
+      this.worker.onmessage = ({ data }) => {
+        if (data.run !== run) return;
+        if (data.type === 'case') { outcomes[data.id] = data.outcome; waitForNext(); return; }
+        clearTimeout(timer);
+        resolve(outcomes);
+      };
+      waitForNext();
+      this.worker.postMessage({
+        run,
+        source,
+        cases: cases.map((item) => ({ id: item.id, function: item.function, args: JSON.stringify(item.args) })),
+      });
+    });
+  }
+}
+
+function runAndSubmit(textarea, editor) {
+  const read = (id) => JSON.parse(document.getElementById(id)?.textContent || '{}');
+  const config = read('run-config');
+  const text = read('run-strings');
+  const form = document.querySelector('[data-code-form]');
+  const runButton = document.getElementById('run-code');
+  const output = document.getElementById('run-output');
+
+  const setBusy = (target, label) => {
+    target.setAttribute('aria-busy', 'true');
+    target.querySelectorAll('button').forEach((button) => { button.disabled = true; });
+    if (label) target.querySelector('button[type="submit"]').textContent = label;
+  };
+  document.querySelectorAll('form[data-busy]:not([data-code-form])').forEach((item) => {
+    item.addEventListener('submit', () => setBusy(item, text.submitting));
+  });
+  if (!form || !config.cases) return;
+
+  const python = 'Worker' in window ? new PythonRunner(config) : null;
+  const say = (message) => {
+    output.hidden = false;
+    output.replaceChildren(Object.assign(document.createElement('p'), { textContent: message }));
+  };
+  // Start the download as soon as the learner begins working, not on every page view.
+  const warmUp = () => python?.load().catch(() => {});
+  (editor || textarea).on?.('focus', warmUp);
+  textarea.addEventListener('focus', warmUp, { once: true });
+
+  const execute = async (cases) => {
+    if (!python) throw new Error('no worker');
+    say(text.loading);
+    await python.load();
+    say(text.running);
+    return python.run(textarea.value, cases);
+  };
+
+  // The learner sees Python's own notation, taken from the raw JSON.
+  const shown = (raw) => raw.replace(/\bnull\b/g, 'None').replace(/\btrue\b/g, 'True').replace(/\bfalse\b/g, 'False');
+  const report = (item, raw) => {
+    const outcome = JSON.parse(raw);
+    const lines = [];
+    const rows = [[text.input, item.args.map((value) => JSON.stringify(value)).join(', ')]];
+    if (outcome.kind === 'ok') {
+      const actual = JSON.stringify(outcome.value);
+      if ('expected' in item) {
+        const matches = actual === JSON.stringify(item.expected);
+        lines.push(`${matches ? '✓' : '✗'} ${matches ? text.exampleOk : text.exampleWrong}`);
+        rows.push([text.expected, JSON.stringify(item.expected)]);
+      }
+      rows.push([text.result, actual]);
+    } else if (outcome.kind === 'timeout') lines.push(`✗ ${text.timeout}`);
+    else if (outcome.kind === 'missing_function') lines.push(`✗ ${text.missing} ${item.function}`);
+    else lines.push(`✗ ${outcome.error_type || 'SyntaxError'}: ${outcome.message}`);
+
+    say(lines.join(' '));
+    const table = document.createElement('table');
+    table.className = 'ide-tests';
+    rows.forEach(([label, value]) => {
+      const row = table.insertRow();
+      row.append(Object.assign(document.createElement('th'), { scope: 'row', textContent: label }));
+      const code = Object.assign(document.createElement('code'), { textContent: shown(value) });
+      row.insertCell().append(code);
+    });
+    output.append(table);
+    if (outcome.printed) {
+      output.append(
+        Object.assign(document.createElement('p'), { textContent: `${text.printed}:` }),
+        Object.assign(document.createElement('pre'), { textContent: outcome.printed }),
+      );
+    }
+    output.scrollIntoView({ block: 'nearest' });
+  };
+
+  const example = config.cases.find((item) => item.public) || config.cases[0];
+  if (python && example) {
+    runButton.hidden = false;
+    runButton.addEventListener('click', async () => {
+      runButton.disabled = true;
+      try {
+        const outcomes = await execute([example]);
+        report(example, outcomes[example.id]);
+      } catch (error) {
+        say(text.unavailable);
+      }
+      runButton.disabled = false;
+    });
+  }
+
+  form.addEventListener('submit', async (event) => {
+    if (!config.gradeInBrowser || !textarea.value.trim()) { setBusy(form, text.submitting); return; }
+    event.preventDefault();
+    if (form.getAttribute('aria-busy')) return;
+    setBusy(form, text.submitting);
+    let results = '';
+    try {
+      const outcomes = await execute(config.cases);
+      results = `{${Object.entries(outcomes).map(([id, raw]) => `${JSON.stringify(id)}: ${raw}`).join(', ')}}`;
+    } catch (error) { /* Saved without a verdict; the server says so. */ }
+    form.elements.browser_results.value = results;
+    form.submit();
+  });
+}
+
 (() => {
-  const textarea = document.querySelector('textarea[name$="source_code"]');
+  const textarea = document.querySelector('textarea[name="source_code"]');
+  let editor;
   if (textarea && window.CodeMirror) {
     const label = document.querySelector(`label[for="${textarea.id}"]`);
-    const editor = CodeMirror.fromTextArea(textarea, {
+    editor = CodeMirror.fromTextArea(textarea, {
       mode: 'python',
       lineNumbers: true,
       indentUnit: 4,
@@ -45,6 +217,9 @@
       editor.getWrapperElement().after(help);
     }
   }
+
+  runAndSubmit(textarea, editor);
+  document.querySelector('[data-error-summary]')?.focus();
 
   const split = document.querySelector('.ide-split');
   const splitter = document.querySelector('.ide-splitter');

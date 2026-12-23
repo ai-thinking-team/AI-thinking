@@ -482,6 +482,43 @@ def _run_learner(source_code, test):
         return {'kind': 'runtime_error', 'error_type': 'InvalidOutput', 'message': 'Learner process returned invalid output.'}
 
 
+def grade(test_case_ids, run_case):
+    """Judge cases in order and stop at the first failure.
+
+    `run_case(test_id)` reports what the learner's function did, as `worker.py` does.
+    Shared with Django, which judges results computed in the learner's browser.
+    """
+    test_results = []
+    for test_id in test_case_ids:
+        test = TEST_CATALOG[test_id]
+        outcome = run_case(test_id)
+        kind = outcome.get('kind')
+        if kind == 'syntax_error':
+            return _result('SYNTAX_ERROR', f"Syntax error on {outcome.get('message', 'an unknown line')}")
+        if kind == 'timeout':
+            return _result('TIMEOUT', 'The code did not finish in time.')
+        if kind == 'missing_function':
+            return _result('LOGIC_ERROR', f"Required function `{test['function']}` was not defined.")
+        if kind != 'ok':
+            return _result(
+                'RUNTIME_ERROR',
+                f"{outcome.get('error_type', 'RuntimeError')}: "
+                f"{outcome.get('message', 'Learner code failed.')}",
+            )
+        actual = outcome.get('value')
+        passed = actual == test['expected']
+        evidence = {'id': test_id, 'passed': passed}
+        if test['public'] and not passed:
+            evidence['expected'] = test['expected']
+            evidence['actual'] = actual
+        test_results.append(evidence)
+        if not passed:
+            if test['public']:
+                return _result('OUTPUT_MISMATCH', 'A public test returned an unexpected result.', test_results)
+            return _result('LOGIC_ERROR', 'A hidden boundary test failed.', test_results)
+    return _result('PASSED', 'All requested public and hidden tests passed.', test_results)
+
+
 def execute(payload):
     source_code = payload.get('source_code')
     test_case_ids = payload.get('test_case_ids')
@@ -505,42 +542,11 @@ def execute(payload):
 
     _start_timeout()
     try:
-        test_results = []
-        for test_id in test_case_ids:
-            test = TEST_CATALOG[test_id]
-            worker_result = _run_learner(source_code, test)
-            if worker_result.get('kind') == 'missing_function':
-                return _result(
-                    'LOGIC_ERROR',
-                    f"Required function `{test['function']}` was not defined.",
-                )
-            if worker_result.get('kind') != 'ok':
-                return _result(
-                    'RUNTIME_ERROR',
-                    f"{worker_result.get('error_type', 'RuntimeError')}: "
-                    f"{worker_result.get('message', 'Learner code failed.')}",
-                )
-            actual = worker_result.get('value')
-            passed = actual == test['expected']
-            evidence = {'id': test_id, 'passed': passed}
-            if test['public'] and not passed:
-                evidence['expected'] = test['expected']
-                evidence['actual'] = actual
-            test_results.append(evidence)
-            if not passed:
-                message = (
-                    'A public test returned an unexpected result.'
-                    if test['public']
-                    else 'A hidden boundary test failed.'
-                )
-                status = 'OUTPUT_MISMATCH' if test['public'] else 'LOGIC_ERROR'
-                return _result(status, message, test_results)
+        return grade(test_case_ids, lambda test_id: _run_learner(source_code, TEST_CATALOG[test_id]))
     except ExecutionTimedOut:
         return _result('TIMEOUT', 'Execution exceeded the 2-second limit.')
     finally:
         _cancel_timeout()
-
-    return _result('PASSED', 'All requested public and hidden tests passed.', test_results)
 
 
 def main():

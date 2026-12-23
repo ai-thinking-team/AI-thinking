@@ -539,7 +539,7 @@ code { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
 .page-header { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
 .reset-form { flex: 0 0 auto; }
-.workflow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .5rem; padding: 0; list-style: none; }
+.workflow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; padding: 0; list-style: none; }
 .workflow li { min-width: 0; padding: .75rem; border-radius: .5rem; background: var(--color-muted); color: var(--color-muted-fg); font-size: .82rem; overflow-wrap: anywhere; }
 .workflow li span { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-right: .35rem; border-radius: 50%; background: var(--color-border); }
 .workflow li.current { background: var(--color-primary); color: white; font-weight: 700; }

@@ -36,7 +36,9 @@ msgid "このコースはComplete!です 🎉"
 msgstr "Bạn đã hoàn thành khóa học này! 🎉"
 
 msgid "この科目に入る前に、いくつかの問題を解いて今の理解度を確認しましょう。"
-msgstr "Trước khi bắt đầu môn này, hãy làm vài câu hỏi để kiểm tra mức độ hiểu bài hiện tại."
+msgstr ""
+"Trước khi bắt đầu môn này, hãy làm vài câu hỏi để kiểm tra mức độ hiểu bài "
+"hiện tại."
 
 msgid "この科目を削除しますか？"
 msgstr "Xóa môn học này?"
@@ -138,7 +140,9 @@ msgid "最初の解答"
 msgstr "Bài làm đầu tiên"
 
 msgid "最後に、今回の考え方を自分の言葉で確認してみましょう。長い説明は必要ありません（目安10〜20秒、1〜2文でOKです）。"
-msgstr "Cuối cùng, hãy diễn đạt lại cách nghĩ của bạn bằng lời của mình. Không cần giải thích dài (khoảng 10–20 giây, 1–2 câu là đủ)."
+msgstr ""
+"Cuối cùng, hãy diễn đạt lại cách nghĩ của bạn bằng lời của mình. Không cần "
+"giải thích dài (khoảng 10–20 giây, 1–2 câu là đủ)."
 
 msgid "未選択でも追加できます"
 msgstr "Bạn vẫn có thể thêm mà không cần chọn tệp"
@@ -150,25 +154,33 @@ msgid "正解"
 msgstr "Đúng"
 
 msgid "正解でした！自信度が低かったので、理解を確認します。"
-msgstr "Bạn đã trả lời đúng! Vì mức tự tin còn thấp, hãy cùng kiểm tra lại mức độ hiểu bài."
+msgstr ""
+"Bạn đã trả lời đúng! Vì mức tự tin còn thấp, hãy cùng kiểm tra lại mức độ "
+"hiểu bài."
 
 msgid "理解の証拠"
 msgstr "Bằng chứng hiểu bài"
 
 msgid "理解度の自己評価と結果に少しズレがあります。次は自信度も意識して答えてみましょう。"
-msgstr "Mức tự đánh giá và kết quả của bạn hơi lệch nhau. Lần tới, hãy để ý hơn đến mức tự tin khi trả lời."
+msgstr ""
+"Mức tự đánh giá và kết quả của bạn hơi lệch nhau. Lần tới, hãy để ý hơn đến "
+"mức tự tin khi trả lời."
 
 msgid "科目"
 msgstr "Môn học"
 
 msgid "科目を選んで診断からTransfer Checkまで進めましょう。学び終えた分だけ、コースの達成率が積み上がります。"
-msgstr "Chọn một môn và học từ phần chẩn đoán đến Transfer Check. Tỉ lệ hoàn thành khóa học tăng dần theo những gì bạn đã học."
+msgstr ""
+"Chọn một môn và học từ phần chẩn đoán đến Transfer Check. Tỉ lệ hoàn thành "
+"khóa học tăng dần theo những gì bạn đã học."
 
 msgid "科目名"
 msgstr "Tên môn học"
 
 msgid "科目名を入力し、参考資料があればドラッグ&ドロップしてください。セクション構成は自動で作成されます。"
-msgstr "Nhập tên môn học và kéo thả tài liệu tham khảo nếu có. Các phần học sẽ được tạo tự động."
+msgstr ""
+"Nhập tên môn học và kéo thả tài liệu tham khảo nếu có. Các phần học sẽ được "
+"tạo tự động."
 
 msgid "考え方"
 msgstr "Cách suy nghĩ"
@@ -315,7 +327,9 @@ msgid "要復習"
 msgstr "Cần ôn lại"
 
 msgid "AIの助けなしで解く応用問題（Transfer Check）に進みます。"
-msgstr "Tiếp theo là bài vận dụng (Transfer Check), bạn tự giải mà không có AI trợ giúp."
+msgstr ""
+"Tiếp theo là bài vận dụng (Transfer Check), bạn tự giải mà không có AI trợ "
+"giúp."
 
 msgid "この単元は習得（Mastered）と判定されました。"
 msgstr "Phần này được đánh giá là đã thành thạo (Mastered)."
@@ -324,13 +338,16 @@ msgid "ヒントを見ながら解答を修正します。"
 msgstr "Dùng các gợi ý để sửa lại đáp án."
 
 msgid "不正解だったので、誤解を診断する質問に進みます。"
-msgstr "Câu trả lời chưa đúng, nên tiếp theo là câu hỏi để tìm ra chỗ hiểu nhầm."
+msgstr ""
+"Câu trả lời chưa đúng, nên tiếp theo là câu hỏi để tìm ra chỗ hiểu nhầm."
 
 msgid "復習が必要です。"
 msgstr "Phần này cần ôn lại."
 
 msgid "正解でしたが自信度が低いので、理解を確認する質問に進みます。"
-msgstr "Bạn trả lời đúng nhưng mức tự tin còn thấp, nên tiếp theo là câu hỏi kiểm tra mức độ hiểu bài."
+msgstr ""
+"Bạn trả lời đúng nhưng mức tự tin còn thấp, nên tiếp theo là câu hỏi kiểm "
+"tra mức độ hiểu bài."
 
 msgid "自分の言葉で説明するTeach-Backに進みます。"
 msgstr "Tiếp theo là Teach-Back, bạn giải thích lại bằng lời của mình."
@@ -387,16 +404,24 @@ msgid "診断質問はこのステップでは利用できません。"
 msgstr "Chưa thể trả lời câu hỏi chẩn đoán ở bước này."
 
 msgid "この科目にはまだセクションがありません。科目にセクションが追加されると診断クイズが出題されます。"
-msgstr "Môn này chưa có phần học nào. Bài kiểm tra chẩn đoán sẽ có sau khi các phần học được thêm vào."
+msgstr ""
+"Môn này chưa có phần học nào. Bài kiểm tra chẩn đoán sẽ có sau khi các phần "
+"học được thêm vào."
 
 msgid "%(total)s問すべて正解でした。この科目の基礎はすでに身についているようです。発展的なセクションから取り組んでみましょう。"
-msgstr "Bạn trả lời đúng cả %(total)s câu. Có vẻ bạn đã nắm được kiến thức cơ bản của môn này, hãy thử bắt đầu từ phần nâng cao hơn."
+msgstr ""
+"Bạn trả lời đúng cả %(total)s câu. Có vẻ bạn đã nắm được kiến thức cơ bản "
+"của môn này, hãy thử bắt đầu từ phần nâng cao hơn."
 
 msgid "%(total)s問中%(correct)s問正解でした。理解度は「普通」です。間違えた問題に対応するセクションを優先的に復習しましょう。"
-msgstr "Bạn trả lời đúng %(correct)s/%(total)s câu. Mức độ hiểu bài ở mức khá, hãy ưu tiên ôn các phần có câu bạn làm sai."
+msgstr ""
+"Bạn trả lời đúng %(correct)s/%(total)s câu. Mức độ hiểu bài ở mức khá, hãy "
+"ưu tiên ôn các phần có câu bạn làm sai."
 
 msgid "%(total)s問中%(correct)s問正解でした。理解度は「要復習」です。基礎のセクションから順番に進めることをおすすめします。"
-msgstr "Bạn trả lời đúng %(correct)s/%(total)s câu. Môn này cần ôn lại, bạn nên học lần lượt từ các phần cơ bản."
+msgstr ""
+"Bạn trả lời đúng %(correct)s/%(total)s câu. Môn này cần ôn lại, bạn nên học "
+"lần lượt từ các phần cơ bản."
 
 msgid "Skip to main content"
 msgstr "Bỏ qua đến nội dung chính"
@@ -413,8 +438,12 @@ msgstr "Trang chủ"
 msgid "Progress"
 msgstr "Tiến độ"
 
-msgid "Trellis is an AI tutor that makes you think<br class=\"tagline-break\"> before it helps."
-msgstr "Trellis là gia sư AI giúp bạn tự suy nghĩ<br class=\"tagline-break\"> trước khi được trợ giúp."
+msgid ""
+"Trellis is an AI tutor that makes you think<br class=\"tagline-break\"> "
+"before it helps."
+msgstr ""
+"Trellis là gia sư AI giúp bạn tự suy nghĩ<br class=\"tagline-break\"> trước "
+"khi được trợ giúp."
 
 msgid "Learning areas"
 msgstr "Các môn học"
@@ -503,8 +532,12 @@ msgstr "Rất lớn"
 msgid "Reduce motion"
 msgstr "Giảm chuyển động"
 
-msgid "Applies to the home page, menus, Mathematics and the Coding exercise list. Other sections are not translated yet."
-msgstr "Áp dụng cho trang chủ, menu, phần Toán học và danh sách bài Lập trình. Các phần khác chưa được dịch."
+msgid ""
+"Applies to the home page, menus, Mathematics and the Coding exercise list. "
+"Other sections are not translated yet."
+msgstr ""
+"Áp dụng cho trang chủ, menu, phần Toán học và danh sách bài Lập trình. Các "
+"phần khác chưa được dịch."
 
 msgid "Coding exercises"
 msgstr "Bài tập lập trình"
@@ -592,3 +625,246 @@ msgstr "Chỉnh độ rộng hai bên"
 
 msgid "Tab indents. Press Esc, then Tab, to leave the editor."
 msgstr "Phím Tab để thụt lề. Bấm Esc rồi Tab để ra khỏi khung code."
+
+msgid "Write code"
+msgstr "Viết code"
+
+msgid "Fix it with the AI coach"
+msgstr "Sửa cùng AI"
+
+msgid "Explain it"
+msgstr "Giải thích lại"
+
+msgid "Steps"
+msgstr "Các bước"
+
+msgid "Start again"
+msgstr "Làm lại từ đầu"
+
+msgid "AI coach"
+msgstr "Gia sư AI"
+
+msgid "Solution"
+msgstr "Lời giải"
+
+msgid ""
+"Read it, close it, then write the code again yourself. The editor starts "
+"empty on purpose."
+msgstr ""
+"Đọc hiểu, đóng lại, rồi tự viết lại code. Khung code được xóa về ban đầu là "
+"có chủ ý."
+
+msgid "Show the solution"
+msgstr "Xem lời giải"
+
+msgid "Give me a hint"
+msgstr "Cho tôi một gợi ý"
+
+#, python-format
+msgid ""
+"%(used)s of 4 hints used. Each new hint opens after you change your code and"
+" submit again."
+msgstr ""
+"Đã dùng %(used)s/4 gợi ý. Gợi ý tiếp theo mở ra sau khi bạn sửa code và nộp "
+"lại."
+
+msgid "Challenge"
+msgstr "Thử thách"
+
+msgid ""
+"Same idea, new task. No hints here: this shows what you can do on your own."
+msgstr ""
+"Cùng một ý tưởng, bài mới. Ở đây không có gợi ý, để bạn biết mình tự làm "
+"được đến đâu."
+
+msgid "Example"
+msgstr "Ví dụ"
+
+msgid "Starter code"
+msgstr "Code cho sẵn"
+
+msgid "Your submissions"
+msgstr "Các lần nộp"
+
+msgid "Expected"
+msgstr "Kết quả đúng"
+
+msgid "Your result"
+msgstr "Kết quả của bạn"
+
+msgid "Submit"
+msgstr "Nộp bài"
+
+msgid "Submit challenge"
+msgstr "Nộp thử thách"
+
+msgid "Why does your code work?"
+msgstr "Vì sao code của bạn chạy đúng?"
+
+msgid ""
+"Explain it in one to three sentences, as if to a classmate: what happens to "
+"one value, step by step?"
+msgstr ""
+"Giải thích trong 1–3 câu như đang nói với bạn cùng lớp: một giá trị được xử "
+"lý qua từng bước thế nào?"
+
+msgid "Check my explanation"
+msgstr "Kiểm tra lời giải thích"
+
+msgid "Exercise solved"
+msgstr "Đã giải xong"
+
+msgid "Your code works. Compare your explanation with this one:"
+msgstr ""
+"Code của bạn chạy đúng. Hãy so lời giải thích của bạn với lời giải thích "
+"này:"
+
+msgid "Challenge passed: you can use this idea on your own."
+msgstr "Vượt qua thử thách: bạn đã tự áp dụng được ý tưởng này."
+
+msgid "Challenge not passed yet."
+msgstr "Chưa vượt qua thử thách."
+
+msgid ""
+"Want to be sure it stuck? Try the same idea on a new task, without hints."
+msgstr ""
+"Muốn chắc là mình đã nhớ? Hãy thử ý tưởng này với một bài mới, không có gợi "
+"ý."
+
+msgid "Take the challenge"
+msgstr "Làm thử thách"
+
+msgid "Choose another exercise"
+msgstr "Chọn bài khác"
+
+msgid "See everything you did"
+msgstr "Xem lại toàn bộ quá trình làm bài"
+
+msgid "Starting Python… the first time takes a few seconds."
+msgstr "Đang khởi động Python… lần đầu mất vài giây."
+
+msgid "Running…"
+msgstr "Đang chạy…"
+
+msgid ""
+"Python could not start in this browser. Check your connection and reload the"
+" page. You can still submit to save your code."
+msgstr ""
+"Không khởi động được Python trong trình duyệt này. Hãy kiểm tra mạng rồi tải"
+" lại trang. Bạn vẫn có thể nộp để lưu code."
+
+msgid "Works for the example. Submit to run every test."
+msgstr "Đúng với ví dụ. Nộp bài để chạy mọi test."
+
+msgid "Does not match the example yet."
+msgstr "Chưa khớp với ví dụ."
+
+msgid "Input"
+msgstr "Đầu vào"
+
+msgid "Printed output"
+msgstr "Nội dung in ra"
+
+msgid "The code did not finish. Look for a loop that never ends."
+msgstr "Code chạy mãi không dừng. Hãy tìm vòng lặp không có điểm kết thúc."
+
+msgid "Define this function first:"
+msgstr "Hãy định nghĩa hàm này trước:"
+
+msgid "Submitting…"
+msgstr "Đang nộp…"
+
+msgid "Note your idea (optional)"
+msgstr "Ghi lại ý tưởng (không bắt buộc)"
+
+msgid "Run"
+msgstr "Chạy thử"
+
+msgid "Please review the form."
+msgstr "Vui lòng xem lại phần đã nhập."
+
+msgid "This field is required."
+msgstr "Vui lòng điền mục này."
+
+msgid "Python code"
+msgstr "Code Python"
+
+msgid "Your idea in one or two sentences (optional)"
+msgstr "Ý tưởng của bạn trong một hai câu (không bắt buộc)"
+
+msgid "Your explanation"
+msgstr "Lời giải thích của bạn"
+
+msgid "All tests passed. One last step: explain why it works."
+msgstr "Đã qua mọi test. Bước cuối: giải thích vì sao code chạy đúng."
+
+msgid "Your code is saved but could not be checked. You can submit it again."
+msgstr "Code đã được lưu nhưng chưa chấm được. Bạn có thể nộp lại."
+
+msgid "Passed"
+msgstr "Đã đạt"
+
+msgid "Every test passed."
+msgstr "Đã qua mọi test."
+
+msgid "Output mismatch"
+msgstr "Sai kết quả"
+
+msgid ""
+"The result is not what the test expects. Follow one small input through your"
+" code by hand."
+msgstr "Kết quả chưa giống yêu cầu. Hãy tự lần theo code với một đầu vào nhỏ."
+
+msgid "Logic or boundary error"
+msgstr "Lỗi logic hoặc trường hợp biên"
+
+msgid ""
+"The example works, but another case does not. Try an empty, zero or very "
+"small input."
+msgstr ""
+"Đúng với ví dụ nhưng sai ở trường hợp khác. Hãy thử đầu vào rỗng, số 0 hoặc "
+"rất nhỏ."
+
+msgid "Tests did not pass"
+msgstr "Chưa qua test"
+
+msgid "Compare the expected result with yours, then change one thing."
+msgstr "So kết quả đúng với kết quả của bạn, rồi sửa từng chỗ một."
+
+msgid "Syntax error"
+msgstr "Lỗi cú pháp"
+
+msgid ""
+"Python could not read the code. Check brackets, colons and indentation on "
+"that line."
+msgstr ""
+"Python không đọc được code. Hãy kiểm tra dấu ngoặc, dấu hai chấm và thụt lề "
+"ở dòng đó."
+
+msgid "Runtime error"
+msgstr "Lỗi khi chạy"
+
+msgid ""
+"The code stopped while running. Read the error name: it tells you what went "
+"wrong."
+msgstr "Code bị dừng giữa chừng. Hãy đọc tên lỗi, nó cho biết sai ở đâu."
+
+msgid "Timed out"
+msgstr "Quá thời gian"
+
+msgid "Runner error"
+msgstr "Lỗi hệ thống chấm"
+
+msgid ""
+"The code is saved, but the checking service did not answer. Submit it again."
+msgstr "Code đã được lưu nhưng hệ thống chấm không trả lời. Hãy nộp lại."
+
+msgid "Not executed"
+msgstr "Chưa chạy"
+
+msgid ""
+"The code is saved but was not checked. Check your connection, reload the "
+"page and submit again."
+msgstr ""
+"Code đã được lưu nhưng chưa được chấm. Hãy kiểm tra mạng, tải lại trang rồi "
+"nộp lại."

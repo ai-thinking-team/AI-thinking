@@ -4,10 +4,10 @@ import json
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from apps.ai_engine.orchestrator import (
     orchestrate_diagnostic,
-    orchestrate_diagnosis_evaluation,
     orchestrate_hint,
     orchestrate_teach_back,
 )
@@ -16,7 +16,6 @@ from apps.code_runner.runner import ExecutionStatus, get_code_execution_gateway
 from apps.code_runner.test_service import build_python_request
 from apps.learning_core.models import (
     CoachInteraction,
-    CoachLearnerResponse,
     HintUsage,
     LearnerAttempt,
     LearningSession,
@@ -30,22 +29,17 @@ from apps.learning_core.services import (
     transition_session,
 )
 from apps.learning_core.state_machine import WorkflowState, hints_allowed
-from apps.learning_core.validators import validate_first_attempt
 
 from .ai_prompts import (
     DIAGNOSTIC_SYSTEM_PROMPT,
-    DIAGNOSIS_EVALUATION_SYSTEM_PROMPT,
     REVISION_HINT_SYSTEM_PROMPT,
     TEACH_BACK_SYSTEM_PROMPT,
 )
 from .catalog_validation import validate_database_exercise
-from .models import CodingExercise, CodingPlanEvidence
+from .models import CodingExercise
 from .misconception_rules import (
     LOOP_VALUE_MISCONCEPTION,
-    diagnosis_confirms_misconception,
-    diagnosis_confirms_loop_value_misconception,
     transfer_repeats_misconception,
-    transfer_repeats_loop_value_misconception,
 )
 from .teach_back_rubric import evaluate_teach_back
 
@@ -78,56 +72,9 @@ CURATED_DIAGNOSTIC_FALLBACK = DiagnosticResponse(
     hint_level=1,
     should_reveal_solution=False,
 )
-DIAGNOSIS_HINT_TYPES = {
-    2: 'concept_reminder',
-    3: 'related_example',
-    4: 'partial_method',
-}
-DIAGNOSIS_HINT_INSTRUCTIONS = {
-    2: (
-        'Restate one core relationship from the supplied target concept, then ask which '
-        'operation the exercise requires. Do not ask for terminology.'
-    ),
-    3: (
-        'Give one short example in a different context, then ask the learner to map '
-        'that example back to the current exercise. Ask only one question.'
-    ),
-    4: (
-        'Give an incomplete verbal sequence using the target concept and operation. '
-        'Ask the learner to fill only one missing step.'
-    ),
-}
-CURATED_DIAGNOSIS_HINTS = {
-    2: (
-        'A for-loop variable represents one current item at a time. Which current value '
-        'must be changed in this exercise?'
-    ),
-    3: (
-        'In `for colour in colours`, `colour` is one item. In your number loop, what does '
-        'the loop variable represent?'
-    ),
-    4: (
-        'Complete this idea in words: take the current number, change it, then store it. '
-        'What change must happen before storing it?'
-    ),
-}
-CURATED_DIAGNOSIS_ANSWER = (
-    'The loop variable holds one current number during each iteration. The correct idea is to '
-    'double that current number and append the doubled value to the result list before moving '
-    'to the next item.'
-)
-TEACH_BACK_HINT_INSTRUCTIONS = {
-    1: 'Ask one focused question about the most important missing core idea.',
-    2: 'State that one iteration has one current item, then ask one direct question about the failed field.',
-    3: 'Use one short different-context loop example, then ask one question mapping it to this concept.',
-    4: 'Give an incomplete conceptual sentence with one blank and ask what belongs in the blank.',
-}
-CURATED_TEACH_BACK_FOLLOWUPS = {
-    1: 'During one iteration, what value does the loop variable hold and what should happen to it?',
-    2: 'The loop variable holds one current number; what operation must happen before that number is stored?',
-    3: 'If `colour` is one item in `for colour in colours`, what is `number` in your number loop?',
-    4: 'Complete the idea: take one current number, ___ it, then append the result; what fills the blank?',
-}
+# The learner explains why the code works, so only these criteria of a rubric apply. The
+# others ask about a first mistake that a learner who passed at once never made.
+EXPLANATION_FIELDS = {'correction', 'concept'}
 CURATED_TEACH_BACK_ANSWER = (
     'The original approach used the loop value incorrectly, so each iteration did not produce the '
     'required doubled result. During one iteration, the loop variable represents one current number. '
@@ -135,42 +82,41 @@ CURATED_TEACH_BACK_ANSWER = (
     'list. A useful prevention check is to trace one small input item through a single iteration.'
 )
 
+# The code never ran, so these say nothing about whether it is right.
+NOT_JUDGED = {ExecutionStatus.NOT_EXECUTED, ExecutionStatus.RUNNER_ERROR}
+
 EXECUTION_STATUS_FEEDBACK = {
     ExecutionStatus.PASSED.value: (
-        'Passed',
-        'The isolated runner verified every required test. Continue to the next learning step.',
+        _('Passed'), _('Every test passed.'),
     ),
     ExecutionStatus.OUTPUT_MISMATCH.value: (
-        'Output mismatch',
-        'A visible test returned a different result. Trace one small input and revise the operation.',
+        _('Output mismatch'),
+        _('The result is not what the test expects. Follow one small input through your code by hand.'),
     ),
     ExecutionStatus.LOGIC_ERROR.value: (
-        'Logic or boundary error',
-        'A required behavior did not pass. Review the concept and boundary cases before revising.',
+        _('Logic or boundary error'),
+        _('The example works, but another case does not. Try an empty, zero or very small input.'),
     ),
     ExecutionStatus.FAILED.value: (
-        'Tests did not pass',
-        'Review the result evidence, then revise the code and reasoning.',
+        _('Tests did not pass'), _('Compare the expected result with yours, then change one thing.'),
     ),
     ExecutionStatus.SYNTAX_ERROR.value: (
-        'Syntax error',
-        'Python could not read the code. Check punctuation, indentation, and delimiters before retrying.',
+        _('Syntax error'),
+        _('Python could not read the code. Check brackets, colons and indentation on that line.'),
     ),
     ExecutionStatus.RUNTIME_ERROR.value: (
-        'Runtime error',
-        'The code stopped while running. Trace a small input and check unsafe operations or missing cases.',
+        _('Runtime error'),
+        _('The code stopped while running. Read the error name: it tells you what went wrong.'),
     ),
     ExecutionStatus.TIMEOUT.value: (
-        'Timed out',
-        'The code did not finish within the limit. Check loops and repeated work before retrying.',
+        _('Timed out'), _('The code did not finish. Look for a loop that never ends.'),
     ),
     ExecutionStatus.RUNNER_ERROR.value: (
-        'Runner error',
-        'The shared coding runner could not start or complete this check. Your work is saved; retry when the runner is healthy.',
+        _('Runner error'), _('The code is saved, but the checking service did not answer. Submit it again.'),
     ),
     ExecutionStatus.NOT_EXECUTED.value: (
-        'Not executed',
-        'The isolated runner did not evaluate this submission. Your work is saved and can be retried.',
+        _('Not executed'),
+        _('The code is saved but was not checked. Check your connection, reload the page and submit again.'),
     ),
 }
 
@@ -192,32 +138,6 @@ def _exercise_for_activity(activity):
     return exercise
 
 
-@transaction.atomic
-def submit_plan(*, learning_session, exercise, solution_plan, predicted_output):
-    _require_valid_exercise_configuration(exercise)
-    solution_plan = str(solution_plan).strip()
-    predicted_output = str(predicted_output).strip()
-    if not solution_plan or not predicted_output:
-        raise ValidationError(
-            'Understand and Plan requires both a solution plan and predicted output.'
-        )
-    locked_session = LearningSession.objects.select_for_update().get(pk=learning_session.pk)
-    if locked_session.current_state != WorkflowState.DIAGNOSTIC_QUIZ:
-        raise ValidationError('Understand and Plan has already been completed for this session.')
-    if locked_session.activity_id != exercise.activity_id:
-        raise ValidationError('The plan does not belong to this Coding exercise.')
-    if CodingPlanEvidence.objects.filter(learning_session=locked_session).exists():
-        raise ValidationError('Understand and Plan evidence has already been saved.')
-    evidence = CodingPlanEvidence.objects.create(
-        learning_session=locked_session,
-        activity=exercise.activity,
-        solution_plan=solution_plan,
-        predicted_output=predicted_output,
-    )
-    transition_session(locked_session, WorkflowState.FIRST_ATTEMPT)
-    learning_session.current_state = locked_session.current_state
-    return evidence
-
 def _execution_evidence(result):
     return {
         'status': result.status.value,
@@ -237,34 +157,6 @@ def execution_status_feedback(status):
         'status': status_value,
         'label': label,
         'guidance': guidance,
-    }
-
-
-def _first_attempt_response_evaluation(*, result, reasoning, confidence, activity):
-    reasoning_clear = not diagnosis_confirms_misconception(
-        reasoning,
-        concept=activity.rubric.get('concept'),
-        misconception_code=(activity.rubric.get('allowed_misconception_codes') or [LOOP_VALUE_MISCONCEPTION])[0],
-        action_terms=activity.rubric.get('diagnosis_action_terms', ()),
-    )
-    if result.status != ExecutionStatus.PASSED:
-        outcome = 'DIAGNOSIS_REQUIRED'
-        reason = 'The original code was not runner-verified as passed.'
-    elif not reasoning_clear:
-        outcome = 'DIAGNOSIS_REQUIRED'
-        reason = 'The code passed, but the reasoning does not yet explain the current item and operation.'
-    elif confidence < 4:
-        outcome = 'VERIFICATION_REQUIRED'
-        reason = 'The code and reasoning passed, but low confidence requires verification.'
-    else:
-        outcome = 'READY_FOR_TEACH_BACK'
-        reason = 'The code passed with clear reasoning and confidence high enough to continue.'
-    return {
-        'outcome': outcome,
-        'reason': reason,
-        'runner_passed': result.status == ExecutionStatus.PASSED,
-        'reasoning_clear': reasoning_clear,
-        'confidence': confidence,
     }
 
 
@@ -416,245 +308,24 @@ def ensure_demo_exercise():
     ).get(slug='double-numbers', active=True)
 
 
+def _require_code(source_code):
+    if not str(source_code).strip():
+        raise ValidationError('Write some code before submitting.')
+
+
 @transaction.atomic
-def submit_first_attempt(*, learning_session, exercise, source_code, reasoning, confidence,
-                         gateway=None, ai_provider=None):
+def submit_code(*, learning_session, exercise, source_code, reasoning='', gateway=None, ai_provider=None):
+    """Grade one submission and keep it as evidence.
+
+    A pass opens the explanation step. The first failure opens the coached step, where
+    the learner resubmits until the code passes. Code that could not be run is saved
+    without moving the learner, because nothing is known about it.
+    """
     _require_valid_exercise_configuration(exercise)
-    validate_first_attempt(answer=source_code, reasoning=reasoning, confidence=confidence)
+    _require_code(source_code)
     locked_session = LearningSession.objects.select_for_update().get(pk=learning_session.pk)
-    if locked_session.current_state == WorkflowState.DIAGNOSTIC_QUIZ:
-        raise ValidationError('Complete Understand and Plan before submitting your first attempt.')
-    if locked_session.current_state != WorkflowState.FIRST_ATTEMPT:
-        raise ValidationError('Your first attempt has already been submitted. Continue with the current step.')
-    if not CodingPlanEvidence.objects.filter(
-        learning_session=locked_session,
-        activity=exercise.activity,
-    ).exists():
-        raise ValidationError('Complete Understand and Plan before submitting your first attempt.')
-    if locked_session.attempts.filter(revision_number=0).exists():
-        raise ValidationError('Your first attempt has already been saved.')
-
-    attempt = LearnerAttempt.objects.create(
-        learning_session=locked_session,
-        activity=exercise.activity,
-        answer=source_code,
-        reasoning=reasoning,
-        confidence=confidence,
-    )
-    runner = gateway or get_code_execution_gateway()
-    result = runner.run(build_python_request(
-        source_code=source_code,
-        test_case_ids=_original_test_case_ids(exercise),
-    ))
-    attempt.evaluation = _execution_evidence(result)
-    response_evaluation = _first_attempt_response_evaluation(
-        result=result,
-        reasoning=reasoning,
-        confidence=confidence,
-        activity=exercise.activity,
-    )
-    attempt.evaluation['response_evaluation'] = response_evaluation
-    attempt.save(update_fields=('evaluation',))
-    transition_session(locked_session, WorkflowState.RESPONSE_EVALUATION)
-    if response_evaluation['outcome'] == 'READY_FOR_TEACH_BACK':
-        transition_session(locked_session, WorkflowState.TEACH_BACK)
-    else:
-        transition_session(locked_session, WorkflowState.DIAGNOSIS)
-        _ensure_diagnostic_interaction(
-            learning_session=locked_session,
-            exercise=exercise,
-            attempt=attempt,
-            ai_provider=ai_provider,
-        )
-    learning_session.current_state = locked_session.current_state
-    return attempt, result
-
-
-def _diagnosis_fallback(*, answer, next_level, response_type, reveal_solution,
-                        misconception_code=LOOP_VALUE_MISCONCEPTION,
-                        action_terms=None, diagnosis_config=None, concept=None):
-    diagnosis_config = diagnosis_config or {}
-    hints = diagnosis_config.get('hints', {})
-    understood = not diagnosis_confirms_misconception(
-        answer,
-        misconception_code=misconception_code,
-        concept=concept,
-        action_terms=action_terms,
-    )
-    return {
-        'understood': understood,
-        'feedback': (
-            'Your answer explains the exercise concept and the required operation.'
-            if understood
-            else 'Your answer does not yet connect the exercise concept to the required operation.'
-        ),
-        'possible_misconception': misconception_code,
-        'diagnostic_confidence': 0.6,
-        'response_type': response_type,
-        'message': (
-            diagnosis_config.get('answer', CURATED_DIAGNOSIS_ANSWER)
-            if reveal_solution
-            else hints.get(str(next_level), CURATED_DIAGNOSIS_HINTS[next_level])
-        ),
-        'hint_level': next_level,
-        'should_reveal_solution': reveal_solution,
-    }
-
-
-def _latest_diagnosis_interaction(learning_session):
-    return learning_session.coach_interactions.filter(
-        interaction_type__in=(
-            CoachInteraction.InteractionType.DIAGNOSTIC,
-            CoachInteraction.InteractionType.HINT,
-        ),
-    ).order_by('-created_at', '-pk').first()
-
-
-@transaction.atomic
-def submit_diagnosis(*, learning_session, answer, ai_provider=None):
-    locked_session = LearningSession.objects.select_for_update().get(pk=learning_session.pk)
-    if locked_session.current_state != WorkflowState.DIAGNOSIS:
-        raise ValidationError('The diagnosis question is not available at this step.')
-    answer = answer.strip()
-    if not answer:
-        raise ValidationError('Answer the diagnosis question before continuing.')
-    interaction = _latest_diagnosis_interaction(locked_session)
-    if interaction is None:
-        raise ValidationError('The diagnostic question was not recorded safely.')
-    if interaction.response.get('should_reveal_solution'):
-        raise ValidationError('Review the correct answer before continuing to Revision.')
-    if hasattr(interaction, 'learner_response'):
-        raise ValidationError('The diagnostic question has already been answered.')
-    CoachLearnerResponse.objects.create(interaction=interaction, response=answer)
-    misconception_code = interaction.response.get('possible_misconception')
-    previous = _latest_misconceptions_by_code(locked_session).get(misconception_code)
-    if previous is None:
-        raise ValidationError('The diagnosis has no active misconception hypothesis to evaluate.')
-
-    current_level = interaction.response.get('hint_level', 1)
-    activity = interaction.learner_attempt.activity
-    _exercise_for_activity(activity)
-    allowed_codes = _allowed_misconception_codes(activity)
-    diagnosis_config = _diagnosis_config(activity)
-    action_terms = activity.rubric.get('diagnosis_action_terms', ())
-    reveal_solution = current_level >= 4
-    next_level = 4 if reveal_solution else current_level + 1
-    response_type = 'solution_reveal' if reveal_solution else DIAGNOSIS_HINT_TYPES[next_level]
-    prompt_context = {
-        'target_concept': activity.concept.description,
-        'target_operation': activity.rubric.get('operation', ''),
-        'current_question': interaction.response.get('message', ''),
-        'learner_answer': answer,
-        'active_misconception_code': misconception_code,
-        'curated_reference_explanation': diagnosis_config.get('answer', ''),
-        'current_hint_level': current_level,
-        'server_selected_next_level': next_level,
-        'server_selected_response_type': response_type,
-        'server_selected_hint_instruction': (
-            'Give the correct conceptual explanation without source code.'
-            if reveal_solution
-            else DIAGNOSIS_HINT_INSTRUCTIONS[next_level]
-        ),
-        'server_allows_solution_reveal': reveal_solution,
-        'allowed_misconception_codes': list(allowed_codes),
-        'data_minimized': True,
-    }
-    curated_fallback = _diagnosis_fallback(
-        answer=answer,
-        next_level=next_level,
-        response_type=response_type,
-        reveal_solution=reveal_solution,
-        misconception_code=misconception_code,
-        action_terms=action_terms,
-        diagnosis_config=diagnosis_config,
-        concept=activity.rubric.get('concept'),
-    )
-    orchestration = orchestrate_diagnosis_evaluation(
-        system_prompt=DIAGNOSIS_EVALUATION_SYSTEM_PROMPT,
-        user_prompt=(
-            'Evaluate this privacy-minimized diagnostic answer and prepare the server-selected '
-            f'next response:\n{json.dumps(prompt_context, ensure_ascii=False)}'
-        ),
-        curated_fallback=curated_fallback,
-        allowed_misconception_codes=allowed_codes,
-        response_type=response_type,
-        hint_level=next_level,
-        should_reveal_solution=reveal_solution,
-        provider=ai_provider,
-    )
-    understood = orchestration.response.understood
-    if understood:
-        status = (
-            MisconceptionRecord.Status.RESOLVED
-            if previous.status == MisconceptionRecord.Status.CONFIRMED
-            else MisconceptionRecord.Status.DISMISSED
-        )
-    else:
-        status = MisconceptionRecord.Status.CONFIRMED
-    safe_feedback = (
-        orchestration.response.feedback
-        if understood
-        else curated_fallback['feedback']
-    )
-    record = MisconceptionRecord.objects.create(
-        learning_session=locked_session,
-        concept=previous.concept,
-        code=previous.code,
-        evidence=(
-            f'{orchestration.source} diagnosis evaluation: '
-            f'{safe_feedback}'
-        ),
-        status=status,
-        supersedes=previous,
-    )
-    if understood:
-        transition_session(locked_session, WorkflowState.GUIDED_REVISION)
-    else:
-        safe_response = orchestration.response.to_dict()
-        # Gemini decides only whether the learner understood. The server owns the
-        # progressive hint text so a provider cannot leak the reference answer or
-        # bypass the curated hint ladder through its learner-facing message.
-        safe_response['feedback'] = curated_fallback['feedback']
-        safe_response['message'] = curated_fallback['message']
-        CoachInteraction.objects.create(
-            learning_session=locked_session,
-            learner_attempt=interaction.learner_attempt,
-            interaction_type=CoachInteraction.InteractionType.HINT,
-            source=orchestration.source,
-            request_context={
-                'evaluated_interaction_id': interaction.pk,
-                'answer_character_count': len(answer),
-                'current_hint_level': current_level,
-                'data_minimized': True,
-            },
-            response=safe_response,
-            failure_code=orchestration.failure_code,
-        )
-    learning_session.current_state = locked_session.current_state
-    return record
-
-
-@transaction.atomic
-def acknowledge_diagnosis_solution(*, learning_session):
-    locked_session = LearningSession.objects.select_for_update().get(pk=learning_session.pk)
-    if locked_session.current_state != WorkflowState.DIAGNOSIS:
-        raise ValidationError('The diagnosis answer can be acknowledged only during Diagnosis.')
-    interaction = _latest_diagnosis_interaction(locked_session)
-    if interaction is None or not interaction.response.get('should_reveal_solution'):
-        raise ValidationError('The final diagnosis answer has not been unlocked.')
-    transition_session(locked_session, WorkflowState.GUIDED_REVISION)
-    learning_session.current_state = locked_session.current_state
-    return interaction
-
-
-@transaction.atomic
-def submit_revision(*, learning_session, exercise, source_code, reasoning, confidence, gateway=None,
-                    finish=True):
-    _require_valid_exercise_configuration(exercise)
-    validate_first_attempt(answer=source_code, reasoning=reasoning, confidence=confidence)
-    locked_session = LearningSession.objects.select_for_update().get(pk=learning_session.pk)
-    if locked_session.current_state != WorkflowState.GUIDED_REVISION:
-        raise ValidationError('A revision can be submitted only during the Revision step.')
+    if locked_session.current_state not in {WorkflowState.FIRST_ATTEMPT, WorkflowState.GUIDED_REVISION}:
+        raise ValidationError('This code was already accepted. Continue with the current step.')
     latest_number = locked_session.attempts.order_by('-revision_number').values_list(
         'revision_number', flat=True
     ).first()
@@ -663,8 +334,7 @@ def submit_revision(*, learning_session, exercise, source_code, reasoning, confi
         activity=exercise.activity,
         answer=source_code,
         reasoning=reasoning,
-        confidence=confidence,
-        revision_number=(latest_number or 0) + 1,
+        revision_number=0 if latest_number is None else latest_number + 1,
     )
     runner = gateway or get_code_execution_gateway()
     result = runner.run(build_python_request(
@@ -673,105 +343,72 @@ def submit_revision(*, learning_session, exercise, source_code, reasoning, confi
     ))
     attempt.evaluation = _execution_evidence(result)
     attempt.save(update_fields=('evaluation',))
-    if finish and result.status == ExecutionStatus.PASSED:
+
+    if result.status in NOT_JUDGED:
+        return attempt, result
+    if locked_session.current_state == WorkflowState.FIRST_ATTEMPT:
+        transition_session(locked_session, WorkflowState.RESPONSE_EVALUATION)
+        if result.status != ExecutionStatus.PASSED:
+            transition_session(locked_session, WorkflowState.DIAGNOSIS)
+            _ensure_diagnostic_interaction(
+                learning_session=locked_session,
+                exercise=exercise,
+                attempt=attempt,
+                ai_provider=ai_provider,
+            )
+            transition_session(locked_session, WorkflowState.GUIDED_REVISION)
+    if result.status == ExecutionStatus.PASSED:
         transition_session(locked_session, WorkflowState.TEACH_BACK)
-        learning_session.current_state = locked_session.current_state
+    learning_session.current_state = locked_session.current_state
     return attempt, result
 
 
-def _curated_teach_back_payload(response, rubric, *, hint_level=1, followups=None):
+def _explanation_rubric(activity):
+    rubric = deepcopy(activity.rubric.get('teach_back'))
+    rubric['criteria'] = [
+        criterion for criterion in rubric['criteria'] if criterion['field'] in EXPLANATION_FIELDS
+    ]
+    return rubric
+
+
+def _curated_teach_back_payload(response, rubric):
     outcome = evaluate_teach_back(response, rubric)
-    field_evaluations = outcome.rubric_evidence.get('field_evaluations', [])
-    followups = followups or {}
-    fallback_followup = outcome.follow_up_question
-    if not fallback_followup:
-        unmet = next(
-            (criterion for criterion in rubric['criteria']
-             if not next(
-                 (item['understood'] for item in field_evaluations
-                  if item['field'] == criterion['field']),
-                 False,
-             )),
-            None,
-        )
-        fallback_followup = unmet['follow_up_question'] if unmet else CURATED_TEACH_BACK_FOLLOWUPS[1]
+    evaluations = outcome.rubric_evidence.get('field_evaluations', [])
+    understood = {item['field'] for item in evaluations if item['understood']}
+    unmet = next((item for item in rubric['criteria'] if item['field'] not in understood), None)
     return {
-        'field_evaluations': field_evaluations,
+        'field_evaluations': evaluations,
         'misconception_code': outcome.misconception_code or 'none',
         'follow_up_question': (
-            '' if outcome.result == 'CLEAR_UNDERSTANDING' and all(
-                item.get('understood') for item in field_evaluations
-            )
-            else (
-                fallback_followup
-                if hint_level == 1
-                else followups.get(
-                    str(hint_level),
-                    CURATED_TEACH_BACK_FOLLOWUPS[hint_level],
-                )
-            )
+            outcome.follow_up_question or (unmet['follow_up_question'] if unmet else '')
         ),
     }
 
 
-def _teach_back_rubric_for_attempt(activity_rubric, attempt):
-    rubric = deepcopy(activity_rubric.get('teach_back'))
-    passed_without_revision = (
-        attempt.revision_number == 0
-        and attempt.evaluation.get('status') == ExecutionStatus.PASSED.value
-    )
-    # The original-attempt variant is specific to the loop-values exercise.
-    # Keep specialized Dictionary/Function/List rubrics intact.
-    if not passed_without_revision or activity_rubric.get('concept') != 'loop_values':
-        return rubric, 'REVISED_SOLUTION'
-
-    correction = next(
-        criterion for criterion in rubric['criteria']
-        if criterion['id'] == 'explain_correction'
-    )
-    outcome = next(
-        criterion for criterion in rubric['criteria']
-        if criterion['id'] == 'explain_failure_reason'
-    )
-    outcome['meaning'] = (
-        'Explains why the original solution works by connecting one current item '
-        'to the required operation and collected result.'
-    )
-    outcome['required_groups'] = deepcopy(correction['required_groups'])
-    outcome['feedback'] = (
-        'The explanation does not yet connect one current item and the required operation '
-        'to the correct result.'
-    )
-    outcome['follow_up_question'] = (
-        'During one iteration, what happens to the current item before it is collected?'
-    )
-    return rubric, 'PASSED_FIRST_ATTEMPT'
-
-
-def _teach_back_prompt_context(response, rubric, *, hint_level=1, operation=''):
+def _teach_back_prompt_context(explanation, rubric, *, operation=''):
     return {
         'rubric': {
             'criteria': [{
                 'id': criterion['id'],
                 'field': criterion['field'],
                 'meaning': criterion.get('meaning', criterion['feedback']),
-                'required_for_clear': criterion.get('required_for_clear', True),
             } for criterion in rubric['criteria']],
             'misconceptions': [{
                 'code': misconception['code'],
                 'meaning': misconception['feedback'],
             } for misconception in rubric.get('misconceptions', [])],
         },
-        'answers': {criterion['field']: response.get(criterion['field'], '') for criterion in rubric['criteria']},
+        'explanation': explanation,
         'target_operation': operation,
-        'server_selected_hint_level': hint_level,
-        'server_selected_hint_instruction': TEACH_BACK_HINT_INSTRUCTIONS[hint_level],
         'data_minimized': True,
     }
 
 
 @transaction.atomic
-def submit_teach_back(*, learning_session, response, ai_provider=None):
+def submit_teach_back(*, learning_session, explanation, ai_provider=None):
+    explanation = str(explanation).strip()
+    if not explanation:
+        raise ValidationError('Write your explanation before submitting.')
     locked_session = LearningSession.objects.select_for_update().get(pk=learning_session.pk)
     if locked_session.current_state != WorkflowState.TEACH_BACK:
         raise ValidationError('Teach-Back is not available at this step.')
@@ -780,39 +417,24 @@ def submit_teach_back(*, learning_session, response, ai_provider=None):
         raise ValidationError('Teach-Back requires a revision verified as PASSED by the isolated runner.')
     activity_rubric = verified_revision.activity.rubric
     _exercise_for_activity(verified_revision.activity)
-    rubric, response_path = _teach_back_rubric_for_attempt(
-        activity_rubric,
-        verified_revision,
-    )
-    latest_teach_back = locked_session.teach_back_attempts.order_by('-created_at', '-pk').first()
-    if latest_teach_back and latest_teach_back.evaluation == 'ASSISTED_COMPLETION':
-        raise ValidationError('Review and acknowledge the final Teach-Back answer before continuing.')
-    previous_hint_level = (
-        latest_teach_back.rubric_evidence.get('hint_level', 0)
-        if latest_teach_back and latest_teach_back.evaluation != 'CLEAR_UNDERSTANDING'
-        else 0
-    )
-    hint_level = min(previous_hint_level + 1, 4)
-    reveal_if_still_incomplete = previous_hint_level >= 4
+    rubric = _explanation_rubric(verified_revision.activity)
+    # One follow-up question, then the model explanation: this step must not become a wall.
+    already_asked = locked_session.teach_back_attempts.exists()
+    # The single explanation is judged against every criterion that applies.
+    response = {criterion['field']: explanation for criterion in rubric['criteria']}
     # The local evaluator both validates the rubric and provides a deterministic fallback.
-    curated_fallback = _curated_teach_back_payload(
-        response,
-        rubric,
-        hint_level=hint_level,
-        followups=activity_rubric.get('teach_back_followups'),
-    )
+    curated_fallback = _curated_teach_back_payload(response, rubric)
     expected_fields = tuple(criterion['field'] for criterion in rubric['criteria'])
     allowed_misconceptions = tuple(item['code'] for item in rubric.get('misconceptions', []))
     prompt_context = _teach_back_prompt_context(
-        response,
+        explanation,
         rubric,
-        hint_level=hint_level,
         operation=activity_rubric.get('operation', ''),
     )
     orchestration = orchestrate_teach_back(
         system_prompt=TEACH_BACK_SYSTEM_PROMPT,
         user_prompt=(
-            'Evaluate these privacy-minimized Teach-Back answers semantically:\n'
+            'Evaluate this privacy-minimized Teach-Back explanation semantically:\n'
             f'{json.dumps(prompt_context, ensure_ascii=False)}'
         ),
         curated_fallback=curated_fallback,
@@ -821,86 +443,51 @@ def submit_teach_back(*, learning_session, response, ai_provider=None):
         provider=ai_provider,
     )
     evaluations = {item.field: item for item in orchestration.response.field_evaluations}
-    required_fields = tuple(
-        criterion['field']
-        for criterion in rubric['criteria']
-        if criterion.get('required_for_clear', True)
-    )
-    failed_required_fields = [
-        field for field in required_fields if not evaluations[field].understood
-    ]
-    passed_required_fields = [
-        field for field in required_fields if evaluations[field].understood
-    ]
-    # A Teach-Back is evidence of understanding, not a terminology exam. For the
-    # coding MVP, most core ideas are sufficient; optional prevention/original-issue
-    # fields remain useful evidence but do not block progress.
-    minimum_core_fields = max(1, (len(required_fields) * 2 + 2) // 3)
+    unmet = [item for item in rubric['criteria'] if not evaluations[item['field']].understood]
     misconception_code = orchestration.response.misconception_code
+    # Evidence of understanding, not a terminology exam: one clearly explained idea is enough.
     if misconception_code != 'none':
         result = 'MISCONCEPTION_REMAINS'
-    elif len(passed_required_fields) < minimum_core_fields:
+    elif len(unmet) == len(rubric['criteria']):
         result = 'PARTIAL_UNDERSTANDING'
     else:
         result = 'CLEAR_UNDERSTANDING'
-
-    assisted_completion = result != 'CLEAR_UNDERSTANDING' and reveal_if_still_incomplete
-    if assisted_completion:
+    if result != 'CLEAR_UNDERSTANDING' and already_asked:
         result = 'ASSISTED_COMPLETION'
 
+    follow_up_question = ''
     if result == 'CLEAR_UNDERSTANDING':
         feedback = (
             f'The Teach-Back shows understanding of the core {activity_rubric.get("concept", "concept")} concept.'
         )
-        follow_up_question = ''
-    elif assisted_completion:
+    elif result == 'ASSISTED_COMPLETION':
         feedback = activity_rubric.get('teach_back_answer', CURATED_TEACH_BACK_ANSWER)
-        follow_up_question = ''
     else:
-        first_failed = failed_required_fields[0] if failed_required_fields else next(
-            (item.field for item in orchestration.response.field_evaluations if not item.understood),
-            required_fields[0],
+        first_unmet = unmet[0] if unmet else rubric['criteria'][0]
+        feedback = evaluations[first_unmet['field']].feedback
+        follow_up_question = (
+            orchestration.response.follow_up_question or first_unmet['follow_up_question']
         )
-        feedback = evaluations[first_failed].feedback
-        follow_up_question = orchestration.response.follow_up_question
-        if not follow_up_question:
-            criterion = next(item for item in rubric['criteria'] if item['field'] == first_failed)
-            follow_up_question = criterion['follow_up_question']
 
     rubric_evidence = {
         'rubric_valid': True,
-        'response_path': response_path,
         'evaluation_source': orchestration.source,
         'failure_code': orchestration.failure_code,
         'data_minimized': True,
-        'required_fields': list(required_fields),
-        'failed_required_fields': failed_required_fields,
-        'passed_required_fields': passed_required_fields,
-        'minimum_core_fields': minimum_core_fields,
-        'grading_mode': 'core_ideas_majority',
-        'hint_level': hint_level,
-        'solution_revealed': assisted_completion,
+        'solution_revealed': result == 'ASSISTED_COMPLETION',
         'field_evaluations': [item.to_dict() for item in orchestration.response.field_evaluations],
+        'passed_criteria': [
+            item['id'] for item in rubric['criteria'] if evaluations[item['field']].understood
+        ],
     }
-    first_unmet_field = next(
-        (item.field for item in orchestration.response.field_evaluations if not item.understood),
-        None,
-    )
-    if first_unmet_field:
-        failed_criterion = next(
-            item for item in rubric['criteria'] if item['field'] == first_unmet_field
-        )
-        rubric_evidence['unmet_criterion'] = failed_criterion['id']
-    rubric_evidence['passed_criteria'] = [
-        criterion['id'] for criterion in rubric['criteria']
-        if evaluations[criterion['field']].understood
-    ]
+    if unmet:
+        rubric_evidence['unmet_criterion'] = unmet[0]['id']
     if misconception_code != 'none':
         rubric_evidence['misconception_code'] = misconception_code
 
     teach_back = TeachBackAttempt.objects.create(
         learning_session=locked_session,
-        response=json.dumps(response, ensure_ascii=False),
+        response=json.dumps({'explanation': explanation}, ensure_ascii=False),
         evaluation=result,
         feedback=feedback,
         follow_up_question=follow_up_question,
@@ -919,30 +506,17 @@ def submit_teach_back(*, learning_session, response, ai_provider=None):
             status=MisconceptionRecord.Status.CONFIRMED,
             supersedes=previous,
         )
-    if result == 'CLEAR_UNDERSTANDING':
+    if result in {'CLEAR_UNDERSTANDING', 'ASSISTED_COMPLETION'}:
         transition_session(locked_session, WorkflowState.TRANSFER_TASK)
         learning_session.current_state = locked_session.current_state
     return teach_back
 
 
 @transaction.atomic
-def acknowledge_teach_back_solution(*, learning_session):
-    locked_session = LearningSession.objects.select_for_update().get(pk=learning_session.pk)
-    if locked_session.current_state != WorkflowState.TEACH_BACK:
-        raise ValidationError('The Teach-Back answer can be acknowledged only during Teach-Back.')
-    latest = locked_session.teach_back_attempts.order_by('-created_at', '-pk').first()
-    if latest is None or latest.evaluation != 'ASSISTED_COMPLETION':
-        raise ValidationError('The final Teach-Back answer has not been unlocked.')
-    transition_session(locked_session, WorkflowState.TRANSFER_TASK)
-    learning_session.current_state = locked_session.current_state
-    return latest
-
-
-@transaction.atomic
-def submit_transfer_check(*, learning_session, exercise, source_code, reasoning, confidence,
-                          gateway=None):
+def submit_transfer_check(*, learning_session, exercise, source_code, reasoning='', gateway=None):
+    """Grade the optional challenge: the same idea in a new task, without any help."""
     _require_valid_exercise_configuration(exercise)
-    validate_first_attempt(answer=source_code, reasoning=reasoning, confidence=confidence)
+    _require_code(source_code)
     locked_session = LearningSession.objects.select_for_update().get(pk=learning_session.pk)
     if locked_session.current_state != WorkflowState.TRANSFER_TASK:
         raise ValidationError('The Transfer Check is not available at this step.')
@@ -965,7 +539,7 @@ def submit_transfer_check(*, learning_session, exercise, source_code, reasoning,
     teach_back_clear = bool(teach_back and teach_back.evaluation == 'CLEAR_UNDERSTANDING')
     teach_back_assisted = bool(teach_back and teach_back.evaluation == 'ASSISTED_COMPLETION')
     if not (teach_back_clear or teach_back_assisted):
-        raise ValidationError('Transfer Check requires a clear or acknowledged assisted Teach-Back.')
+        raise ValidationError('Transfer Check requires a completed Teach-Back.')
 
     transfer_activity = ensure_transfer_activity(exercise)
     test_case_ids = exercise.transfer_test_ids
@@ -979,7 +553,6 @@ def submit_transfer_check(*, learning_session, exercise, source_code, reasoning,
         activity=transfer_activity,
         response=source_code,
         reasoning=reasoning,
-        confidence=confidence,
         used_assistance=False,
         passed=result.status == ExecutionStatus.PASSED,
         evaluation=_execution_evidence(result),
@@ -993,7 +566,8 @@ def submit_transfer_check(*, learning_session, exercise, source_code, reasoning,
     for code, misconception in latest_misconceptions.items():
         if misconception.status != MisconceptionRecord.Status.CONFIRMED:
             continue
-        repeated = transfer_repeats_misconception(
+        # The note is optional, so an empty one is no evidence of a repeated misconception.
+        repeated = bool(reasoning.strip()) and transfer_repeats_misconception(
             source_code=source_code,
             reasoning=reasoning,
             misconception_code=code,
@@ -1062,11 +636,13 @@ def request_curated_hint(*, learning_session, ai_provider=None):
     ).order_by('-created_at', '-pk').first()
     if existing_reveal:
         raise PermissionDenied('The final Revision solution has already been unlocked.')
-    latest_hint = HintUsage.objects.filter(
+    latest_hint = HintUsage.objects.select_related('learner_attempt').filter(
         learner_attempt__learning_session=locked_session
     ).order_by('-created_at', '-pk').first()
     if latest_hint and latest_hint.learner_attempt_id == latest_attempt.pk:
-        raise PermissionDenied('Revise your work before unlocking the next hint.')
+        raise PermissionDenied('Try the last hint and submit again before asking for another one.')
+    if latest_hint and latest_hint.learner_attempt.answer.strip() == latest_attempt.answer.strip():
+        raise PermissionDenied('Change your code before asking for another hint.')
     reveal_solution = bool(latest_hint and latest_hint.level == 4)
     next_level = 4 if reveal_solution else (1 if latest_hint is None else latest_hint.level + 1)
     response_type = (
@@ -1161,35 +737,17 @@ def get_demo_session(*, browser_session_key, exercise):
 
 
 @transaction.atomic
-def recover_interrupted_first_attempt(*, learning_session):
-    """Finish transient transitions left by an interrupted older request."""
+def open_session(learning_session):
+    """Put a new session, or one saved by the older seven-step flow, on a step that still exists."""
     locked_session = LearningSession.objects.select_for_update().get(pk=learning_session.pk)
-    has_first_attempt = locked_session.attempts.filter(revision_number=0).exists()
-    if not has_first_attempt:
-        return learning_session
-    if locked_session.current_state == WorkflowState.FIRST_ATTEMPT:
-        transition_session(locked_session, WorkflowState.RESPONSE_EVALUATION)
+    if locked_session.current_state == WorkflowState.TOPIC_SELECTED:
+        transition_session(locked_session, WorkflowState.DIAGNOSTIC_QUIZ)
+    if locked_session.current_state == WorkflowState.DIAGNOSTIC_QUIZ:
+        transition_session(locked_session, WorkflowState.FIRST_ATTEMPT)
     if locked_session.current_state == WorkflowState.RESPONSE_EVALUATION:
-        attempt = locked_session.attempts.filter(revision_number=0).first()
-        response_outcome = (
-            attempt.evaluation.get('response_evaluation', {}).get('outcome')
-            if attempt else None
-        )
-        target = (
-            WorkflowState.TEACH_BACK
-            if response_outcome == 'READY_FOR_TEACH_BACK'
-            else WorkflowState.DIAGNOSIS
-        )
-        transition_session(locked_session, target)
+        transition_session(locked_session, WorkflowState.DIAGNOSIS)
     if locked_session.current_state == WorkflowState.DIAGNOSIS:
-        attempt = locked_session.attempts.filter(revision_number=0).first()
-        exercise = CodingExercise.objects.filter(activity=attempt.activity).first() if attempt else None
-        if attempt and exercise:
-            _ensure_diagnostic_interaction(
-                learning_session=locked_session,
-                exercise=exercise,
-                attempt=attempt,
-            )
+        transition_session(locked_session, WorkflowState.GUIDED_REVISION)
     learning_session.current_state = locked_session.current_state
     return learning_session
 

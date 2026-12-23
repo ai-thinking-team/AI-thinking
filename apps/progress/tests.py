@@ -5,7 +5,7 @@ from django.test import Client, TestCase, override_settings
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 
-from apps.coding_quiz.models import CodingExercise
+from apps.coding_quiz.models import CodingExercise, CodingPlanEvidence
 from apps.learning_core.models import (
     CoachInteraction,
     Concept,
@@ -502,14 +502,16 @@ class CodingSessionEvidenceTests(TestCase):
         self.assertEqual(response.status_code, 404)
 
     def test_planning_evidence_is_shown_only_to_its_browser_session(self):
-        exercise_url = reverse('coding_quiz:exercise_detail', args=('double-numbers',))
-        self.client.post(exercise_url, {
-            'action': 'plan',
-            'solution_plan': 'Use a unique per-item transformation plan.',
-            'predicted_output': 'unique-output-[2, 6]',
-        })
+        self.client.get(reverse('coding_quiz:exercise_detail', args=('double-numbers',)))
         learning_session = LearningSession.objects.get(
             browser_session_key=self.client.session.session_key,
+        )
+        # Coding no longer asks for a separate plan, but older sessions still have one.
+        CodingPlanEvidence.objects.create(
+            learning_session=learning_session,
+            activity=learning_session.activity,
+            solution_plan='Use a unique per-item transformation plan.',
+            predicted_output='unique-output-[2, 6]',
         )
 
         detail = self.client.get(

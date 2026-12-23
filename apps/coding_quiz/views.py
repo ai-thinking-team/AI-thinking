@@ -1,67 +1,49 @@
-import json
 import random
 from urllib.parse import urlencode
 
+from django.conf import settings
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.http import HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
+from django.templatetags.static import static
+from django.utils.translation import gettext as _t
+from django.utils.translation import gettext_lazy as _
 
-from apps.ai_engine.client import ai_provider_configured, ai_provider_status
-from apps.learning_core.services import transition_session
-from apps.learning_core.state_machine import WorkflowState, ai_assistance_allowed
-from apps.code_runner.runner import code_runner_status
+from apps.ai_engine.client import ai_provider_status
+from apps.code_runner.browser import BrowserExecutionGateway, browser_cases
+from apps.code_runner.runner import isolated_runner_configured
 from apps.learning_core.models import Concept, Topic
+from apps.learning_core.state_machine import WorkflowState
 
 from . import exercise_list
-from .forms import (
-    CodingAttemptForm,
-    CodingPlanForm,
-    DiagnosisForm,
-    RevisionForm,
-    TeachBackForm,
-    TransferAttemptForm,
-)
+from .forms import CodeForm, ExplainForm
 from .models import CodingExercise
 from .services import (
-    acknowledge_diagnosis_solution,
-    acknowledge_teach_back_solution,
     execution_status_feedback,
     get_demo_session,
-    recover_interrupted_first_attempt,
+    open_session,
     request_curated_hint,
     reset_demo_session,
-    submit_diagnosis,
-    submit_first_attempt,
-    submit_plan,
-    submit_revision,
+    submit_code,
     submit_teach_back,
     submit_transfer_check,
 )
 
 
-DISPLAY_STAGES = (
-    ('plan', 'Understand & Plan'),
-    ('first', 'First Attempt'),
-    ('diagnosis', 'Diagnosis'),
-    ('revision', 'Revision'),
-    ('teach_back', 'Teach-Back'),
-    ('transfer', 'Transfer Check'),
-    ('completed', 'Completed'),
+STEPS = (
+    ('code', _('Write code')),
+    ('fix', _('Fix it with the AI coach')),
+    ('explain', _('Explain it')),
 )
-
 STATE_TO_STAGE = {
-    WorkflowState.TOPIC_SELECTED: 'plan',
-    WorkflowState.DIAGNOSTIC_QUIZ: 'plan',
-    WorkflowState.FIRST_ATTEMPT: 'first',
-    WorkflowState.RESPONSE_EVALUATION: 'diagnosis',
-    WorkflowState.DIAGNOSIS: 'diagnosis',
-    WorkflowState.GUIDED_REVISION: 'revision',
-    WorkflowState.TEACH_BACK: 'teach_back',
-    WorkflowState.TRANSFER_TASK: 'transfer',
-    WorkflowState.MASTERED: 'completed',
-    WorkflowState.NEEDS_REVIEW: 'completed',
+    WorkflowState.FIRST_ATTEMPT: 'code',
+    WorkflowState.GUIDED_REVISION: 'fix',
+    WorkflowState.TEACH_BACK: 'explain',
+    WorkflowState.TRANSFER_TASK: 'done',
+    WorkflowState.MASTERED: 'done',
+    WorkflowState.NEEDS_REVIEW: 'done',
 }
 
 CODING_SESSION_TRACKING_KEY = 'coding_demo_learning_session_id'
@@ -145,15 +127,14 @@ def _browser_learning_session(request, exercise):
         exercise=exercise,
     )
     request.session[_session_tracking_key(exercise)] = learning_session.pk
-    if learning_session.current_state == WorkflowState.TOPIC_SELECTED:
-        transition_session(learning_session, WorkflowState.DIAGNOSTIC_QUIZ)
-    recover_interrupted_first_attempt(learning_session=learning_session)
-    return learning_session
+    return open_session(learning_session)
 
 
-def _bound_form(request, form_class, action, *, prefix=None, initial=None):
-    is_action = request.method == 'POST' and request.POST.get('action') == action
-    return form_class(request.POST if is_action else None, prefix=prefix, initial=initial)
+def _gateway(form):
+    """None means the configured isolated runner; otherwise judge what the browser computed."""
+    if isolated_runner_configured():
+        return None
+    return BrowserExecutionGateway(form.cleaned_data['browser_results'])
 
 
 def _handle_action(request, learning_session, exercise, forms):
@@ -162,111 +143,61 @@ def _handle_action(request, learning_session, exercise, forms):
     if form is not None and not form.is_valid():
         return None
 
-    if action == 'plan':
-        submit_plan(
+    if action == 'submit':
+        _attempt, result = submit_code(
             learning_session=learning_session,
             exercise=exercise,
-            **form.cleaned_data,
+            source_code=form.cleaned_data['source_code'],
+            reasoning=form.cleaned_data['reasoning'],
+            gateway=_gateway(form),
         )
-        messages.success(request, 'Your plan and predicted output were saved. Submit your First Attempt.')
-    elif action == 'first_attempt':
-        _, result = submit_first_attempt(
-            learning_session=learning_session,
-            exercise=exercise,
-            **form.cleaned_data,
-        )
-        feedback = execution_status_feedback(result.status)
-        messages.info(request, f'{feedback["label"]}: {feedback["guidance"]}')
-    elif action == 'diagnosis':
-        submit_diagnosis(
-            learning_session=learning_session,
-            answer=form.cleaned_data['diagnosis_answer'],
-        )
-        if learning_session.current_state == WorkflowState.GUIDED_REVISION:
-            messages.success(request, 'Your answer shows the core idea. You can now revise your work.')
-        else:
-            latest_interaction = learning_session.coach_interactions.order_by(
-                '-created_at', '-pk'
-            ).first()
-            if latest_interaction and latest_interaction.response.get('should_reveal_solution'):
-                messages.warning(request, 'The final guided answer is now available. Review it before continuing.')
-            else:
-                messages.warning(request, 'Not clear yet. A more concrete hint has been unlocked.')
-    elif action == 'acknowledge_diagnosis_solution':
-        acknowledge_diagnosis_solution(learning_session=learning_session)
-        messages.info(request, 'The guided answer was recorded as assistance. Continue with your own revision.')
+        if result.status.value == 'PASSED':
+            messages.success(request, _t('All tests passed. One last step: explain why it works.'))
     elif action == 'hint':
-        hint = request_curated_hint(learning_session=learning_session)
-        if getattr(hint, 'solution_revealed', False):
-            messages.warning(request, 'The final Revision solution was unlocked. Study it, then submit a passing revision.')
-        else:
-            messages.success(request, f'Hint level {hint.level} was unlocked.')
-    elif action in {'save_revision', 'finish_revision'}:
-        _, result = submit_revision(
+        request_curated_hint(learning_session=learning_session)
+    elif action == 'explain':
+        submit_teach_back(
             learning_session=learning_session,
-            exercise=exercise,
-            finish=action == 'finish_revision',
-            **form.cleaned_data,
+            explanation=form.cleaned_data['explanation'],
         )
-        if action == 'finish_revision' and result.status.value != 'PASSED':
-            feedback = execution_status_feedback(result.status)
-            messages.warning(request, (
-                f'Revision saved, but Teach-Back remains locked. Execution status: '
-                f'{feedback["label"]} ({feedback["status"]}). {feedback["guidance"]}'
-            ))
-        else:
-            verb = 'saved' if action == 'save_revision' else 'verified and completed'
-            feedback = execution_status_feedback(result.status)
-            messages.info(request, f'Revision {verb}. {feedback["label"]}: {feedback["guidance"]}')
-    elif action == 'teach_back':
-        teach_back = submit_teach_back(
-            learning_session=learning_session,
-            response=form.cleaned_data,
-        )
-        if teach_back.evaluation == 'CLEAR_UNDERSTANDING':
-            messages.success(request, 'Teach-Back is clear. Complete the unassisted Transfer Check.')
-        else:
-            for field_evaluation in teach_back.rubric_evidence.get('field_evaluations', []):
-                field_name = field_evaluation.get('field')
-                if (
-                    not field_evaluation.get('understood', False)
-                    and field_name in form.fields
-                ):
-                    form.add_error(field_name, field_evaluation.get('feedback') or 'Please revise this answer.')
-            messages.warning(request, f'Teach-Back needs revision: {teach_back.feedback}')
-            # Render the same bound form so the learner can edit without re-entering answers.
+        if learning_session.current_state == WorkflowState.TEACH_BACK:
+            # Keep the text on screen so the learner can improve it.
             return None
-    elif action == 'acknowledge_teach_back_solution':
-        acknowledge_teach_back_solution(learning_session=learning_session)
-        messages.warning(request, (
-            'The assisted Teach-Back was recorded. Complete the unassisted Transfer Check; '
-            'this session cannot be mastered without a clear Teach-Back.'
-        ))
-    elif action == 'transfer':
-        _, result = submit_transfer_check(
+    elif action == 'challenge':
+        _attempt, result = submit_transfer_check(
             learning_session=learning_session,
             exercise=exercise,
-            **form.cleaned_data,
+            source_code=form.cleaned_data['source_code'],
+            reasoning=form.cleaned_data['reasoning'],
+            gateway=_gateway(form),
         )
-        if result.status.value in {'NOT_EXECUTED', 'RUNNER_ERROR'}:
-            feedback = execution_status_feedback(result.status)
-            messages.warning(request, (
-                f'Transfer Check saved but not evaluated: {feedback["guidance"]} '
-                'This step remains open so you can retry when the isolated runner is available.'
-            ))
-        else:
-            feedback = execution_status_feedback(result.status)
-            messages.info(request, f'Transfer Check saved. {feedback["label"]}: {feedback["guidance"]}')
+        if learning_session.current_state == WorkflowState.TRANSFER_TASK:
+            messages.warning(request, _t('Your code is saved but could not be checked. You can submit it again.'))
+            return redirect(f'{request.path}?challenge=1')
     elif action == 'reset':
         reset_demo_session(
             browser_session_key=request.session.session_key,
             exercise=exercise,
         )
         request.session.pop(_session_tracking_key(exercise), None)
-        messages.success(request, 'This learning session was ended and its evidence was preserved.')
     else:
         return HttpResponseBadRequest('This action is not available. Return to the current step and try again.')
     return redirect(request.path)
+
+
+def _run_config(exercise, *, challenge):
+    test_ids = exercise.transfer_test_ids if challenge else [
+        *exercise.public_test_ids, *exercise.hidden_test_ids,
+    ]
+    cases = browser_cases(test_ids)
+    in_browser = not isolated_runner_configured()
+    return {
+        'workerUrl': static('js/python-worker.js'),
+        'pythonUrl': settings.BROWSER_PYTHON_URL,
+        'gradeInBrowser': in_browser,
+        # Hidden inputs are only sent when this browser has to run them.
+        'cases': cases if in_browser else [case for case in cases if case['public']],
+    }
 
 
 def exercise(request, slug='double-numbers'):
@@ -278,64 +209,36 @@ def exercise(request, slug='double-numbers'):
         active=True,
     )
     learning_session = _browser_learning_session(request, selected_exercise)
-    first_attempt = learning_session.attempts.filter(revision_number=0).first()
-    latest_attempt = learning_session.attempts.order_by('-revision_number', '-created_at').first()
-    latest_transfer_attempt = learning_session.transfer_attempts.order_by('-created_at', '-pk').first()
-    latest_teach_back_attempt = learning_session.teach_back_attempts.order_by('-created_at', '-pk').first()
-    try:
-        latest_teach_back_response = json.loads(latest_teach_back_attempt.response) if latest_teach_back_attempt else {}
-    except (json.JSONDecodeError, TypeError):
-        latest_teach_back_response = {}
+    attempts = list(learning_session.attempts.order_by('revision_number', 'created_at'))
+    for attempt in attempts:
+        attempt.result_label = execution_status_feedback(attempt.evaluation.get('status'))['label']
+    latest_attempt = attempts[-1] if attempts else None
+    solution = learning_session.coach_interactions.filter(
+        interaction_type='HINT',
+        request_context__phase='revision',
+        response__should_reveal_solution=True,
+    ).order_by('-created_at', '-pk').first()
+    latest_challenge = learning_session.transfer_attempts.order_by('-created_at', '-pk').first()
+    # After seeing the solution the learner writes it again instead of patching old code.
+    rewrite = bool(solution and latest_attempt and latest_attempt.pk == solution.learner_attempt_id)
+
+    def bound(form_class, action, initial=None):
+        is_action = request.method == 'POST' and request.POST.get('action') == action
+        return form_class(request.POST if is_action else None, initial=initial)
 
     forms = {
-        'plan': _bound_form(request, CodingPlanForm, 'plan'),
-        'first_attempt': _bound_form(
-            request,
-            CodingAttemptForm,
-            'first_attempt',
-            initial={'source_code': selected_exercise.starter_code},
-        ),
-        'diagnosis': _bound_form(request, DiagnosisForm, 'diagnosis'),
-        'save_revision': _bound_form(
-            request,
-            RevisionForm,
-            'save_revision',
-            prefix='revision',
-            initial={
-                'source_code': latest_attempt.answer if latest_attempt else selected_exercise.starter_code,
-                'reasoning': latest_attempt.reasoning if latest_attempt else '',
-                'confidence': latest_attempt.confidence if latest_attempt else None,
-            },
-        ),
-        'finish_revision': _bound_form(
-            request,
-            RevisionForm,
-            'finish_revision',
-            prefix='revision',
-            initial={
-                'source_code': latest_attempt.answer if latest_attempt else selected_exercise.starter_code,
-                'reasoning': latest_attempt.reasoning if latest_attempt else '',
-                'confidence': latest_attempt.confidence if latest_attempt else None,
-            },
-        ),
-        'teach_back': _bound_form(
-            request,
-            TeachBackForm,
-            'teach_back',
-            prefix='teach',
-            initial=latest_teach_back_response,
-        ),
-        'transfer': _bound_form(
-            request,
-            TransferAttemptForm,
-            'transfer',
-            prefix='transfer',
-            initial={
-                'source_code': latest_transfer_attempt.response if latest_transfer_attempt else '',
-                'reasoning': latest_transfer_attempt.reasoning if latest_transfer_attempt else '',
-                'confidence': latest_transfer_attempt.confidence if latest_transfer_attempt else None,
-            },
-        ),
+        'submit': bound(CodeForm, 'submit', {
+            'source_code': (
+                latest_attempt.answer if latest_attempt and not rewrite
+                else selected_exercise.starter_code
+            ),
+            'reasoning': latest_attempt.reasoning if latest_attempt else '',
+        }),
+        'explain': bound(ExplainForm, 'explain'),
+        'challenge': bound(CodeForm, 'challenge', {
+            'source_code': latest_challenge.response if latest_challenge else '',
+            'reasoning': latest_challenge.reasoning if latest_challenge else '',
+        }),
     }
 
     if request.method == 'POST':
@@ -349,104 +252,46 @@ def exercise(request, slug='double-numbers'):
             return response
 
     learning_session.refresh_from_db()
-    planning_evidence = getattr(learning_session, 'coding_plan', None)
-    attempts = list(learning_session.attempts.order_by('revision_number', 'created_at'))
-    hints = list(
-        learning_session.attempts.order_by('created_at')
-        .prefetch_related('hint_usage')
-    )
-    hint_usage = [hint for attempt in hints for hint in attempt.hint_usage.all()]
-    current_stage = STATE_TO_STAGE[WorkflowState(learning_session.current_state)]
-    stage_names = [key for key, _ in DISPLAY_STAGES]
-    stage_labels = dict(DISPLAY_STAGES)
-    current_index = stage_names.index(current_stage)
-    progress_steps = [
-        {
-            'key': key,
-            'label': label,
-            'current': key == current_stage,
-            'complete': index < current_index,
-            'locked': index > current_index,
-        }
-        for index, (key, label) in enumerate(DISPLAY_STAGES)
-    ]
-    latest_evaluation = latest_attempt.evaluation if latest_attempt else None
-    latest_execution_feedback = (
-        execution_status_feedback(latest_evaluation.get('status'))
-        if latest_evaluation else None
-    )
-    diagnosis_records = list(learning_session.misconceptions.order_by('created_at'))
-    coach_interactions = list(
-        learning_session.coach_interactions.order_by('created_at', 'pk')
-        .select_related('learner_attempt')
-    )
-    teach_back_attempts = list(learning_session.teach_back_attempts.order_by('created_at'))
-    transfer_attempt = learning_session.transfer_attempts.order_by('-created_at', '-pk').first()
-    diagnosis_interactions = list(
-        learning_session.coach_interactions.filter(
-            interaction_type__in=('DIAGNOSTIC', 'HINT'),
-        ).order_by('created_at', 'pk')
-    )
-    diagnostic_interaction = diagnosis_interactions[-1] if diagnosis_interactions else None
-    mastery_record = learning_session.mastery_records.order_by('-created_at').first()
-    revision_solution_interaction = learning_session.coach_interactions.filter(
-        interaction_type='HINT',
-        request_context__phase='revision',
-        response__should_reveal_solution=True,
+    state = WorkflowState(learning_session.current_state)
+    stage = STATE_TO_STAGE[state]
+    if stage == 'done' and state == WorkflowState.TRANSFER_TASK and (
+        'challenge' in request.GET or request.POST.get('action') == 'challenge'
+    ):
+        stage = 'challenge'
+    step_keys = [key for key, _label in STEPS]
+    current_index = step_keys.index(stage) if stage in step_keys else len(STEPS)
+    evaluation = latest_attempt.evaluation if latest_attempt else None
+    question = learning_session.coach_interactions.filter(
+        interaction_type='DIAGNOSTIC',
     ).order_by('-created_at', '-pk').first()
-    if mastery_record:
-        final_result_message = f'{mastery_record.get_status_display()}: {mastery_record.reason}'
-        review_recommendation = mastery_record.recommendation
-    else:
-        final_result_message = 'No mastery decision has been recorded yet.'
-        review_recommendation = ''
 
     return render(request, 'coding_quiz/exercise.html', {
         'exercise': selected_exercise,
         'learning_session': learning_session,
-        'current_stage': current_stage,
-        'current_stage_label': stage_labels[current_stage],
-        'progress_steps': progress_steps,
-        'plan_form': forms['plan'],
-        'planning_required': learning_session.current_state == WorkflowState.DIAGNOSTIC_QUIZ,
-        'planning_evidence': planning_evidence,
-        'first_form': forms['first_attempt'],
-        'diagnosis_form': forms['diagnosis'],
-        'revision_form': forms['finish_revision'] if request.POST.get('action') == 'finish_revision' else forms['save_revision'],
-        'teach_back_form': forms['teach_back'],
-        'transfer_form': forms['transfer'],
-        'diagnostic_question': (
-            diagnostic_interaction.response.get('message')
-            if diagnostic_interaction
-            else 'Which value changes during one iteration, and what should happen to it?'
-        ),
-        'diagnostic_source': diagnostic_interaction.source if diagnostic_interaction else '',
-        'diagnostic_hint_level': (
-            diagnostic_interaction.response.get('hint_level', 1)
-            if diagnostic_interaction else 1
-        ),
-        'diagnosis_solution_revealed': bool(
-            diagnostic_interaction
-            and diagnostic_interaction.response.get('should_reveal_solution')
-        ),
-        'diagnosis_interactions': diagnosis_interactions,
-        'first_attempt': first_attempt,
+        'stage': stage,
+        'progress_steps': [
+            {'label': label, 'current': index == current_index, 'complete': index < current_index}
+            for index, (_key, label) in enumerate(STEPS)
+        ],
+        'code_form': forms['submit'],
+        'explain_form': forms['explain'],
+        'challenge_form': forms['challenge'],
         'attempts': attempts,
-        'hint_usage': hint_usage,
-        'latest_evaluation': latest_evaluation,
-        'latest_execution_feedback': latest_execution_feedback,
-        'diagnosis_records': diagnosis_records,
-        'coach_interactions': coach_interactions,
-        'teach_back_attempts': teach_back_attempts,
-        'transfer_attempt': transfer_attempt,
-        'mastery_record': mastery_record,
-        'final_result_message': final_result_message,
-        'review_recommendation': review_recommendation,
-        'revision_solution_interaction': revision_solution_interaction,
-        'ai_enabled': ai_assistance_allowed(learning_session.current_state),
-        'ai_configured': ai_provider_configured(),
-        'ai_status': ai_provider_status(
-            assistance_enabled=ai_assistance_allowed(learning_session.current_state),
-        ),
-        'code_runner_status': code_runner_status(),
+        'evaluation': evaluation,
+        'execution_feedback': execution_status_feedback(evaluation['status']) if evaluation else None,
+        'failed_public_tests': [
+            test for test in (evaluation or {}).get('tests', ()) if 'expected' in test
+        ],
+        'coach_question': question.response.get('message') if question else '',
+        'hints': [
+            hint for attempt in learning_session.attempts.order_by('created_at').prefetch_related('hint_usage')
+            for hint in attempt.hint_usage.all()
+        ],
+        'solution': solution,
+        'rewrite': rewrite,
+        'teach_back': learning_session.teach_back_attempts.order_by('-created_at', '-pk').first(),
+        'challenge_attempt': latest_challenge,
+        'mastery_record': learning_session.mastery_records.order_by('-created_at').first(),
+        'run_config': _run_config(selected_exercise, challenge=stage == 'challenge'),
+        'ai_status': ai_provider_status(),
     })

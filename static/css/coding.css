@@ -68,10 +68,8 @@
 .ide-bar { display: flex; align-items: center; gap: .4rem 1rem; flex-wrap: wrap; margin-bottom: .6rem; }
 .ide-bar h1 { margin: 0; font-size: 1.15rem; }
 .ide-bar .back-link { margin: 0; font-size: .9rem; }
-.ide-bar .ide-stage { margin: 0; color: var(--color-muted-fg); font-size: .88rem; }
-.ide-bar .reset-form { margin-left: auto; }
 .ide-bar button { padding: .4rem .8rem; font-size: .85rem; }
-.ide-page .workflow { margin: 0 0 .6rem; }
+.ide-page .workflow { flex: 1 1 26rem; margin: 0; }
 .ide-page .workflow li { padding: .3rem .5rem; font-size: .78rem; }
 .ide-page .workflow li span { width: 1.25rem; height: 1.25rem; }
 .ide-page .message, .ide-page .status { margin: 0 0 .6rem; padding: .6rem .8rem; font-size: .9rem; }
@@ -84,13 +82,33 @@
 .ide-pane .panel p { margin-bottom: .75rem; }
 .ide-pane pre { margin: 0 0 1rem; }
 .ide-pane textarea { resize: vertical; }
+.ide-pane h3 { margin: 1rem 0 .4rem; font-size: 1rem; }
+.ide-coach { padding: .85rem 1rem; border: 1px solid var(--color-primary); border-radius: .5rem; background: var(--color-primary-tint); }
+.ide-coach h3 { margin-top: 0; }
+.ide-coach p, .ide-coach li { margin: 0 0 .5rem; }
+.ide-coach pre { white-space: pre-wrap; }
+.ide-coach .locked-note { margin: .6rem 0 0; padding: 0; border: 0; background: none; font-size: .85rem; }
+.ide-coach button { padding: .45rem .9rem; font-size: .9rem; }
+.ide-button { display: inline-block; padding: .65rem 1.1rem; border-radius: .5rem; background: var(--color-primary); color: #ffffff; font-weight: 700; text-decoration: none; }
+.ide-button:hover, .ide-button:focus-visible { background: var(--color-primary-hover); }
+:where([data-theme="dark"]) .ide-button { background: var(--dark-brand); }
+.ide-idea { margin-top: .75rem; }
+.ide-tests { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.ide-tests th, .ide-tests td { padding: .3rem .5rem; border: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+.ide-tests code { overflow-wrap: anywhere; }
+.ide-tests th { width: 9rem; }
+/* Keeps the result clear of the sticky button bar when it scrolls into view. */
+.ide-run { scroll-margin-bottom: 5rem; margin-top: .75rem; padding: .75rem .9rem; border: 1px solid var(--color-border); border-radius: .4rem; background: var(--color-muted); font-size: .9rem; }
+.ide-run pre { margin: .4rem 0 0; white-space: pre-wrap; }
+.ide-run p { margin: 0; }
+.ide-run p + p, .ide-run table { margin-top: .5rem; }
+.ide-submit { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
 .ide-splitter { display: none; }
 /* Chrome measures sticky offsets inside the pane padding, hence -1rem. */
 .ide-submit { position: sticky; bottom: -1rem; z-index: 5; margin: 1rem -1rem -1rem; padding: .7rem 1rem; border-top: 1px solid var(--color-border); border-radius: 0 0 .6rem .6rem; background: var(--color-surface); }
 
 @media (max-width: 899px) {
   .ide-pane + .ide-splitter + .ide-pane { margin-top: .75rem; }
-  .ide-page .workflow { grid-template-columns: repeat(7, minmax(6.5rem, 1fr)); overflow-x: auto; }
 }
 @media (min-width: 900px) {
   .ide-page { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
@@ -108,7 +126,7 @@
 
 /* ---- Code editor ---- */
 .ide-page .CodeMirror {
-  height: clamp(16rem, 46vh, 40rem);
+  height: clamp(13rem, 38vh, 36rem);
   margin-top: .35rem;
   border: 1px solid var(--color-border);
   border-radius: .4rem;

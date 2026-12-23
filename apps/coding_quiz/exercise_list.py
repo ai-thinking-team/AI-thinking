@@ -1,7 +1,7 @@
 """Query, filters and statistics behind the Coding exercise table."""
 from collections import defaultdict
 
-from django.db.models import Q
+from django.db.models import Exists, OuterRef, Q
 
 from apps.code_runner.runner import ExecutionStatus
 from apps.learning_core.models import LearnerAttempt, LearningSession
@@ -17,10 +17,10 @@ IN_PROGRESS = 'in_progress'
 COMPLETED = 'completed'
 STATUSES = (NOT_STARTED, IN_PROGRESS, COMPLETED)
 
-# Opening an exercise already creates a session, so these states alone do not
-# mean the learner has done anything yet.
-_UNTOUCHED_STATES = {WorkflowState.TOPIC_SELECTED, WorkflowState.DIAGNOSTIC_QUIZ}
-_FINISHED_STATES = {WorkflowState.MASTERED, WorkflowState.NEEDS_REVIEW}
+# Solved and explained; what follows TRANSFER_TASK is an optional challenge.
+_FINISHED_STATES = {
+    WorkflowState.TRANSFER_TASK, WorkflowState.MASTERED, WorkflowState.NEEDS_REVIEW,
+}
 # The learner's code never ran, so these say nothing about how hard an exercise is.
 _NOT_JUDGED = {ExecutionStatus.NOT_EXECUTED.value, ExecutionStatus.RUNNER_ERROR.value}
 
@@ -49,11 +49,13 @@ def learner_statuses(browser_session_key):
     statuses = {}
     sessions = LearningSession.objects.filter(
         browser_session_key=browser_session_key, activity__coding_exercise__isnull=False,
-    ).values_list('activity_id', 'current_state')
-    for activity_id, state in sessions:
+    ).annotate(
+        submitted=Exists(LearnerAttempt.objects.filter(learning_session=OuterRef('pk'))),
+    ).values_list('activity_id', 'current_state', 'submitted')
+    for activity_id, state, submitted in sessions:
         if state in _FINISHED_STATES:
             statuses[activity_id] = COMPLETED
-        elif state not in _UNTOUCHED_STATES:
+        elif submitted:
             statuses.setdefault(activity_id, IN_PROGRESS)
     return statuses
 

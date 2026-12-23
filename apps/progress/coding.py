@@ -25,6 +25,8 @@ from apps.learning_core.models import (
 
 
 TEACH_BACK_FIELD_LABELS = {
+    'explanation': 'Explanation',
+    # Sessions recorded before the explanation became one answer.
     'original_issue': 'Original issue',
     'failure_reason': 'Why the original approach failed',
     'correction': 'Correction',
@@ -130,8 +132,10 @@ def _unresolved_misconceptions(records):
 def _confidence_change(attempts):
     if not attempts:
         return 'No code attempt yet.'
-    first = attempts[0].confidence
-    latest = attempts[-1].confidence
+    rated = [attempt.confidence for attempt in attempts if attempt.confidence]
+    if not rated:
+        return 'Not asked'
+    first, latest = rated[0], rated[-1]
     return f'{first}/5' if first == latest else f'{first}/5 → {latest}/5'
 
 

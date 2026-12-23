@@ -143,6 +143,13 @@ def get_code_execution_gateway():
     return UnavailableCodeExecutionGateway()
 
 
+def isolated_runner_configured():
+    return bool(
+        getattr(settings, 'CODE_RUNNER_GATEWAY_CLASS', '')
+        or getattr(settings, 'CODE_RUNNER_URL', '').strip()
+    )
+
+
 def code_runner_status():
     """Return a safe learner-facing readiness summary without exposing secrets."""
     gateway_path = getattr(settings, 'CODE_RUNNER_GATEWAY_CLASS', '')
@@ -156,9 +163,9 @@ def code_runner_status():
     base_url = getattr(settings, 'CODE_RUNNER_URL', '').strip()
     if not base_url:
         return {
-            'mode': 'UNCONFIGURED',
-            'label': 'Not configured',
-            'detail': 'Code is stored but cannot be executed until an isolated runner URL is configured.',
+            'mode': 'BROWSER',
+            'label': 'Your browser',
+            'detail': 'No isolated runner is configured, so Python runs inside the learner\'s browser.',
         }
 
     is_local, port = _local_runner_url(base_url)

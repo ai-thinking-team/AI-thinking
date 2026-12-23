@@ -95,8 +95,9 @@ class LearnerAttempt(models.Model):
     )
     answer = models.TextField()
     reasoning = models.TextField()
+    # Null where the flow does not ask for it, such as Coding.
     confidence = models.PositiveSmallIntegerField(
-        validators=[MinValueValidator(1), MaxValueValidator(5)]
+        null=True, blank=True, validators=[MinValueValidator(1), MaxValueValidator(5)]
     )
     revision_number = models.PositiveIntegerField(default=0)
     evaluation = models.JSONField(default=dict, blank=True)
@@ -206,8 +207,9 @@ class TransferAttempt(models.Model):
     )
     response = models.TextField()
     reasoning = models.TextField()
+    # Null where the flow does not ask for it, such as Coding.
     confidence = models.PositiveSmallIntegerField(
-        validators=[MinValueValidator(1), MaxValueValidator(5)]
+        null=True, blank=True, validators=[MinValueValidator(1), MaxValueValidator(5)]
     )
     used_assistance = models.BooleanField(default=False)
     passed = models.BooleanField(default=False)

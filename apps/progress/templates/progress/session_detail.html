@@ -54,7 +54,7 @@
       <h3>Revision {{ attempt.revision_number }} · {{ attempt.created_at|date:"Y-m-d H:i:s" }}</h3>
       <pre><code>{{ attempt.answer }}</code></pre>
       <p><strong>Reasoning:</strong> {{ attempt.reasoning }}</p>
-      <p><strong>Confidence:</strong> {{ attempt.confidence }}/5 · <strong>Evaluation:</strong> {{ attempt.evaluation.status|default:"not evaluated" }}{% if attempt.evaluation.message %} — {{ attempt.evaluation.message }}{% endif %}</p>
+      <p>{% if attempt.confidence %}<strong>Confidence:</strong> {{ attempt.confidence }}/5 · {% endif %}<strong>Evaluation:</strong> {{ attempt.evaluation.status|default:"not evaluated" }}{% if attempt.evaluation.message %} — {{ attempt.evaluation.message }}{% endif %}</p>
       {% if attempt.hint_usage.all %}
         <div class="hint-history">
           <strong>Unlocked hints</strong>
@@ -99,7 +99,7 @@
       <p><span class="badge {% if attempt.passed %}badge-success{% else %}badge-warning{% endif %}">{% if attempt.passed %}Passed{% else %}Not passed{% endif %}</span> · {{ attempt.created_at|date:"Y-m-d H:i:s" }}</p>
       <pre><code>{{ attempt.response }}</code></pre>
       <p><strong>Reasoning:</strong> {{ attempt.reasoning }}</p>
-      <p><strong>Confidence:</strong> {{ attempt.confidence }}/5 · <strong>Assisted:</strong> {{ attempt.used_assistance|yesno:"Yes,No" }} · <strong>Runner status:</strong> {{ attempt.evaluation.status|default:"not evaluated" }}</p>
+      <p>{% if attempt.confidence %}<strong>Confidence:</strong> {{ attempt.confidence }}/5 · {% endif %}<strong>Assisted:</strong> {{ attempt.used_assistance|yesno:"Yes,No" }} · <strong>Runner status:</strong> {{ attempt.evaluation.status|default:"not evaluated" }}</p>
     </article>
   {% empty %}<p>No Transfer attempt recorded.</p>{% endfor %}
 </section>

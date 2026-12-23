@@ -17,10 +17,10 @@ from .runner import (
 
 class CodeRunnerBoundaryTests(SimpleTestCase):
     @override_settings(CODE_RUNNER_URL='', CODE_RUNNER_GATEWAY_CLASS='')
-    def test_status_distinguishes_unconfigured_runner(self):
+    def test_status_without_an_isolated_runner_is_the_learners_browser(self):
         status = code_runner_status()
-        self.assertEqual(status['mode'], 'UNCONFIGURED')
-        self.assertEqual(status['label'], 'Not configured')
+        self.assertEqual(status['mode'], 'BROWSER')
+        self.assertEqual(status['label'], 'Your browser')
 
     @override_settings(CODE_RUNNER_URL='http://127.0.0.1:8765', CODE_RUNNER_GATEWAY_CLASS='')
     @patch('apps.code_runner.runner._runner_port_open', return_value=False)
