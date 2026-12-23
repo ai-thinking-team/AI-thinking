@@ -4,14 +4,6 @@ from apps.learning_core.models import LearningSession, Subject, Topic
 from apps.learning_core.state_machine import WorkflowState
 
 DEMO_SUBJECTS = {
-    'math': ('Mathematics', [
-        ('fractions', 'Fractions', WorkflowState.MASTERED),
-        ('linear-equations', 'Linear equations', WorkflowState.MASTERED),
-        ('probability-basics', 'Probability basics', WorkflowState.NEEDS_REVIEW),
-        ('geometry-angles', 'Geometry angles', WorkflowState.FIRST_ATTEMPT),
-        ('word-problems', 'Word problems', WorkflowState.TEACH_BACK),
-        ('quadratic-equations', 'Quadratic equations', WorkflowState.TOPIC_SELECTED),
-    ]),
     'coding': ('Coding', [
         ('functions', 'Functions', WorkflowState.MASTERED),
         ('recursion', 'Recursion', WorkflowState.NEEDS_REVIEW),
@@ -26,14 +18,6 @@ DEMO_SUBJECTS = {
         ('past-tense', 'Past tense', WorkflowState.FIRST_ATTEMPT),
         ('reading-comprehension', 'Reading comprehension', WorkflowState.TEACH_BACK),
         ('idioms', 'Idioms', WorkflowState.TOPIC_SELECTED),
-    ]),
-    'other': ('Other Subjects', [
-        ('ww2-causes', 'World War II causes', WorkflowState.MASTERED),
-        ('cell-biology', 'Cell biology', WorkflowState.NEEDS_REVIEW),
-        ('supply-and-demand', 'Supply and demand', WorkflowState.FIRST_ATTEMPT),
-        ('photosynthesis', 'Photosynthesis', WorkflowState.TEACH_BACK),
-        ('french-revolution', 'French Revolution', WorkflowState.TOPIC_SELECTED),
-        ("newtons-laws", "Newton's laws", WorkflowState.MASTERED),
     ]),
 }
 

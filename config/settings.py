@@ -75,11 +75,9 @@ INSTALLED_APPS = [
     'apps.ai_engine.apps.AiEngineConfig',
     'apps.learning_core.apps.LearningCoreConfig',
     'apps.progress.apps.ProgressConfig',
-    'apps.math_quiz.apps.MathQuizConfig',
     'apps.coding_quiz.apps.CodingQuizConfig',
     'apps.code_runner.apps.CodeRunnerConfig',
     'apps.lang_quiz.apps.LangQuizConfig',
-    'apps.other_quiz.apps.OtherQuizConfig',
 ]
 
 MIDDLEWARE = [

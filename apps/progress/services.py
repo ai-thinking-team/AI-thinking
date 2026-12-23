@@ -1,23 +1,16 @@
 from dataclasses import dataclass
 
-from django.db.models import Count, Prefetch
+from django.db.models import Prefetch
 from django.utils.translation import gettext
 
 from apps.learning_core.models import LearningSession, MisconceptionRecord, Subject
 from apps.learning_core.state_machine import WorkflowState
-# Maths and Other Subjects track progress in their own models rather than in
-# learning_core, so this page reads those directly. Aliased because both app
-# and learning_core define a ConceptMastery / Question / Subject.
 from apps.lang_quiz.models import LanguageQuizRun
 # Imported rather than repeated so the Progress page cannot drift from the
 # mark the Languages app itself treats as a pass.
 from apps.lang_quiz.quiz_engine import ALL_STAGES as LANGUAGE_STAGES
 from apps.lang_quiz.quiz_engine import COURSES as LANGUAGE_COURSES
 from apps.lang_quiz.quiz_engine import STAGE_CLEAR_PERCENT as LANGUAGE_PASS_PERCENT
-from apps.math_quiz.models import ConceptMastery as MathConceptMastery
-from apps.math_quiz.models import MasteryState as MathMasteryState
-from apps.other_quiz.models import Question as OtherQuestion
-from apps.other_quiz.models import QuestionAttempt
 
 # This module stays subject-neutral; the one exception is asking coding.py
 # whether a row has a drill-down page, so subject_progress_detail() can link
@@ -137,49 +130,15 @@ class _SubjectStandIn:
     name: str
 
 
-# The four learning areas Home offers (core/subject_selection.html). A
+# The learning areas Home offers (core/subject_selection.html). A
 # learning_core.Subject row only appears once something writes one — Coding
-# at migration time, Languages on a learner's first visit, Maths and Other
-# Subjects never, since they store progress in their own apps. Seeding the
-# grid from this list instead means the card set does not change depending
-# on which subjects happen to have been used already.
+# at migration time, Languages on a learner's first visit. Seeding the grid
+# from this list instead means the card set does not change depending on
+# which subjects happen to have been used already.
 KNOWN_SUBJECTS = (
-    ('math', 'Mathematics'),
     ('coding', 'Coding'),
     ('languages', 'Languages'),
-    ('other', 'Other Subjects'),
 )
-
-
-def _math_topics(browser_session_key):
-    """Maths sections this browser has worked on, as progress topic rows.
-
-    Source is ConceptMastery rather than SectionSession because
-    SectionSession is deleted and recreated whenever a learner restarts a
-    section, while ConceptMastery persists across restarts — restarting a
-    section should not erase it from the Progress page. Its mastery_state
-    already carries the same four values this page groups by, so the
-    mapping is direct.
-    """
-    if not browser_session_key:
-        return []
-    records = MathConceptMastery.objects.filter(
-        browser_session_key=browser_session_key,
-    ).exclude(
-        mastery_state=MathMasteryState.NOT_STARTED,
-    ).select_related('section__unit').order_by('-updated_at')
-    return [
-        {
-            # str(Section) is "<unit> - <title>", which keeps sections from
-            # different courses apart in a flat list.
-            'name': str(record.section),
-            'state_label': record.get_mastery_state_display(),
-            'is_review_item': record.mastery_state == MathMasteryState.NEEDS_REVIEW,
-            'is_mastered': record.mastery_state == MathMasteryState.MASTERED,
-            'detail_session_id': None,
-        }
-        for record in records
-    ]
 
 
 def _language_run_label(run):
@@ -253,49 +212,6 @@ def _language_topics(browser_session_key):
     return topics
 
 
-def _other_subject_topics(browser_session_key):
-    """Other Subjects courses this browser has answered questions in.
-
-    other_quiz has no workflow states to read, only right/wrong answers, so
-    mastery is derived: every question answered correctly is mastered, any
-    wrong answer means review, and a partly-finished course is in progress.
-    """
-    if not browser_session_key:
-        return []
-    attempts = QuestionAttempt.objects.filter(
-        browser_session_key=browser_session_key,
-    ).select_related('question__lesson__subject')
-
-    per_course = {}
-    for attempt in attempts:
-        course = attempt.question.lesson.subject
-        bucket = per_course.setdefault(course.id, {'course': course, 'answered': 0, 'correct': 0})
-        bucket['answered'] += 1
-        bucket['correct'] += 1 if attempt.is_correct else 0
-
-    if not per_course:
-        return []
-    # One grouped query for the denominators, rather than one per course.
-    question_totals = dict(
-        OtherQuestion.objects.filter(lesson__subject_id__in=per_course)
-        .values_list('lesson__subject_id')
-        .annotate(total=Count('id'))
-    )
-
-    topics = []
-    for course_id, bucket in per_course.items():
-        total = question_totals.get(course_id, 0)
-        is_mastered = total > 0 and bucket['correct'] == total
-        topics.append({
-            'name': bucket['course'].title,
-            'state_label': f"{bucket['correct']}/{total} correct",
-            'is_review_item': not is_mastered and bucket['answered'] > bucket['correct'],
-            'is_mastered': is_mastered,
-            'detail_session_id': None,
-        })
-    return topics
-
-
 def _merge_adapted_topics(by_subject, slug, topics):
     """Fold topics sourced outside learning_core into the same grid.
 
@@ -336,13 +252,10 @@ def subject_progress_detail(browser_session_key):
             'detail_session_id': session.pk if has_detail_page(session) else None,
         })
 
-    # Maths, Languages and Other Subjects record progress in their own apps,
-    # so the loop above cannot see them. (Languages does write learning_core
-    # sessions, but only from its older exercise page — never from the quiz
-    # runs the app actually leads you to.)
-    _merge_adapted_topics(by_subject, 'math', _math_topics(browser_session_key))
+    # Languages records progress in its own app, so the loop above cannot see
+    # it. (It does write learning_core sessions, but only from its older
+    # exercise page — never from the quiz runs the app actually leads you to.)
     _merge_adapted_topics(by_subject, 'languages', _language_topics(browser_session_key))
-    _merge_adapted_topics(by_subject, 'other', _other_subject_topics(browser_session_key))
 
     for entry in by_subject.values():
         entry['topics'].sort(key=lambda topic: not topic['is_review_item'])

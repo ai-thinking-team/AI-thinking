@@ -3,7 +3,7 @@
 
    Loaded right after base.css. Dark rules use :where() so they keep the same
    specificity as the base.css rule they replace, and page-level <style> blocks
-   (e.g. math_quiz/_style.html) still win over them. */
+   still win over them. */
 
 :root[data-text-size="large"] { font-size: 112.5%; }
 :root[data-text-size="larger"] { font-size: 125%; }
@@ -110,12 +110,6 @@
   --dark-amber: #362a12;
   --dark-red: #3b1d1d;
   --dark-indigo: #23264a;
-  /* math_quiz/_style.html tokens */
-  --success: #34d399;
-  --success-soft: var(--dark-green);
-  --warning-soft: var(--dark-amber);
-  --danger: #f87171;
-  --danger-soft: var(--dark-red);
 }
 
 /* ---- Dark theme: brand fills that carry white text ---- */
@@ -135,9 +129,6 @@
 :where([data-theme="dark"]) .button-link:hover,
 :where([data-theme="dark"]) .button-link:focus-visible,
 :where([data-theme="dark"]) .empty-state .button-link:hover { background: var(--dark-brand-hover); }
-/* Full specificity: the maths page styles set these from --primary. */
-[data-theme="dark"] .btn-primary { background: var(--dark-brand); }
-[data-theme="dark"] .btn-primary:hover { background: var(--dark-brand-hover); }
 :where([data-theme="dark"]) .btn-secondary,
 :where([data-theme="dark"]) .button-secondary { background: #57534e; }
 :where([data-theme="dark"]) .btn-secondary:hover,

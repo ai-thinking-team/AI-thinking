@@ -2,14 +2,12 @@
 
 ## 1. Purpose
 
-This document defines the shared learning process for the four learning areas in the web application:
+This document defines the shared learning process for the learning areas in the web application:
 
-1. Mathematics
-2. Languages
-3. Programming
-4. Other Subjects
+1. Languages
+2. Programming
 
-All four areas must follow the same learning philosophy: learners think first, receive only the support they need, explain what they understand, and demonstrate that understanding on a new task.
+Every area must follow the same learning philosophy: learners think first, receive only the support they need, explain what they understand, and demonstrate that understanding on a new task.
 
 This is the project-level workflow. More detailed rules for the Programming area are defined in `CODING_WORKFLOW.md`.
 
@@ -54,10 +52,8 @@ The learner selects one learning area and then chooses a topic.
 
 Examples:
 
-- Mathematics: linear equations, probability, geometry
 - Languages: vocabulary, grammar, reading comprehension
 - Programming: variables, conditions, loops, functions
-- Other Subjects: biology, history, economics, or another supported topic
 
 The system creates or resumes a learning session for the selected topic.
 
@@ -203,24 +199,10 @@ The common workflow remains unchanged, but each learning area uses different ans
 
 | Learning area | Typical learner submission | Main evaluation focus | Example transfer task |
 |---|---|---|---|
-| Mathematics | Final result, calculation steps, reasoning | Method, logical steps, conceptual errors, calculation accuracy | Same concept with different values or context |
 | Languages | Selected answer, written response, definition, translation, or recording | Meaning, grammar, vocabulary use, comprehension, communication | Use the same language concept in a new sentence or passage |
 | Programming | Source code, explanation, expected output, confidence | Correctness, tests, debugging process, code reasoning, misconception | Solve a similar programming problem without hints |
-| Other Subjects | Short answer, explanation, classification, comparison, or evidence-based response | Conceptual accuracy, evidence, cause-and-effect reasoning, source use | Apply the concept to a different case or scenario |
 
-### 5.1 Mathematics
-
-The Mathematics area should support:
-
-- Multiple-choice and open-response questions.
-- Step-by-step calculations.
-- Formula and concept explanations.
-- Identification of the first incorrect reasoning step.
-- Diagnostic categories such as sign errors, incorrect formulas, unit errors, and misunderstanding of variables.
-
-The AI should ask about the learner's method before showing calculations.
-
-### 5.2 Languages
+### 5.1 Languages
 
 The Languages area should support:
 
@@ -232,7 +214,7 @@ The Languages area should support:
 
 The AI should distinguish between a vocabulary gap, a grammar misconception, and misunderstanding of context.
 
-### 5.3 Programming
+### 5.2 Programming
 
 The Programming area should support:
 
@@ -244,20 +226,6 @@ The Programming area should support:
 - Completing an unassisted parallel coding task.
 
 The AI must guide debugging without immediately rewriting the learner's code. Detailed behavior is defined in `CODING_WORKFLOW.md`.
-
-### 5.4 Other Subjects
-
-The Other Subjects area provides a reusable framework for subjects that do not yet have a dedicated module.
-
-It should support:
-
-- Multiple-choice questions.
-- Definitions and concept explanations.
-- Comparison and classification tasks.
-- Cause-and-effect questions.
-- Evidence-based short answers.
-
-Content must include subject metadata and evaluation criteria. The AI must not evaluate an open-ended answer without a rubric or reliable reference answer.
 
 ## 6. Common Data to Record
 
@@ -358,8 +326,8 @@ A learning activity is complete only when:
 ## 11. Relationship Between Project Documents
 
 - `README.md` defines the project context, goals, constraints, and evaluation requirements.
-- `OVERALL_LEARNING_WORKFLOW.md` defines the shared process for all four learning areas.
+- `OVERALL_LEARNING_WORKFLOW.md` defines the shared process for every learning area.
 - `CODING_WORKFLOW.md` defines the detailed behavior of the Programming area.
-- Future subject-specific documents may be named `MATH_WORKFLOW.md`, `LANGUAGE_WORKFLOW.md`, and `OTHER_SUBJECTS_WORKFLOW.md`.
+- Future subject-specific documents may be named `LANGUAGE_WORKFLOW.md`.
 
 When implementing a subject-specific feature, follow both this document and the relevant subject workflow. If two instructions conflict, preserve the core principles in Section 2 and choose the behavior that requires more independent learner thinking.

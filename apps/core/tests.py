@@ -3,8 +3,9 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import translation
 
-from apps.math_quiz.ai_prompts import LANGUAGE_INSTRUCTIONS
-from apps.math_quiz.models import ConceptMastery, MasteryState, Section, Unit
+from apps.ai_engine.languages import LANGUAGE_INSTRUCTIONS
+from apps.learning_core.models import LearningSession, Subject, Topic
+from apps.learning_core.state_machine import WorkflowState
 
 
 class CoreRouteTests(TestCase):
@@ -13,7 +14,7 @@ class CoreRouteTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertNotContains(response, '<nav class="navbar"')
-        for label in ('Mathematics', 'Coding', 'Languages', 'Other Subjects'):
+        for label in ('Coding', 'Languages'):
             self.assertContains(response, label)
 
     def test_no_subject_card_is_stuck_on_a_hardcoded_label(self):
@@ -22,20 +23,20 @@ class CoreRouteTests(TestCase):
         response = self.client.get(reverse('core:home'))
 
         self.assertNotContains(response, 'Coming soon')
-        self.assertContains(response, 'Not started yet', count=4)
+        self.assertContains(response, 'Not started yet', count=2)
 
-    def _master_one_maths_section(self):
+    def _master_one_topic(self):
         session = self.client.session
         session.save()
-        unit = Unit.objects.create(name='Algebra')
-        ConceptMastery.objects.create(
-            section=Section.objects.create(unit=unit, title='Linear equations'),
+        subject, _ = Subject.objects.get_or_create(slug='coding', defaults={'name': 'Coding'})
+        LearningSession.objects.create(
             browser_session_key=session.session_key,
-            mastery_state=MasteryState.MASTERED,
+            topic=Topic.objects.create(subject=subject, name='Home card', slug='home-card'),
+            current_state=WorkflowState.MASTERED,
         )
 
-    def test_maths_card_reflects_real_progress(self):
-        self._master_one_maths_section()
+    def test_a_card_reflects_real_progress(self):
+        self._master_one_topic()
 
         response = self.client.get(reverse('core:home'))
 
@@ -44,7 +45,7 @@ class CoreRouteTests(TestCase):
     def test_the_standalone_subject_page_shows_the_same_badges(self):
         """core/home.html includes this partial, but /subjects/ serves it on
         its own — a context missing there fails silently in the template."""
-        self._master_one_maths_section()
+        self._master_one_topic()
 
         response = self.client.get(reverse('core:subject_selection'))
 
@@ -81,11 +82,11 @@ class SettingsTests(TestCase):
                 )
                 self.assertRedirects(response, home)
                 self.assertContains(response, f'<html lang="{code}">')
-                self.assertContains(response, not_started, count=4)
+                self.assertContains(response, not_started, count=2)
                 self.assertContains(self.client.get(reverse('coding_quiz:home')), nav_home)
 
     def test_saved_theme_is_applied_before_stylesheets_on_every_page(self):
-        for name in ('core:home', 'math_quiz:home', 'progress:dashboard'):
+        for name in ('core:home', 'coding_quiz:home', 'progress:dashboard'):
             with self.subTest(page=name):
                 html = self.client.get(reverse(name)).content.decode()
                 self.assertLess(html.index('window.trellisPrefs ='), html.index('rel="stylesheet"'))

@@ -14,7 +14,7 @@ AIに聞けば、考えなくてもすぐ答えが返ってくる。その結果
 
 ## 日本語
 
-<img src="static/img/screenshots/home.png" alt="Trellis のホーム画面。4教科のカードと進捗サマリーが並ぶ" width="800">
+<img src="static/img/screenshots/home.png" alt="Trellis のホーム画面。教科のカードと進捗サマリーが並ぶ" width="800">
 
 ### 主な機能
 
@@ -37,27 +37,9 @@ AIに聞けば、考えなくてもすぐ答えが返ってくる。その結果
 
 </td>
 </tr>
-<tr>
-<td width="50%">
-
-**数学**
-最初の挑戦→診断→検証→ガイド付き修正→Teach-Back→応用確認、という独自フロー
-
-<img src="static/img/screenshots/math.png" alt="数学教科の科目一覧画面" width="380">
-
-</td>
-<td width="50%">
-
-**その他教科**
-好きな科目名を作成し、資料をアップロードするとAIが問題を自動生成
-
-<img src="static/img/screenshots/other-subjects.png" alt="その他教科の科目管理画面" width="380">
-
-</td>
-</tr>
 </table>
 
-- **進捗ダッシュボード** — 4教科横断で習得済み・要復習・進行中を一覧表示
+- **進捗ダッシュボード** — 全教科の習得済み・要復習・進行中を一覧表示
 - **多言語対応** — 日本語・英語・ベトナム語
 
 ### 技術的な工夫
@@ -146,7 +128,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 Design a learning experience that lets students think, judge, and grow for themselves in an era where using AI is taken for granted.
 
-<img src="static/img/screenshots/home.png" alt="Trellis home screen with four subject cards and a progress summary" width="800">
+<img src="static/img/screenshots/home.png" alt="Trellis home screen with subject cards and a progress summary" width="800">
 
 ### Main Features
 
@@ -169,27 +151,9 @@ Vocabulary, reading, and grammar practice. Upload your own material (PDF/Word) t
 
 </td>
 </tr>
-<tr>
-<td width="50%">
-
-**Math**
-A separate flow: first attempt → diagnosis → verification → guided revision → Teach-Back → transfer check
-
-<img src="static/img/screenshots/math.png" alt="Math subject list screen" width="380">
-
-</td>
-<td width="50%">
-
-**Other Subjects**
-Create any subject you like; upload material and AI generates questions for it
-
-<img src="static/img/screenshots/other-subjects.png" alt="Other Subjects management screen" width="380">
-
-</td>
-</tr>
 </table>
 
-- **Progress dashboard** — Mastered / needs-review / in-progress status across all four subjects in one view
+- **Progress dashboard** — Mastered / needs-review / in-progress status across every subject in one view
 - **Multilingual** — Japanese, English, Vietnamese
 
 ### Technical Highlights
@@ -404,7 +368,7 @@ Trong thời đại AI được sử dụng như một điều hiển nhiên, h�
 
 *(Bản dịch tiếng Việt được tạo tự động, mong các bạn thành viên người Việt kiểm tra lại giúp.)*
 
-<img src="static/img/screenshots/home.png" alt="Màn hình chính của Trellis với 4 thẻ môn học và tóm tắt tiến độ" width="800">
+<img src="static/img/screenshots/home.png" alt="Màn hình chính của Trellis với các thẻ môn học và tóm tắt tiến độ" width="800">
 
 ### Tính năng chính
 
@@ -427,27 +391,9 @@ Luyện từ vựng, đọc hiểu, ngữ pháp. Tải lên tài liệu của b�
 
 </td>
 </tr>
-<tr>
-<td width="50%">
-
-**Toán (Math)**
-Quy trình riêng: lần thử đầu tiên → chẩn đoán → xác minh → sửa có hướng dẫn → Teach-Back → kiểm tra chuyển giao
-
-<img src="static/img/screenshots/math.png" alt="Màn hình danh sách môn học Toán" width="380">
-
-</td>
-<td width="50%">
-
-**Môn khác (Other Subjects)**
-Tạo bất kỳ môn học nào bạn muốn; tải tài liệu lên và AI sẽ tạo câu hỏi
-
-<img src="static/img/screenshots/other-subjects.png" alt="Màn hình quản lý môn học khác" width="380">
-
-</td>
-</tr>
 </table>
 
-- **Bảng tiến độ** — Xem trạng thái đã thành thạo / cần ôn lại / đang tiến hành trên cả 4 môn học trong một màn hình
+- **Bảng tiến độ** — Xem trạng thái đã thành thạo / cần ôn lại / đang tiến hành của mọi môn học trong một màn hình
 - **Đa ngôn ngữ** — Tiếng Nhật, tiếng Anh, tiếng Việt
 
 ### Điểm kỹ thuật nổi bật

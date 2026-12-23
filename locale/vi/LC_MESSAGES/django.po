@@ -5,423 +5,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "1 = 勘 ・ 3 = 部分的に理解 ・ 5 = 説明できる"
-msgstr "1 = đoán ・ 3 = hiểu một phần ・ 5 = giải thích được"
-
-msgid "1〜2文でOKです"
-msgstr "Chỉ cần 1–2 câu"
-
-msgid "AIのヒントなしで解いてください。"
-msgstr "Hãy tự giải, không dùng gợi ý của AI."
-
-msgid "Complete! 🎉"
-msgstr "Hoàn thành! 🎉"
-
-msgid "「追加」を押すと、セクションが自動生成されます。"
-msgstr "Bấm \"Thêm\", các phần học sẽ được tạo tự động."
-
-msgid "おすすめのセクション"
-msgstr "Phần học gợi ý"
-
-msgid "ここにファイルをドラッグ&ドロップ"
-msgstr "Kéo và thả tệp vào đây"
-
-msgid "ここに回答を入力してください"
-msgstr "Nhập câu trả lời của bạn vào đây"
-
-msgid "ここに解答を入力してください"
-msgstr "Nhập đáp án của bạn vào đây"
-
-msgid "このコースはComplete!です 🎉"
-msgstr "Bạn đã hoàn thành khóa học này! 🎉"
-
-msgid "この科目に入る前に、いくつかの問題を解いて今の理解度を確認しましょう。"
-msgstr ""
-"Trước khi bắt đầu môn này, hãy làm vài câu hỏi để kiểm tra mức độ hiểu bài "
-"hiện tại."
-
-msgid "この科目を削除しますか？"
-msgstr "Xóa môn học này?"
-
-msgid "この科目を追加"
-msgstr "Thêm môn học này"
-
-msgid "どう考えて修正したか説明してください"
-msgstr "Hãy giải thích bạn đã nghĩ thế nào khi sửa lại"
-
-msgid "どう考えて解いたか説明してください"
-msgstr "Hãy giải thích bạn đã nghĩ thế nào khi giải"
-
-msgid "もう少し練習するとよさそうな点"
-msgstr "Những điểm nên luyện tập thêm"
-
-msgid "サンプル"
-msgstr "Mẫu"
-
-msgid "セクションがまだありません。"
-msgstr "Chưa có phần học nào."
-
-msgid "セクション一覧へ進む"
-msgstr "Đến danh sách phần học"
-
-msgid "ホームに戻る"
-msgstr "Về trang chủ"
-
-msgid "メニュー"
-msgstr "Menu"
-
-msgid "不正解"
-msgstr "Sai"
-
-msgid "不正解でした。誤解を明らかにするための質問です。"
-msgstr "Câu trả lời chưa đúng. Đây là câu hỏi giúp tìm ra chỗ bạn hiểu nhầm."
-
-msgid "例: x = 4"
-msgstr "VD: x = 4"
-
-msgid "例: 二次関数、微分の基礎"
-msgstr "VD: Hàm số bậc hai, Đạo hàm cơ bản"
-
-msgid "再提出"
-msgstr "Nộp lại"
-
-msgid "削除"
-msgstr "Xóa"
-
-msgid "参考ファイルをダウンロード"
-msgstr "Tải tệp tham khảo"
-
-msgid "参考ファイル（任意・複数可）"
-msgstr "Tệp tham khảo (không bắt buộc, có thể chọn nhiều)"
-
-msgid "資料"
-msgstr "Tài liệu"
-
-msgid "資料を追加"
-msgstr "Thêm tài liệu"
-
-msgid "追加"
-msgstr "Thêm"
-
-msgid "資料はまだありません。"
-msgstr "Chưa có tài liệu nào."
-
-msgid "回答して次へ"
-msgstr "Trả lời và tiếp tục"
-
-msgid "回答する"
-msgstr "Trả lời"
-
-msgid "学習の記録"
-msgstr "Nhật ký học tập"
-
-msgid "提出"
-msgstr "Nộp bài"
-
 msgid "わからない"
 msgstr "Tôi không biết"
 
-msgid "もう一度考える"
-msgstr "Suy nghĩ lại"
-
-msgid "ヒント レベル1"
-msgstr "Gợi ý mức 1"
-
-msgid "数学"
-msgstr "Toán học"
-
-msgid "新しい科目を追加"
-msgstr "Thêm môn học mới"
-
-msgid "最初からやり直す"
-msgstr "Làm lại từ đầu"
-
-msgid "最初の解答"
-msgstr "Bài làm đầu tiên"
-
-msgid "最後に、今回の考え方を自分の言葉で確認してみましょう。長い説明は必要ありません（目安10〜20秒、1〜2文でOKです）。"
-msgstr ""
-"Cuối cùng, hãy diễn đạt lại cách nghĩ của bạn bằng lời của mình. Không cần "
-"giải thích dài (khoảng 10–20 giây, 1–2 câu là đủ)."
-
-msgid "未選択でも追加できます"
-msgstr "Bạn vẫn có thể thêm mà không cần chọn tệp"
-
-msgid "次のおすすめ:"
-msgstr "Gợi ý tiếp theo:"
-
-msgid "正解"
-msgstr "Đúng"
-
-msgid "正解でした！自信度が低かったので、理解を確認します。"
-msgstr ""
-"Bạn đã trả lời đúng! Vì mức tự tin còn thấp, hãy cùng kiểm tra lại mức độ "
-"hiểu bài."
-
-msgid "理解の証拠"
-msgstr "Bằng chứng hiểu bài"
-
-msgid "理解度の自己評価と結果に少しズレがあります。次は自信度も意識して答えてみましょう。"
-msgstr ""
-"Mức tự đánh giá và kết quả của bạn hơi lệch nhau. Lần tới, hãy để ý hơn đến "
-"mức tự tin khi trả lời."
-
-msgid "科目"
-msgstr "Môn học"
-
-msgid "科目を選んで診断からTransfer Checkまで進めましょう。学び終えた分だけ、コースの達成率が積み上がります。"
-msgstr ""
-"Chọn một môn và học từ phần chẩn đoán đến Transfer Check. Tỉ lệ hoàn thành "
-"khóa học tăng dần theo những gì bạn đã học."
-
-msgid "科目名"
-msgstr "Tên môn học"
-
-msgid "科目名を入力し、参考資料があればドラッグ&ドロップしてください。セクション構成は自動で作成されます。"
-msgstr ""
-"Nhập tên môn học và kéo thả tài liệu tham khảo nếu có. Các phần học sẽ được "
-"tạo tự động."
-
-msgid "考え方"
-msgstr "Cách suy nghĩ"
-
-msgid "考え方の説明"
-msgstr "Giải thích cách suy nghĩ"
-
-msgid "自信度"
-msgstr "Mức tự tin"
-
-msgid "解答"
-msgstr "Đáp án"
-
-msgid "解答（修正版）"
-msgstr "Đáp án (đã sửa)"
-
-msgid "診断クイズ"
-msgstr "Bài kiểm tra chẩn đoán"
-
-msgid "診断結果"
-msgstr "Kết quả chẩn đoán"
-
-msgid "達成率"
-msgstr "Tỉ lệ hoàn thành"
-
-msgid "選択中"
-msgstr "Đã chọn"
-
-msgid "（またはクリックして選択、複数選択可）"
-msgstr "(hoặc bấm để chọn, có thể chọn nhiều tệp)"
-
-msgid "（最終手段）"
-msgstr "(cách cuối cùng)"
-
-msgid "達成率 %(percent)s%%（%(mastered)s/%(total)s）"
-msgstr "Hoàn thành %(percent)s%% (%(mastered)s/%(total)s)"
-
-msgid "セクション %(n)s"
-msgstr "Phần %(n)s"
-
-msgid "コース達成率 %(course_percent)s%%"
-msgstr "Hoàn thành khóa học %(course_percent)s%%"
-
-msgid "ヒント レベル%(level)s"
-msgstr "Gợi ý mức %(level)s"
-
-msgid "これまでのヒントを見る（%(count_hints)s件）"
-msgstr "Xem các gợi ý trước (%(count_hints)s)"
-
-msgid "レベル%(level)s:"
-msgstr "Mức %(level)s:"
-
-msgid "今回つまずいたポイント: %(point)s"
-msgstr "Chỗ bạn vướng lần này: %(point)s"
-
-msgid "修正 %(n)s"
-msgstr "Lần sửa %(n)s"
-
-msgid "使用したヒント（%(count_hints)s件）"
-msgstr "Gợi ý đã dùng (%(count_hints)s)"
-
-msgid "診断問題 %(current)s / %(total)s"
-msgstr "Câu chẩn đoán %(current)s / %(total)s"
-
-msgid "%(total)s 問正解"
-msgstr "Đúng %(total)s câu"
-
-msgid "%(total)sセクション"
-msgstr "%(total)s phần học"
-
-msgid "「%(name)s」はすでに登録されています。"
-msgstr "\"%(name)s\" đã có trong danh sách."
-
-msgid "この学習セッションをリセットしました。"
-msgstr "Đã đặt lại phiên học này."
-
-msgid "サンプル科目は削除できません。"
-msgstr "Không thể xóa môn học mẫu."
-
-msgid "不明な操作です。"
-msgstr "Thao tác không xác định."
-
-msgid "不正なリクエストです。"
-msgstr "Yêu cầu không hợp lệ."
-
-msgid "ファイルを選択してください。"
-msgstr "Vui lòng chọn tệp."
-
-msgid "資料を追加しました。"
-msgstr "Đã thêm tài liệu."
-
-msgid "修正"
-msgstr "Sửa bài"
-
-msgid "完了"
-msgstr "Hoàn tất"
-
-msgid "新しい問題から、この学習セッションを始めます。"
-msgstr "Bắt đầu lại phiên học này với một câu hỏi mới."
-
-msgid "次のヒントを確認してみましょう。"
-msgstr "Hãy xem gợi ý tiếp theo."
-
-msgid "理解が確認できました。"
-msgstr "Bạn đã hiểu bài."
-
-msgid "確認"
-msgstr "Kiểm tra lại"
-
-msgid "確認質問への回答を保存しました。"
-msgstr "Đã lưu câu trả lời cho câu hỏi kiểm tra."
-
-msgid "科目名を入力してください。"
-msgstr "Vui lòng nhập tên môn học."
-
-msgid "診断"
-msgstr "Chẩn đoán"
-
-msgid "診断クイズがまだ完了していません。"
-msgstr "Bạn chưa hoàn thành bài kiểm tra chẩn đoán."
-
-msgid "診断質問への回答を保存しました。"
-msgstr "Đã lưu câu trả lời cho câu hỏi chẩn đoán."
-
 msgid "Mastered"
 msgstr "Đã thành thạo"
-
-msgid "再確認の時期です"
-msgstr "Đã đến lúc kiểm tra lại"
-
-msgid "未着手"
-msgstr "Chưa bắt đầu"
-
-msgid "理解途中"
-msgstr "Đang học"
-
-msgid "自信不足かもしれません"
-msgstr "Có thể bạn đang thiếu tự tin"
-
-msgid "自信過剰かもしれません"
-msgstr "Có thể bạn đang quá tự tin"
-
-msgid "要復習"
-msgstr "Cần ôn lại"
-
-msgid "AIの助けなしで解く応用問題（Transfer Check）に進みます。"
-msgstr ""
-"Tiếp theo là bài vận dụng (Transfer Check), bạn tự giải mà không có AI trợ "
-"giúp."
-
-msgid "この単元は習得（Mastered）と判定されました。"
-msgstr "Phần này được đánh giá là đã thành thạo (Mastered)."
-
-msgid "ヒントを見ながら解答を修正します。"
-msgstr "Dùng các gợi ý để sửa lại đáp án."
-
-msgid "不正解だったので、誤解を診断する質問に進みます。"
-msgstr ""
-"Câu trả lời chưa đúng, nên tiếp theo là câu hỏi để tìm ra chỗ hiểu nhầm."
-
-msgid "復習が必要です。"
-msgstr "Phần này cần ôn lại."
-
-msgid "正解でしたが自信度が低いので、理解を確認する質問に進みます。"
-msgstr ""
-"Bạn trả lời đúng nhưng mức tự tin còn thấp, nên tiếp theo là câu hỏi kiểm "
-"tra mức độ hiểu bài."
-
-msgid "自分の言葉で説明するTeach-Backに進みます。"
-msgstr "Tiếp theo là Teach-Back, bạn giải thích lại bằng lời của mình."
-
-msgid "Teach-Backの回答を入力してください。"
-msgstr "Vui lòng nhập câu trả lời Teach-Back."
-
-msgid "Teach-Backの質問が見つかりません。"
-msgstr "Không tìm thấy câu hỏi Teach-Back."
-
-msgid "Teach-Backはこのステップでは利用できません。"
-msgstr "Chưa thể làm Teach-Back ở bước này."
-
-msgid "Transfer Checkはこのステップでは利用できません。"
-msgstr "Chưa thể làm Transfer Check ở bước này."
-
-msgid "Transfer Checkはすでに提出済みです。"
-msgstr "Bạn đã nộp Transfer Check rồi."
-
-msgid "この問題はすでに回答済みか、存在しません。"
-msgstr "Câu hỏi này đã được trả lời hoặc không tồn tại."
-
-msgid "この診断クイズはすでに完了しています。"
-msgstr "Bạn đã hoàn thành bài kiểm tra chẩn đoán này rồi."
-
-msgid "修正の提出はこのステップでは利用できません。"
-msgstr "Không thể nộp bài sửa ở bước này."
-
-msgid "回答を入力してください。"
-msgstr "Vui lòng nhập câu trả lời."
-
-msgid "最初の解答はこのステップでは提出できません。"
-msgstr "Không thể nộp bài làm đầu tiên ở bước này."
-
-msgid "最初の解答はすでに提出済みです。"
-msgstr "Bạn đã nộp bài làm đầu tiên rồi."
-
-msgid "確認質問に回答してから進んでください。"
-msgstr "Hãy trả lời câu hỏi kiểm tra trước khi tiếp tục."
-
-msgid "確認質問はこのステップでは利用できません。"
-msgstr "Chưa thể trả lời câu hỏi kiểm tra ở bước này."
-
-msgid "自信度を選択してください。"
-msgstr "Vui lòng chọn mức tự tin."
-
-msgid "解答と考え方の説明の両方を入力してください。"
-msgstr "Vui lòng nhập cả đáp án và phần giải thích cách suy nghĩ."
-
-msgid "診断質問に回答してから進んでください。"
-msgstr "Hãy trả lời câu hỏi chẩn đoán trước khi tiếp tục."
-
-msgid "診断質問はこのステップでは利用できません。"
-msgstr "Chưa thể trả lời câu hỏi chẩn đoán ở bước này."
-
-msgid "この科目にはまだセクションがありません。科目にセクションが追加されると診断クイズが出題されます。"
-msgstr ""
-"Môn này chưa có phần học nào. Bài kiểm tra chẩn đoán sẽ có sau khi các phần "
-"học được thêm vào."
-
-msgid "%(total)s問すべて正解でした。この科目の基礎はすでに身についているようです。発展的なセクションから取り組んでみましょう。"
-msgstr ""
-"Bạn trả lời đúng cả %(total)s câu. Có vẻ bạn đã nắm được kiến thức cơ bản "
-"của môn này, hãy thử bắt đầu từ phần nâng cao hơn."
-
-msgid "%(total)s問中%(correct)s問正解でした。理解度は「普通」です。間違えた問題に対応するセクションを優先的に復習しましょう。"
-msgstr ""
-"Bạn trả lời đúng %(correct)s/%(total)s câu. Mức độ hiểu bài ở mức khá, hãy "
-"ưu tiên ôn các phần có câu bạn làm sai."
-
-msgid "%(total)s問中%(correct)s問正解でした。理解度は「要復習」です。基礎のセクションから順番に進めることをおすすめします。"
-msgstr ""
-"Bạn trả lời đúng %(correct)s/%(total)s câu. Môn này cần ôn lại, bạn nên học "
-"lần lượt từ các phần cơ bản."
 
 msgid "Skip to main content"
 msgstr "Bỏ qua đến nội dung chính"
@@ -451,29 +39,17 @@ msgstr "Các môn học"
 msgid "Not started yet"
 msgstr "Chưa bắt đầu"
 
-msgid "Mathematics"
-msgstr "Toán học"
-
 msgid "Coding"
 msgstr "Lập trình"
 
 msgid "Languages"
 msgstr "Ngoại ngữ"
 
-msgid "Other Subjects"
-msgstr "Môn học khác"
-
-msgid "Calculations &amp; concepts."
-msgstr "Tính toán và khái niệm."
-
 msgid "Write, diagnose, transfer."
 msgstr "Viết code, tìm lỗi, vận dụng."
 
 msgid "Vocabulary &amp; grammar."
 msgstr "Từ vựng và ngữ pháp."
-
-msgid "Rubrics &amp; evidence."
-msgstr "Tiêu chí và minh chứng."
 
 msgid "Needs review"
 msgstr "Cần ôn lại"
@@ -531,13 +107,6 @@ msgstr "Rất lớn"
 
 msgid "Reduce motion"
 msgstr "Giảm chuyển động"
-
-msgid ""
-"Applies to the home page, menus, Mathematics and the Coding exercise list. "
-"Other sections are not translated yet."
-msgstr ""
-"Áp dụng cho trang chủ, menu, phần Toán học và danh sách bài Lập trình. Các "
-"phần khác chưa được dịch."
 
 msgid "Coding exercises"
 msgstr "Bài tập lập trình"
@@ -868,3 +437,10 @@ msgid ""
 msgstr ""
 "Code đã được lưu nhưng chưa được chấm. Hãy kiểm tra mạng, tải lại trang rồi "
 "nộp lại."
+
+msgid ""
+"Changes menus, buttons and instructions. The exercises themselves may stay "
+"in English."
+msgstr ""
+"Đổi ngôn ngữ của menu, nút bấm và phần hướng dẫn. Nội dung bài tập có thể "
+"vẫn là tiếng Anh."
