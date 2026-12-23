@@ -59,7 +59,7 @@
     ], throwOnError: false});"></script>
   {% block extra_head %}{% endblock %}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
   {% block navbar %}{% include "components/navbar.html" %}{% endblock %}
   <a class="skip-link" href="#main-content">{% trans "Skip to main content" %}</a>
   <main class="container" id="main-content" tabindex="-1">

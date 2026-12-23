@@ -1,8 +1,10 @@
 import json
+import random
+from urllib.parse import urlencode
 
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.db.models import Count, Q
+from django.core.paginator import Paginator
 from django.http import HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -10,8 +12,9 @@ from apps.ai_engine.client import ai_provider_configured, ai_provider_status
 from apps.learning_core.services import transition_session
 from apps.learning_core.state_machine import WorkflowState, ai_assistance_allowed
 from apps.code_runner.runner import code_runner_status
-from apps.learning_core.models import Topic
+from apps.learning_core.models import Concept, Topic
 
+from . import exercise_list
 from .forms import (
     CodingAttemptForm,
     CodingPlanForm,
@@ -64,37 +67,68 @@ STATE_TO_STAGE = {
 CODING_SESSION_TRACKING_KEY = 'coding_demo_learning_session_id'
 
 
-def home(request):
+def _exercise_list(request, group=None):
+    """The exercise table. `group` is set on a topic's own page; elsewhere it
+    comes from the sidebar filter."""
+    group_slug = group.slug if group else request.GET.get('group', '')
+    query = request.GET.get('q', '').strip()
+    concept_slug = request.GET.get('type', '')
+    status = request.GET.get('status', '')
+    if status not in exercise_list.STATUSES:
+        status = ''
+
+    statuses = exercise_list.learner_statuses(request.session.session_key)
+    exercises = [
+        item for item in exercise_list.filtered_exercises(
+            query=query, group=group_slug, concept=concept_slug,
+        )
+        if not status or statuses.get(item.activity_id, exercise_list.NOT_STARTED) == status
+    ]
+    if 'random' in request.GET and exercises:
+        return redirect('coding_quiz:exercise_detail', slug=random.choice(exercises).slug)
+
+    stats = exercise_list.acceptance_stats()
+    page = Paginator(exercises, exercise_list.PAGE_SIZE).get_page(request.GET.get('page'))
+    rows = [
+        {
+            'exercise': item,
+            'stats': stats.get(item.activity_id),
+            'status': statuses.get(item.activity_id, exercise_list.NOT_STARTED),
+        }
+        for item in page
+    ]
+    filters = {
+        'q': query, 'group': group_slug, 'type': concept_slug, 'status': status,
+        'show_type': '1' if request.GET.get('show_type') else '',
+    }
     topics = Topic.objects.filter(
-        subject__slug='coding',
-        concepts__activities__coding_exercise__active=True,
-    ).annotate(
-        exercise_count=Count(
-            'concepts__activities__coding_exercise',
-            filter=Q(concepts__activities__coding_exercise__active=True),
-            distinct=True,
-        ),
-    ).order_by('name')
-    return render(request, 'coding_quiz/home.html', {
+        subject__slug='coding', concepts__activities__coding_exercise__active=True,
+    ).distinct().order_by('name')
+    concepts = Concept.objects.filter(
+        topic__in=topics, activities__coding_exercise__active=True,
+    ).distinct().order_by('name')
+    return render(request, 'coding_quiz/exercise_list.html', {
+        'topic': group,
         'topics': topics,
+        'concepts': concepts,
+        'page': page,
+        'page_numbers': page.paginator.get_elided_page_range(page.number, on_each_side=2, on_ends=1),
+        'rows': rows,
+        'filters': filters,
+        'filter_query': urlencode({key: value for key, value in filters.items() if value}),
+        'featured': exercise_list.featured_exercises(stats),
         'ai_status': ai_provider_status(),
     })
+
+
+def home(request):
+    return _exercise_list(request)
 
 
 def topic_exercises(request, topic_slug):
-    topic = get_object_or_404(
-        Topic.objects.filter(subject__slug='coding'),
-        slug=topic_slug,
-    )
-    exercises = CodingExercise.objects.filter(
-        active=True,
-        activity__concept__topic=topic,
-    ).select_related('activity__concept__topic')
-    return render(request, 'coding_quiz/topic_exercises.html', {
-        'topic': topic,
-        'exercises': exercises,
-        'ai_status': ai_provider_status(),
-    })
+    return _exercise_list(request, group=get_object_or_404(
+        Topic.objects.filter(subject__slug='coding'), slug=topic_slug,
+    ))
 
 
 def _session_tracking_key(exercise):

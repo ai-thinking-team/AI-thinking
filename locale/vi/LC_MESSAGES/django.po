@@ -488,9 +488,6 @@ msgstr "Theo thiết bị"
 msgid "Language"
 msgstr "Ngôn ngữ"
 
-msgid "Applies to the home page, menus and Mathematics. Other sections are not translated yet."
-msgstr "Áp dụng cho trang chủ, menu và phần Toán học. Các phần khác chưa được dịch."
-
 msgid "Text size"
 msgstr "Cỡ chữ"
 
@@ -505,3 +502,93 @@ msgstr "Rất lớn"
 
 msgid "Reduce motion"
 msgstr "Giảm chuyển động"
+
+msgid "Applies to the home page, menus, Mathematics and the Coding exercise list. Other sections are not translated yet."
+msgstr "Áp dụng cho trang chủ, menu, phần Toán học và danh sách bài Lập trình. Các phần khác chưa được dịch."
+
+msgid "Coding exercises"
+msgstr "Bài tập lập trình"
+
+msgid "Exercise list"
+msgstr "Danh sách bài"
+
+msgid "All exercises"
+msgstr "Tất cả bài tập"
+
+msgid "Pages"
+msgstr "Trang"
+
+msgid "Previous page"
+msgstr "Trang trước"
+
+msgid "Next page"
+msgstr "Trang sau"
+
+msgid "Exercise"
+msgstr "Bài"
+
+msgid "Group"
+msgstr "Nhóm"
+
+msgid "Level"
+msgstr "Độ khó"
+
+msgid "Beginner"
+msgstr "Cơ bản"
+
+msgid "Status"
+msgstr "Trạng thái"
+
+msgid "Completed"
+msgstr "Đã hoàn thành"
+
+msgid "Share of judged submissions that passed"
+msgstr "Tỉ lệ bài nộp được chấm là đúng"
+
+msgid "Learners who passed"
+msgstr "Số người đã làm đúng"
+
+msgid "No exercises match these filters."
+msgstr "Không có bài nào khớp với bộ lọc."
+
+msgid "Show all exercises"
+msgstr "Xem tất cả bài"
+
+msgid "Find exercises"
+msgstr "Tìm kiếm bài tập"
+
+msgid "Search exercises…"
+msgstr "Tìm bài…"
+
+msgid "Show exercise type"
+msgstr "Hiện dạng bài"
+
+msgid "Exercise type"
+msgstr "Dạng bài"
+
+msgid "All"
+msgstr "Tất cả"
+
+msgid "Search"
+msgstr "Tìm"
+
+msgid "Random"
+msgstr "Ngẫu nhiên"
+
+msgid "Featured exercises"
+msgstr "Những bài tập nổi bật"
+
+msgid "AI Coach"
+msgstr "Trợ lý AI"
+
+msgid "Problem"
+msgstr "Đề bài"
+
+msgid "Your work"
+msgstr "Bài làm của bạn"
+
+msgid "Resize panes"
+msgstr "Chỉnh độ rộng hai bên"
+
+msgid "Tab indents. Press Esc, then Tab, to leave the editor."
+msgstr "Phím Tab để thụt lề. Bấm Esc rồi Tab để ra khỏi khung code."

@@ -327,16 +327,76 @@ class CodingWorkflowBrowserTests(TestCase):
         self.assertContains(response, 'name="action" value="save_revision"')
         self.assertContains(response, 'name="action" value="finish_revision"')
 
-    def test_catalog_lists_topics_then_filters_exercises_by_topic(self):
+    def list_slugs(self, **params):
+        response = self.client.get(reverse('coding_quiz:home'), params)
+        return [row['exercise'].slug for row in response.context['rows']]
+
+    def test_exercise_table_is_paginated_and_keeps_filters_in_page_links(self):
+        first, second = self.list_slugs(), self.list_slugs(page=2)
+        self.assertEqual(len(first), 30)
+        self.assertFalse(set(first) & set(second))
+
+        response = self.client.get(reverse('coding_quiz:home'), {'q': 'practice'})
+        self.assertContains(response, 'href="?q=practice&amp;page=2"')
+
+    def test_exercise_table_filters_by_text_group_and_type(self):
+        self.assertIn('double-numbers', self.list_slugs(q='DOUBLE every'))
+        self.assertEqual(self.list_slugs(q='no such exercise'), [])
+        self.assertEqual(len(self.list_slugs(group='dsa-graphs')), 10)
+        self.assertEqual(self.list_slugs(group='dsa-graphs', q='double every'), [])
+        concept = CodingExercise.objects.get(slug='double-numbers').activity.concept
+        self.assertIn('double-numbers', self.list_slugs(type=concept.slug))
+
+    def test_random_opens_an_exercise_that_matches_the_filters(self):
+        response = self.client.get(
+            reverse('coding_quiz:home'), {'random': '1', 'q': 'Double every number'},
+        )
+        self.assertRedirects(response, reverse('coding_quiz:exercise_detail', args=('double-numbers',)))
+
+    def test_status_tracks_this_browser_and_ignores_merely_opening_an_exercise(self):
+        self.client.get(self.url)
+        self.assertEqual(self.list_slugs(status='in_progress'), [])
+
+        self.post_plan()
+        self.assertEqual(self.list_slugs(status='in_progress'), ['double-numbers'])
+        self.assertNotIn('double-numbers', self.list_slugs(status='not_started'))
+        self.assertEqual(
+            [row['status'] for row in Client().get(reverse('coding_quiz:home')).context['rows'][:1]],
+            ['not_started'],
+        )
+
+    def test_acceptance_counts_only_submissions_that_were_judged(self):
+        def stats():
+            response = self.client.get(reverse('coding_quiz:home'), {'q': 'Double every number'})
+            return response.context['rows'][0]['stats']
+
+        self.post_first_attempt()  # No runner in this test, so nothing is judged.
+        self.assertIsNone(stats())
+
+        other = Client()
+        with override_settings(CODE_RUNNER_GATEWAY_CLASS=PASSING_GATEWAY):
+            self.post_first_attempt(client=other)
+        self.assertEqual(stats(), {'attempts': 1, 'solvers': 1, 'rate': 100.0})
+
+    def test_workspace_puts_the_problem_and_the_code_in_separate_panes(self):
+        self.post_plan()
+        html = self.client.get(self.url).content.decode()
+        problem, work = html.split('class="ide-splitter"')
+
+        self.assertIn('should return [2, 6]', problem)
+        self.assertNotIn('name="source_code"', problem)
+        self.assertIn('name="source_code"', work)
+
+    def test_exercise_table_can_be_narrowed_to_one_topic(self):
         response = self.client.get(reverse('coding_quiz:home'))
 
         self.assertContains(response, 'Curated fallback ready')
-        self.assertContains(response, 'Choose a Coding topic')
+        self.assertContains(response, 'Exercise list')
         self.assertContains(response, 'Python loops')
         self.assertContains(response, 'DSA: Graphs')
-        self.assertNotContains(response, 'Double every number')
+        self.assertContains(response, 'Double every number')
+        self.assertContains(response, 'Look up a dictionary value')
         loops_url = reverse('coding_quiz:topic_exercises', args=('python-loops',))
-        self.assertContains(response, loops_url)
 
         topic_page = self.client.get(loops_url)
         self.assertEqual(topic_page.status_code, 200)
@@ -344,7 +404,10 @@ class CodingWorkflowBrowserTests(TestCase):
         self.assertContains(topic_page, 'Square every number')
         self.assertContains(topic_page, 'Increment every number')
         self.assertContains(topic_page, 'Triple every number')
-        self.assertNotContains(topic_page, 'Look up a dictionary value')
+        self.assertEqual(
+            {row['exercise'].activity.concept.topic.slug for row in topic_page.context['rows']},
+            {'python-loops'},
+        )
         square_url = reverse('coding_quiz:exercise_detail', args=('square-numbers',))
         self.assertContains(topic_page, square_url)
         square_page = self.client.get(square_url)

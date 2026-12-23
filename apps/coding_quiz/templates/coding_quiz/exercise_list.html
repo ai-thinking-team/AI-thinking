@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% if topic %}{{ topic.name }}{% else %}{% trans "Coding exercises" %}{% endif %} | Trellis{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/coding.css' %}">{% endblock %}
+{% block body_class %}coding-list-page{% endblock %}
+{% block navbar %}{% include "components/navbar.html" with subject_name="Coding" subject_icon="coding" %}{% endblock %}
+
+{% block content %}
+<header class="oj-title">
+  <h1>{% if topic %}{{ topic.name }}{% else %}{% trans "Exercise list" %}{% endif %}</h1>
+  {% if topic %}<a href="{% url 'coding_quiz:home' %}">{% trans "All exercises" %}</a>{% endif %}
+</header>
+
+<div class="oj-layout">
+  <section aria-label="{% trans 'Exercise list' %}">
+    {% if page.paginator.num_pages > 1 %}
+    <nav class="oj-pages" aria-label="{% trans 'Pages' %}">
+      {% if page.has_previous %}<a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page.previous_page_number }}" aria-label="{% trans 'Previous page' %}">«</a>{% else %}<span aria-hidden="true">«</span>{% endif %}
+      {% for number in page_numbers %}
+        {% if number == page.number %}<span class="current" aria-current="page">{{ number }}</span>
+        {% elif number == page.paginator.ELLIPSIS %}<span>{{ number }}</span>
+        {% else %}<a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ number }}">{{ number }}</a>{% endif %}
+      {% endfor %}
+      {% if page.has_next %}<a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page.next_page_number }}" aria-label="{% trans 'Next page' %}">»</a>{% else %}<span aria-hidden="true">»</span>{% endif %}
+    </nav>
+    {% endif %}
+
+    <div class="oj-table-wrap">
+      <table class="oj-table">
+        <thead>
+          <tr>
+            <th scope="col" class="oj-id">ID</th>
+            <th scope="col">{% trans "Exercise" %}</th>
+            <th scope="col" class="oj-group">{% trans "Group" %}</th>
+            <th scope="col" class="oj-num oj-level">{% trans "Level" %}</th>
+            <th scope="col" class="oj-num"><abbr title="{% trans 'Share of judged submissions that passed' %}">% AC</abbr></th>
+            <th scope="col" class="oj-num"><abbr title="{% trans 'Learners who passed' %}"># AC</abbr></th>
+            <th scope="col" class="oj-num">{% trans "Status" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            <td class="oj-id"><a href="{% url 'coding_quiz:exercise_detail' row.exercise.slug %}" tabindex="-1">{{ row.exercise.slug }}</a></td>
+            <td><a href="{% url 'coding_quiz:exercise_detail' row.exercise.slug %}">{{ row.exercise.activity.title }}</a>{% if filters.show_type %} <span class="oj-type">{{ row.exercise.activity.concept.name }}</span>{% endif %}</td>
+            <td class="oj-group">{{ row.exercise.activity.concept.topic.name }}</td>
+            <td class="oj-num oj-level">{% if row.exercise.difficulty == 'beginner' %}{% trans "Beginner" %}{% else %}{{ row.exercise.difficulty|capfirst }}{% endif %}</td>
+            <td class="oj-num">{% if row.stats %}{{ row.stats.rate|floatformat:1 }}%{% else %}–{% endif %}</td>
+            <td class="oj-num">{% if row.stats %}{{ row.stats.solvers }}{% else %}–{% endif %}</td>
+            <td class="oj-num">
+              {% if row.status == 'completed' %}<span class="oj-status is-completed" role="img" aria-label="{% trans 'Completed' %}" title="{% trans 'Completed' %}">✓</span>
+              {% elif row.status == 'in_progress' %}<span class="oj-status is-progress" role="img" aria-label="{% trans 'In progress' %}" title="{% trans 'In progress' %}">…</span>
+              {% else %}<span class="oj-status" role="img" aria-label="{% trans 'Not started yet' %}" title="{% trans 'Not started yet' %}">–</span>{% endif %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="7" class="oj-empty">{% trans "No exercises match these filters." %} <a href="{% url 'coding_quiz:home' %}">{% trans "Show all exercises" %}</a></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <aside class="oj-side">
+    <form class="oj-box" method="get" action="{% url 'coding_quiz:home' %}" role="search">
+      <h2>{% trans "Find exercises" %}</h2>
+      <div class="oj-box-body">
+        <input type="search" name="q" value="{{ filters.q }}" placeholder="{% trans 'Search exercises…' %}" aria-label="{% trans 'Search exercises…' %}">
+        <label class="oj-check"><input type="checkbox" name="show_type" value="1"{% if filters.show_type %} checked{% endif %}> {% trans "Show exercise type" %}</label>
+        <label>{% trans "Group" %}
+          <select name="group">
+            <option value="">{% trans "All" %}</option>
+            {% for item in topics %}<option value="{{ item.slug }}"{% if item.slug == filters.group %} selected{% endif %}>{{ item.name }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>{% trans "Exercise type" %}
+          <select name="type">
+            <option value="">{% trans "All" %}</option>
+            {% for item in concepts %}<option value="{{ item.slug }}"{% if item.slug == filters.type %} selected{% endif %}>{{ item.name }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>{% trans "Status" %}
+          <select name="status">
+            <option value="">{% trans "All" %}</option>
+            <option value="not_started"{% if filters.status == 'not_started' %} selected{% endif %}>{% trans "Not started yet" %}</option>
+            <option value="in_progress"{% if filters.status == 'in_progress' %} selected{% endif %}>{% trans "In progress" %}</option>
+            <option value="completed"{% if filters.status == 'completed' %} selected{% endif %}>{% trans "Completed" %}</option>
+          </select>
+        </label>
+        <div class="oj-actions">
+          <button type="submit">{% trans "Search" %}</button>
+          <button type="submit" name="random" value="1">{% trans "Random" %}</button>
+        </div>
+      </div>
+    </form>
+
+    <section class="oj-box">
+      <h2>{% trans "Featured exercises" %}</h2>
+      <ul class="oj-box-body oj-featured">
+        {% for item in featured %}<li><a href="{% url 'coding_quiz:exercise_detail' item.slug %}">{{ item.activity.title }}</a></li>{% endfor %}
+      </ul>
+    </section>
+
+    <section class="oj-box">
+      <h2>{% trans "AI Coach" %}</h2>
+      <div class="oj-box-body oj-note"><p><strong>{{ ai_status.label }}</strong></p><p>{{ ai_status.detail }}</p></div>
+    </section>
+  </aside>
+</div>
+{% endblock %}
