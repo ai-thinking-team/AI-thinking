@@ -75,7 +75,10 @@ the local SQLite database is reset when the service redeploys, restarts, or spin
 paid web service with a persistent disk, or migrate to a managed relational database, before
 using this deployment for durable learner data.
 
-The Render web service runs migrations and `collectstatic` before starting Waitress. Render's
+Render's build step runs `collectstatic`; the start script runs migrations before starting Waitress,
+and only collects static files itself if the build did not. Free services also spin down after about
+15 minutes without traffic, so `.github/workflows/keep-alive.yml` pings the site every 5 minutes.
+GitHub can delay scheduled runs and disables them after 60 days without repository activity. Render's
 `RENDER_EXTERNAL_HOSTNAME` is accepted automatically for `ALLOWED_HOSTS` and CSRF origins; add
 your custom domain explicitly to `DJANGO_ALLOWED_HOSTS` and
 `DJANGO_CSRF_TRUSTED_ORIGINS` when you attach one.
