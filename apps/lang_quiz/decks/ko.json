@@ -1,0 +1,1152 @@
+{
+  "lessons": {
+    "greetings": [
+      {
+        "term": "안녕하세요", "reading": "annyeonghaseyo", "roman": "", "pos": "phrase",
+        "meaning": {"vi": "xin chào (lịch sự)", "en": "hello (polite)"},
+        "example": {"text": "안녕하세요, 저는 린이에요.", "reading": "Annyeonghaseyo, jeoneun Rinieyo.", "vi": "Xin chào, tôi là Linh.", "en": "Hello, I'm Linh."},
+        "why": {
+          "vi": "안녕 (安寧, Hán Việt: an ninh) ở đây là “bình an”, nên câu gốc hỏi “anh/chị có bình an không?”. Dùng được cả sáng, trưa, tối; với bạn bè chỉ cần nói 안녕.",
+          "en": "안녕 (安寧) means “peace, well-being”, so the greeting originally asks “are you at peace?”. It works at any time of day; with friends 안녕 alone is enough."
+        },
+        "parts": [
+          {"text": "안녕", "vi": "bình an (安寧, Hán Việt: an ninh)", "en": "peace, well-being (安寧)"},
+          {"text": "하세요", "vi": "đuôi lịch sự của 하다", "en": "polite form of 하다"}
+        ]
+      },
+      {
+        "term": "안녕히 가세요", "reading": "annyeonghi gaseyo", "roman": "", "pos": "phrase",
+        "meaning": {"vi": "tạm biệt (chào người ra về)", "en": "goodbye (to someone leaving)"},
+        "example": {"text": "안녕히 가세요. 내일 또 만나요.", "reading": "Annyeonghi gaseyo. Naeil tto mannayo.", "vi": "Anh về nhé. Mai lại gặp nhau.", "en": "Goodbye. See you again tomorrow."},
+        "why": {
+          "vi": "안녕히 “một cách bình an” + 가세요 “hãy đi”, tức “đi bình an nhé”: người ở lại nói với người ra về. Nếu cả hai cùng rời đi thì hai bên đều nói câu này.",
+          "en": "안녕히 “in peace” + 가세요 “please go”: the person staying says it to the one leaving. If both people are leaving, both say it."
+        },
+        "parts": [
+          {"text": "안녕히", "vi": "một cách bình an", "en": "in peace, safely"},
+          {"text": "가세요", "vi": "xin hãy đi (từ 가다 “đi”)", "en": "please go (from 가다 “to go”)"}
+        ]
+      },
+      {
+        "term": "안녕히 계세요", "reading": "annyeonghi gyeseyo", "roman": "", "pos": "phrase",
+        "meaning": {"vi": "tạm biệt (chào người ở lại)", "en": "goodbye (to someone staying)"},
+        "example": {"text": "저 먼저 갈게요. 안녕히 계세요.", "reading": "Jeo meonjeo galgeyo. Annyeonghi gyeseyo.", "vi": "Tôi về trước nhé. Tạm biệt.", "en": "I'll leave first. Goodbye."},
+        "why": {
+          "vi": "계세요 là dạng kính trọng của “ở”, nên nghĩa đen là “ở lại bình an nhé”: người ra về nói với người ở lại. Mẹo chọn giữa hai câu tạm biệt: xem người nghe sẽ đi hay ở, không phải mình.",
+          "en": "계세요 is the honorific form of “stay”, so it literally says “please stay in peace”: the person leaving says it to those who remain. To choose between the two goodbyes, look at what the listener is doing, not you."
+        },
+        "parts": [
+          {"text": "안녕히", "vi": "một cách bình an", "en": "in peace, safely"},
+          {"text": "계세요", "vi": "xin hãy ở lại (từ 계시다 “ở”, kính trọng)", "en": "please stay (from 계시다, honorific “to be, to stay”)"}
+        ]
+      },
+      {
+        "term": "반갑습니다", "reading": "bangapseumnida", "roman": "", "pos": "phrase",
+        "meaning": {"vi": "rất vui được gặp", "en": "nice to meet you"},
+        "example": {"text": "만나서 반갑습니다.", "reading": "Mannaseo bangapseumnida.", "vi": "Rất vui được gặp anh.", "en": "I'm glad to meet you."},
+        "why": {
+          "vi": "Từ tính từ 반갑다 “mừng khi gặp ai”, thêm đuôi trang trọng 습니다. 만나서 đứng trước nghĩa là “vì được gặp”; tiếng Hàn bỏ luôn “tôi” và “anh” vì đã rõ.",
+          "en": "It comes from the adjective 반갑다 “glad to see someone” with the formal ending 습니다. 만나서 in front means “because we meet”; “I” and “you” are left out because they are obvious."
+        },
+        "parts": [
+          {"text": "반갑", "vi": "gốc của 반갑다: mừng khi gặp", "en": "stem of 반갑다: glad to see"},
+          {"text": "습니다", "vi": "đuôi câu trang trọng", "en": "formal sentence ending"}
+        ]
+      },
+      {
+        "term": "감사합니다", "reading": "gamsahamnida", "roman": "", "pos": "phrase",
+        "meaning": {"vi": "cảm ơn (trang trọng)", "en": "thank you (formal)"},
+        "example": {"text": "도와주셔서 감사합니다.", "reading": "Dowajusyeoseo gamsahamnida.", "vi": "Cảm ơn anh đã giúp tôi.", "en": "Thank you for helping me."},
+        "why": {
+          "vi": "감사 là 感謝, đúng âm Hán Việt “cảm tạ”, ghép với 합니다 thành động từ. Từ thuần Hàn cùng nghĩa là 고마워요, nghe gần gũi hơn.",
+          "en": "감사 is the Sino-Korean word 感謝 “gratitude”, made into a verb with 합니다. The native Korean equivalent 고마워요 sounds warmer and less formal."
+        },
+        "parts": [
+          {"text": "감", "vi": "cảm nhận, cảm kích (感, Hán Việt: cảm)", "en": "feel, be moved (感)"},
+          {"text": "사", "vi": "tạ ơn (謝, Hán Việt: tạ)", "en": "thank (謝)"},
+          {"text": "합니다", "vi": "đuôi trang trọng của 하다", "en": "formal form of 하다"}
+        ]
+      },
+      {
+        "term": "죄송합니다", "reading": "joesonghamnida", "roman": "", "pos": "phrase",
+        "meaning": {"vi": "xin lỗi (trang trọng)", "en": "I'm sorry (formal)"},
+        "example": {"text": "늦어서 죄송합니다.", "reading": "Neujeoseo joesonghamnida.", "vi": "Xin lỗi vì tôi đến muộn.", "en": "I'm sorry I'm late."},
+        "why": {
+          "vi": "죄 là 罪, âm Hán Việt “tội”, nên sắc thái là tự thấy mình có lỗi. Dùng với người trên, người lạ; với bạn bè thì nói 미안해.",
+          "en": "죄 is 罪 “guilt, fault”, so the phrase admits you are to blame. Use it with elders and strangers; with friends say 미안해."
+        },
+        "parts": [
+          {"text": "죄", "vi": "tội, lỗi (罪, Hán Việt: tội)", "en": "guilt, fault (罪)"},
+          {"text": "송", "vi": "sợ, áy náy (悚, Hán Việt: tủng)", "en": "fearful, uneasy (悚)"},
+          {"text": "합니다", "vi": "đuôi trang trọng của 하다", "en": "formal form of 하다"}
+        ]
+      },
+      {
+        "term": "괜찮아요", "reading": "gwaenchanayo", "roman": "", "pos": "phrase",
+        "meaning": {"vi": "không sao, ổn", "en": "it's okay"},
+        "example": {"text": "괜찮아요. 걱정하지 마세요.", "reading": "Gwaenchanayo. Geokjeonghaji maseyo.", "vi": "Không sao đâu. Đừng lo.", "en": "It's okay. Don't worry."},
+        "why": {
+          "vi": "Tùy ngữ cảnh, câu này là “không sao”, “ổn” hoặc “thôi, không cần đâu”: được mời thêm đồ ăn mà đáp 괜찮아요 thường là từ chối lịch sự. Lên giọng cuối câu thì thành câu hỏi “có sao không?”.",
+          "en": "Depending on context it means “it's okay”, “I'm fine” or “no, thank you”: answering an offer of more food with 괜찮아요 is usually a polite refusal. With rising intonation it asks “are you okay?”."
+        },
+        "parts": []
+      },
+      {
+        "term": "네", "reading": "ne", "roman": "", "pos": "interjection",
+        "meaning": {"vi": "vâng, dạ", "en": "yes"},
+        "example": {"text": "네, 알겠습니다.", "reading": "Ne, algetseumnida.", "vi": "Vâng, tôi hiểu rồi.", "en": "Yes, I understand."},
+        "why": {
+          "vi": "네 còn để tỏ ý đang nghe, giống “dạ, vâng”. Với câu hỏi phủ định, 네 nghĩa là “đúng như anh nói”: hỏi 안 가요? “không đi à?”, đáp 네 là “vâng, không đi”.",
+          "en": "네 also just signals “I'm listening”. It agrees with what was said, so after a negative question it works the opposite way from English: 안 가요? “aren't you going?” – 네 “right, I'm not going”."
+        },
+        "parts": []
+      },
+      {
+        "term": "아니요", "reading": "aniyo", "roman": "", "pos": "interjection",
+        "meaning": {"vi": "không (trả lời)", "en": "no"},
+        "example": {"text": "아니요, 저는 학생이 아니에요.", "reading": "Aniyo, jeoneun haksaengi anieyo.", "vi": "Không, tôi không phải là học sinh.", "en": "No, I am not a student."},
+        "why": {
+          "vi": "아니요 chỉ để trả lời “không”. Phủ định động từ thì đặt 안 phía trước (안 가요 “không đi”), còn “không phải là” đi với danh từ là 아니에요; tiếng Việt dùng chung chữ “không” cho cả ba.",
+          "en": "아니요 is only the answer “no”. To negate a verb put 안 before it (안 가요 “don't go”), and for “am/is not” with a noun use 아니에요, as in the example."
+        },
+        "parts": []
+      },
+      {
+        "term": "잘 먹겠습니다", "reading": "jal meokgetseumnida", "roman": "", "pos": "phrase",
+        "meaning": {"vi": "tôi xin phép ăn (nói trước bữa ăn)", "en": "thank you for the food (before eating)"},
+        "example": {"text": "와, 맛있겠어요! 잘 먹겠습니다.", "reading": "Wa, masitgesseoyo! Jal meokgetseumnida.", "vi": "Ôi, trông ngon quá! Tôi xin phép ăn ạ.", "en": "Wow, that looks delicious! Thank you for the food."},
+        "why": {
+          "vi": "Nghĩa đen là “tôi sẽ ăn ngon”, một lời cảm ơn người nấu hoặc người mời, không phải lời mời người khác như “mời cả nhà”. Ăn xong thì đổi sang quá khứ: 잘 먹었습니다.",
+          "en": "Literally “I will eat well”, it thanks the person who cooked or is paying. After the meal it changes to the past: 잘 먹었습니다 “I ate well”."
+        },
+        "parts": [
+          {"text": "잘", "vi": "tốt, ngon lành", "en": "well"},
+          {"text": "먹", "vi": "gốc của 먹다: ăn", "en": "stem of 먹다: eat"},
+          {"text": "겠", "vi": "sẽ, ý định của người nói", "en": "will, the speaker's intention"},
+          {"text": "습니다", "vi": "đuôi câu trang trọng", "en": "formal sentence ending"}
+        ]
+      }
+    ],
+    "people": [
+      {
+        "term": "저", "reading": "jeo", "roman": "", "pos": "pronoun",
+        "meaning": {"vi": "tôi (khiêm nhường)", "en": "I, me (humble)"},
+        "example": {"text": "저는 베트남 사람이에요.", "reading": "Jeoneun Beteunam saramieyo.", "vi": "Tôi là người Việt Nam.", "en": "I am Vietnamese."},
+        "why": {
+          "vi": "저 hạ mình xuống để tỏ lịch sự, gần với cách xưng “em, cháu” khi nói với người trên; với bạn bè thì dùng 나 (na). Đi với trợ từ chủ ngữ, nó đổi dạng thành 제가.",
+          "en": "저 lowers the speaker to show politeness; with friends you use 나 (na) instead. English has one “I” for everyone, while Korean picks the word by how polite you need to be."
+        },
+        "parts": []
+      },
+      {
+        "term": "사람", "reading": "saram", "roman": "", "pos": "noun",
+        "meaning": {"vi": "người", "en": "person"},
+        "example": {"text": "저 사람은 누구예요?", "reading": "Jeo sarameun nuguyeyo?", "vi": "Người kia là ai?", "en": "Who is that person?"},
+        "why": {
+          "vi": "사람 là từ thuần Hàn; gốc Hán 인 (人, Hán Việt: nhân) chỉ nằm trong từ ghép như 한국인 “người Hàn Quốc”. Trong câu ví dụ, 저 đứng trước danh từ nghĩa là “kia”, không phải “tôi”.",
+          "en": "사람 is a native Korean word; the Sino-Korean 인 (人) appears only inside compounds such as 한국인 “a Korean”. In the example 저 before a noun means “that over there”, not “I”."
+        },
+        "parts": []
+      },
+      {
+        "term": "친구", "reading": "chingu", "roman": "", "pos": "noun",
+        "meaning": {"vi": "bạn, bạn bè", "en": "friend"},
+        "example": {"text": "주말에 친구를 만나요.", "reading": "Jumare chingureul mannayo.", "vi": "Cuối tuần tôi gặp bạn.", "en": "I meet a friend on the weekend."},
+        "why": {
+          "vi": "Chữ Hán là 親舊 (Hán Việt: thân cựu), “thân và lâu năm”. Người Hàn thường chỉ gọi người bằng tuổi là 친구; người hơn tuổi dù thân vẫn gọi là 언니, 오빠, 형, 누나.",
+          "en": "It is written 親舊, “close” + “old, long-standing”. Koreans mostly use 친구 for people of the same age; an older friend is addressed as 언니, 오빠, 형 or 누나."
+        },
+        "parts": [
+          {"text": "친", "vi": "thân thiết (親, Hán Việt: thân)", "en": "close (親)"},
+          {"text": "구", "vi": "cũ, lâu năm (舊, Hán Việt: cựu)", "en": "old, long-standing (舊)"}
+        ]
+      },
+      {
+        "term": "가족", "reading": "gajok", "roman": "", "pos": "noun",
+        "meaning": {"vi": "gia đình", "en": "family"},
+        "example": {"text": "우리 가족은 네 명이에요.", "reading": "Uri gajogeun ne myeongieyo.", "vi": "Gia đình tôi có bốn người.", "en": "There are four people in my family."},
+        "why": {
+          "vi": "Chữ Hán 家族 đọc Hán Việt là “gia tộc”, nhưng nghĩa là “gia đình” chứ không phải cả dòng họ. Người Hàn nói 우리 가족 “gia đình chúng tôi” ngay cả khi ý là “gia đình tôi”.",
+          "en": "It is written 家族, “house” + “kin”, and means the immediate family. Koreans say 우리 가족, “our family”, even when English would say “my family”."
+        },
+        "parts": [
+          {"text": "가", "vi": "nhà (家, Hán Việt: gia)", "en": "house, home (家)"},
+          {"text": "족", "vi": "họ hàng (族, Hán Việt: tộc)", "en": "kin (族)"}
+        ]
+      },
+      {
+        "term": "아버지", "reading": "abeoji", "roman": "", "pos": "noun",
+        "meaning": {"vi": "bố", "en": "father"},
+        "example": {"text": "아버지는 회사원이에요.", "reading": "Abeojineun hoesawonieyo.", "vi": "Bố tôi là nhân viên công ty.", "en": "My father is an office worker."},
+        "why": {
+          "vi": "아버지 lịch sự hơn 아빠 (appa), cách gọi thân mật kiểu “bố ơi”. Khi kể về bố mình thường không cần nói “của tôi”, người nghe tự hiểu; tiếng Việt thì phải nói “bố tôi”.",
+          "en": "아버지 is “father” and 아빠 (appa) is closer to “dad”. “My” is usually left out in Korean, because the listener assumes you mean your own father."
+        },
+        "parts": []
+      },
+      {
+        "term": "어머니", "reading": "eomeoni", "roman": "", "pos": "noun",
+        "meaning": {"vi": "mẹ", "en": "mother"},
+        "example": {"text": "어머니가 김치를 만들어요.", "reading": "Eomeoniga gimchireul mandeureoyo.", "vi": "Mẹ tôi làm kim chi.", "en": "My mother makes kimchi."},
+        "why": {
+          "vi": "어머니 dùng khi nói lịch sự, còn 엄마 (eomma) là cách gọi thân mật như “mẹ ơi”. Người Hàn cũng gọi mẹ của bạn bè là 어머니 để tỏ kính trọng.",
+          "en": "어머니 is the respectful word and 엄마 (eomma) the intimate one, like “mother” and “mom”. Koreans also politely call a friend's mother 어머니."
+        },
+        "parts": []
+      },
+      {
+        "term": "오빠", "reading": "oppa", "roman": "", "pos": "noun",
+        "meaning": {"vi": "anh (nữ gọi)", "en": "older brother (said by a woman)"},
+        "example": {"text": "우리 오빠는 대학생이에요.", "reading": "Uri oppaneun daehaksaengieyo.", "vi": "Anh trai tôi là sinh viên đại học.", "en": "My older brother is a university student."},
+        "why": {
+          "vi": "Chỉ nữ mới gọi anh trai, hoặc người con trai hơn tuổi thân thiết, là 오빠; nam gọi anh là 형 (hyeong). Tiếng Việt dùng chung chữ “anh”, nên nhớ xem người nói là nam hay nữ.",
+          "en": "Only women say 오빠, for a brother or a close older male friend; men say 형 (hyeong). The word depends on the speaker's gender as well as on age, which English does not mark at all."
+        },
+        "parts": []
+      },
+      {
+        "term": "언니", "reading": "eonni", "roman": "", "pos": "noun",
+        "meaning": {"vi": "chị (nữ gọi)", "en": "older sister (said by a woman)"},
+        "example": {"text": "언니하고 같이 살아요.", "reading": "Eonnihago gachi sarayo.", "vi": "Tôi sống cùng chị gái.", "en": "I live with my older sister."},
+        "why": {
+          "vi": "Nữ gọi chị là 언니, còn nam gọi chị là 누나 (nuna). Từ này cũng dùng với người chị quen thân không phải ruột thịt, giống “chị” trong tiếng Việt.",
+          "en": "Women say 언니; men call an older sister 누나 (nuna). It is also used for a close older female friend who is not a relative."
+        },
+        "parts": []
+      },
+      {
+        "term": "동생", "reading": "dongsaeng", "roman": "", "pos": "noun",
+        "meaning": {"vi": "em (trai hoặc gái)", "en": "younger sibling"},
+        "example": {"text": "제 동생은 키가 커요.", "reading": "Je dongsaengeun kiga keoyo.", "vi": "Em tôi cao.", "en": "My younger sibling is tall."},
+        "why": {
+          "vi": "Chữ Hán là 同生 (Hán Việt: đồng sinh), “cùng sinh ra”. Giống “em” của tiếng Việt, từ này không cho biết trai hay gái; muốn rõ thì nói 남동생 “em trai”, 여동생 “em gái”.",
+          "en": "It is written 同生, “same” + “born”. Like the neutral “sibling”, it does not show gender; to be specific say 남동생 “younger brother” or 여동생 “younger sister”."
+        },
+        "parts": [
+          {"text": "동", "vi": "cùng (同, Hán Việt: đồng)", "en": "same (同)"},
+          {"text": "생", "vi": "sinh ra (生, Hán Việt: sinh)", "en": "be born (生)"}
+        ]
+      },
+      {
+        "term": "아이", "reading": "ai", "roman": "", "pos": "noun",
+        "meaning": {"vi": "đứa trẻ, con", "en": "child"},
+        "example": {"text": "아이가 공원에서 놀아요.", "reading": "Aiga gongwoneseo norayo.", "vi": "Đứa trẻ chơi ở công viên.", "en": "The child is playing in the park."},
+        "why": {
+          "vi": "Từ này vừa là “trẻ con” vừa là “con” của ai đó, phải nhìn ngữ cảnh. Khi nói nhanh, 아이 thường rút thành 애 (ae).",
+          "en": "Like English “child”, it means both a young person and someone's son or daughter. In fast speech 아이 is often shortened to 애 (ae)."
+        },
+        "parts": []
+      }
+    ],
+    "numbers": [
+      {
+        "term": "하나", "reading": "hana", "roman": "", "pos": "number",
+        "meaning": {"vi": "một (số thuần Hàn)", "en": "one (native Korean)"},
+        "example": {"text": "사과 하나 주세요.", "reading": "Sagwa hana juseyo.", "vi": "Cho tôi một quả táo.", "en": "One apple, please."},
+        "why": {
+          "vi": "Tiếng Hàn có hai bộ số: số thuần Hàn (하나, 둘…) để đếm đồ vật, người và nói giờ; số Hán Hàn (일, 이…) cho ngày tháng, phút, tiền. Trước từ đếm, 하나 rút thành 한: 한 명 “một người”.",
+          "en": "Korean has two sets of numbers: native ones (하나, 둘…) for counting things, people and hours, and Sino-Korean ones (일, 이…) for dates, minutes and money. Before a counter 하나 shortens to 한: 한 명 “one person”."
+        },
+        "parts": []
+      },
+      {
+        "term": "둘", "reading": "dul", "roman": "", "pos": "number",
+        "meaning": {"vi": "hai (số thuần Hàn)", "en": "two (native Korean)"},
+        "example": {"text": "아이가 둘 있어요.", "reading": "Aiga dul isseoyo.", "vi": "Tôi có hai đứa con.", "en": "I have two children."},
+        "why": {
+          "vi": "Trong tiếng Hàn số lượng thường đứng sau danh từ: “con – hai – có”. Trước từ đếm, 둘 rút thành 두: 두 명 “hai người”, 두 시 “hai giờ”.",
+          "en": "The number usually follows the noun, so the example is literally “child – two – exist”. Before a counter 둘 shortens to 두: 두 명 “two people”, 두 시 “two o'clock”."
+        },
+        "parts": []
+      },
+      {
+        "term": "셋", "reading": "set", "roman": "", "pos": "number",
+        "meaning": {"vi": "ba (số thuần Hàn)", "en": "three (native Korean)"},
+        "example": {"text": "하나, 둘, 셋, 김치!", "reading": "Hana, dul, set, gimchi!", "vi": "Một, hai, ba, kim chi!", "en": "One, two, three, kimchi!"},
+        "why": {
+          "vi": "Đây là câu người Hàn hay hô khi chụp ảnh: âm “chi” của 김치 làm miệng cười, giống “cheese” trong tiếng Anh. Trước từ đếm, 셋 đổi thành 세: 세 시 “ba giờ”.",
+          "en": "This is what Koreans often call out when taking a photo: the “chi” in 김치 makes you smile, like English “cheese”. Before a counter 셋 becomes 세: 세 시 “three o'clock”."
+        },
+        "parts": []
+      },
+      {
+        "term": "넷", "reading": "net", "roman": "", "pos": "number",
+        "meaning": {"vi": "bốn (số thuần Hàn)", "en": "four (native Korean)"},
+        "example": {"text": "방에 의자가 넷 있어요.", "reading": "Bange uijaga net isseoyo.", "vi": "Trong phòng có bốn cái ghế.", "en": "There are four chairs in the room."},
+        "why": {
+          "vi": "Chữ 넷 kết thúc bằng ㅅ (s) nhưng phụ âm này ở cuối âm tiết đọc như t, nên phiên âm là net. Trước từ đếm, 넷 đổi thành 네: 네 시 “bốn giờ”, viết giống 네 “vâng”.",
+          "en": "넷 is spelled with a final ㅅ (s), but at the end of a syllable it sounds like t, hence net. Before a counter it becomes 네: 네 시 “four o'clock”, spelled like 네 “yes”."
+        },
+        "parts": []
+      },
+      {
+        "term": "다섯", "reading": "daseot", "roman": "", "pos": "number",
+        "meaning": {"vi": "năm (số thuần Hàn)", "en": "five (native Korean)"},
+        "example": {"text": "다섯 시에 만나요.", "reading": "Daseot sie mannayo.", "vi": "Gặp nhau lúc năm giờ nhé.", "en": "Let's meet at five o'clock."},
+        "why": {
+          "vi": "Giờ nói bằng số thuần Hàn, và từ 5 đến 10 không đổi dạng trước từ đếm: 다섯 시, 다섯 명. Đếm tiếp: 여섯 6, 일곱 7, 여덟 8, 아홉 9, 열 10.",
+          "en": "Hours use native numbers, and from 5 to 10 the form does not change before a counter: 다섯 시, 다섯 명. Keep counting: 여섯 6, 일곱 7, 여덟 8, 아홉 9, 열 10."
+        },
+        "parts": []
+      },
+      {
+        "term": "일", "reading": "il", "roman": "", "pos": "number",
+        "meaning": {"vi": "một (số Hán Hàn)", "en": "one (Sino-Korean)"},
+        "example": {"text": "화장실은 일 층에 있어요.", "reading": "Hwajangsireun il cheunge isseoyo.", "vi": "Nhà vệ sinh ở tầng một.", "en": "The restroom is on the first floor."},
+        "why": {
+          "vi": "일 là 一, âm Hán Việt “nhất”. Âm cuối -t của Hán Việt ứng với ㄹ (l) trong tiếng Hàn: nhất – 일, thất – 칠, bát – 팔; quy tắc này giúp đoán được rất nhiều từ.",
+          "en": "일 is 一, “nhất” in Sino-Vietnamese. A final -t there matches Korean ㄹ (l): nhất – 일, thất – 칠 “seven”, bát – 팔 “eight”, a rule that lets Vietnamese speakers guess many words."
+        },
+        "parts": []
+      },
+      {
+        "term": "이", "reading": "i", "roman": "", "pos": "number",
+        "meaning": {"vi": "hai (số Hán Hàn)", "en": "two (Sino-Korean)"},
+        "example": {"text": "저는 대학교 이 학년이에요.", "reading": "Jeoneun daehakgyo i hangnyeonieyo.", "vi": "Tôi là sinh viên đại học năm hai.", "en": "I'm a second-year university student."},
+        "why": {
+          "vi": "이 là 二 (Hán Việt: nhị). Năm học, tầng nhà, ngày tháng, phút đều dùng số Hán Hàn, nên “năm hai” là 이 학년 chứ không phải 두 학년.",
+          "en": "이 is 二. School years, floors, dates and minutes all take Sino-Korean numbers, so “second year” is 이 학년, not 두 학년."
+        },
+        "parts": []
+      },
+      {
+        "term": "삼", "reading": "sam", "roman": "", "pos": "number",
+        "meaning": {"vi": "ba (số Hán Hàn)", "en": "three (Sino-Korean)"},
+        "example": {"text": "삼 분만 기다려 주세요.", "reading": "Sam bunman gidaryeo juseyo.", "vi": "Xin chờ ba phút thôi.", "en": "Please wait just three minutes."},
+        "why": {
+          "vi": "삼 là 三, âm Hán Việt “tam”, cùng giữ âm cuối -m. Khi nói giờ phải trộn hai bộ số: 세 시 삼 분 “ba giờ ba phút”, giờ dùng số thuần Hàn, phút dùng số Hán Hàn.",
+          "en": "삼 is 三. Telling the time mixes both number sets: in 세 시 삼 분 “3:03” the hour is native Korean and the minute is Sino-Korean."
+        },
+        "parts": []
+      },
+      {
+        "term": "사", "reading": "sa", "roman": "", "pos": "number",
+        "meaning": {"vi": "bốn (số Hán Hàn)", "en": "four (Sino-Korean)"},
+        "example": {"text": "사 번 버스를 타세요.", "reading": "Sa beon beoseureul taseyo.", "vi": "Hãy đi xe buýt số bốn.", "en": "Take bus number four."},
+        "why": {
+          "vi": "사 là 四 (Hán Việt: tứ), đồng âm với 사 (死, “chết”). Vì vậy ở Hàn Quốc nhiều thang máy ghi chữ F thay cho tầng 4.",
+          "en": "사 is 四, and it sounds the same as 사 (死, “death”). That is why many lifts in Korea show F instead of 4 for the fourth floor."
+        },
+        "parts": []
+      },
+      {
+        "term": "오", "reading": "o", "roman": "", "pos": "number",
+        "meaning": {"vi": "năm (số Hán Hàn)", "en": "five (Sino-Korean)"},
+        "example": {"text": "오 분 늦었어요.", "reading": "O bun neujeosseoyo.", "vi": "Tôi bị muộn năm phút.", "en": "I was five minutes late."},
+        "why": {
+          "vi": "오 là 五 (Hán Việt: ngũ). Đếm tiếp bằng số Hán Hàn: 육 6, 칠 7, 팔 8, 구 9, 십 10; từ 11 trở đi ghép như tiếng Việt: 십일 “mười một”, 이십 “hai mươi”.",
+          "en": "오 is 五. Keep counting in Sino-Korean: 육 6, 칠 7, 팔 8, 구 9, 십 10; then stack them like blocks, 십일 “ten-one” = 11, 이십 “two-ten” = 20."
+        },
+        "parts": []
+      }
+    ],
+    "time": [
+      {
+        "term": "오늘", "reading": "oneul", "roman": "", "pos": "noun",
+        "meaning": {"vi": "hôm nay", "en": "today"},
+        "example": {"text": "오늘은 날씨가 좋아요.", "reading": "Oneureun nalssiga joayo.", "vi": "Hôm nay thời tiết đẹp.", "en": "The weather is nice today."},
+        "why": {
+          "vi": "오늘 là từ thuần Hàn. Các từ 어제 “hôm qua”, 오늘 “hôm nay”, 내일 “ngày mai” không đi với trợ từ thời gian 에, khác với 아침에 “vào buổi sáng”.",
+          "en": "오늘 is a native Korean word. 어제 “yesterday”, 오늘 “today” and 내일 “tomorrow” do not take the time particle 에, unlike 아침에 “in the morning”; English is similar, with no “on today”."
+        },
+        "parts": []
+      },
+      {
+        "term": "내일", "reading": "naeil", "roman": "", "pos": "noun",
+        "meaning": {"vi": "ngày mai", "en": "tomorrow"},
+        "example": {"text": "내일 시험이 있어요.", "reading": "Naeil siheomi isseoyo.", "vi": "Ngày mai tôi có bài thi.", "en": "I have an exam tomorrow."},
+        "why": {
+          "vi": "Chữ Hán là 來日 (Hán Việt: lai nhật), “ngày sắp đến”; “lai” cũng là chữ trong “tương lai”. Động từ vẫn để ở hiện tại (있어요) mà hiểu là chuyện ngày mai.",
+          "en": "It is written 來日, “coming day”. The verb can stay in the present form (있어요), just as English says “I have an exam tomorrow”."
+        },
+        "parts": [
+          {"text": "내", "vi": "đến, sắp tới (來, Hán Việt: lai)", "en": "come, coming (來)"},
+          {"text": "일", "vi": "ngày (日, Hán Việt: nhật)", "en": "day (日)"}
+        ]
+      },
+      {
+        "term": "어제", "reading": "eoje", "roman": "", "pos": "noun",
+        "meaning": {"vi": "hôm qua", "en": "yesterday"},
+        "example": {"text": "어제 영화를 봤어요.", "reading": "Eoje yeonghwareul bwasseoyo.", "vi": "Hôm qua tôi đã xem phim.", "en": "I watched a movie yesterday."},
+        "why": {
+          "vi": "Có 어제 thì động từ phải chia quá khứ với 았/었: 보다 → 봤어요. Trong tiếng Việt chữ “đã” có thể bỏ vì có “hôm qua” là đủ, nên người Việt hay quên chia.",
+          "en": "With 어제 the verb must take the past marker 았/었: 보다 → 봤어요. Saying “yesterday” is not enough on its own, just as in English."
+        },
+        "parts": []
+      },
+      {
+        "term": "지금", "reading": "jigeum", "roman": "", "pos": "noun",
+        "meaning": {"vi": "bây giờ", "en": "now"},
+        "example": {"text": "지금 뭐 해요?", "reading": "Jigeum mwo haeyo?", "vi": "Bây giờ bạn đang làm gì?", "en": "What are you doing now?"},
+        "why": {
+          "vi": "Chữ Hán là 只今 (Hán Việt: chỉ kim), trong đó 今 “nay” là chữ “kim” của “cổ kim”. Thì hiện tại 해요 đủ diễn tả việc đang làm, nên khi dịch phải thêm “đang”.",
+          "en": "It is written 只今, where 今 means “now”. The plain present 해요 can describe what is happening at this moment, so English needs “are doing” in translation."
+        },
+        "parts": [
+          {"text": "지", "vi": "chỉ, ngay (只, Hán Việt: chỉ)", "en": "just (只)"},
+          {"text": "금", "vi": "nay, bây giờ (今, Hán Việt: kim)", "en": "now (今)"}
+        ]
+      },
+      {
+        "term": "아침", "reading": "achim", "roman": "", "pos": "noun",
+        "meaning": {"vi": "buổi sáng; bữa sáng", "en": "morning; breakfast"},
+        "example": {"text": "아침에 커피를 마셔요.", "reading": "Achime keopireul masyeoyo.", "vi": "Buổi sáng tôi uống cà phê.", "en": "I drink coffee in the morning."},
+        "why": {
+          "vi": "Một từ chỉ cả “buổi sáng” lẫn “bữa sáng”; nhìn trợ từ để phân biệt: 아침에 là “vào buổi sáng”, 아침을 먹어요 là “ăn sáng”. Tiếng Việt cũng gọn như vậy khi nói “ăn sáng”.",
+          "en": "One word covers both “morning” and “breakfast”; the particle tells you which: 아침에 “in the morning”, 아침을 먹어요 “eat breakfast”."
+        },
+        "parts": []
+      },
+      {
+        "term": "저녁", "reading": "jeonyeok", "roman": "", "pos": "noun",
+        "meaning": {"vi": "buổi tối; bữa tối", "en": "evening; dinner"},
+        "example": {"text": "저녁에 운동해요.", "reading": "Jeonyeoge undonghaeyo.", "vi": "Buổi tối tôi tập thể dục.", "en": "I exercise in the evening."},
+        "why": {
+          "vi": "Cũng như 아침, từ này vừa là “buổi tối” vừa là “bữa tối”. 저녁 là lúc chập tối; khuya hơn, đến giờ đi ngủ, thì dùng 밤 (bam, “đêm”).",
+          "en": "Like 아침, it means both the time of day and the meal. 저녁 is the early evening; later, around bedtime, it becomes 밤 (bam, “night”)."
+        },
+        "parts": []
+      },
+      {
+        "term": "시간", "reading": "sigan", "roman": "", "pos": "noun",
+        "meaning": {"vi": "thời gian; tiếng đồng hồ", "en": "time; hour (duration)"},
+        "example": {"text": "시간이 없어요.", "reading": "Sigani eopseoyo.", "vi": "Tôi không có thời gian.", "en": "I don't have time."},
+        "why": {
+          "vi": "Chữ Hán 時間 đúng là “thời gian”. Đứng sau số nó thành “tiếng đồng hồ”: 두 시간 là “hai tiếng”, còn 두 시 là “hai giờ”.",
+          "en": "It is written 時間, “time” + “interval”. After a number it means hours of duration: 두 시간 is “two hours”, while 두 시 is “two o'clock”."
+        },
+        "parts": [
+          {"text": "시", "vi": "giờ, thời điểm (時, Hán Việt: thời)", "en": "time, hour (時)"},
+          {"text": "간", "vi": "khoảng giữa (間, Hán Việt: gian)", "en": "interval (間)"}
+        ]
+      },
+      {
+        "term": "주말", "reading": "jumal", "roman": "", "pos": "noun",
+        "meaning": {"vi": "cuối tuần", "en": "weekend"},
+        "example": {"text": "주말에 뭐 할 거예요?", "reading": "Jumare mwo hal geoyeyo?", "vi": "Cuối tuần bạn sẽ làm gì?", "en": "What are you going to do on the weekend?"},
+        "why": {
+          "vi": "Chữ Hán là 週末 (Hán Việt: chu mạt): 週 “tuần” + 末 “cuối”, thứ tự ngược với “cuối tuần”. Ngày thường trong tuần là 평일 (pyeongil).",
+          "en": "It is written 週末: 週 “week” + 末 “end”, the same order as English “weekend”. The opposite, a weekday, is 평일 (pyeongil)."
+        },
+        "parts": [
+          {"text": "주", "vi": "tuần (週, Hán Việt: chu)", "en": "week (週)"},
+          {"text": "말", "vi": "cuối (末, Hán Việt: mạt)", "en": "end (末)"}
+        ]
+      },
+      {
+        "term": "매일", "reading": "maeil", "roman": "", "pos": "adverb",
+        "meaning": {"vi": "mỗi ngày", "en": "every day"},
+        "example": {"text": "매일 한국어를 공부해요.", "reading": "Maeil hangugeoreul gongbuhaeyo.", "vi": "Mỗi ngày tôi học tiếng Hàn.", "en": "I study Korean every day."},
+        "why": {
+          "vi": "Chữ Hán là 每日, trong đó 每 chính là “mỗi”. Thay phần sau là có từ mới: 매주 “mỗi tuần”, 매년 “mỗi năm”.",
+          "en": "It is written 每日, “every” + “day”. Change the second part for more words: 매주 “every week”, 매년 “every year”."
+        },
+        "parts": [
+          {"text": "매", "vi": "mỗi (每, Hán Việt: mỗi)", "en": "every (每)"},
+          {"text": "일", "vi": "ngày (日, Hán Việt: nhật)", "en": "day (日)"}
+        ]
+      },
+      {
+        "term": "월요일", "reading": "woryoil", "roman": "", "pos": "noun",
+        "meaning": {"vi": "thứ Hai", "en": "Monday"},
+        "example": {"text": "월요일에 회의가 있어요.", "reading": "Woryoire hoeuiga isseoyo.", "vi": "Thứ Hai có cuộc họp.", "en": "There is a meeting on Monday."},
+        "why": {
+          "vi": "월 là 月 “mặt trăng”: tiếng Hàn gọi các ngày trong tuần theo mặt trời, mặt trăng và năm hành tinh. Tiếng Việt đánh số, nên đừng tìm chữ “hai” trong từ này.",
+          "en": "월 is 月 “moon”: the days are named after the sun, the moon and five planets. English agrees here, since Monday was originally “moon day”."
+        },
+        "parts": [
+          {"text": "월", "vi": "mặt trăng (月, Hán Việt: nguyệt)", "en": "moon (月)"},
+          {"text": "요일", "vi": "thứ trong tuần (曜日, Hán Việt: diệu nhật)", "en": "day of the week (曜日)"}
+        ]
+      }
+    ],
+    "food": [
+      {
+        "term": "밥", "reading": "bap", "roman": "", "pos": "noun",
+        "meaning": {"vi": "cơm, bữa ăn", "en": "cooked rice; meal"},
+        "example": {"text": "밥 먹었어요?", "reading": "Bap meogeosseoyo?", "vi": "Bạn ăn cơm chưa?", "en": "Have you eaten?"},
+        "why": {
+          "vi": "Giống “cơm” trong tiếng Việt, 밥 vừa là cơm vừa là bữa ăn nói chung. Câu 밥 먹었어요? nhiều khi chỉ là lời hỏi thăm, hệt như “ăn cơm chưa?”.",
+          "en": "Rice is the core of a Korean meal, so 밥 means both “rice” and “a meal”. 밥 먹었어요? is often a caring greeting rather than a question about food."
+        },
+        "parts": []
+      },
+      {
+        "term": "물", "reading": "mul", "roman": "", "pos": "noun",
+        "meaning": {"vi": "nước", "en": "water"},
+        "example": {"text": "물 좀 주세요.", "reading": "Mul jom juseyo.", "vi": "Cho tôi xin chút nước.", "en": "Some water, please."},
+        "why": {
+          "vi": "물 là từ thuần Hàn, đứng một mình được; gốc Hán 수 (水, Hán Việt: thủy) chỉ nằm trong từ ghép như 수영 “bơi lội”. Chữ 좀 “một chút” trong ví dụ làm lời nhờ nhẹ nhàng hơn.",
+          "en": "물 is the native word used on its own; the Sino-Korean 수 (水) appears only in compounds such as 수영 “swimming”. In the example 좀 “a little” mainly softens the request."
+        },
+        "parts": []
+      },
+      {
+        "term": "김치", "reading": "gimchi", "roman": "", "pos": "noun",
+        "meaning": {"vi": "kim chi", "en": "kimchi"},
+        "example": {"text": "이 김치는 매워요.", "reading": "I gimchineun maewoyo.", "vi": "Kim chi này cay.", "en": "This kimchi is spicy."},
+        "why": {
+          "vi": "“Kim chi” là phiên âm của chính từ này. Phiên âm chuẩn viết gimchi vì ㄱ được ghi là g khi đứng trước nguyên âm, dù ở đầu từ nghe gần với k.",
+          "en": "English “kimchi” is this very word. The official romanization writes gimchi because ㄱ before a vowel is always spelled g, although at the start of a word it sounds closer to k."
+        },
+        "parts": []
+      },
+      {
+        "term": "고기", "reading": "gogi", "roman": "", "pos": "noun",
+        "meaning": {"vi": "thịt", "en": "meat"},
+        "example": {"text": "저는 고기를 안 먹어요.", "reading": "Jeoneun gogireul an meogeoyo.", "vi": "Tôi không ăn thịt.", "en": "I don't eat meat."},
+        "why": {
+          "vi": "Tên loại thịt đặt con vật lên trước: 소고기 “thịt bò”, 돼지고기 “thịt lợn”, 닭고기 “thịt gà”, ngược thứ tự tiếng Việt.",
+          "en": "Kinds of meat are simply animal + 고기: 소고기 (cow + meat) is beef, 돼지고기 (pig + meat) is pork, 닭고기 is chicken."
+        },
+        "parts": []
+      },
+      {
+        "term": "생선", "reading": "saengseon", "roman": "", "pos": "noun",
+        "meaning": {"vi": "cá (để ăn)", "en": "fish (as food)"},
+        "example": {"text": "저녁에 생선을 먹었어요.", "reading": "Jeonyeoge saengseoneul meogeosseoyo.", "vi": "Buổi tối tôi đã ăn cá.", "en": "I ate fish in the evening."},
+        "why": {
+          "vi": "Chữ Hán là 生鮮 (Hán Việt: sinh tiên), “tươi sống”, dùng cho cá làm thức ăn. Cá đang bơi thì gọi là 물고기, ghép 물 “nước” với 고기 “thịt”; tiếng Việt chỉ có một từ “cá”.",
+          "en": "It is written 生鮮, “fresh”, and refers to fish as food. A fish swimming in a tank is 물고기, from 물 “water” + 고기 “meat”; English uses “fish” for both."
+        },
+        "parts": [
+          {"text": "생", "vi": "sống (生, Hán Việt: sinh)", "en": "raw, live (生)"},
+          {"text": "선", "vi": "tươi (鮮, Hán Việt: tiên)", "en": "fresh (鮮)"}
+        ]
+      },
+      {
+        "term": "과일", "reading": "gwail", "roman": "", "pos": "noun",
+        "meaning": {"vi": "trái cây", "en": "fruit"},
+        "example": {"text": "과일을 자주 먹어요.", "reading": "Gwaireul jaju meogeoyo.", "vi": "Tôi thường ăn trái cây.", "en": "I often eat fruit."},
+        "why": {
+          "vi": "과일 là từ chung cho trái cây. Tên từng loại đứng một mình, không cần thêm “quả”: 사과 “quả táo”, 배 “quả lê”; khi đếm mới thêm 개: 사과 두 개 “hai quả táo”.",
+          "en": "과일 is the general word for fruit. To count a particular fruit, add the counter 개 after the number: 사과 두 개 “two apples”, literally “apple two pieces”."
+        },
+        "parts": []
+      },
+      {
+        "term": "빵", "reading": "ppang", "roman": "", "pos": "noun",
+        "meaning": {"vi": "bánh mì", "en": "bread"},
+        "example": {"text": "빵집에서 빵을 샀어요.", "reading": "Ppangjibeseo ppangeul sasseoyo.", "vi": "Tôi đã mua bánh mì ở tiệm bánh.", "en": "I bought bread at the bakery."},
+        "why": {
+          "vi": "Gốc là từ “pão” của tiếng Bồ Đào Nha, vào tiếng Hàn qua tiếng Nhật パン. 빵 rộng hơn “bánh mì”, gồm cả các loại bánh nướng ngọt; còn bánh làm từ gạo là 떡 (tteok).",
+          "en": "It goes back to Portuguese “pão” and reached Korean through Japanese パン. 빵 also covers sweet buns and pastries, while rice cakes are 떡 (tteok)."
+        },
+        "parts": []
+      },
+      {
+        "term": "우유", "reading": "uyu", "roman": "", "pos": "noun",
+        "meaning": {"vi": "sữa", "en": "milk"},
+        "example": {"text": "아이가 우유를 마셔요.", "reading": "Aiga uyureul masyeoyo.", "vi": "Đứa trẻ uống sữa.", "en": "The child drinks milk."},
+        "why": {
+          "vi": "Chữ Hán là 牛乳 (Hán Việt: ngưu nhũ), nghĩa đen là “sữa bò”. Vì vậy sữa đậu nành là từ khác: 두유, ghép 두 “đậu” với 유 “sữa”.",
+          "en": "It is written 牛乳, literally “cow milk”. Soy milk is therefore a different word, 두유, from 두 “bean” + 유 “milk”."
+        },
+        "parts": [
+          {"text": "우", "vi": "bò (牛, Hán Việt: ngưu)", "en": "cow (牛)"},
+          {"text": "유", "vi": "sữa (乳, Hán Việt: nhũ)", "en": "milk (乳)"}
+        ]
+      },
+      {
+        "term": "커피", "reading": "keopi", "roman": "", "pos": "noun",
+        "meaning": {"vi": "cà phê", "en": "coffee"},
+        "example": {"text": "커피 한 잔 주세요.", "reading": "Keopi han jan juseyo.", "vi": "Cho tôi một ly cà phê.", "en": "A cup of coffee, please."},
+        "why": {
+          "vi": "Mượn từ tiếng Anh “coffee”; tiếng Hàn không có âm f nên thay bằng ㅍ (p). Nhớ quy tắc này sẽ đoán được nhiều từ mượn khác, như 파일 “file”.",
+          "en": "Borrowed from English “coffee”. Korean has no f sound, so ㅍ (p) replaces it; the same rule explains 파일 “file” and 프랑스 “France”."
+        },
+        "parts": []
+      },
+      {
+        "term": "라면", "reading": "ramyeon", "roman": "", "pos": "noun",
+        "meaning": {"vi": "mì gói", "en": "instant noodles"},
+        "example": {"text": "저는 라면을 좋아해요.", "reading": "Jeoneun ramyeoneul joahaeyo.", "vi": "Tôi thích mì gói.", "en": "I like instant noodles."},
+        "why": {
+          "vi": "Cùng gốc với ramen của Nhật và 拉麵 “mì kéo” của Trung Quốc, nhưng ở Hàn Quốc 라면 thường chỉ mì ăn liền. Món ramen kiểu Nhật được gọi riêng là 라멘.",
+          "en": "It is related to Japanese ramen and Chinese 拉麵 “pulled noodles”, but in Korea 라면 normally means the instant kind. Japanese-style ramen has its own word, 라멘."
+        },
+        "parts": []
+      }
+    ],
+    "things": [
+      {
+        "term": "책", "reading": "chaek", "roman": "", "pos": "noun",
+        "meaning": {"vi": "sách", "en": "book"},
+        "example": {"text": "이 책은 재미있어요.", "reading": "I chaegeun jaemiisseoyo.", "vi": "Quyển sách này hay.", "en": "This book is interesting."},
+        "why": {
+          "vi": "Chữ Hán là 冊, có âm Hán Việt chính là “sách”, nên 책 và “sách” cùng một gốc. Đếm sách dùng 권: 책 한 권 “một quyển sách”.",
+          "en": "It comes from the Chinese character 冊, the same source as Vietnamese “sách”. Books are counted with 권: 책 한 권 “one book”."
+        },
+        "parts": []
+      },
+      {
+        "term": "가방", "reading": "gabang", "roman": "", "pos": "noun",
+        "meaning": {"vi": "cặp, túi xách", "en": "bag"},
+        "example": {"text": "가방이 무거워요.", "reading": "Gabangi mugeowoyo.", "vi": "Cái túi nặng.", "en": "The bag is heavy."},
+        "why": {
+          "vi": "Chỉ chung cặp, ba lô, túi xách nên dịch tùy vật. Muốn nói cụ thể thì ghép thêm phía trước: 책가방 “cặp sách”, 손가방 “túi xách tay”.",
+          "en": "It covers school bags, backpacks and handbags. Add a word in front to be specific: 책가방 “book bag”, 손가방 “handbag”, literally “hand bag” just as in English."
+        },
+        "parts": []
+      },
+      {
+        "term": "휴대폰", "reading": "hyudaepon", "roman": "", "pos": "noun",
+        "meaning": {"vi": "điện thoại di động", "en": "mobile phone"},
+        "example": {"text": "휴대폰이 어디에 있어요?", "reading": "Hyudaeponi eodie isseoyo?", "vi": "Điện thoại di động ở đâu?", "en": "Where is the mobile phone?"},
+        "why": {
+          "vi": "Ghép 휴대 “mang theo người” với 폰, mượn từ tiếng Anh “phone”. Người Hàn cũng hay nói 핸드폰 (hand + phone), một từ ghép kiểu Hàn chứ người Anh không nói như vậy.",
+          "en": "휴대 “carrying with you” + 폰 from English “phone”. Koreans also say 핸드폰 (hand + phone), which looks English but is a Korean invention."
+        },
+        "parts": [
+          {"text": "휴대", "vi": "mang theo người (携帶, Hán Việt: huề đới)", "en": "carry along (携帶)"},
+          {"text": "폰", "vi": "điện thoại, từ tiếng Anh “phone”", "en": "phone, from English"}
+        ]
+      },
+      {
+        "term": "시계", "reading": "sigye", "roman": "", "pos": "noun",
+        "meaning": {"vi": "đồng hồ", "en": "clock, watch"},
+        "example": {"text": "이 시계는 비싸요.", "reading": "I sigyeneun bissayo.", "vi": "Cái đồng hồ này đắt.", "en": "This watch is expensive."},
+        "why": {
+          "vi": "Chữ Hán là 時計 (Hán Việt: thời kế), “vật đo giờ”. Từ này gồm cả đồng hồ treo tường lẫn đeo tay; cần rõ thì nói 손목시계 “đồng hồ đeo tay” (손목 là “cổ tay”).",
+          "en": "It is written 時計, “time” + “measure”. One word covers both “clock” and “watch”; to be exact, a wristwatch is 손목시계 (손목 “wrist”)."
+        },
+        "parts": [
+          {"text": "시", "vi": "giờ, thời điểm (時, Hán Việt: thời)", "en": "time, hour (時)"},
+          {"text": "계", "vi": "đo, tính (計, Hán Việt: kế)", "en": "measure (計)"}
+        ]
+      },
+      {
+        "term": "책상", "reading": "chaeksang", "roman": "", "pos": "noun",
+        "meaning": {"vi": "bàn học, bàn làm việc", "en": "desk"},
+        "example": {"text": "책상 위에 책이 있어요.", "reading": "Chaeksang wie chaegi isseoyo.", "vi": "Trên bàn học có quyển sách.", "en": "There is a book on the desk."},
+        "why": {
+          "vi": "책 “sách” + 상 “bàn”, tức cái bàn để đọc sách. Chữ 床 của 상 đọc Hán Việt là “sàng” (giường), nhưng tiếng Hàn dùng nó cho “bàn”; giường là 침대.",
+          "en": "책 “book” + 상 “table”: a table for books. A dining table is 식탁, so choose by use, much like “desk” and “table”."
+        },
+        "parts": [
+          {"text": "책", "vi": "sách (冊, Hán Việt: sách)", "en": "book (冊)"},
+          {"text": "상", "vi": "cái bàn (床, Hán Việt: sàng)", "en": "table (床)"}
+        ]
+      },
+      {
+        "term": "의자", "reading": "uija", "roman": "", "pos": "noun",
+        "meaning": {"vi": "ghế", "en": "chair"},
+        "example": {"text": "의자에 앉으세요.", "reading": "Uijae anjeuseyo.", "vi": "Mời ngồi vào ghế.", "en": "Please sit on the chair."},
+        "why": {
+          "vi": "Chữ Hán là 椅子 (Hán Việt: ỷ tử), giống từ “ghế” của tiếng Trung; 자 (子) chỉ là đuôi danh từ, không có nghĩa “con”. “Ngồi vào ghế” dùng trợ từ 에: 의자에 앉다.",
+          "en": "It is written 椅子, the same word as in Chinese; 자 (子) is only a noun ending and does not mean “child”. The chair you sit on takes the particle 에."
+        },
+        "parts": [
+          {"text": "의", "vi": "ghế (椅, Hán Việt: ỷ)", "en": "chair (椅)"},
+          {"text": "자", "vi": "đuôi danh từ (子, Hán Việt: tử)", "en": "noun ending (子)"}
+        ]
+      },
+      {
+        "term": "우산", "reading": "usan", "roman": "", "pos": "noun",
+        "meaning": {"vi": "ô, dù", "en": "umbrella"},
+        "example": {"text": "비가 와요. 우산을 가져가세요.", "reading": "Biga wayo. Usaneul gajyeogaseyo.", "vi": "Trời đang mưa. Hãy mang ô đi.", "en": "It's raining. Take an umbrella."},
+        "why": {
+          "vi": "Chữ Hán là 雨傘 (Hán Việt: vũ tán), “ô che mưa”. Ô che nắng thì thay chữ đầu: 양산 (陽傘), với 양 là “dương”, mặt trời.",
+          "en": "It is written 雨傘, “rain” + “umbrella”. A parasol changes the first part: 양산 (陽傘), where 양 is “sun”."
+        },
+        "parts": [
+          {"text": "우", "vi": "mưa (雨, Hán Việt: vũ)", "en": "rain (雨)"},
+          {"text": "산", "vi": "ô, dù (傘, Hán Việt: tán)", "en": "umbrella (傘)"}
+        ]
+      },
+      {
+        "term": "안경", "reading": "angyeong", "roman": "", "pos": "noun",
+        "meaning": {"vi": "kính mắt", "en": "glasses"},
+        "example": {"text": "저는 안경을 써요.", "reading": "Jeoneun angyeongeul sseoyo.", "vi": "Tôi đeo kính mắt.", "en": "I wear glasses."},
+        "why": {
+          "vi": "Chữ Hán là 眼鏡 (Hán Việt: nhãn kính): 眼 “mắt” + 鏡 “gương, kính”. “Đeo kính” dùng 쓰다, cũng là động từ cho đội mũ và che ô; tiếng Việt thì mỗi thứ một từ.",
+          "en": "It is written 眼鏡, “eye” + “mirror, lens”. You 쓰다 glasses, and the same verb is used for hats and umbrellas; clothes take a different verb, 입다."
+        },
+        "parts": [
+          {"text": "안", "vi": "mắt (眼, Hán Việt: nhãn)", "en": "eye (眼)"},
+          {"text": "경", "vi": "gương, kính (鏡, Hán Việt: kính)", "en": "mirror, lens (鏡)"}
+        ]
+      },
+      {
+        "term": "옷", "reading": "ot", "roman": "", "pos": "noun",
+        "meaning": {"vi": "quần áo", "en": "clothes"},
+        "example": {"text": "새 옷을 샀어요.", "reading": "Sae oseul sasseoyo.", "vi": "Tôi đã mua quần áo mới.", "en": "I bought new clothes."},
+        "why": {
+          "vi": "옷 chỉ chung mọi đồ mặc. “Mặc” là 입다, nhưng giày, tất dùng 신다 và mũ dùng 쓰다, khá giống cách tiếng Việt tách “mặc áo, đi giày, đội mũ”.",
+          "en": "옷 is the general word for anything you wear on your body. English “wear” splits into several verbs: 입다 for clothes, 신다 for shoes and socks, 쓰다 for hats."
+        },
+        "parts": []
+      },
+      {
+        "term": "돈", "reading": "don", "roman": "", "pos": "noun",
+        "meaning": {"vi": "tiền", "en": "money"},
+        "example": {"text": "돈이 없어요.", "reading": "Doni eopseoyo.", "vi": "Tôi không có tiền.", "en": "I don't have any money."},
+        "why": {
+          "vi": "Tiếng Hàn không nói “tôi có tiền” mà nói “tiền có”: thứ mình có đi với trợ từ chủ ngữ 이/가, rồi đến 있다 “có” hoặc 없다 “không có”. Vì vậy 돈이 없어요 nghĩa đen là “tiền không có”.",
+          "en": "Korean has no verb exactly like “have”: things exist (있다) or do not exist (없다), and the thing owned is the subject. So 돈이 없어요 is literally “money does not exist”."
+        },
+        "parts": []
+      }
+    ],
+    "places": [
+      {
+        "term": "집", "reading": "jip", "roman": "", "pos": "noun",
+        "meaning": {"vi": "nhà", "en": "house, home"},
+        "example": {"text": "지금 집에 가요.", "reading": "Jigeum jibe gayo.", "vi": "Bây giờ tôi về nhà.", "en": "I'm going home now."},
+        "why": {
+          "vi": "Tiếng Việt phân biệt “đi” và “về”, còn tiếng Hàn dùng 가다 “đi” cho cả hai, nên 집에 가요 dịch tự nhiên là “về nhà”. Ghép sau tên món, 집 còn là “tiệm”: 빵집 “tiệm bánh”.",
+          "en": "집 is both the building and “home”. After the name of a product it means a shop: 빵집 is literally “bread house”, a bakery."
+        },
+        "parts": []
+      },
+      {
+        "term": "가게", "reading": "gage", "roman": "", "pos": "noun",
+        "meaning": {"vi": "cửa hàng", "en": "shop, store"},
+        "example": {"text": "그 가게는 열 시에 문을 열어요.", "reading": "Geu gageneun yeol sie muneul yeoreoyo.", "vi": "Cửa hàng đó mở cửa lúc mười giờ.", "en": "That shop opens at ten o'clock."},
+        "why": {
+          "vi": "가게 thường chỉ cửa hàng nhỏ, cửa tiệm; đặt món hàng phía trước để nói bán gì: 옷 가게 “cửa hàng quần áo”, 과일 가게 “cửa hàng trái cây”. Trung tâm mua sắm lớn là 백화점.",
+          "en": "가게 is usually a small shop. Put the goods in front to say what it sells: 옷 가게 “clothes shop”, 과일 가게 “fruit shop”; a department store is 백화점."
+        },
+        "parts": []
+      },
+      {
+        "term": "병원", "reading": "byeongwon", "roman": "", "pos": "noun",
+        "meaning": {"vi": "bệnh viện", "en": "hospital"},
+        "example": {"text": "어제 병원에 갔어요.", "reading": "Eoje byeongwone gasseoyo.", "vi": "Hôm qua tôi đã đi bệnh viện.", "en": "I went to the hospital yesterday."},
+        "why": {
+          "vi": "Chữ Hán 病院 đúng là “bệnh viện”. Tuy vậy người Hàn gọi cả phòng khám nhỏ là 병원, nên câu ví dụ có khi chỉ là đi khám cảm cúm.",
+          "en": "It is written 病院, “illness” + “institution”. Koreans also use it for small clinics, so the example may simply mean “I went to the doctor”."
+        },
+        "parts": [
+          {"text": "병", "vi": "bệnh (病, Hán Việt: bệnh)", "en": "illness (病)"},
+          {"text": "원", "vi": "viện (院, Hán Việt: viện)", "en": "institution (院)"}
+        ]
+      },
+      {
+        "term": "은행", "reading": "eunhaeng", "roman": "", "pos": "noun",
+        "meaning": {"vi": "ngân hàng", "en": "bank"},
+        "example": {"text": "은행이 어디에 있어요?", "reading": "Eunhaengi eodie isseoyo?", "vi": "Ngân hàng ở đâu?", "en": "Where is the bank?"},
+        "why": {
+          "vi": "Chữ Hán 銀行 chính là “ngân hàng”: 銀 “bạc” + 行, ở đây nghĩa là “hãng buôn” và đọc Hán Việt là “hàng” chứ không phải “hành”.",
+          "en": "It is written 銀行, “silver” + “trading house”, the same word as Vietnamese “ngân hàng”. Beware of a homophone: 은행 is also the ginkgo nut (銀杏)."
+        },
+        "parts": [
+          {"text": "은", "vi": "bạc (銀, Hán Việt: ngân)", "en": "silver (銀)"},
+          {"text": "행", "vi": "hãng buôn, cửa hiệu (行, Hán Việt: hàng)", "en": "trading house (行)"}
+        ]
+      },
+      {
+        "term": "식당", "reading": "sikdang", "roman": "", "pos": "noun",
+        "meaning": {"vi": "quán ăn, nhà hàng", "en": "restaurant"},
+        "example": {"text": "식당에서 점심을 먹어요.", "reading": "Sikdangeseo jeomsimeul meogeoyo.", "vi": "Tôi ăn trưa ở quán ăn.", "en": "I eat lunch at a restaurant."},
+        "why": {
+          "vi": "Chữ Hán là 食堂 (Hán Việt: thực đường), “gian nhà để ăn”. Dùng cho cả quán bình dân lẫn nhà ăn trong trường, công ty: 학생 식당 “nhà ăn sinh viên”.",
+          "en": "It is written 食堂, “eat” + “hall”. It covers ordinary restaurants as well as canteens: 학생 식당 is a student cafeteria."
+        },
+        "parts": [
+          {"text": "식", "vi": "ăn (食, Hán Việt: thực)", "en": "eat, food (食)"},
+          {"text": "당", "vi": "gian nhà lớn (堂, Hán Việt: đường)", "en": "hall (堂)"}
+        ]
+      },
+      {
+        "term": "화장실", "reading": "hwajangsil", "roman": "", "pos": "noun",
+        "meaning": {"vi": "nhà vệ sinh", "en": "restroom"},
+        "example": {"text": "화장실이 어디예요?", "reading": "Hwajangsiri eodiyeyo?", "vi": "Nhà vệ sinh ở đâu ạ?", "en": "Where is the restroom?"},
+        "why": {
+          "vi": "Chữ Hán là 化粧室 (Hán Việt: hóa trang thất), nghĩa đen là “phòng trang điểm”, một cách nói tránh lịch sự. Đừng dịch thành “phòng hóa trang”.",
+          "en": "It is written 化粧室, literally “make-up room”, a polite way around the topic, much like English “powder room”."
+        },
+        "parts": [
+          {"text": "화장", "vi": "trang điểm (化粧, Hán Việt: hóa trang)", "en": "make-up (化粧)"},
+          {"text": "실", "vi": "phòng (室, Hán Việt: thất)", "en": "room (室)"}
+        ]
+      },
+      {
+        "term": "역", "reading": "yeok", "roman": "", "pos": "noun",
+        "meaning": {"vi": "nhà ga", "en": "station"},
+        "example": {"text": "역에서 친구를 기다려요.", "reading": "Yeogeseo chingureul gidaryeoyo.", "vi": "Tôi đợi bạn ở nhà ga.", "en": "I'm waiting for a friend at the station."},
+        "why": {
+          "vi": "Chữ Hán là 驛 (Hán Việt: dịch, như “dịch trạm”), xưa là trạm đổi ngựa, nay là ga tàu hỏa và ga tàu điện ngầm. Bến xe buýt là từ khác: 정류장.",
+          "en": "It comes from 驛, once a post station for changing horses, now a train or subway station. A bus stop is a different word, 정류장."
+        },
+        "parts": []
+      },
+      {
+        "term": "지하철", "reading": "jihacheol", "roman": "", "pos": "noun",
+        "meaning": {"vi": "tàu điện ngầm", "en": "subway"},
+        "example": {"text": "지하철을 타고 학교에 가요.", "reading": "Jihacheoreul tago hakgyoe gayo.", "vi": "Tôi đi tàu điện ngầm đến trường.", "en": "I take the subway to school."},
+        "why": {
+          "vi": "Chữ Hán là 地下鐵 (Hán Việt: địa hạ thiết), “đường sắt dưới đất”. “Đi” một phương tiện là 타다 với trợ từ 을/를: 지하철을 타다; còn 가다 dành cho nơi đến.",
+          "en": "It is written 地下鐵, “underground iron (railway)”. Riding any vehicle is 타다 with the particle 을/를, while 가다 “go” is kept for the destination."
+        },
+        "parts": [
+          {"text": "지하", "vi": "dưới đất (地下, Hán Việt: địa hạ)", "en": "underground (地下)"},
+          {"text": "철", "vi": "sắt, đường sắt (鐵, Hán Việt: thiết)", "en": "iron, railway (鐵)"}
+        ]
+      },
+      {
+        "term": "버스", "reading": "beoseu", "roman": "", "pos": "noun",
+        "meaning": {"vi": "xe buýt", "en": "bus"},
+        "example": {"text": "버스가 안 와요.", "reading": "Beoseuga an wayo.", "vi": "Xe buýt không đến.", "en": "The bus isn't coming."},
+        "why": {
+          "vi": "Mượn từ tiếng Anh “bus”. Âm tiết tiếng Hàn không thể kết thúc bằng âm s, nên phải thêm nguyên âm 으 (eu): beo-seu.",
+          "en": "Borrowed from English “bus”. A Korean syllable cannot end in an s sound, so the vowel 으 (eu) is added: beo-seu."
+        },
+        "parts": []
+      },
+      {
+        "term": "공항", "reading": "gonghang", "roman": "", "pos": "noun",
+        "meaning": {"vi": "sân bay", "en": "airport"},
+        "example": {"text": "공항까지 얼마나 걸려요?", "reading": "Gonghangkkaji eolmana geollyeoyo?", "vi": "Đến sân bay mất bao lâu?", "en": "How long does it take to get to the airport?"},
+        "why": {
+          "vi": "Chữ Hán là 空港 (Hán Việt: không cảng): 空 “bầu trời” + 港 “cảng”, đúng ý với “cảng hàng không”. Trợ từ 까지 trong ví dụ nghĩa là “đến tận”, gắn sau nơi đến.",
+          "en": "It is written 空港, “sky” + “port”, built just like English “airport”. In the example 까지 “as far as” attaches after the destination."
+        },
+        "parts": [
+          {"text": "공", "vi": "bầu trời, khoảng không (空, Hán Việt: không)", "en": "sky, air (空)"},
+          {"text": "항", "vi": "cảng (港, Hán Việt: cảng)", "en": "port, harbour (港)"}
+        ]
+      }
+    ],
+    "verbs": [
+      {
+        "term": "하다", "reading": "hada", "roman": "", "pos": "verb",
+        "meaning": {"vi": "làm", "en": "to do"},
+        "example": {"text": "저녁에 숙제를 해요.", "reading": "Jeonyeoge sukjereul haeyo.", "vi": "Buổi tối tôi làm bài tập về nhà.", "en": "I do my homework in the evening."},
+        "why": {
+          "vi": "하다 gắn sau danh từ để tạo động từ: 공부 “việc học” → 공부하다 “học”, 전화 “điện thoại” → 전화하다 “gọi điện”. Nhờ vậy, biết danh từ gốc Hán là có luôn nhiều động từ.",
+          "en": "하다 turns nouns into verbs: 공부 “study” → 공부하다 “to study”, 전화 “phone” → 전화하다 “to phone”. Learn one noun and you often get a verb for free."
+        },
+        "parts": [
+          {"text": "하", "vi": "gốc động từ: làm", "en": "verb stem: do"},
+          {"text": "다", "vi": "đuôi dạng từ điển, thay đổi khi chia", "en": "dictionary ending, replaced when you conjugate"}
+        ]
+      },
+      {
+        "term": "가다", "reading": "gada", "roman": "", "pos": "verb",
+        "meaning": {"vi": "đi", "en": "to go"},
+        "example": {"text": "어디에 가요?", "reading": "Eodie gayo?", "vi": "Bạn đi đâu đấy?", "en": "Where are you going?"},
+        "why": {
+          "vi": "가 là gốc động từ, còn 다 chỉ là đuôi từ điển, khi nói phải thay: 가요, 갑니다. Nơi đến đi với trợ từ 에, đứng trước động từ: 학교에 가요 “tôi đi đến trường”.",
+          "en": "가 is the stem and 다 only the dictionary ending, so in speech it changes: 가요, 갑니다. The destination takes 에 and comes before the verb: 학교에 가요 “I go to school”."
+        },
+        "parts": [
+          {"text": "가", "vi": "gốc động từ: đi", "en": "verb stem: go"},
+          {"text": "다", "vi": "đuôi dạng từ điển, thay đổi khi chia", "en": "dictionary ending, replaced when you conjugate"}
+        ]
+      },
+      {
+        "term": "오다", "reading": "oda", "roman": "", "pos": "verb",
+        "meaning": {"vi": "đến, tới", "en": "to come"},
+        "example": {"text": "친구가 한국에서 왔어요.", "reading": "Chinguga Hangugeseo wasseoyo.", "vi": "Bạn tôi đến từ Hàn Quốc.", "en": "My friend came from Korea."},
+        "why": {
+          "vi": "오다 là di chuyển về phía người nói, ngược với 가다. “Trời mưa” cũng dùng động từ này: 비가 와요, nghĩa đen là “mưa đến”.",
+          "en": "오다 is movement toward the speaker, the opposite of 가다. It is also how you say it is raining: 비가 와요, literally “rain comes”."
+        },
+        "parts": []
+      },
+      {
+        "term": "먹다", "reading": "meokda", "roman": "", "pos": "verb",
+        "meaning": {"vi": "ăn", "en": "to eat"},
+        "example": {"text": "점심에 냉면을 먹었어요.", "reading": "Jeomsime naengmyeoneul meogeosseoyo.", "vi": "Bữa trưa tôi đã ăn mì lạnh.", "en": "I ate cold noodles for lunch."},
+        "why": {
+          "vi": "먹다 rộng hơn “ăn”: uống thuốc cũng là 약을 먹다, nghĩa đen “ăn thuốc”. Khi nói về người trên phải đổi sang từ kính trọng 드시다.",
+          "en": "먹다 is wider than “eat”: taking medicine is 약을 먹다, literally “eat medicine”. For someone you should respect, switch to the honorific verb 드시다."
+        },
+        "parts": []
+      },
+      {
+        "term": "마시다", "reading": "masida", "roman": "", "pos": "verb",
+        "meaning": {"vi": "uống", "en": "to drink"},
+        "example": {"text": "저는 매일 차를 마셔요.", "reading": "Jeoneun maeil chareul masyeoyo.", "vi": "Mỗi ngày tôi uống trà.", "en": "I drink tea every day."},
+        "why": {
+          "vi": "Gốc 마시 + 어요 rút gọn thành 마셔요, vì hai nguyên âm ㅣ và ㅓ nhập làm một. 마시다 dùng cho đồ uống; với canh, người Hàn thường nói 먹다, giống “ăn canh” của tiếng Việt.",
+          "en": "The stem 마시 + 어요 contracts to 마셔요, because ㅣ and ㅓ merge. It is for drinks; soup normally goes with 먹다 “eat”, as in English “eat soup”."
+        },
+        "parts": []
+      },
+      {
+        "term": "보다", "reading": "boda", "roman": "", "pos": "verb",
+        "meaning": {"vi": "nhìn, xem", "en": "to see, to watch"},
+        "example": {"text": "저녁에 텔레비전을 봐요.", "reading": "Jeonyeoge tellebijeoneul bwayo.", "vi": "Buổi tối tôi xem tivi.", "en": "I watch TV in the evening."},
+        "why": {
+          "vi": "보다 gộp cả “nhìn” và “xem”, và còn dùng cho việc đi thi: 시험을 보다. Đứng sau một động từ khác, nó thêm nghĩa “thử”: 먹어 보다 “ăn thử”.",
+          "en": "One verb covers “look”, “see” and “watch”, and you even “see” an exam: 시험을 보다 “take an exam”. After another verb it adds “try”: 먹어 보다 “try eating”."
+        },
+        "parts": []
+      },
+      {
+        "term": "듣다", "reading": "deutda", "roman": "", "pos": "verb",
+        "meaning": {"vi": "nghe", "en": "to listen, to hear"},
+        "example": {"text": "저는 한국 음악을 들어요.", "reading": "Jeoneun Hanguk eumageul deureoyo.", "vi": "Tôi nghe nhạc Hàn Quốc.", "en": "I listen to Korean music."},
+        "why": {
+          "vi": "Đây là động từ bất quy tắc: ㄷ đổi thành ㄹ trước nguyên âm, nên 듣다 → 들어요, không phải 듣어요. Vì vậy nghe 들어요 phải nhớ ra dạng từ điển là 듣다.",
+          "en": "It is irregular: ㄷ turns into ㄹ before a vowel, so 듣다 → 들어요, not 듣어요. When you hear 들어요, remember to look it up as 듣다."
+        },
+        "parts": []
+      },
+      {
+        "term": "사다", "reading": "sada", "roman": "", "pos": "verb",
+        "meaning": {"vi": "mua", "en": "to buy"},
+        "example": {"text": "시장에서 과일을 샀어요.", "reading": "Sijangeseo gwaireul sasseoyo.", "vi": "Tôi đã mua trái cây ở chợ.", "en": "I bought fruit at the market."},
+        "why": {
+          "vi": "Phân biệt 사다 “mua” với 싸다 “rẻ”: chỉ khác ㅅ thường và ㅆ căng. Nơi diễn ra hành động dùng 에서: 시장에서 사다 “mua ở chợ”, không dùng 에.",
+          "en": "Do not confuse 사다 “buy” with 싸다 “cheap”: the only difference is plain ㅅ versus tense ㅆ. The place where you buy takes 에서, because an action happens there."
+        },
+        "parts": []
+      },
+      {
+        "term": "만나다", "reading": "mannada", "roman": "", "pos": "verb",
+        "meaning": {"vi": "gặp", "en": "to meet"},
+        "example": {"text": "내일 선생님을 만나요.", "reading": "Naeil seonsaengnimeul mannayo.", "vi": "Ngày mai tôi gặp cô giáo.", "en": "I'm meeting my teacher tomorrow."},
+        "why": {
+          "vi": "Người được gặp là tân ngữ, đi với 을/를, giống “gặp ai” trong tiếng Việt; tiếng Nhật thì lại dùng に. Câu 내일 만나요 còn dùng để hẹn: “mai gặp nhé”.",
+          "en": "The person you meet is a direct object with 을/를, just as in English “meet someone”. 내일 만나요 on its own also works as “see you tomorrow”."
+        },
+        "parts": []
+      },
+      {
+        "term": "자다", "reading": "jada", "roman": "", "pos": "verb",
+        "meaning": {"vi": "ngủ", "en": "to sleep"},
+        "example": {"text": "저는 열두 시에 자요.", "reading": "Jeoneun yeoldu sie jayo.", "vi": "Tôi ngủ lúc mười hai giờ.", "en": "I go to sleep at twelve o'clock."},
+        "why": {
+          "vi": "Với người trên phải đổi sang từ kính trọng 주무시다: 안녕히 주무세요 là “chúc ngủ ngon” lịch sự. Với bạn bè thì nói 잘 자, nghĩa đen “ngủ ngon nhé”.",
+          "en": "For elders switch to the honorific verb 주무시다: 안녕히 주무세요 is the polite “good night”. With friends say 잘 자, literally “sleep well”."
+        },
+        "parts": []
+      }
+    ],
+    "adjectives": [
+      {
+        "term": "크다", "reading": "keuda", "roman": "", "pos": "adjective",
+        "meaning": {"vi": "to, lớn", "en": "big"},
+        "example": {"text": "서울은 아주 커요.", "reading": "Seoureun aju keoyo.", "vi": "Seoul rất lớn.", "en": "Seoul is very big."},
+        "why": {
+          "vi": "Tính từ tiếng Hàn chia đuôi như động từ và tự làm vị ngữ, không cần “là”. Nói người cao cũng dùng từ này: 키가 커요, nghĩa đen là “chiều cao lớn”.",
+          "en": "Korean adjectives conjugate like verbs, so 커요 already contains “is”. Tall people are also “big”: 키가 커요, literally “the height is big”."
+        },
+        "parts": []
+      },
+      {
+        "term": "작다", "reading": "jakda", "roman": "", "pos": "adjective",
+        "meaning": {"vi": "nhỏ, bé", "en": "small"},
+        "example": {"text": "이 신발은 작아요.", "reading": "I sinbareun jagayo.", "vi": "Đôi giày này nhỏ.", "en": "These shoes are small."},
+        "why": {
+          "vi": "작다 là nhỏ về kích thước; ít về số lượng lại là 적다 (jeokda), chỉ khác một nguyên âm. Nói người thấp thì dùng 키가 작아요, nghĩa đen “chiều cao nhỏ”.",
+          "en": "작다 is small in size; small in number is 적다 (jeokda), just one vowel away. A short person is described as 키가 작아요, literally “the height is small”."
+        },
+        "parts": []
+      },
+      {
+        "term": "좋다", "reading": "jota", "roman": "", "pos": "adjective",
+        "meaning": {"vi": "tốt", "en": "good"},
+        "example": {"text": "오늘은 기분이 좋아요.", "reading": "Oneureun gibuni joayo.", "vi": "Hôm nay tâm trạng tôi tốt.", "en": "I'm in a good mood today."},
+        "why": {
+          "vi": "좋다 là “tốt”, nhưng 저는 커피가 좋아요 lại dịch là “tôi thích cà phê”, vì nghĩa đen là “với tôi cà phê thì tốt”. Động từ “thích” thật sự là 좋아하다, đi với 을/를.",
+          "en": "좋다 is “good”, yet 저는 커피가 좋아요 translates as “I like coffee”, literally “for me, coffee is good”. The actual verb “to like” is 좋아하다, which takes 을/를."
+        },
+        "parts": []
+      },
+      {
+        "term": "많다", "reading": "manta", "roman": "", "pos": "adjective",
+        "meaning": {"vi": "nhiều", "en": "many, much"},
+        "example": {"text": "시장에 사람이 많아요.", "reading": "Sijange sarami manayo.", "vi": "Ở chợ có nhiều người.", "en": "There are many people at the market."},
+        "why": {
+          "vi": "“Nhiều” trong tiếng Hàn là vị ngữ đứng cuối câu: 사람이 많아요, nghĩa đen “người thì nhiều”. Trước động từ thì dùng 많이: 많이 먹어요 “ăn nhiều”.",
+          "en": "In Korean “many” is the predicate at the end: 사람이 많아요 is literally “people are many”. Before a verb use the adverb 많이: 많이 먹어요 “eat a lot”."
+        },
+        "parts": []
+      },
+      {
+        "term": "비싸다", "reading": "bissada", "roman": "", "pos": "adjective",
+        "meaning": {"vi": "đắt", "en": "expensive"},
+        "example": {"text": "이 가방은 너무 비싸요.", "reading": "I gabangeun neomu bissayo.", "vi": "Cái túi này đắt quá.", "en": "This bag is too expensive."},
+        "why": {
+          "vi": "비싸다 “đắt” và 싸다 “rẻ” trông gần giống nhau mà nghĩa ngược nhau, nên cần nghe kỹ âm 비 ở đầu. Khi mặc cả có thể nói thêm 깎아 주세요 “bớt cho tôi”.",
+          "en": "비싸다 “expensive” and 싸다 “cheap” look alike but are opposites, so listen for the 비 at the start. When bargaining you can add 깎아 주세요 “please lower the price”."
+        },
+        "parts": []
+      },
+      {
+        "term": "싸다", "reading": "ssada", "roman": "", "pos": "adjective",
+        "meaning": {"vi": "rẻ", "en": "cheap"},
+        "example": {"text": "시장이 더 싸요.", "reading": "Sijangi deo ssayo.", "vi": "Chợ rẻ hơn.", "en": "The market is cheaper."},
+        "why": {
+          "vi": "Âm ㅆ phải phát căng, mạnh hơn ㅅ: 싸요 “rẻ” khác 사요 “mua”. Để so sánh, đặt 더 trước tính từ, ngược với “rẻ hơn” của tiếng Việt.",
+          "en": "ㅆ is tenser than ㅅ: 싸요 “it's cheap” is not 사요 “I buy”. For comparison put 더 “more” before the adjective; its own form does not change as “cheap → cheaper” does."
+        },
+        "parts": []
+      },
+      {
+        "term": "덥다", "reading": "deopda", "roman": "", "pos": "adjective",
+        "meaning": {"vi": "nóng (thời tiết)", "en": "hot (weather)"},
+        "example": {"text": "여름에는 아주 더워요.", "reading": "Yeoreumeneun aju deowoyo.", "vi": "Mùa hè rất nóng.", "en": "It's very hot in summer."},
+        "why": {
+          "vi": "Chỉ dùng cho thời tiết và cảm giác nóng bức; đồ vật, món ăn nóng là 뜨겁다 (tteugeopda). Khi chia, ㅂ đổi thành 우: 덥다 → 더워요.",
+          "en": "It is for weather and feeling hot; hot objects and food are 뜨겁다 (tteugeopda). When it conjugates, ㅂ turns into 우: 덥다 → 더워요."
+        },
+        "parts": []
+      },
+      {
+        "term": "춥다", "reading": "chupda", "roman": "", "pos": "adjective",
+        "meaning": {"vi": "lạnh (thời tiết)", "en": "cold (weather)"},
+        "example": {"text": "오늘은 어제보다 추워요.", "reading": "Oneureun eojeboda chuwoyo.", "vi": "Hôm nay lạnh hơn hôm qua.", "en": "Today is colder than yesterday."},
+        "why": {
+          "vi": "Dùng cho thời tiết và cảm giác rét; nước, đồ vật lạnh thì là 차갑다 (chagapda). Trong ví dụ, 보다 “so với” gắn sau 어제, nên trật tự là “hôm nay – hôm qua so với – lạnh”.",
+          "en": "It is for weather and feeling cold; a cold drink or object is 차갑다 (chagapda). In the example 보다 “than” attaches after 어제, the reverse of English “than yesterday”."
+        },
+        "parts": []
+      },
+      {
+        "term": "예쁘다", "reading": "yeppeuda", "roman": "", "pos": "adjective",
+        "meaning": {"vi": "đẹp, xinh", "en": "pretty"},
+        "example": {"text": "꽃이 정말 예뻐요.", "reading": "Kkochi jeongmal yeppeoyo.", "vi": "Hoa thật đẹp.", "en": "The flowers are really pretty."},
+        "why": {
+          "vi": "예쁘다 hợp với người, đồ vật, hoa lá xinh xắn; nét đẹp trang trọng hoặc phong cảnh lớn thường dùng 아름답다. Khi chia, nguyên âm 으 mất đi: 예쁘 + 어요 → 예뻐요.",
+          "en": "예쁘다 suits people, objects and flowers, like “pretty”; 아름답다 is closer to “beautiful”. When it conjugates the vowel 으 drops: 예쁘 + 어요 → 예뻐요."
+        },
+        "parts": []
+      },
+      {
+        "term": "맛있다", "reading": "masitda", "roman": "", "pos": "adjective",
+        "meaning": {"vi": "ngon", "en": "delicious"},
+        "example": {"text": "이 김밥은 맛있어요.", "reading": "I gimbabeun masisseoyo.", "vi": "Món gimbap này ngon.", "en": "This gimbap is delicious."},
+        "why": {
+          "vi": "맛 “vị” + 있다 “có”: đồ ăn “có vị” tức là ngon, ngược lại 맛없다 “không có vị” là dở. Cùng khuôn đó có 재미있다 “thú vị”, trong đó 재미 là “sự thú vị”.",
+          "en": "맛 “taste” + 있다 “exist”: food that “has taste” is delicious, and 맛없다 “has no taste” means it tastes bad. 재미있다 “fun, interesting” is built the same way from 재미 “fun”."
+        },
+        "parts": [
+          {"text": "맛", "vi": "vị", "en": "taste"},
+          {"text": "있다", "vi": "có, tồn tại", "en": "exist, have"}
+        ]
+      }
+    ],
+    "study-work": [
+      {
+        "term": "학생", "reading": "haksaeng", "roman": "", "pos": "noun",
+        "meaning": {"vi": "học sinh, sinh viên", "en": "student"},
+        "example": {"text": "교실에 학생이 많아요.", "reading": "Gyosire haksaengi manayo.", "vi": "Trong lớp có nhiều học sinh.", "en": "There are many students in the classroom."},
+        "why": {
+          "vi": "Chữ Hán 學生 đúng là “học sinh”, nhưng dùng cho mọi cấp học, kể cả đại học. Muốn nói rõ “sinh viên” thì dùng 대학생 (大學生).",
+          "en": "It is written 學生, “study” + “person”, and covers every level of education. A university student specifically is 대학생 (大學生)."
+        },
+        "parts": [
+          {"text": "학", "vi": "học (學, Hán Việt: học)", "en": "study, learning (學)"},
+          {"text": "생", "vi": "ở đây chỉ người đi học (生, Hán Việt: sinh)", "en": "here, a person who studies (生)"}
+        ]
+      },
+      {
+        "term": "선생님", "reading": "seonsaengnim", "roman": "", "pos": "noun",
+        "meaning": {"vi": "giáo viên, thầy cô", "en": "teacher"},
+        "example": {"text": "선생님, 질문이 있어요.", "reading": "Seonsaengnim, jilmuni isseoyo.", "vi": "Thưa cô, em có câu hỏi ạ.", "en": "Teacher, I have a question."},
+        "why": {
+          "vi": "선생 là 先生 (Hán Việt: tiên sinh), thêm 님 để tỏ kính trọng; gọi thầy cô mà bỏ 님 là thất lễ. Từ này không phân biệt thầy hay cô, và bác sĩ cũng được gọi là 의사 선생님.",
+          "en": "선생 is 先生, literally “born earlier”, and 님 adds respect; leaving 님 out when addressing a teacher is rude. It does not show gender, and doctors are called 의사 선생님 too."
+        },
+        "parts": [
+          {"text": "선", "vi": "trước (先, Hán Việt: tiên)", "en": "earlier (先)"},
+          {"text": "생", "vi": "sinh ra (生, Hán Việt: sinh)", "en": "be born (生)"},
+          {"text": "님", "vi": "hậu tố kính trọng, thuần Hàn", "en": "native Korean respectful suffix"}
+        ]
+      },
+      {
+        "term": "학교", "reading": "hakgyo", "roman": "", "pos": "noun",
+        "meaning": {"vi": "trường học", "en": "school"},
+        "example": {"text": "학교가 집에서 가까워요.", "reading": "Hakgyoga jibeseo gakkawoyo.", "vi": "Trường học gần nhà.", "en": "The school is close to home."},
+        "why": {
+          "vi": "Chữ Hán là 學校 (Hán Việt: học hiệu, với “hiệu” như trong “hiệu trưởng”). Cấp học thêm ở phía trước: 초등학교 “trường tiểu học”, 대학교 “trường đại học”.",
+          "en": "It is written 學校, “study” + “school”. The level goes in front: 초등학교 “elementary school”, 대학교 “university”."
+        },
+        "parts": [
+          {"text": "학", "vi": "học (學, Hán Việt: học)", "en": "study, learning (學)"},
+          {"text": "교", "vi": "trường (校, Hán Việt: hiệu)", "en": "school (校)"}
+        ]
+      },
+      {
+        "term": "공부하다", "reading": "gongbuhada", "roman": "", "pos": "verb",
+        "meaning": {"vi": "học, học bài", "en": "to study"},
+        "example": {"text": "도서관에서 공부해요.", "reading": "Doseogwaneseo gongbuhaeyo.", "vi": "Tôi học bài ở thư viện.", "en": "I study at the library."},
+        "why": {
+          "vi": "공부 là 工夫, âm Hán Việt “công phu”. Tiếng Việt “công phu” là tốn nhiều công sức, còn tiếng Hàn dùng cho “việc học”; thêm 하다 “làm” thì thành động từ.",
+          "en": "공부 is 工夫, in Chinese a word for the time and effort put into something; in Korean it came to mean studying. 하다 “do” turns it into a verb."
+        },
+        "parts": [
+          {"text": "공부", "vi": "việc học (工夫, Hán Việt: công phu)", "en": "study (工夫)"},
+          {"text": "하다", "vi": "làm; biến danh từ thành động từ", "en": "do; turns the noun into a verb"}
+        ]
+      },
+      {
+        "term": "숙제", "reading": "sukje", "roman": "", "pos": "noun",
+        "meaning": {"vi": "bài tập về nhà", "en": "homework"},
+        "example": {"text": "숙제가 너무 많아요.", "reading": "Sukjega neomu manayo.", "vi": "Bài tập về nhà nhiều quá.", "en": "There is too much homework."},
+        "why": {
+          "vi": "Chữ Hán là 宿題 (Hán Việt: túc đề): 宿 “ở qua đêm” + 題 “đề bài”; tiếng Nhật cũng dùng đúng hai chữ này. “Làm bài tập” là 숙제를 하다.",
+          "en": "It is written 宿題, “stay overnight” + “question”, the same characters as Japanese 宿題. “To do homework” is 숙제를 하다."
+        },
+        "parts": [
+          {"text": "숙", "vi": "trọ, ở qua đêm (宿, Hán Việt: túc)", "en": "lodge, stay overnight (宿)"},
+          {"text": "제", "vi": "đề bài (題, Hán Việt: đề)", "en": "topic, question (題)"}
+        ]
+      },
+      {
+        "term": "시험", "reading": "siheom", "roman": "", "pos": "noun",
+        "meaning": {"vi": "kỳ thi, bài thi", "en": "exam, test"},
+        "example": {"text": "시험이 다음 주에 있어요.", "reading": "Siheomi daeum jue isseoyo.", "vi": "Kỳ thi diễn ra vào tuần sau.", "en": "The exam is next week."},
+        "why": {
+          "vi": "Chữ Hán 試驗 đọc Hán Việt là “thí nghiệm”, nhưng nghĩa thông dụng là “thi cử”. “Thí nghiệm” trong phòng nghiên cứu thì tiếng Hàn nói 실험 (實驗, “thực nghiệm”).",
+          "en": "It is written 試驗, “try” + “verify”, and normally means an exam. A laboratory experiment is a different word, 실험 (實驗)."
+        },
+        "parts": [
+          {"text": "시", "vi": "thử (試, Hán Việt: thí)", "en": "try (試)"},
+          {"text": "험", "vi": "kiểm chứng (驗, Hán Việt: nghiệm)", "en": "verify (驗)"}
+        ]
+      },
+      {
+        "term": "읽다", "reading": "ikda", "roman": "", "pos": "verb",
+        "meaning": {"vi": "đọc", "en": "to read"},
+        "example": {"text": "매일 신문을 읽어요.", "reading": "Maeil sinmuneul ilgeoyo.", "vi": "Mỗi ngày tôi đọc báo.", "en": "I read the newspaper every day."},
+        "why": {
+          "vi": "Phụ âm kép ㄺ trong 읽다 chỉ đọc ra k (ik-da), nhưng trước nguyên âm thì cả hai đều vang lên: 읽어요 đọc là il-geo-yo. Vì vậy cùng một từ mà nghe khá khác nhau.",
+          "en": "In 읽다 the double consonant ㄺ is heard only as k (ik-da), but before a vowel both parts are pronounced: 읽어요 is il-geo-yo. That is why the two forms sound so different."
+        },
+        "parts": []
+      },
+      {
+        "term": "쓰다", "reading": "sseuda", "roman": "", "pos": "verb",
+        "meaning": {"vi": "viết", "en": "to write"},
+        "example": {"text": "여기에 이름을 쓰세요.", "reading": "Yeogie ireumeul sseuseyo.", "vi": "Hãy viết tên vào đây.", "en": "Please write your name here."},
+        "why": {
+          "vi": "쓰다 có nhiều từ đồng âm: “viết”, “dùng”, “đội mũ, đeo kính” và cả “đắng”. Danh từ đi kèm cho biết nghĩa nào: 이름을 쓰다 “viết tên”, 모자를 쓰다 “đội mũ”.",
+          "en": "Several verbs share this form: “write”, “use”, “put on (a hat, glasses)”, and also the adjective “bitter”. The noun tells you which: 이름을 쓰다 “write a name”, 모자를 쓰다 “wear a hat”."
+        },
+        "parts": []
+      },
+      {
+        "term": "회사", "reading": "hoesa", "roman": "", "pos": "noun",
+        "meaning": {"vi": "công ty", "en": "company"},
+        "example": {"text": "형은 회사에 다녀요.", "reading": "Hyeongeun hoesae danyeoyo.", "vi": "Anh trai tôi đi làm ở công ty.", "en": "My older brother works at a company."},
+        "why": {
+          "vi": "Chữ Hán là 會社 (Hán Việt: hội xã), từ mà tiếng Việt không dùng; ta nói “công ty”. Đảo hai chữ lại thành 사회 (社會) thì đúng là “xã hội”.",
+          "en": "It is written 會社, “gather” + “association”; reversed, 사회 (社會) means “society”. 회사에 다니다, “go regularly to a company”, is the usual way to say you work at one."
+        },
+        "parts": [
+          {"text": "회", "vi": "tụ họp (會, Hán Việt: hội)", "en": "gather (會)"},
+          {"text": "사", "vi": "đoàn thể (社, Hán Việt: xã)", "en": "association (社)"}
+        ]
+      },
+      {
+        "term": "일하다", "reading": "ilhada", "roman": "", "pos": "verb",
+        "meaning": {"vi": "làm việc", "en": "to work"},
+        "example": {"text": "저는 병원에서 일해요.", "reading": "Jeoneun byeongwoneseo ilhaeyo.", "vi": "Tôi làm việc ở bệnh viện.", "en": "I work at a hospital."},
+        "why": {
+          "vi": "일 “việc” là từ thuần Hàn, thêm 하다 “làm” thành “làm việc”, ghép ngược thứ tự với tiếng Việt. Nó chỉ trùng âm với 일 “một” (一) và 일 “ngày” (日), không liên quan về nghĩa.",
+          "en": "일 “work” is a native Korean noun, and 하다 “do” makes it a verb. It only sounds like 일 “one” (一) and 일 “day” (日); the meanings are unrelated."
+        },
+        "parts": [
+          {"text": "일", "vi": "việc, công việc (thuần Hàn)", "en": "work (native Korean)"},
+          {"text": "하다", "vi": "làm; biến danh từ thành động từ", "en": "do; turns the noun into a verb"}
+        ]
+      }
+    ]
+  }
+}

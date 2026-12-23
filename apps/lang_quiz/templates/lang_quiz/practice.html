@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% include "lang_quiz/_mode_name.html" %} · {% trans language.name_en %} | Trellis{% endblock %}
+{% block extra_head %}{% include "lang_quiz/_head.html" %}{% endblock %}
+{% block body_class %}lang-page practice-page{% endblock %}
+{% block navbar %}{% include "components/navbar.html" with subject_name="Languages" subject_icon="languages" %}{% endblock %}
+
+{% block content %}
+{% trans language.name_en as language_name %}
+<div class="lang-scope player" id="practice" data-code="{{ language.code }}" data-speech-tag="{{ language.speech_tag }}" data-reading-lang="{% include 'lang_quiz/_reading_lang.html' %}" data-quiz-url="{% url 'lang_quiz:practice' language.code 'quiz' %}">
+  {% csrf_token %}
+  <a class="back-link" href="{{ back_url }}">← {% trans "Back" %}</a>
+  <header class="player-title">
+    <h1>{% include "lang_quiz/_mode_name.html" %}</h1>
+    <p>{{ language_name }} · {{ source_title }}</p>
+  </header>
+
+  {% if practice_data.cards or mode == 'speed' and practice_data.source == 'today' %}
+  <div class="player-bar">
+    <div class="meter" id="practice-track" hidden><span></span></div>
+    <p id="practice-count"></p>
+  </div>
+  <div class="player-save" id="practice-save" role="status"></div>
+  <div id="practice-stage"><noscript><p>{% trans "Practice needs JavaScript. Please turn it on, or read the words in the lesson pages." %}</p></noscript></div>
+  <p class="player-live" id="practice-live" aria-live="polite"></p>
+  <template id="icon-speaker"><svg class="lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"></path><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"></path></svg></template>
+  {% if practice_data.source == 'lesson' or practice_data.source == 'notebook' %}
+  {% with current=mode query="?"|add:request.GET.urlencode %}
+  <template id="practice-more">
+    <section class="more-modes">
+      <h3>{% trans "Practise the same words another way" %}</h3>
+      <ul class="mode-links">
+        {% if current != 'flashcards' %}{% include "lang_quiz/_mode_link.html" with mode='flashcards' %}{% endif %}
+        {% if current != 'quiz' %}{% include "lang_quiz/_mode_link.html" with mode='quiz' %}{% endif %}
+        {% if current != 'cram' %}{% include "lang_quiz/_mode_link.html" with mode='cram' %}{% endif %}
+        {% if current != 'listen' %}{% include "lang_quiz/_mode_link.html" with mode='listen' %}{% endif %}
+        {% if current != 'speed' %}{% include "lang_quiz/_mode_link.html" with mode='speed' %}{% endif %}
+      </ul>
+    </section>
+  </template>
+  {% endwith %}
+  {% endif %}
+  {{ practice_data|json_script:"practice-data" }}
+  {% include "lang_quiz/_practice_strings.html" %}
+  {% else %}
+  <div class="lang-empty">
+    {% if practice_data.source == 'notebook' %}
+    <h2>{% trans "Your notebook is empty" %}</h2>
+    <p>{% trans "Add a few words first, then come back to practise them." %}</p>
+    <a class="button-link" href="{% url 'lang_quiz:notebook' language.code %}">{% trans "Open notebook" %}</a>
+    {% else %}
+    <h2>{% trans "Nothing to practise right now" %}</h2>
+    <p>{% trans "You are up to date. Come back later for more words, or repeat any lesson now." %}</p>
+    <a class="button-link" href="{% url 'lang_quiz:language_hub' language.code %}#lessons">{% trans "Choose a lesson" %}</a>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

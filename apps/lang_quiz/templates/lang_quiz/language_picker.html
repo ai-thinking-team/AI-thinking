@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Languages" %} | Trellis{% endblock %}
+{% block extra_head %}{% include "lang_quiz/_head.html" %}{% endblock %}
+{% block body_class %}lang-page{% endblock %}
+{% block navbar %}{% include "components/navbar.html" with subject_name="Languages" subject_icon="languages" %}{% endblock %}
+
+{% block content %}
+<header class="lang-intro">
+  <h1>{% trans "Choose a language" %}</h1>
+  <p>{% trans "Ten short lessons per language. Every word comes with a real-life example and the reason it is translated that way." %}</p>
+</header>
+
+<ul class="picker">
+  {% for item in languages|dictsortreversed:"learned" %}
+  {% with language=item.language %}
+  {% trans language.name_en as language_name %}
+  <li>
+    <a class="picker-card" href="{% url 'lang_quiz:language_hub' language.code %}">
+      <span class="glyph" lang="{{ language.code }}" aria-hidden="true">{{ language.glyph }}</span>
+      <span class="picker-name">
+        <strong lang="{{ language.code }}">{{ language.native_name }}</strong>
+        {% if language_name != language.native_name %}<span>{{ language_name }}</span>{% endif %}
+      </span>
+      <span class="picker-level">{{ language.level }}</span>
+      <span class="picker-progress">
+        <span class="meter" aria-hidden="true"><span style="width: {% widthratio item.learned item.total 100 %}%"></span></span>
+        <span>{% blocktrans with learned=item.learned total=item.total %}{{ learned }} of {{ total }} words learned{% endblocktrans %}</span>
+      </span>
+      <span class="picker-foot">
+        {% if item.due %}<span class="due-tag">{% blocktrans with count=item.due %}{{ count }} to review{% endblocktrans %}</span>{% endif %}
+        <span class="picker-go">{% if item.learned or item.due %}{% trans "Continue" %}{% else %}{% trans "Start" %}{% endif %}&nbsp;<span aria-hidden="true">→</span></span>
+      </span>
+    </a>
+  </li>
+  {% endwith %}
+  {% endfor %}
+</ul>
+{% endblock %}

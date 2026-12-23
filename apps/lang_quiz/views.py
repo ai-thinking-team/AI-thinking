@@ -63,7 +63,7 @@ from .services import (
 )
 
 
-def home(request):
+def studio(request):
     session_key = _session_key(request)
     return render(request, 'lang_quiz/home.html', {
         'missing_count': MissingLanguageQuestion.objects.filter(browser_session_key=session_key).count(),
@@ -110,7 +110,7 @@ def start_quiz(request, section):
         questions = missing_questions(session_key)
         if not questions:
             messages.info(request, 'You have no questions to review in Missing.')
-            return redirect('lang_quiz:home')
+            return redirect('lang_quiz:studio')
     else:
         difficulty = difficulty_from_diagnostic(session_key, section)
         questions = generate_section_questions(

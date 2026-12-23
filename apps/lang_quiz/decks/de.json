@@ -1,0 +1,1024 @@
+{
+  "lessons": {
+    "greetings": [
+      {
+        "term": "Hallo",
+        "reading": "/ˈhalo/",
+        "roman": "",
+        "pos": "interjection",
+        "meaning": {"vi": "xin chào", "en": "hello"},
+        "example": {"text": "Hallo, ich bin Minh.", "reading": "", "vi": "Xin chào, tôi là Minh.", "en": "Hello, I'm Minh."},
+        "why": {"vi": "“Hallo” dùng được cả ngày và khá trung tính, như “chào” nói chung. Trong tình huống trang trọng (gặp khách hàng, vào cơ quan), “Guten Tag” an toàn hơn.", "en": "It works all day long and is fairly neutral. In formal situations, for example with clients or in a government office, “Guten Tag” is safer."},
+        "parts": []
+      },
+      {
+        "term": "Guten Morgen",
+        "reading": "/ˌɡuːtn̩ ˈmɔʁɡn̩/",
+        "roman": "",
+        "pos": "phrase",
+        "meaning": {"vi": "chào buổi sáng", "en": "good morning"},
+        "example": {"text": "Guten Morgen, Frau Schmidt!", "reading": "", "vi": "Chào buổi sáng, bà Schmidt!", "en": "Good morning, Mrs. Schmidt!"},
+        "why": {"vi": "Đây là phần còn lại của câu chúc “(tôi chúc anh/chị) một buổi sáng tốt lành”. Vì “buổi sáng” là tân ngữ giống đực nên “gut” phải thêm đuôi -en: “guten”.", "en": "It is what remains of “(I wish you) a good morning”. Because the morning is a masculine object in that sentence, “gut” takes the ending -en: “guten”."},
+        "parts": [{"text": "guten", "vi": "tốt lành (từ gut)", "en": "good (from gut)"}, {"text": "Morgen", "vi": "buổi sáng", "en": "morning"}]
+      },
+      {
+        "term": "Guten Tag",
+        "reading": "/ˌɡuːtn̩ ˈtaːk/",
+        "roman": "",
+        "pos": "phrase",
+        "meaning": {"vi": "xin chào (trang trọng, ban ngày)", "en": "good day, hello (formal)"},
+        "example": {"text": "Guten Tag, was möchten Sie?", "reading": "", "vi": "Xin chào, quý khách muốn gì ạ?", "en": "Hello, what would you like?"},
+        "why": {"vi": "Nghĩa đen là “ngày tốt lành”, dùng từ khoảng giữa buổi sáng đến chiều tối; sau đó đổi thành “Guten Abend”. Chữ “g” cuối từ “Tag” đọc thành /k/.", "en": "Literally “good day”, used from late morning until evening, when it changes to “Guten Abend”. The final “g” of “Tag” is pronounced /k/."},
+        "parts": [{"text": "guten", "vi": "tốt lành (từ gut)", "en": "good (from gut)"}, {"text": "Tag", "vi": "ngày", "en": "day"}]
+      },
+      {
+        "term": "Gute Nacht",
+        "reading": "/ˌɡuːtə ˈnaxt/",
+        "roman": "",
+        "pos": "phrase",
+        "meaning": {"vi": "chúc ngủ ngon", "en": "good night"},
+        "example": {"text": "Gute Nacht, Mama!", "reading": "", "vi": "Chúc mẹ ngủ ngon!", "en": "Good night, Mom!"},
+        "why": {"vi": "Chỉ nói trước khi đi ngủ; gặp nhau buổi tối thì chào “Guten Abend”. Ở đây là “gute” chứ không phải “guten” vì “die Nacht” là giống cái.", "en": "Only say it before going to bed; to greet someone in the evening use “Guten Abend”. It is “gute”, not “guten”, because “die Nacht” is feminine."},
+        "parts": [{"text": "gute", "vi": "tốt lành (từ gut)", "en": "good (from gut)"}, {"text": "Nacht", "vi": "đêm", "en": "night"}]
+      },
+      {
+        "term": "Auf Wiedersehen",
+        "reading": "/aʊf ˈviːdɐˌzeːən/",
+        "roman": "",
+        "pos": "phrase",
+        "meaning": {"vi": "tạm biệt (trang trọng)", "en": "goodbye (formal)"},
+        "example": {"text": "Auf Wiedersehen, Herr Müller!", "reading": "", "vi": "Tạm biệt ông Müller!", "en": "Goodbye, Mr. Müller!"},
+        "why": {"vi": "“Wieder” (lại) + “sehen” (nhìn thấy) = “gặp lại”, nên cả câu là “hẹn gặp lại”. Vì thế khi nói điện thoại, người Đức đổi thành “Auf Wiederhören” (hẹn nghe lại).", "en": "“Wieder” (again) + “sehen” (to see): until we see each other again. That is why on the phone Germans may say “Auf Wiederhören” (until we hear each other again)."},
+        "parts": [{"text": "auf", "vi": "hướng tới, hẹn", "en": "until, towards"}, {"text": "wieder", "vi": "lại, lần nữa", "en": "again"}, {"text": "sehen", "vi": "nhìn thấy, gặp", "en": "to see"}]
+      },
+      {
+        "term": "Tschüss",
+        "reading": "/tʃʏs/",
+        "roman": "",
+        "pos": "interjection",
+        "meaning": {"vi": "tạm biệt (thân mật)", "en": "bye"},
+        "example": {"text": "Tschüss, bis morgen!", "reading": "", "vi": "Tạm biệt, mai gặp nhé!", "en": "Bye, see you tomorrow!"},
+        "why": {"vi": "Cách chào tạm biệt hằng ngày, tương đương “bye”, nay nói cả với người bán hàng. Muốn hẹn gặp lại, thêm “bis” (đến khi): “bis morgen” (đến mai), “bis bald” (hẹn sớm gặp).", "en": "This is the everyday “bye”, now used even with shop staff. To say when you will meet again, add “bis” (until): “bis morgen” (until tomorrow), “bis bald” (see you soon)."},
+        "parts": []
+      },
+      {
+        "term": "Danke",
+        "reading": "/ˈdaŋkə/",
+        "roman": "",
+        "pos": "interjection",
+        "meaning": {"vi": "cảm ơn", "en": "thank you"},
+        "example": {"text": "Danke für die Hilfe!", "reading": "", "vi": "Cảm ơn vì đã giúp đỡ!", "en": "Thank you for the help!"},
+        "why": {"vi": "Cùng gốc với “thank”: chữ “d” tiếng Đức thường ứng với “th” tiếng Anh, như drei – three, denken – think. “Cảm ơn vì…” là “danke für…”.", "en": "It is related to “thank”: German “d” often matches English “th”, as in drei – three and denken – think. “Thank you for…” is “danke für…”."},
+        "parts": []
+      },
+      {
+        "term": "Bitte",
+        "reading": "/ˈbɪtə/",
+        "roman": "",
+        "pos": "interjection",
+        "meaning": {"vi": "làm ơn; không có gì", "en": "please; you're welcome"},
+        "example": {"text": "Einen Kaffee, bitte.", "reading": "", "vi": "Cho tôi một cà phê ạ.", "en": "A coffee, please."},
+        "why": {"vi": "Từ này liên quan đến động từ “bitten” (xin, nhờ), nên khi nhờ vả nó là “làm ơn”. Nó cũng là câu đáp lại “Danke” (không có gì) và câu nói khi đưa đồ cho ai (đây ạ).", "en": "It belongs with the verb “bitten” (to ask for), so in a request it means “please”. It is also the reply to “Danke” (you're welcome) and what you say when handing something over (here you are)."},
+        "parts": []
+      },
+      {
+        "term": "Entschuldigung",
+        "reading": "/ɛntˈʃʊldɪɡʊŋ/",
+        "roman": "",
+        "pos": "interjection",
+        "meaning": {"vi": "xin lỗi", "en": "excuse me, sorry"},
+        "example": {"text": "Entschuldigung, wo ist der Bahnhof?", "reading": "", "vi": "Xin lỗi, nhà ga ở đâu ạ?", "en": "Excuse me, where is the train station?"},
+        "why": {"vi": "Nghĩa đen là “sự gỡ bỏ lỗi”: “Schuld” là lỗi, “ent-” là gỡ ra. Giống “xin lỗi” của tiếng Việt, nó dùng cho cả “excuse me” lẫn “sorry”.", "en": "Literally “the removal of guilt”: “Schuld” is guilt and “ent-” takes it away. Like Vietnamese “xin lỗi”, it covers both “excuse me” and “sorry”."},
+        "parts": [{"text": "ent-", "vi": "gỡ bỏ, lấy đi", "en": "away, un-"}, {"text": "schuldig", "vi": "có lỗi (từ Schuld: lỗi)", "en": "guilty (from Schuld: guilt)"}, {"text": "-ung", "vi": "đuôi tạo danh từ", "en": "makes a noun"}]
+      },
+      {
+        "term": "Wie geht's?",
+        "reading": "/viː ˈɡeːts/",
+        "roman": "",
+        "pos": "phrase",
+        "meaning": {"vi": "Bạn khỏe không?", "en": "How are you?"},
+        "example": {"text": "Hallo Anna, wie geht's?", "reading": "", "vi": "Chào Anna, bạn khỏe không?", "en": "Hello Anna, how are you?"},
+        "why": {"vi": "Nghĩa đen là “nó đi thế nào?”, tức mọi việc ra sao; chủ ngữ là “es” (nó), không phải “bạn”. Hỏi trang trọng thì nói đủ: “Wie geht es Ihnen?”.", "en": "Literally “how goes it?”: the subject is “es” (it), not “you”. The formal version is the full sentence “Wie geht es Ihnen?”."},
+        "parts": [{"text": "wie", "vi": "thế nào", "en": "how"}, {"text": "geht", "vi": "đi (từ gehen)", "en": "goes (from gehen)"}, {"text": "'s", "vi": "nó (es rút gọn)", "en": "it (short for es)"}]
+      }
+    ],
+    "people": [
+      {
+        "term": "die Familie",
+        "reading": "/diː faˈmiːli̯ə/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "gia đình", "en": "family"},
+        "example": {"text": "Meine Familie wohnt in Da Nang.", "reading": "", "vi": "Gia đình tôi sống ở Đà Nẵng.", "en": "My family lives in Da Nang."},
+        "why": {"vi": "Gần giống “family” nhưng nhấn âm hai và đọc cả đuôi: fa-MI-li-ơ. Mọi danh từ tiếng Đức đều viết hoa chữ đầu, dù đứng giữa câu.", "en": "It is close to “family”, but the stress is on the second syllable and the ending is pronounced: fa-MEE-lee-uh. All German nouns start with a capital letter, even in the middle of a sentence."},
+        "parts": []
+      },
+      {
+        "term": "die Eltern",
+        "reading": "/diː ˈɛltɐn/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "bố mẹ", "en": "parents"},
+        "example": {"text": "Meine Eltern arbeiten viel.", "reading": "", "vi": "Bố mẹ tôi làm việc nhiều.", "en": "My parents work a lot."},
+        "why": {"vi": "Từ này cùng gốc với “älter” (già hơn): bố mẹ là “những người lớn tuổi hơn”, như “elders” của tiếng Anh. Nó luôn ở số nhiều; muốn nói một người thì dùng “Vater” hoặc “Mutter”.", "en": "It is related to “älter” (older): parents are “the older ones”, like English “elders”. It is always plural; for one person say “Vater” or “Mutter”."},
+        "parts": []
+      },
+      {
+        "term": "der Bruder",
+        "reading": "/deːɐ̯ ˈbʁuːdɐ/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "anh trai hoặc em trai", "en": "brother"},
+        "example": {"text": "Mein kleiner Bruder ist zwölf Jahre alt.", "reading": "", "vi": "Em trai tôi mười hai tuổi.", "en": "My little brother is twelve years old."},
+        "why": {"vi": "“Bruder” không cho biết anh hay em, nên thêm “groß” (lớn) hoặc “klein” (nhỏ): “großer Bruder” là anh trai, “kleiner Bruder” là em trai. Lại một cặp d – th: Bruder – brother.", "en": "The word does not show who is older, so Germans add “groß” (big) or “klein” (little): “großer Bruder” is an older brother. Another d – th pair: Bruder – brother."},
+        "parts": []
+      },
+      {
+        "term": "die Geschwister",
+        "reading": "/diː ɡəˈʃvɪstɐ/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "anh chị em ruột", "en": "brothers and sisters, siblings"},
+        "example": {"text": "Hast du Geschwister?", "reading": "", "vi": "Bạn có anh chị em ruột không?", "en": "Do you have any brothers or sisters?"},
+        "why": {"vi": "Có gốc “Schwester” (chị em gái) nhưng gồm cả anh em trai, đúng như “anh chị em” của tiếng Việt. Tiền tố “Ge-” thường gom nhiều thứ thành một nhóm.", "en": "It is built on “Schwester” (sister) but includes brothers too, just like Vietnamese “anh chị em”. The prefix “Ge-” often gathers things into a group."},
+        "parts": [{"text": "Ge-", "vi": "cả nhóm, tập hợp", "en": "a whole group"}, {"text": "-schwister", "vi": "cùng gốc với Schwester (chị em gái)", "en": "related to Schwester (sister)"}]
+      },
+      {
+        "term": "das Kind",
+        "reading": "/das ˈkɪnt/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "đứa trẻ, con", "en": "child"},
+        "example": {"text": "Das Kind spielt im Garten.", "reading": "", "vi": "Đứa trẻ đang chơi trong vườn.", "en": "The child is playing in the garden."},
+        "why": {"vi": "Số nhiều là “Kinder”, có trong “Kindergarten” (vườn trẻ), từ mà tiếng Anh mượn nguyên. “Kind” là giống trung (das) dù nói về bé trai hay bé gái.", "en": "The plural “Kinder” is in “Kindergarten” (children's garden), which English borrowed unchanged. “Kind” is neuter (das) for both boys and girls."},
+        "parts": []
+      },
+      {
+        "term": "das Mädchen",
+        "reading": "/das ˈmɛːtçən/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "cô bé, bé gái", "en": "girl"},
+        "example": {"text": "Das Mädchen liest ein Buch.", "reading": "", "vi": "Cô bé đang đọc một cuốn sách.", "en": "The girl is reading a book."},
+        "why": {"vi": "Chỉ con gái mà lại là “das”, vì mọi từ có đuôi “-chen” (nhỏ bé) đều là giống trung. Giống của danh từ đi theo hình thức của từ, không theo giới tính.", "en": "It means a girl but takes “das”, because every word with the ending “-chen” (little) is neuter. Grammatical gender follows the form of the word, not the person."},
+        "parts": [{"text": "Mäd-", "vi": "cô gái (từ cổ Magd)", "en": "maid, girl (old word Magd)"}, {"text": "-chen", "vi": "nhỏ bé (luôn là das)", "en": "little (always das)"}]
+      },
+      {
+        "term": "der Mann",
+        "reading": "/deːɐ̯ ˈman/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "người đàn ông, chồng", "en": "man, husband"},
+        "example": {"text": "Der Mann trinkt Kaffee.", "reading": "", "vi": "Người đàn ông đang uống cà phê.", "en": "The man is drinking coffee."},
+        "why": {"vi": "“Mein Mann” là “chồng tôi”, không cần từ riêng cho “chồng”. Viết thường và một chữ n, “man” lại là đại từ “người ta”: “man sagt” (người ta nói).", "en": "“Mein Mann” means “my husband”; no separate word is needed. Written small with one n, “man” is a pronoun meaning “people, one”: “man sagt” (people say)."},
+        "parts": []
+      },
+      {
+        "term": "die Frau",
+        "reading": "/diː ˈfʁaʊ/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "người phụ nữ, vợ", "en": "woman, wife"},
+        "example": {"text": "Meine Frau kommt aus Vietnam.", "reading": "", "vi": "Vợ tôi đến từ Việt Nam.", "en": "My wife comes from Vietnam."},
+        "why": {"vi": "Có từ sở hữu đứng trước thì là “vợ”: “meine Frau” = “vợ tôi”. Đứng trước họ, nó là “bà, cô” cho mọi phụ nữ đã hay chưa kết hôn: “Frau Müller”.", "en": "After a possessive it means “wife”: “meine Frau” = my wife. Before a surname it is the title for any adult woman, married or not: “Frau Müller”."},
+        "parts": []
+      },
+      {
+        "term": "der Freund",
+        "reading": "/deːɐ̯ ˈfʁɔʏnt/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "bạn (nam), bạn trai", "en": "friend (male), boyfriend"},
+        "example": {"text": "Er ist ein Freund von mir.", "reading": "", "vi": "Anh ấy là một người bạn của tôi.", "en": "He is a friend of mine."},
+        "why": {"vi": "“Mein Freund” thường bị hiểu là “bạn trai (người yêu)”. Muốn nói bạn bình thường, hãy dùng “ein Freund von mir” (một người bạn của tôi); bạn nữ là “Freundin”.", "en": "“Mein Freund” is usually understood as “my boyfriend”. For an ordinary friend say “ein Freund von mir” (a friend of mine); the female form is “Freundin”."},
+        "parts": []
+      },
+      {
+        "term": "die Großmutter",
+        "reading": "/diː ˈɡʁoːsˌmʊtɐ/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "bà (nội hoặc ngoại)", "en": "grandmother"},
+        "example": {"text": "Meine Großmutter kocht gern.", "reading": "", "vi": "Bà tôi thích nấu ăn.", "en": "My grandmother likes to cook."},
+        "why": {"vi": "Ghép y như “grandmother”: “groß” (lớn) + “Mutter” (mẹ). Giống của từ ghép do phần cuối quyết định, “die Mutter” nên “die Großmutter”; trong nhà gọi là “Oma”.", "en": "It is built like “grandmother”: “groß” (big) + “Mutter” (mother). The last part decides the gender, so “die Mutter” gives “die Großmutter”; at home people say “Oma”."},
+        "parts": [{"text": "groß", "vi": "lớn; ở đây: hơn một đời nữa", "en": "big; here: one more generation"}, {"text": "Mutter", "vi": "mẹ", "en": "mother"}]
+      }
+    ],
+    "numbers": [
+      {
+        "term": "eins",
+        "reading": "/aɪns/",
+        "roman": "",
+        "pos": "number",
+        "meaning": {"vi": "một", "en": "one"},
+        "example": {"text": "Es ist eins.", "reading": "", "vi": "Bây giờ là một giờ.", "en": "It's one o'clock."},
+        "why": {"vi": "“Eins” chỉ dùng khi đếm hoặc đứng một mình. Trước danh từ, nó bỏ “-s” và đổi theo giống: “ein Buch” (một quyển sách), “eine Tasse” (một cái tách).", "en": "“Eins” is only for counting or standing alone. Before a noun it loses the “-s” and changes with gender: “ein Buch” (a book), “eine Tasse” (a cup)."},
+        "parts": []
+      },
+      {
+        "term": "zwei",
+        "reading": "/tsvaɪ/",
+        "roman": "",
+        "pos": "number",
+        "meaning": {"vi": "hai", "en": "two"},
+        "example": {"text": "Ich habe zwei Katzen.", "reading": "", "vi": "Tôi có hai con mèo.", "en": "I have two cats."},
+        "why": {"vi": "Chữ “z” đọc là /ts/ và thường ứng với “t” trong tiếng Anh: zwei – two, zehn – ten, Zunge – tongue. Qua điện thoại, người Đức hay nói “zwo” để khỏi nghe nhầm với “drei”.", "en": "“Z” is pronounced /ts/ and often matches English “t”: zwei – two, zehn – ten, Zunge – tongue. On the phone Germans may say “zwo” so that it is not heard as “drei”."},
+        "parts": []
+      },
+      {
+        "term": "drei",
+        "reading": "/dʁaɪ/",
+        "roman": "",
+        "pos": "number",
+        "meaning": {"vi": "ba", "en": "three"},
+        "example": {"text": "Wir haben drei Kinder.", "reading": "", "vi": "Chúng tôi có ba đứa con.", "en": "We have three children."},
+        "why": {"vi": "Lại quy tắc d – th: drei – three. “Ei” trong tiếng Đức luôn đọc như “ai” của tiếng Việt, còn “ie” mới đọc là “i” dài.", "en": "The d – th rule again: drei – three. German “ei” is pronounced like English “eye”, while “ie” is a long “ee”."},
+        "parts": []
+      },
+      {
+        "term": "zehn",
+        "reading": "/tseːn/",
+        "roman": "",
+        "pos": "number",
+        "meaning": {"vi": "mười", "en": "ten"},
+        "example": {"text": "Das kostet zehn Euro.", "reading": "", "vi": "Cái này giá mười euro.", "en": "This costs ten euros."},
+        "why": {"vi": "Chữ “h” không đọc, nó chỉ báo nguyên âm trước đó kéo dài. Sau con số, “Euro” không thêm đuôi số nhiều: “zehn Euro”, giống tiếng Việt.", "en": "The “h” is silent; it only shows that the vowel before it is long. After a number “Euro” stays the same: “zehn Euro”, not a plural as in English."},
+        "parts": []
+      },
+      {
+        "term": "zwölf",
+        "reading": "/tsvœlf/",
+        "roman": "",
+        "pos": "number",
+        "meaning": {"vi": "mười hai", "en": "twelve"},
+        "example": {"text": "Ein Jahr hat zwölf Monate.", "reading": "", "vi": "Một năm có mười hai tháng.", "en": "A year has twelve months."},
+        "why": {"vi": "Như “eleven, twelve” của tiếng Anh, “elf” và “zwölf” là hai từ riêng, không ghép với “zehn”. Gốc cổ của “zwölf” nghĩa là “còn dư hai” sau khi đếm đủ mười.", "en": "Like English “eleven” and “twelve”, “elf” and “zwölf” are special words without “zehn” in them. In its old form “zwölf” meant “two left” after counting ten."},
+        "parts": []
+      },
+      {
+        "term": "dreizehn",
+        "reading": "/ˈdʁaɪtseːn/",
+        "roman": "",
+        "pos": "number",
+        "meaning": {"vi": "mười ba", "en": "thirteen"},
+        "example": {"text": "Meine Tochter ist dreizehn.", "reading": "", "vi": "Con gái tôi mười ba tuổi.", "en": "My daughter is thirteen."},
+        "why": {"vi": "Tiếng Đức nói số lẻ trước: “ba–mười”, ngược với “mười ba” nhưng giống “thir-teen”. Khi nói tuổi, có thể bỏ “Jahre alt” (tuổi) và chỉ nêu con số.", "en": "German says the unit first, “three-ten”, just like English “thir-teen”. When giving an age you can leave out “Jahre alt” (years old) and just say the number."},
+        "parts": [{"text": "drei", "vi": "ba", "en": "three"}, {"text": "zehn", "vi": "mười", "en": "ten"}]
+      },
+      {
+        "term": "zwanzig",
+        "reading": "/ˈtsvantsɪç/",
+        "roman": "",
+        "pos": "number",
+        "meaning": {"vi": "hai mươi", "en": "twenty"},
+        "example": {"text": "Der Bus kommt in zwanzig Minuten.", "reading": "", "vi": "Hai mươi phút nữa xe buýt đến.", "en": "The bus comes in twenty minutes."},
+        "why": {"vi": "Đuôi “-zig” nghĩa là “chục”, ứng với “-ty” của tiếng Anh: vierzig (40), fünfzig (50). Riêng 30 viết là “dreißig”, và “-ig” ở cuối đọc chuẩn là /ɪç/.", "en": "The ending “-zig” means “tens”, like English “-ty”: vierzig (40), fünfzig (50). Only 30 is spelled “dreißig”, and the standard pronunciation of final “-ig” is /ɪç/."},
+        "parts": [{"text": "zwan-", "vi": "hai (biến thể của zwei)", "en": "two (a form of zwei)"}, {"text": "-zig", "vi": "chục, mươi", "en": "groups of ten"}]
+      },
+      {
+        "term": "einundzwanzig",
+        "reading": "/ˈaɪnʊntˌtsvantsɪç/",
+        "roman": "",
+        "pos": "number",
+        "meaning": {"vi": "hai mươi mốt", "en": "twenty-one"},
+        "example": {"text": "Ich bin einundzwanzig Jahre alt.", "reading": "", "vi": "Tôi hai mươi mốt tuổi.", "en": "I am twenty-one years old."},
+        "why": {"vi": "Từ 21 đến 99, tiếng Đức đọc hàng đơn vị trước: “một và hai mươi”, rồi viết liền thành một từ. Vì vậy khi nghe số điện thoại hay giá tiền, hãy đợi hết từ rồi mới ghi.", "en": "From 21 to 99 German says the unit first, “one-and-twenty”, all written as one word. So when you hear a price or phone number, wait for the end before writing it down."},
+        "parts": [{"text": "ein", "vi": "một", "en": "one"}, {"text": "und", "vi": "và", "en": "and"}, {"text": "zwanzig", "vi": "hai mươi", "en": "twenty"}]
+      },
+      {
+        "term": "hundert",
+        "reading": "/ˈhʊndɐt/",
+        "roman": "",
+        "pos": "number",
+        "meaning": {"vi": "một trăm", "en": "one hundred"},
+        "example": {"text": "Das Buch hat hundert Seiten.", "reading": "", "vi": "Cuốn sách có một trăm trang.", "en": "The book has a hundred pages."},
+        "why": {"vi": "Giống “hundred” nhưng không bắt buộc có “ein” phía trước: chỉ “hundert” đã là “một trăm”. Từ 200 trở lên ghép liền: “zweihundert”.", "en": "It is close to “hundred”, but it does not need “ein” in front: “hundert” alone is “a hundred”. Higher hundreds are one word: “zweihundert”."},
+        "parts": []
+      },
+      {
+        "term": "erste",
+        "reading": "/ˈeːɐ̯stə/",
+        "roman": "",
+        "pos": "number",
+        "meaning": {"vi": "thứ nhất, đầu tiên", "en": "first"},
+        "example": {"text": "Der erste Bus kommt um sechs Uhr.", "reading": "", "vi": "Chuyến xe buýt đầu tiên đến lúc sáu giờ.", "en": "The first bus comes at six o'clock."},
+        "why": {"vi": "Không ghép từ “eins”: giống “first” hay “thứ nhất”, số thứ tự đầu tiên có dạng riêng. Khi viết bằng số, tiếng Đức chỉ thêm dấu chấm: “1.” = “erste”.", "en": "It is not built from “eins”: as in English “first”, the first ordinal has its own form. In numbers German simply adds a dot: “1.” = “erste”."},
+        "parts": []
+      }
+    ],
+    "time": [
+      {
+        "term": "heute",
+        "reading": "/ˈhɔʏtə/",
+        "roman": "",
+        "pos": "adverb",
+        "meaning": {"vi": "hôm nay", "en": "today"},
+        "example": {"text": "Heute lerne ich Deutsch.", "reading": "", "vi": "Hôm nay tôi học tiếng Đức.", "en": "Today I'm learning German."},
+        "why": {"vi": "Động từ tiếng Đức luôn đứng vị trí thứ hai, nên khi “heute” mở đầu câu, chủ ngữ phải ra sau: “Heute lerne ich”, không phải “Heute ich lerne” như trật tự tiếng Việt.", "en": "The German verb always comes second, so when “heute” starts the sentence the subject moves behind the verb: “Heute lerne ich”, not “Heute ich lerne”."},
+        "parts": []
+      },
+      {
+        "term": "morgen",
+        "reading": "/ˈmɔʁɡn̩/",
+        "roman": "",
+        "pos": "adverb",
+        "meaning": {"vi": "ngày mai", "en": "tomorrow"},
+        "example": {"text": "Ich arbeite morgen nicht.", "reading": "", "vi": "Ngày mai tôi không làm việc.", "en": "I'm not working tomorrow."},
+        "why": {"vi": "Viết thường “morgen” là “ngày mai”, viết hoa “der Morgen” là “buổi sáng”. Vì vậy “sáng mai” không nói “morgen Morgen” mà là “morgen früh” (ngày mai sớm).", "en": "Small “morgen” is “tomorrow”; capital “der Morgen” is “the morning”. So “tomorrow morning” is not “morgen Morgen” but “morgen früh” (tomorrow early)."},
+        "parts": []
+      },
+      {
+        "term": "gestern",
+        "reading": "/ˈɡɛstɐn/",
+        "roman": "",
+        "pos": "adverb",
+        "meaning": {"vi": "hôm qua", "en": "yesterday"},
+        "example": {"text": "Gestern war ich krank.", "reading": "", "vi": "Hôm qua tôi bị ốm.", "en": "Yesterday I was sick."},
+        "why": {"vi": "Cùng gốc với phần “yester-” trong “yesterday”. Dù đã có “gestern”, động từ vẫn phải ở quá khứ: “war” (đã là), còn tiếng Việt chỉ cần “hôm qua”.", "en": "It is related to the “yester-” in “yesterday”. The verb still has to be in the past, “war” (was), while in Vietnamese “hôm qua” alone is enough."},
+        "parts": []
+      },
+      {
+        "term": "jetzt",
+        "reading": "/jɛtst/",
+        "roman": "",
+        "pos": "adverb",
+        "meaning": {"vi": "bây giờ", "en": "now"},
+        "example": {"text": "Ich muss jetzt gehen.", "reading": "", "vi": "Bây giờ tôi phải đi.", "en": "I have to go now."},
+        "why": {"vi": "Để ý trật tự câu: sau “muss” (phải), động từ chính “gehen” bị đẩy xuống cuối, nên “jetzt” nằm ở giữa. Chữ “j” đọc như “y”, không phải “ch” hay “d”.", "en": "Notice the word order: after “muss” (must) the main verb “gehen” goes to the end, so “jetzt” sits in the middle. The “j” is pronounced like English “y”."},
+        "parts": []
+      },
+      {
+        "term": "die Uhr",
+        "reading": "/diː ˈuːɐ̯/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "đồng hồ; giờ (khi nói mấy giờ)", "en": "clock, watch; o'clock"},
+        "example": {"text": "Es ist acht Uhr.", "reading": "", "vi": "Bây giờ là tám giờ.", "en": "It's eight o'clock."},
+        "why": {"vi": "“Uhr” là thời điểm trên đồng hồ, còn khoảng thời gian “tám tiếng” là “acht Stunden”. Giống tiếng Việt phân biệt “tám giờ” với “tám tiếng”.", "en": "“Uhr” is a point on the clock; a length of time is “acht Stunden” (eight hours). As “o'clock” it never changes: “acht Uhr”, with no plural."},
+        "parts": []
+      },
+      {
+        "term": "halb drei",
+        "reading": "/halp ˈdʁaɪ/",
+        "roman": "",
+        "pos": "phrase",
+        "meaning": {"vi": "hai giờ rưỡi", "en": "half past two"},
+        "example": {"text": "Wir treffen uns um halb drei.", "reading": "", "vi": "Chúng ta gặp nhau lúc hai giờ rưỡi.", "en": "We're meeting at half past two."},
+        "why": {"vi": "Bẫy lớn: “halb drei” là 2:30, không phải 3:30. Người Đức nghĩ theo giờ sắp tới, “đã đi được nửa đường đến ba giờ”, còn tiếng Việt tính từ giờ đã qua: “hai giờ rưỡi”.", "en": "A big trap: “halb drei” is 2:30, not 3:30. German looks ahead, “halfway to three”, while English and Vietnamese count from the hour that has passed."},
+        "parts": [{"text": "halb", "vi": "một nửa", "en": "half"}, {"text": "drei", "vi": "ba", "en": "three"}]
+      },
+      {
+        "term": "die Woche",
+        "reading": "/diː ˈvɔxə/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "tuần", "en": "week"},
+        "example": {"text": "Eine Woche hat sieben Tage.", "reading": "", "vi": "Một tuần có bảy ngày.", "en": "A week has seven days."},
+        "why": {"vi": "Cặp “ch – k” giúp đoán nhiều từ: Woche – week, machen – make, Milch – milk. “Ch” sau “o” đọc như “kh” của tiếng Việt, “w” đọc như “v”.", "en": "The “ch – k” pair helps you guess many words: Woche – week, machen – make, Milch – milk. The “w” is pronounced like English “v”."},
+        "parts": []
+      },
+      {
+        "term": "das Wochenende",
+        "reading": "/das ˈvɔxn̩ˌʔɛndə/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "cuối tuần", "en": "weekend"},
+        "example": {"text": "Am Wochenende schlafe ich lange.", "reading": "", "vi": "Cuối tuần tôi ngủ lâu.", "en": "On the weekend I sleep late."},
+        "why": {"vi": "“Woche(n)” (tuần) + “Ende” (cuối), đảo ngược so với “cuối tuần”. Từ ghép lấy giống của phần cuối: “das Ende” nên là “das Wochenende”, dù “Woche” là giống cái.", "en": "“Woche(n)” (week) + “Ende” (end), just like English. A compound takes the gender of its last part: “das Ende” gives “das Wochenende”, although “Woche” is feminine."},
+        "parts": [{"text": "Wochen", "vi": "tuần", "en": "week"}, {"text": "Ende", "vi": "phần cuối", "en": "end"}]
+      },
+      {
+        "term": "das Jahr",
+        "reading": "/das ˈjaːɐ̯/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "năm", "en": "year"},
+        "example": {"text": "Ich lerne seit einem Jahr Deutsch.", "reading": "", "vi": "Tôi học tiếng Đức được một năm rồi.", "en": "I have been learning German for a year."},
+        "why": {"vi": "Chữ “j” tiếng Đức ứng với “y” tiếng Anh: Jahr – year, jung – young. Với “seit” (từ, được bao lâu rồi), động từ ở hiện tại vì việc học vẫn đang tiếp diễn.", "en": "German “j” matches English “y”: Jahr – year, jung – young. With “seit” (since, for) German uses the present tense because the learning is still going on."},
+        "parts": []
+      },
+      {
+        "term": "der Geburtstag",
+        "reading": "/deːɐ̯ ɡəˈbuːɐ̯tsˌtaːk/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "sinh nhật", "en": "birthday"},
+        "example": {"text": "Alles Gute zum Geburtstag!", "reading": "", "vi": "Chúc mừng sinh nhật!", "en": "Happy birthday!"},
+        "why": {"vi": "“Geburt” (sự sinh) + “Tag” (ngày) khớp từng phần với “sinh nhật”, còn “-s-” chỉ là chữ nối cho dễ đọc. Lời chúc nghĩa đen là “mọi điều tốt đẹp nhân ngày sinh”.", "en": "“Geburt” (birth) + “Tag” (day), with “-s-” only as a joining letter. The wish literally says “all good things for your birthday”."},
+        "parts": [{"text": "Geburt", "vi": "sự sinh ra", "en": "birth"}, {"text": "-s-", "vi": "chữ nối", "en": "joining letter"}, {"text": "Tag", "vi": "ngày", "en": "day"}]
+      }
+    ],
+    "food": [
+      {
+        "term": "das Brot",
+        "reading": "/das ˈbʁoːt/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "bánh mì", "en": "bread"},
+        "example": {"text": "Ich kaufe Brot beim Bäcker.", "reading": "", "vi": "Tôi mua bánh mì ở tiệm bánh.", "en": "I buy bread at the bakery."},
+        "why": {"vi": "Cùng gốc với “bread”. Bánh mì quan trọng đến mức bữa tối đơn giản kiểu Đức gọi là “Abendbrot”, nghĩa đen là “bánh mì buổi tối”.", "en": "It is related to “bread”. Bread matters so much that a simple German evening meal is called “Abendbrot”, literally “evening bread”."},
+        "parts": []
+      },
+      {
+        "term": "das Wasser",
+        "reading": "/das ˈvasɐ/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "nước", "en": "water"},
+        "example": {"text": "Ich möchte ein Glas Wasser.", "reading": "", "vi": "Tôi muốn một cốc nước.", "en": "I would like a glass of water."},
+        "why": {"vi": "“ss” thường ứng với “t” trong tiếng Anh: Wasser – water, essen – eat, besser – better. Tiếng Đức nói thẳng “ein Glas Wasser”, không cần “of”, giống “một cốc nước”.", "en": "German “ss” often matches English “t”: Wasser – water, essen – eat, besser – better. There is no “of” in “ein Glas Wasser”, just as in Vietnamese “một cốc nước”."},
+        "parts": []
+      },
+      {
+        "term": "der Reis",
+        "reading": "/deːɐ̯ ˈʁaɪs/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "cơm, gạo", "en": "rice"},
+        "example": {"text": "Wir essen oft Reis.", "reading": "", "vi": "Chúng tôi thường ăn cơm.", "en": "We often eat rice."},
+        "why": {"vi": "Một từ dùng cho cả gạo lẫn cơm và không có số nhiều. Đừng nhầm với “die Reise” (chuyến đi): chỉ khác một chữ “e” ở cuối.", "en": "One word covers both “gạo” (uncooked) and “cơm” (cooked), and it has no plural. Do not mix it up with “die Reise” (trip), which only adds an “e”."},
+        "parts": []
+      },
+      {
+        "term": "das Ei",
+        "reading": "/das ˈaɪ/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "quả trứng", "en": "egg"},
+        "example": {"text": "Ich esse ein Ei zum Frühstück.", "reading": "", "vi": "Tôi ăn một quả trứng vào bữa sáng.", "en": "I eat an egg for breakfast."},
+        "why": {"vi": "Từ hai chữ cái này đọc y như “ai” của tiếng Việt; số nhiều là “Eier”. Thêm “s” thành “das Eis” thì lại là “kem” hoặc “đá lạnh”.", "en": "This two-letter word sounds just like English “eye”; the plural is “Eier”. Add an “s” and you get “das Eis”, which is ice or ice cream."},
+        "parts": []
+      },
+      {
+        "term": "der Apfel",
+        "reading": "/deːɐ̯ ˈapfl̩/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "quả táo", "en": "apple"},
+        "example": {"text": "Der Apfel schmeckt gut.", "reading": "", "vi": "Quả táo ăn ngon.", "en": "The apple tastes good."},
+        "why": {"vi": "“pf” thường ứng với “p” trong tiếng Anh: Apfel – apple, Pfeffer – pepper. Số nhiều chỉ thêm hai chấm: “Äpfel”, nên dấu chấm trên chữ a thay đổi cả nghĩa.", "en": "German “pf” often matches English “p”: Apfel – apple, Pfeffer – pepper. The plural only adds two dots, “Äpfel”, so those dots really matter."},
+        "parts": []
+      },
+      {
+        "term": "das Gemüse",
+        "reading": "/das ɡəˈmyːzə/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "rau củ", "en": "vegetables"},
+        "example": {"text": "Gemüse ist gesund.", "reading": "", "vi": "Rau củ tốt cho sức khỏe.", "en": "Vegetables are healthy."},
+        "why": {"vi": "“Gemüse” gọi chung cả nhóm nên ở số ít: “Gemüse ist”, trong khi tiếng Anh nói “vegetables are”. Muốn nói một loại cụ thể thì gọi tên, ví dụ “eine Karotte” (một củ cà rốt).", "en": "It names the whole group, so it is singular: “Gemüse ist”, while English says “vegetables are”. For one item use its name, for example “eine Karotte” (a carrot)."},
+        "parts": []
+      },
+      {
+        "term": "der Orangensaft",
+        "reading": "/deːɐ̯ oˈʁaŋʒn̩ˌzaft/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "nước cam", "en": "orange juice"},
+        "example": {"text": "Einen Orangensaft, bitte.", "reading": "", "vi": "Cho tôi một nước cam ạ.", "en": "An orange juice, please."},
+        "why": {"vi": "“Nước” trong “nước cam” không phải “Wasser” mà là “Saft” (nước ép). Vì “der Saft” là giống đực nên khi gọi món nói “einen Orangensaft”.", "en": "“Orange(n)” + “Saft” (juice). “Der Saft” is masculine, so when you order it, it becomes “einen Orangensaft”: short for “I would like an orange juice”."},
+        "parts": [{"text": "Orangen", "vi": "quả cam (số nhiều)", "en": "oranges"}, {"text": "Saft", "vi": "nước ép", "en": "juice"}]
+      },
+      {
+        "term": "das Frühstück",
+        "reading": "/das ˈfʁyːˌʃtʏk/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "bữa sáng", "en": "breakfast"},
+        "example": {"text": "Das Frühstück ist um sieben Uhr.", "reading": "", "vi": "Bữa sáng lúc bảy giờ.", "en": "Breakfast is at seven o'clock."},
+        "why": {"vi": "“Früh” (sớm) + “Stück” (miếng) = “miếng ăn sớm”: ngày xưa là miếng bánh mì ăn buổi sáng. “St” ở đầu từ hoặc đầu thành phần ghép đọc là /ʃt/.", "en": "“Früh” (early) + “Stück” (piece): originally a piece of bread eaten early in the day. “St” at the start of a word or word part is pronounced /ʃt/."},
+        "parts": [{"text": "früh", "vi": "sớm", "en": "early"}, {"text": "Stück", "vi": "miếng, mẩu", "en": "piece"}]
+      },
+      {
+        "term": "Hunger haben",
+        "reading": "/ˈhʊŋɐ ˌhaːbn̩/",
+        "roman": "",
+        "pos": "phrase",
+        "meaning": {"vi": "đói", "en": "to be hungry"},
+        "example": {"text": "Ich habe Hunger.", "reading": "", "vi": "Tôi đói.", "en": "I'm hungry."},
+        "why": {"vi": "Tiếng Đức thường nói “có cơn đói” thay vì “tôi thì đói”; khát cũng vậy: “Ich habe Durst”. Câu “Ich bin hungrig” vẫn đúng nhưng ít gặp hơn.", "en": "German usually says “I have hunger”; thirst works the same way: “Ich habe Durst”. “Ich bin hungrig” is also correct but less common."},
+        "parts": [{"text": "Hunger", "vi": "cơn đói", "en": "hunger"}, {"text": "haben", "vi": "có", "en": "to have"}]
+      },
+      {
+        "term": "Guten Appetit",
+        "reading": "/ˌɡuːtn̩ apeˈtiːt/",
+        "roman": "",
+        "pos": "phrase",
+        "meaning": {"vi": "chúc ngon miệng", "en": "enjoy your meal"},
+        "example": {"text": "Das Essen ist fertig. Guten Appetit!", "reading": "", "vi": "Đồ ăn xong rồi. Chúc ngon miệng!", "en": "The food is ready. Enjoy your meal!"},
+        "why": {"vi": "Cùng khuôn với “Guten Tag”: lời chúc “(tôi chúc) sự ngon miệng tốt lành”, rất gần “chúc ngon miệng”. Mọi người thường nói câu này trước khi bắt đầu ăn.", "en": "It follows the pattern of “Guten Tag”: “(I wish you) a good appetite”, very close to Vietnamese “chúc ngon miệng”. People usually say it before they start eating."},
+        "parts": [{"text": "guten", "vi": "tốt lành (từ gut)", "en": "good (from gut)"}, {"text": "Appetit", "vi": "sự thèm ăn, ngon miệng", "en": "appetite"}]
+      }
+    ],
+    "things": [
+      {
+        "term": "das Handy",
+        "reading": "/das ˈhɛndi/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "điện thoại di động", "en": "cell phone"},
+        "example": {"text": "Mein Handy ist kaputt.", "reading": "", "vi": "Điện thoại di động của tôi bị hỏng.", "en": "My cell phone is broken."},
+        "why": {"vi": "Nhìn như tiếng Anh nhưng người Anh, Mỹ không dùng “handy” với nghĩa này; với họ nó là tính từ “tiện dụng”. Khi nói tiếng Anh, hãy dùng “cell phone” hoặc “mobile”.", "en": "It looks English, but English speakers do not use it this way: for them “handy” is an adjective meaning “useful”. In English say “cell phone” or “mobile”."},
+        "parts": []
+      },
+      {
+        "term": "der Schlüssel",
+        "reading": "/deːɐ̯ ˈʃlʏsl̩/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "chìa khóa", "en": "key"},
+        "example": {"text": "Ich suche meinen Schlüssel.", "reading": "", "vi": "Tôi đang tìm chìa khóa của mình.", "en": "I'm looking for my key."},
+        "why": {"vi": "Liên quan đến động từ “schließen” (đóng, khóa): chìa khóa là đồ dùng để đóng. “Tìm” là “suchen”, đi thẳng với đồ vật, không cần giới từ như “look for”.", "en": "It is related to “schließen” (to close, to lock): a key is the tool for closing. “Suchen” takes its object directly, with no word for the “for” in “look for”."},
+        "parts": []
+      },
+      {
+        "term": "die Brille",
+        "reading": "/diː ˈbʁɪlə/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "kính (đeo mắt)", "en": "glasses"},
+        "example": {"text": "Ich brauche eine neue Brille.", "reading": "", "vi": "Tôi cần một cái kính mới.", "en": "I need new glasses."},
+        "why": {"vi": "Tiếng Anh coi kính là số nhiều (glasses), còn tiếng Đức coi là một món đồ, số ít: “eine Brille”, giống “một cái kính”. “Brillen” là từ hai cái kính trở lên.", "en": "English treats glasses as plural, but in German they are one object: “eine Brille”, like Vietnamese “một cái kính”. “Brillen” means two or more pairs."},
+        "parts": []
+      },
+      {
+        "term": "der Tisch",
+        "reading": "/deːɐ̯ ˈtɪʃ/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "cái bàn", "en": "table"},
+        "example": {"text": "Das Buch liegt auf dem Tisch.", "reading": "", "vi": "Cuốn sách nằm trên bàn.", "en": "The book is on the table."},
+        "why": {"vi": "Như tiếng Việt nói sách “nằm” trên bàn, tiếng Đức dùng “liegen” (nằm) cho vật dẹt và “stehen” (đứng) cho vật dựng, trong khi tiếng Anh chỉ nói “is”.", "en": "German says how a thing is placed: a book “liegt” (lies), a bottle “steht” (stands). Vietnamese can do this too with “nằm”, while English simply says “is”."},
+        "parts": []
+      },
+      {
+        "term": "das Fenster",
+        "reading": "/das ˈfɛnstɐ/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "cửa sổ", "en": "window"},
+        "example": {"text": "Kannst du das Fenster öffnen?", "reading": "", "vi": "Bạn mở cửa sổ được không?", "en": "Can you open the window?"},
+        "why": {"vi": "Từ này đến từ tiếng Latin “fenestra”, cùng gốc với “fenêtre” của tiếng Pháp, không liên quan đến “window”. Sau “kannst”, động từ “öffnen” đứng cuối câu.", "en": "It comes from Latin “fenestra”, like French “fenêtre”, and is not related to “window”. After “kannst” the verb “öffnen” goes to the end."},
+        "parts": []
+      },
+      {
+        "term": "die Tasche",
+        "reading": "/diː ˈtaʃə/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "cái túi", "en": "bag, pocket"},
+        "example": {"text": "Was ist in deiner Tasche?", "reading": "", "vi": "Trong túi của bạn có gì?", "en": "What is in your bag?"},
+        "why": {"vi": "Giống “túi” của tiếng Việt, “Tasche” là cả túi xách lẫn túi quần áo; tiếng Anh phải tách “bag” và “pocket”. Muốn rõ thì ghép: “Handtasche” (túi xách tay).", "en": "Like Vietnamese “túi”, it covers both a bag and a pocket, which English separates. To be clear, use a compound: “Handtasche” (handbag)."},
+        "parts": []
+      },
+      {
+        "term": "der Regenschirm",
+        "reading": "/deːɐ̯ ˈʁeːɡn̩ˌʃɪʁm/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "cái ô, cái dù", "en": "umbrella"},
+        "example": {"text": "Nimm den Regenschirm mit, es regnet.", "reading": "", "vi": "Mang ô theo đi, trời đang mưa.", "en": "Take the umbrella with you, it's raining."},
+        "why": {"vi": "“Regen” (mưa) + “Schirm” (vật che): đồ che mưa. Đổi phần đầu là có từ mới: “Sonnenschirm” (che nắng), “Bildschirm” (màn hình).", "en": "“Regen” (rain) + “Schirm” (something that shields). Change the first part and you get new words: “Sonnenschirm” (sunshade), “Bildschirm” (computer screen)."},
+        "parts": [{"text": "Regen", "vi": "mưa", "en": "rain"}, {"text": "Schirm", "vi": "vật che, màn chắn", "en": "shield, screen"}]
+      },
+      {
+        "term": "der Kühlschrank",
+        "reading": "/deːɐ̯ ˈkyːlˌʃʁaŋk/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "tủ lạnh", "en": "refrigerator"},
+        "example": {"text": "Die Milch ist im Kühlschrank.", "reading": "", "vi": "Sữa ở trong tủ lạnh.", "en": "The milk is in the refrigerator."},
+        "why": {"vi": "Chính là “tủ lạnh” đảo thứ tự: “kühl” (mát, lạnh) + “Schrank” (tủ). Phần cuối “der Schrank” là từ chính nên cả từ là giống đực; “Kleiderschrank” là tủ quần áo.", "en": "It is “cool cupboard”: “kühl” (cool) + “Schrank” (cupboard), exactly the idea of Vietnamese “tủ lạnh”. The last part, “der Schrank”, decides the gender; a “Kleiderschrank” is a wardrobe."},
+        "parts": [{"text": "kühl", "vi": "mát, lạnh", "en": "cool"}, {"text": "Schrank", "vi": "cái tủ", "en": "cupboard"}]
+      },
+      {
+        "term": "die Zahnbürste",
+        "reading": "/diː ˈtsaːnˌbʏʁstə/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "bàn chải đánh răng", "en": "toothbrush"},
+        "example": {"text": "Wo ist meine Zahnbürste?", "reading": "", "vi": "Bàn chải đánh răng của tôi đâu?", "en": "Where is my toothbrush?"},
+        "why": {"vi": "“Zahn” (răng) + “Bürste” (bàn chải), ghép y như “toothbrush”. “Zahn” ở số ít dù chải cả hàm; và “die Bürste” quyết định giống cái, dù “Zahn” là giống đực.", "en": "“Zahn” (tooth) + “Bürste” (brush), just like English. “Die Bürste” makes the whole word feminine, although “der Zahn” is masculine."},
+        "parts": [{"text": "Zahn", "vi": "răng", "en": "tooth"}, {"text": "Bürste", "vi": "bàn chải", "en": "brush"}]
+      },
+      {
+        "term": "der Handschuh",
+        "reading": "/deːɐ̯ ˈhantʃuː/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "găng tay", "en": "glove"},
+        "example": {"text": "Wo ist mein Handschuh?", "reading": "", "vi": "Găng tay của tôi đâu?", "en": "Where is my glove?"},
+        "why": {"vi": "Nghĩa đen là “giày cho tay”: “Hand” (tay) + “Schuh” (giày). Tiếng Đức thích ghép từ quen thành từ mới, nên biết các mảnh là đoán được nghĩa.", "en": "It is literally a “hand shoe”. German likes to join familiar words into new ones, so if you know the pieces you can guess the meaning."},
+        "parts": [{"text": "Hand", "vi": "bàn tay", "en": "hand"}, {"text": "Schuh", "vi": "chiếc giày", "en": "shoe"}]
+      }
+    ],
+    "places": [
+      {
+        "term": "das Haus",
+        "reading": "/das ˈhaʊs/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "ngôi nhà", "en": "house"},
+        "example": {"text": "Das Haus ist sehr alt.", "reading": "", "vi": "Ngôi nhà rất cũ.", "en": "The house is very old."},
+        "why": {"vi": "“au” thường ứng với “ou” của tiếng Anh: Haus – house, Maus – mouse, laut – loud. “Haus” là tòa nhà; căn hộ là “Wohnung”.", "en": "German “au” often matches English “ou”: Haus – house, Maus – mouse, laut – loud. “Haus” is the building; an apartment is a “Wohnung”."},
+        "parts": []
+      },
+      {
+        "term": "nach Hause",
+        "reading": "/naːx ˈhaʊzə/",
+        "roman": "",
+        "pos": "phrase",
+        "meaning": {"vi": "về nhà", "en": "(to) home"},
+        "example": {"text": "Ich gehe jetzt nach Hause.", "reading": "", "vi": "Bây giờ tôi về nhà.", "en": "I'm going home now."},
+        "why": {"vi": "Cụm cố định gồm “nach” (đến) + “Hause” (dạng cổ có -e). “Nach Hause” là đang về nhà, còn “zu Hause” là đang ở nhà; nhầm hai từ này là lỗi rất hay gặp.", "en": "It is a fixed phrase: “nach” (to) + “Hause”, with an old -e ending. “Nach Hause” is movement towards home, “zu Hause” means being at home; mixing them up is a common mistake."},
+        "parts": [{"text": "nach", "vi": "đến, về phía", "en": "to, towards"}, {"text": "Hause", "vi": "nhà (dạng cổ của Haus)", "en": "home (old form of Haus)"}]
+      },
+      {
+        "term": "die Stadt",
+        "reading": "/diː ˈʃtat/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "thành phố", "en": "city, town"},
+        "example": {"text": "Berlin ist eine große Stadt.", "reading": "", "vi": "Berlin là một thành phố lớn.", "en": "Berlin is a big city."},
+        "why": {"vi": "Đừng nhầm “die Stadt” (thành phố, âm “a” ngắn) với “der Staat” (nhà nước, âm “a” dài). “Stadt” dùng cho cả thành phố lớn lẫn thị trấn.", "en": "Do not confuse “die Stadt” (city, short “a”) with “der Staat” (state, long “a”). “Stadt” covers both a city and a town."},
+        "parts": []
+      },
+      {
+        "term": "die Straße",
+        "reading": "/diː ˈʃtʁaːsə/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "đường phố", "en": "street, road"},
+        "example": {"text": "Die Straße ist sehr laut.", "reading": "", "vi": "Đường phố rất ồn.", "en": "The street is very noisy."},
+        "why": {"vi": "Cùng gốc với “street”. Chữ “ß” đọc là /s/ và báo rằng nguyên âm trước nó dài; tên đường thường viết liền: “Goethestraße” (đường Goethe).", "en": "It has the same root as “street”. The letter “ß” is pronounced /s/ and shows that the vowel before it is long; street names are often one word: “Goethestraße”."},
+        "parts": []
+      },
+      {
+        "term": "der Bahnhof",
+        "reading": "/deːɐ̯ ˈbaːnˌhoːf/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "nhà ga", "en": "train station"},
+        "example": {"text": "Ich warte am Bahnhof.", "reading": "", "vi": "Tôi đợi ở nhà ga.", "en": "I'm waiting at the train station."},
+        "why": {"vi": "“Bahn” (đường sắt, tàu) + “Hof” (sân) = “sân tàu”, gần với cách tiếng Việt gọi “sân bay”. Ga chính của thành phố là “Hauptbahnhof”, viết tắt “Hbf”.", "en": "“Bahn” (railway) + “Hof” (yard): a yard for trains. A city's main station is the “Hauptbahnhof”, which you will see on signs as “Hbf”."},
+        "parts": [{"text": "Bahn", "vi": "đường sắt, tàu", "en": "railway"}, {"text": "Hof", "vi": "sân", "en": "yard, court"}]
+      },
+      {
+        "term": "der Flughafen",
+        "reading": "/deːɐ̯ ˈfluːkˌhaːfn̩/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "sân bay", "en": "airport"},
+        "example": {"text": "Wir fahren zum Flughafen.", "reading": "", "vi": "Chúng tôi đi ra sân bay.", "en": "We are driving to the airport."},
+        "why": {"vi": "“Flug” (chuyến bay) + “Hafen” (cảng) = “cảng bay”, cùng hình ảnh với “air-port” và “cảng hàng không”. Đuôi “-hafen” cũng có trong tên các thành phố cảng.", "en": "“Flug” (flight) + “Hafen” (harbor): the same picture as in English “air-port”. Real harbor towns also have “-hafen” in their names."},
+        "parts": [{"text": "Flug", "vi": "chuyến bay, sự bay", "en": "flight"}, {"text": "Hafen", "vi": "bến cảng", "en": "harbor"}]
+      },
+      {
+        "term": "das Krankenhaus",
+        "reading": "/das ˈkʁaŋkn̩ˌhaʊs/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "bệnh viện", "en": "hospital"},
+        "example": {"text": "Meine Mutter arbeitet im Krankenhaus.", "reading": "", "vi": "Mẹ tôi làm việc ở bệnh viện.", "en": "My mother works at the hospital."},
+        "why": {"vi": "“Kranken” (người bệnh) + “Haus” (nhà) = “nhà của người bệnh”, cùng ý với “bệnh viện” (viện cho người bệnh). “Krank” là “ốm”: “Ich bin krank” = “tôi bị ốm”.", "en": "“Kranken” (sick people) + “Haus” (house). “Krank” means “sick”: “Ich bin krank” = I'm sick."},
+        "parts": [{"text": "Kranken", "vi": "người bệnh", "en": "sick people"}, {"text": "Haus", "vi": "nhà", "en": "house"}]
+      },
+      {
+        "term": "das Fahrrad",
+        "reading": "/das ˈfaːɐ̯ˌʁaːt/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "xe đạp", "en": "bicycle"},
+        "example": {"text": "Ich fahre mit dem Fahrrad zur Arbeit.", "reading": "", "vi": "Tôi đi làm bằng xe đạp.", "en": "I go to work by bicycle."},
+        "why": {"vi": "“Fahr-” (đi bằng xe) + “Rad” (bánh xe) = “bánh xe để đi”. “Bằng xe gì” là “mit dem/der…”; khi nói chuyện thường gọi gọn là “das Rad”.", "en": "“Fahr-” (ride) + “Rad” (wheel): a wheel for riding. “By” a vehicle is “mit” (with), and in conversation people just say “das Rad”."},
+        "parts": [{"text": "fahr-", "vi": "đi bằng xe (từ fahren)", "en": "ride, drive (from fahren)"}, {"text": "Rad", "vi": "bánh xe", "en": "wheel"}]
+      },
+      {
+        "term": "der Zug",
+        "reading": "/deːɐ̯ ˈtsuːk/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "tàu hỏa", "en": "train"},
+        "example": {"text": "Der Zug kommt um neun Uhr.", "reading": "", "vi": "Tàu đến lúc chín giờ.", "en": "The train comes at nine o'clock."},
+        "why": {"vi": "Từ này đi cùng động từ “ziehen” (kéo): đoàn tàu là dãy toa được đầu máy kéo đi. Chữ “g” cuối đọc thành /k/, nhưng số nhiều “Züge” lại đọc rõ /ɡ/.", "en": "It belongs with the verb “ziehen” (to pull): a train is a row of cars pulled by an engine. The final “g” sounds like /k/, but in the plural “Züge” you hear /ɡ/."},
+        "parts": []
+      },
+      {
+        "term": "es gibt",
+        "reading": "/ɛs ˈɡiːpt/",
+        "roman": "",
+        "pos": "phrase",
+        "meaning": {"vi": "có (ở đâu đó)", "en": "there is, there are"},
+        "example": {"text": "Hier gibt es ein Café.", "reading": "", "vi": "Ở đây có một quán cà phê.", "en": "There is a café here."},
+        "why": {"vi": "Dịch từng chữ là “nó cho”, nhưng cả cụm nghĩa là “có, tồn tại”. Nó không đổi theo số lượng: “es gibt” dùng cho cả một lẫn nhiều, tiện như chữ “có” của tiếng Việt.", "en": "Word for word it is “it gives”, but the phrase means that something exists. It never changes: “es gibt” is both “there is” and “there are”, like Vietnamese “có”."},
+        "parts": [{"text": "es", "vi": "nó (chủ ngữ giả)", "en": "it (empty subject)"}, {"text": "gibt", "vi": "cho (từ geben)", "en": "gives (from geben)"}]
+      }
+    ],
+    "verbs": [
+      {
+        "term": "sein",
+        "reading": "/zaɪn/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "là, thì, ở", "en": "to be"},
+        "example": {"text": "Ich bin Studentin.", "reading": "", "vi": "Tôi là nữ sinh viên.", "en": "I am a (female) student."},
+        "why": {"vi": "Động từ bất quy tắc nhất: ich bin, du bist, er ist, wir sind. Trước danh từ dịch là “là”, trước tính từ tiếng Việt bỏ hẳn: “ich bin müde” = “tôi mệt”.", "en": "The most irregular verb: ich bin, du bist, er ist, wir sind. Vietnamese uses “là” before a noun but nothing before an adjective: “ich bin müde” = “tôi mệt”."},
+        "parts": []
+      },
+      {
+        "term": "haben",
+        "reading": "/ˈhaːbn̩/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "có", "en": "to have"},
+        "example": {"text": "Hast du heute Zeit?", "reading": "", "vi": "Hôm nay bạn có thời gian không?", "en": "Do you have time today?"},
+        "why": {"vi": "Chữ “b” giữa từ thường ứng với “v” trong tiếng Anh: haben – have, leben – live. Câu hỏi có/không chỉ cần đưa động từ lên đầu, không cần từ như “do” hay “không”.", "en": "A “b” in the middle often matches English “v”: haben – have, leben – live. To ask a yes/no question just put the verb first; there is no word like “do”."},
+        "parts": []
+      },
+      {
+        "term": "gehen",
+        "reading": "/ˈɡeːən/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "đi (bộ)", "en": "to go (on foot)"},
+        "example": {"text": "Ich gehe zu Fuß zur Schule.", "reading": "", "vi": "Tôi đi bộ đến trường.", "en": "I walk to school."},
+        "why": {"vi": "“Đi” của tiếng Việt tách làm hai trong tiếng Đức: “gehen” khi đi bằng chân, “fahren” khi đi bằng xe. Thêm “zu Fuß” (bằng chân) để nhấn mạnh là đi bộ.", "en": "English “go” is split in German: “gehen” on foot and “fahren” by vehicle. Adding “zu Fuß” (on foot) makes the walking clear."},
+        "parts": []
+      },
+      {
+        "term": "fahren",
+        "reading": "/ˈfaːʁən/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "đi (bằng xe), lái xe", "en": "to go (by vehicle), to drive"},
+        "example": {"text": "Ich fahre mit dem Bus nach Köln.", "reading": "", "vi": "Tôi đi xe buýt đến Köln.", "en": "I'm going to Cologne by bus."},
+        "why": {"vi": "Dùng cho mọi lần đi bằng xe, dù bạn lái hay chỉ ngồi, nên “ich gehe mit dem Bus” nghe rất lạ. Nguyên âm đổi ở vài ngôi: ich fahre nhưng du fährst, er fährt.", "en": "Use it for any trip by vehicle, whether you drive or just sit inside, so “ich gehe mit dem Bus” sounds odd. The vowel changes: ich fahre, but du fährst, er fährt."},
+        "parts": []
+      },
+      {
+        "term": "essen",
+        "reading": "/ˈɛsn̩/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "ăn", "en": "to eat"},
+        "example": {"text": "Was möchtest du essen?", "reading": "", "vi": "Bạn muốn ăn gì?", "en": "What would you like to eat?"},
+        "why": {"vi": "Cùng gốc với “eat” (ss – t). Viết hoa và thêm “das”, động từ biến thành danh từ: “das Essen” = “đồ ăn, bữa ăn”; tiếng Đức làm vậy được với mọi động từ.", "en": "It is related to “eat” (ss – t). With a capital letter and “das” the verb becomes a noun: “das Essen” = food, meal; German can do this with any verb."},
+        "parts": []
+      },
+      {
+        "term": "sprechen",
+        "reading": "/ˈʃpʁɛçn̩/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "nói (tiếng, chuyện)", "en": "to speak"},
+        "example": {"text": "Sprechen Sie Englisch?", "reading": "", "vi": "Ông/bà có nói tiếng Anh không ạ?", "en": "Do you speak English?"},
+        "why": {"vi": "“Sprechen” là nói một thứ tiếng hoặc nói chuyện, còn “nói ra điều gì” là “sagen”. “Sie” viết hoa là cách xưng hô lịch sự, như “ông, bà, anh, chị”; với bạn bè: “Sprichst du…?”.", "en": "“Sprechen” is to speak a language or talk; to say something is “sagen”. Capital “Sie” is the polite “you”; with friends ask “Sprichst du…?”."},
+        "parts": []
+      },
+      {
+        "term": "wohnen",
+        "reading": "/ˈvoːnən/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "sống, ở (một nơi)", "en": "to live (in a place)"},
+        "example": {"text": "Ich wohne in Hanoi.", "reading": "", "vi": "Tôi sống ở Hà Nội.", "en": "I live in Hanoi."},
+        "why": {"vi": "Tiếng Đức tách “ở” và “sống”: “wohnen” là có chỗ ở, “leben” là sống nói chung. Từ “die Wohnung” (căn hộ) sinh ra từ động từ này.", "en": "German separates having a home somewhere (“wohnen”) from living in general (“leben”). “Die Wohnung” (apartment) is made from this verb."},
+        "parts": []
+      },
+      {
+        "term": "heißen",
+        "reading": "/ˈhaɪsn̩/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "tên là", "en": "to be called, to be named"},
+        "example": {"text": "Ich heiße Linh.", "reading": "", "vi": "Tôi tên là Linh.", "en": "My name is Linh."},
+        "why": {"vi": "Chỉ một động từ đã đủ nghĩa “có tên là”, nên câu không cần từ “tên”. Khi hỏi, người Đức dùng “wie” (như thế nào) chứ không dùng “gì”: “Wie heißt du?”.", "en": "One verb already means “to have the name”, so no word for “name” is needed. The question uses “wie” (how), not “what”: “Wie heißt du?”."},
+        "parts": []
+      },
+      {
+        "term": "bekommen",
+        "reading": "/bəˈkɔmən/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "nhận được", "en": "to get, to receive"},
+        "example": {"text": "Ich bekomme viele E-Mails.", "reading": "", "vi": "Tôi nhận được nhiều email.", "en": "I get a lot of emails."},
+        "why": {"vi": "“Bạn giả” nổi tiếng: trông như “become” nhưng nghĩa là “nhận được”; “trở thành” là “werden”. Vì thế người Đức mới học tiếng Anh đôi khi nói nhầm “I become a steak”.", "en": "A famous false friend: it looks like “become” but means “get”; “to become” is “werden”. That is why German beginners sometimes say “I become a steak” in a restaurant."},
+        "parts": []
+      },
+      {
+        "term": "aufstehen",
+        "reading": "/ˈaʊfˌʃteːən/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "thức dậy, đứng dậy", "en": "to get up"},
+        "example": {"text": "Ich stehe um sechs Uhr auf.", "reading": "", "vi": "Tôi thức dậy lúc sáu giờ.", "en": "I get up at six o'clock."},
+        "why": {"vi": "“Auf” (lên) + “stehen” (đứng) = “đứng lên”, giống cấu tạo “get up”. Đây là động từ tách: trong câu, “auf” bị đẩy xuống cuối, nên phải nghe hết câu mới rõ nghĩa.", "en": "“Auf” (up) + “stehen” (to stand). It is a separable verb: in a sentence “auf” jumps to the end, so you must listen until the last word."},
+        "parts": [{"text": "auf", "vi": "lên", "en": "up"}, {"text": "stehen", "vi": "đứng", "en": "to stand"}]
+      }
+    ],
+    "adjectives": [
+      {
+        "term": "groß",
+        "reading": "/ɡʁoːs/",
+        "roman": "",
+        "pos": "adjective",
+        "meaning": {"vi": "to, lớn, cao", "en": "big, tall"},
+        "example": {"text": "Mein Bruder ist sehr groß.", "reading": "", "vi": "Anh trai tôi rất cao.", "en": "My brother is very tall."},
+        "why": {"vi": "Nói về người, “groß” là “cao”; nói về đồ vật là “to, lớn”. “Hoch” cũng là “cao” nhưng dùng cho núi, tòa nhà, không dùng cho người.", "en": "For people it means “tall”, for things “big”. “Hoch” also means high, but it is for mountains and buildings, not for people."},
+        "parts": []
+      },
+      {
+        "term": "klein",
+        "reading": "/klaɪn/",
+        "roman": "",
+        "pos": "adjective",
+        "meaning": {"vi": "nhỏ, bé", "en": "small, little"},
+        "example": {"text": "Die Wohnung ist klein.", "reading": "", "vi": "Căn hộ nhỏ.", "en": "The apartment is small."},
+        "why": {"vi": "Trông giống “clean” nhưng nghĩa là “nhỏ”; “sạch” là “sauber”. Sau “ist” tính từ giữ nguyên, còn trước danh từ phải thêm đuôi: “eine kleine Wohnung”.", "en": "It looks like “clean” but means “small”; “clean” is “sauber”. After “ist” the adjective does not change, but before a noun it takes an ending: “eine kleine Wohnung”."},
+        "parts": []
+      },
+      {
+        "term": "gut",
+        "reading": "/ɡuːt/",
+        "roman": "",
+        "pos": "adjective",
+        "meaning": {"vi": "tốt, giỏi", "en": "good, well"},
+        "example": {"text": "Das Hotel ist gut.", "reading": "", "vi": "Khách sạn này tốt.", "en": "The hotel is good."},
+        "why": {"vi": "Một từ “gut” gánh cả “good” lẫn “well”: “Du sprichst gut Deutsch” = “bạn nói tiếng Đức giỏi”. Đọc là /ɡuːt/ với âm “u” dài.", "en": "One word covers both “good” and “well”: “Du sprichst gut Deutsch” = you speak German well. It has a long “oo” sound, not the vowel of English “gut”."},
+        "parts": []
+      },
+      {
+        "term": "schön",
+        "reading": "/ʃøːn/",
+        "roman": "",
+        "pos": "adjective",
+        "meaning": {"vi": "đẹp", "en": "beautiful, nice"},
+        "example": {"text": "Das Wetter ist heute schön.", "reading": "", "vi": "Hôm nay thời tiết đẹp.", "en": "The weather is nice today."},
+        "why": {"vi": "Hai chấm trên chữ “ö” rất quan trọng: “schön” là “đẹp”, còn “schon” là “đã, rồi”. Trong “danke schön”, nó chỉ làm lời cảm ơn thêm phần lịch sự.", "en": "The dots on “ö” matter: “schön” is “beautiful”, but “schon” is “already”. In “danke schön” it simply makes the thanks more polite."},
+        "parts": []
+      },
+      {
+        "term": "teuer",
+        "reading": "/ˈtɔʏɐ/",
+        "roman": "",
+        "pos": "adjective",
+        "meaning": {"vi": "đắt", "en": "expensive"},
+        "example": {"text": "Dieses Restaurant ist zu teuer.", "reading": "", "vi": "Nhà hàng này đắt quá.", "en": "This restaurant is too expensive."},
+        "why": {"vi": "Cùng gốc với “dear”, từ mà người Anh cũng dùng với nghĩa “đắt”. “Zu teuer” là đắt quá mức chấp nhận được; “sehr teuer” chỉ là “rất đắt”.", "en": "It is related to “dear”, which in British English can also mean “expensive”. “Zu teuer” means more than you want to pay; “sehr teuer” is only “very expensive”."},
+        "parts": []
+      },
+      {
+        "term": "kalt",
+        "reading": "/kalt/",
+        "roman": "",
+        "pos": "adjective",
+        "meaning": {"vi": "lạnh", "en": "cold"},
+        "example": {"text": "Im Winter ist es kalt.", "reading": "", "vi": "Mùa đông trời lạnh.", "en": "It's cold in winter."},
+        "why": {"vi": "Muốn nói “tôi thấy lạnh”, dùng “Mir ist kalt” (với tôi thì lạnh). Đừng nói “Ich bin kalt”, câu đó tả thân thể lạnh ngắt hoặc tính cách lạnh lùng.", "en": "To say you feel cold, use “Mir ist kalt” (to me it is cold). “Ich bin kalt” would describe a cold body or a cold personality."},
+        "parts": []
+      },
+      {
+        "term": "müde",
+        "reading": "/ˈmyːdə/",
+        "roman": "",
+        "pos": "adjective",
+        "meaning": {"vi": "mệt, buồn ngủ", "en": "tired, sleepy"},
+        "example": {"text": "Nach der Arbeit bin ich müde.", "reading": "", "vi": "Sau giờ làm, tôi mệt.", "en": "After work I'm tired."},
+        "why": {"vi": "“Müde” thiên về mệt đến mức muốn ngủ; mệt lử vì quá sức là “erschöpft”. Trong câu ví dụ, phần thời gian đứng đầu nên động từ “bin” đi trước “ich”.", "en": "It suggests that you want to sleep; completely worn out is “erschöpft”. In the example the time phrase comes first, so the verb “bin” stands before “ich”."},
+        "parts": []
+      },
+      {
+        "term": "langweilig",
+        "reading": "/ˈlaŋˌvaɪlɪç/",
+        "roman": "",
+        "pos": "adjective",
+        "meaning": {"vi": "nhàm chán", "en": "boring"},
+        "example": {"text": "Der Film ist langweilig.", "reading": "", "vi": "Bộ phim nhàm chán.", "en": "The film is boring."},
+        "why": {"vi": "“Lang” (dài) + “Weile” (một khoảng thời gian): khi chán, thời gian thấy dài lê thê. “Tôi thấy chán” là “Mir ist langweilig”; nói “Ich bin langweilig” là tự chê mình tẻ nhạt.", "en": "“Lang” (long) + “Weile” (a while): when you are bored, time feels long. “I'm bored” is “Mir ist langweilig”; “Ich bin langweilig” means “I am a boring person”."},
+        "parts": [{"text": "lang", "vi": "dài", "en": "long"}, {"text": "weil", "vi": "một lúc, khoảng thời gian (Weile)", "en": "a while (Weile)"}, {"text": "-ig", "vi": "đuôi tạo tính từ", "en": "makes an adjective"}]
+      },
+      {
+        "term": "freundlich",
+        "reading": "/ˈfʁɔʏntlɪç/",
+        "roman": "",
+        "pos": "adjective",
+        "meaning": {"vi": "thân thiện", "en": "friendly"},
+        "example": {"text": "Die Lehrerin ist sehr freundlich.", "reading": "", "vi": "Cô giáo rất thân thiện.", "en": "The teacher is very friendly."},
+        "why": {"vi": "“Freund” (bạn) + “-lich” ghép đúng như “friend-ly”. Đuôi “-lich” rất hay gặp và thường biến danh từ thành tính từ.", "en": "“Freund” (friend) + “-lich” is exactly “friend-ly”. The ending “-lich” is very common and often turns a noun into an adjective."},
+        "parts": [{"text": "Freund", "vi": "bạn", "en": "friend"}, {"text": "-lich", "vi": "có tính chất như", "en": "-ly, like"}]
+      },
+      {
+        "term": "kostenlos",
+        "reading": "/ˈkɔstn̩loːs/",
+        "roman": "",
+        "pos": "adjective",
+        "meaning": {"vi": "miễn phí", "en": "free (costing nothing)"},
+        "example": {"text": "Das WLAN ist kostenlos.", "reading": "", "vi": "Wi-Fi miễn phí.", "en": "The Wi-Fi is free."},
+        "why": {"vi": "“Kosten” (chi phí) + “-los” (không có, như “-less”) = “không tốn phí”. Tiếng Anh dùng “free” cho cả “miễn phí” lẫn “tự do”, còn “tự do, rảnh” trong tiếng Đức là “frei”.", "en": "“Kosten” (costs) + “-los” (without, like “-less”). English uses “free” for both no cost and freedom; in German “frei” usually means free to move or not busy."},
+        "parts": [{"text": "Kosten", "vi": "chi phí", "en": "costs"}, {"text": "-los", "vi": "không có (như -less)", "en": "without, -less"}]
+      }
+    ],
+    "study-work": [
+      {
+        "term": "die Schule",
+        "reading": "/diː ˈʃuːlə/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "trường học", "en": "school"},
+        "example": {"text": "Die Kinder gehen in die Schule.", "reading": "", "vi": "Bọn trẻ đi học.", "en": "The children go to school."},
+        "why": {"vi": "“Schule” là trường phổ thông; đại học gọi là “Universität”, không gọi là “Schule”. “Sch” đọc là /ʃ/, và danh từ đuôi “-e” chỉ đồ vật, nơi chốn phần lớn là giống cái.", "en": "It means school for children and teenagers; university is “Universität”, not “Schule”. “Sch” sounds like English “sh”, and most nouns for things ending in “-e” are feminine."},
+        "parts": []
+      },
+      {
+        "term": "der Lehrer",
+        "reading": "/deːɐ̯ ˈleːʁɐ/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "thầy giáo", "en": "teacher (male)"},
+        "example": {"text": "Der Lehrer erklärt die Grammatik.", "reading": "", "vi": "Thầy giáo giải thích ngữ pháp.", "en": "The teacher explains the grammar."},
+        "why": {"vi": "“Lehren” (dạy) + “-er” (người làm) ghép như “teach-er”; cô giáo thêm “-in”: “die Lehrerin”. Đừng nhầm “lehren” (dạy) với “lernen” (học).", "en": "“Lehren” (to teach) + “-er”, just like “teach-er”; a female teacher adds “-in”: “die Lehrerin”. Do not mix up “lehren” (teach) and “lernen” (learn)."},
+        "parts": [{"text": "lehr-", "vi": "dạy (từ lehren)", "en": "teach (from lehren)"}, {"text": "-er", "vi": "người làm việc đó", "en": "a person who does it"}]
+      },
+      {
+        "term": "der Student",
+        "reading": "/deːɐ̯ ʃtuˈdɛnt/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "sinh viên (nam)", "en": "(university) student (male)"},
+        "example": {"text": "Er ist Student in München.", "reading": "", "vi": "Anh ấy là sinh viên ở München.", "en": "He is a student in Munich."},
+        "why": {"vi": "Tiếng Đức phân biệt như tiếng Việt: “Student” là sinh viên, “Schüler” là học sinh. Trước nghề nghiệp không dùng mạo từ: “Er ist Student”, giống “anh ấy là sinh viên”.", "en": "Unlike English, German only uses “Student” for university; a school pupil is “Schüler”. There is no article before an occupation: “Er ist Student”, not “ein Student”."},
+        "parts": []
+      },
+      {
+        "term": "das Wörterbuch",
+        "reading": "/das ˈvœʁtɐˌbuːx/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "từ điển", "en": "dictionary"},
+        "example": {"text": "Ich suche das Wort im Wörterbuch.", "reading": "", "vi": "Tôi tìm từ đó trong từ điển.", "en": "I'm looking for the word in the dictionary."},
+        "why": {"vi": "Đúng nghĩa là “sách của các từ”: “Wörter” (số nhiều của “Wort”) + “Buch” (sách). “Das Buch” đứng cuối nên cả từ là giống trung.", "en": "It is simply a “words book”: “Wörter” (plural of “Wort”) + “Buch” (book). “Das Buch” comes last, so the whole word is neuter."},
+        "parts": [{"text": "Wörter", "vi": "các từ", "en": "words"}, {"text": "Buch", "vi": "sách", "en": "book"}]
+      },
+      {
+        "term": "die Hausaufgabe",
+        "reading": "/diː ˈhaʊsʔaʊfˌɡaːbə/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "bài tập về nhà", "en": "homework (one task)"},
+        "example": {"text": "Ich mache meine Hausaufgaben.", "reading": "", "vi": "Tôi làm bài tập về nhà.", "en": "I'm doing my homework."},
+        "why": {"vi": "“Haus” (nhà) + “Aufgabe” (nhiệm vụ, bài tập). Khác “homework” không đếm được, từ này đếm được và thường ở số nhiều: “Hausaufgaben”, đi với “machen” (làm).", "en": "“Haus” (house) + “Aufgabe” (task). Unlike “homework” it can be counted and is usually plural, “Hausaufgaben”, with the verb “machen” (to do)."},
+        "parts": [{"text": "Haus", "vi": "nhà", "en": "house"}, {"text": "Aufgabe", "vi": "nhiệm vụ, bài tập", "en": "task"}]
+      },
+      {
+        "term": "lernen",
+        "reading": "/ˈlɛʁnən/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "học", "en": "to learn, to study"},
+        "example": {"text": "Ich lerne jeden Tag Deutsch.", "reading": "", "vi": "Ngày nào tôi cũng học tiếng Đức.", "en": "I learn German every day."},
+        "why": {"vi": "“Lernen” là học nói chung, kể cả ôn bài; “studieren” chỉ dùng khi học đại học: “Ich studiere Medizin”. Vì vậy học sinh cấp ba “lernt”, không “studiert”.", "en": "“Lernen” is learning in general, including studying for a test; “studieren” is only for university: “Ich studiere Medizin”. So a high school pupil “lernt” but does not “studiert”."},
+        "parts": []
+      },
+      {
+        "term": "die Prüfung",
+        "reading": "/diː ˈpʁyːfʊŋ/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "kỳ thi, bài thi", "en": "exam"},
+        "example": {"text": "Morgen habe ich eine Prüfung.", "reading": "", "vi": "Ngày mai tôi có bài thi.", "en": "I have an exam tomorrow."},
+        "why": {"vi": "“Prüfen” (kiểm tra) + “-ung” biến động từ thành danh từ. Mẹo rất đáng nhớ: danh từ ghép bằng đuôi “-ung” luôn là “die”, như die Wohnung, die Zeitung.", "en": "“Prüfen” (to test) + “-ung”, which turns a verb into a noun. A very useful rule: nouns formed with “-ung” are always “die”, like die Wohnung and die Zeitung."},
+        "parts": [{"text": "prüf-", "vi": "kiểm tra (từ prüfen)", "en": "test (from prüfen)"}, {"text": "-ung", "vi": "đuôi tạo danh từ (luôn là die)", "en": "makes a noun (always die)"}]
+      },
+      {
+        "term": "die Arbeit",
+        "reading": "/diː ˈaʁbaɪt/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "công việc", "en": "work, job"},
+        "example": {"text": "Meine Arbeit beginnt um acht Uhr.", "reading": "", "vi": "Công việc của tôi bắt đầu lúc tám giờ.", "en": "My work starts at eight o'clock."},
+        "why": {"vi": "Nếu bạn biết tiếng Nhật, từ “arubaito” (việc làm thêm) chính là mượn từ “Arbeit”. Trong tiếng Đức, nó là công việc nói chung; việc làm thêm lặt vặt lại gọi là “der Job”.", "en": "If you know Japanese, “arubaito” (part-time job) was borrowed from this word. In German it means work in general; a small side job is often called “der Job”."},
+        "parts": []
+      },
+      {
+        "term": "das Büro",
+        "reading": "/das byˈʁoː/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "văn phòng", "en": "office"},
+        "example": {"text": "Sie ist heute nicht im Büro.", "reading": "", "vi": "Hôm nay cô ấy không ở văn phòng.", "en": "She is not in the office today."},
+        "why": {"vi": "Mượn từ “bureau” của tiếng Pháp rồi viết lại theo cách đọc Đức, nên vẫn nhấn âm cuối. Khác tiếng Pháp, “Büro” chỉ là văn phòng, còn bàn làm việc là “Schreibtisch”.", "en": "It was borrowed from French “bureau” and respelled the German way, keeping the stress on the last syllable. Unlike in French, it only means the office; a desk is “Schreibtisch”."},
+        "parts": []
+      },
+      {
+        "term": "der Feierabend",
+        "reading": "/deːɐ̯ ˈfaɪɐˌʔaːbn̩t/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "giờ tan làm", "en": "the end of the workday"},
+        "example": {"text": "Um fünf Uhr habe ich Feierabend.", "reading": "", "vi": "Năm giờ tôi tan làm.", "en": "I finish work at five o'clock."},
+        "why": {"vi": "Tiếng Anh không có từ nào gọn như vậy cho khoảng thời gian nghỉ sau giờ làm, còn tiếng Việt có “tan làm”. Đồng nghiệp chào nhau lúc về: “Schönen Feierabend!”.", "en": "English has no single word for the free time that starts when work ends. Colleagues say goodbye with “Schönen Feierabend!”, a wish for a nice evening after work."},
+        "parts": [{"text": "Feier", "vi": "lễ mừng, sự nghỉ ngơi", "en": "celebration, rest"}, {"text": "Abend", "vi": "buổi tối", "en": "evening"}]
+      }
+    ]
+  }
+}

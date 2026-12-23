@@ -7,7 +7,7 @@
 {% block content %}
 <div class="quiz-shell">
   <header class="quiz-topbar">
-    <a href="{% url 'lang_quiz:home' %}" class="back-link">← Exit &amp; Return</a>
+    <a href="{% url 'lang_quiz:studio' %}" class="back-link">← Exit &amp; Return</a>
     <div class="quiz-title"><span>{{ section_label }}</span>{% if stage_label %}<strong>STAGE {{ stage_label }}</strong>{% elif run.course_slug %}<strong>{{ run.course_slug }}</strong>{% endif %}</div>
     {% if not run.finished %}<div class="quiz-counter">{{ question_number }} <span>/ {{ total_questions }}</span></div>{% endif %}
   </header>
@@ -63,7 +63,7 @@
         {% else %}
           <a class="btn btn-primary btn-lg" href="{% url 'lang_quiz:start_quiz' run.section %}">Try 10 new questions</a>
         {% endif %}
-        <a class="btn btn-secondary btn-lg" href="{% url 'lang_quiz:home' %}">Back to Hub</a>
+        <a class="btn btn-secondary btn-lg" href="{% url 'lang_quiz:studio' %}">Back to Hub</a>
       </div>
     </section>
   {% else %}

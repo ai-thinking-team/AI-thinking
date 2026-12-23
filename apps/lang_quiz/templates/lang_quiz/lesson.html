@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{{ lesson.title }} · {% trans language.name_en %} | Trellis{% endblock %}
+{% block extra_head %}{% include "lang_quiz/_head.html" %}{% endblock %}
+{% block body_class %}lang-page{% endblock %}
+{% block navbar %}{% include "components/navbar.html" with subject_name="Languages" subject_icon="languages" %}{% endblock %}
+
+{% block content %}
+{% trans language.name_en as language_name %}
+<div class="lang-scope" data-code="{{ language.code }}" data-speech-tag="{{ language.speech_tag }}">
+  <a class="back-link" href="{% url 'lang_quiz:language_hub' language.code %}">← {{ language_name }}</a>
+  <header class="lang-intro">
+    <h1>{{ lesson.title }}</h1>
+    <p>{% blocktrans with number=lesson.number %}Lesson {{ number }}{% endblocktrans %} · {% trans "Read each word and its reason first, then practise." %}</p>
+  </header>
+
+  {% with query="?lesson="|add:lesson.slug %}
+  <nav class="lesson-practice" aria-label="{% trans 'Practise this lesson' %}">
+    <h2>{% trans "Practise this lesson" %}</h2>
+    {% include "lang_quiz/_mode_links.html" %}
+  </nav>
+
+  <ol class="words">
+    {% for word in words %}
+    <li class="word" id="{{ word.key }}">
+      <div class="word-head">
+        <h2 class="term" lang="{{ language.code }}" style="--len: {{ word.term|length }}">{{ word.term }}</h2>
+        <p class="reading">{% if word.reading != word.term %}<span lang="{% include 'lang_quiz/_reading_lang.html' %}">{{ word.reading }}</span>{% endif %}{% if word.roman %} <span class="roman" lang="{{ language.code }}-Latn">{{ word.roman }}</span>{% endif %}</p>
+        <p class="word-tags"><span>{% include "lang_quiz/_pos.html" with pos=word.pos %}</span>{% if word.learned %}<span class="is-learned"><span aria-hidden="true">✓</span> {% trans "Learned" %}</span>{% endif %}</p>
+        {% include "lang_quiz/_listen_button.html" with text=word.term small=False %}
+      </div>
+      <div class="word-body">
+        <p class="meaning">{{ word.meaning }}</p>
+        {% if word.why %}
+        <div class="why">
+          <h3>{% trans "Why this translation?" %}</h3>
+          <p>{{ word.why }}</p>
+        </div>
+        {% endif %}
+        {% if word.parts %}
+        <div class="parts">
+          <h3>{% trans "Word breakdown" %}</h3>
+          <dl>
+            {% for part in word.parts %}<div><dt lang="{{ language.code }}">{{ part.text }}</dt><dd>{{ part.meaning }}</dd></div>{% endfor %}
+          </dl>
+        </div>
+        {% endif %}
+        {% if word.example.text %}
+        <div class="example">
+          <h3>{% trans "Example" %}</h3>
+          <p class="example-text"><span lang="{{ language.code }}">{{ word.example.text }}</span> {% include "lang_quiz/_listen_button.html" with text=word.example.text small=True %}</p>
+          {% if word.example.reading %}<p class="example-reading" lang="{% include 'lang_quiz/_reading_lang.html' %}">{{ word.example.reading }}</p>{% endif %}
+          <p>{{ word.example.meaning }}</p>
+        </div>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+
+  <section class="lesson-practice" aria-labelledby="practise-after">
+    <h2 id="practise-after">{% trans "Finished reading? Practise these words" %}</h2>
+    {% include "lang_quiz/_mode_links.html" %}
+  </section>
+  {% endwith %}
+
+  <nav class="lesson-nav" aria-label="{% trans 'Lessons' %}">
+    {% if previous_lesson %}<a href="{% url 'lang_quiz:lesson' language.code previous_lesson.slug %}" rel="prev"><span aria-hidden="true">←</span> <span><small>{% trans "Previous lesson" %}</small> {{ previous_lesson.title }}</span></a>{% endif %}
+    {% if next_lesson %}<a class="is-next" href="{% url 'lang_quiz:lesson' language.code next_lesson.slug %}" rel="next"><span><small>{% trans "Next lesson" %}</small> {{ next_lesson.title }}</span> <span aria-hidden="true">→</span></a>{% endif %}
+  </nav>
+</div>
+{% endblock %}

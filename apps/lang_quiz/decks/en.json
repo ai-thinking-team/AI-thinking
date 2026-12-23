@@ -1,0 +1,1024 @@
+{
+  "lessons": {
+    "greetings": [
+      {
+        "term": "hello",
+        "reading": "/həˈloʊ/",
+        "roman": "",
+        "pos": "interjection",
+        "meaning": {"vi": "xin chào", "en": "a friendly word you say when you meet someone or answer the phone"},
+        "example": {"text": "Hello, my name is Lan.", "reading": "", "vi": "Xin chào, mình tên là Lan.", "en": "Hi, I'm Lan."},
+        "why": {"vi": "Tiếng Việt chọn “chào anh / chị / em” theo vai vế, còn “hello” dùng chung cho mọi người và mọi lúc trong ngày. Với bạn bè, người ta hay nói ngắn hơn là “hi”.", "en": "Vietnamese greetings change with the other person's age and role, but “hello” works for everyone at any time of day. With friends, “hi” is more relaxed."},
+        "parts": []
+      },
+      {
+        "term": "goodbye",
+        "reading": "/ˌɡʊdˈbaɪ/",
+        "roman": "",
+        "pos": "interjection",
+        "meaning": {"vi": "tạm biệt", "en": "what you say when you leave someone"},
+        "example": {"text": "Goodbye, Mom. I'm going to school now.", "reading": "", "vi": "Tạm biệt mẹ, giờ con đi học đây.", "en": "I'm leaving for school now, Mom."},
+        "why": {"vi": "Đây là dạng rút gọn của câu chúc cổ “God be with ye” (Chúa ở cùng bạn), nên đừng cố hiểu theo nghĩa “good” + “bye”. Hằng ngày người ta thường chỉ nói “bye”.", "en": "It is a shortened form of the old wish “God be with ye”, so it does not really mean “good” + “bye”. In everyday speech people usually just say “bye”."},
+        "parts": []
+      },
+      {
+        "term": "good morning",
+        "reading": "/ˌɡʊd ˈmɔːrnɪŋ/",
+        "roman": "",
+        "pos": "phrase",
+        "meaning": {"vi": "chào buổi sáng", "en": "a greeting you use before noon"},
+        "example": {"text": "Good morning, class. Please sit down.", "reading": "", "vi": "Chào buổi sáng cả lớp. Mời các em ngồi.", "en": "Hello, students. Please take your seats."},
+        "why": {"vi": "Nghĩa đen là lời chúc “buổi sáng tốt lành”. Người Việt thường chào theo người (“chào thầy”, “chào chị”), còn tiếng Anh chào theo buổi: good morning, good afternoon, good evening.", "en": "Literally it is a wish: (have a) good morning. Vietnamese usually greets the person (“chào thầy”), while English greets by time of day: good morning, good afternoon, good evening."},
+        "parts": [{"text": "good", "vi": "tốt, tốt lành", "en": "nice, pleasant"}, {"text": "morning", "vi": "buổi sáng", "en": "the early part of the day"}]
+      },
+      {
+        "term": "thank you",
+        "reading": "/ˈθæŋk juː/",
+        "roman": "",
+        "pos": "phrase",
+        "meaning": {"vi": "cảm ơn", "en": "words you say when someone helps you or gives you something"},
+        "example": {"text": "Thank you for your help.", "reading": "", "vi": "Cảm ơn bạn đã giúp mình.", "en": "I'm happy that you helped me."},
+        "why": {"vi": "“Thank” là động từ nên cần có người nhận là “you”: câu gốc là “I thank you”. Vì vậy hãy nói “thank you” hoặc “thanks”, đừng nói “thank” một mình.", "en": "“Thank” is a verb, so it needs an object: the full idea is “I thank you”. That is why you say “thank you” or “thanks”, but never “thank” alone."},
+        "parts": [{"text": "thank", "vi": "cảm ơn (động từ)", "en": "to say you are grateful"}, {"text": "you", "vi": "bạn, anh, chị…", "en": "the person you are talking to"}]
+      },
+      {
+        "term": "please",
+        "reading": "/pliːz/",
+        "roman": "",
+        "pos": "interjection",
+        "meaning": {"vi": "làm ơn, vui lòng", "en": "a polite word you add when you ask for something"},
+        "example": {"text": "Can I have some water, please?", "reading": "", "vi": "Làm ơn cho tôi xin chút nước được không?", "en": "I would like some water. Can you give me some?"},
+        "why": {"vi": "Tiếng Việt lịch sự nhờ “cho tôi xin…” hoặc “ạ”, còn tiếng Anh thêm “please” vào đầu hoặc cuối câu. Thiếu “please”, lời nhờ dễ nghe như ra lệnh.", "en": "Vietnamese sounds polite through “cho tôi xin…” or “ạ”; English adds “please” at the start or end. Without it, a request can sound like an order."},
+        "parts": []
+      },
+      {
+        "term": "sorry",
+        "reading": "/ˈsɑːri/",
+        "roman": "",
+        "pos": "interjection",
+        "meaning": {"vi": "xin lỗi (khi làm sai)", "en": "what you say when you did something wrong"},
+        "example": {"text": "Sorry I'm late.", "reading": "", "vi": "Xin lỗi, tôi đến muộn.", "en": "I feel bad because I did not come on time."},
+        "why": {"vi": "“Sorry” vốn là tính từ chỉ cảm giác áy náy, tiếc nuối, nên câu đầy đủ là “I'm sorry”. Vì thế “I'm sorry to hear that” nghĩa là “mình rất tiếc khi nghe vậy”, không phải nhận lỗi.", "en": "It is really an adjective for feeling bad, so the full form is “I'm sorry”. That is why “I'm sorry to hear that” shows sympathy and does not mean you did something wrong."},
+        "parts": []
+      },
+      {
+        "term": "excuse me",
+        "reading": "/ɪkˈskjuːz mi/",
+        "roman": "",
+        "pos": "phrase",
+        "meaning": {"vi": "xin lỗi (để hỏi hoặc xin đi qua)", "en": "polite words to get someone's attention or to walk past them"},
+        "example": {"text": "Excuse me, where is the bus stop?", "reading": "", "vi": "Xin lỗi, trạm xe buýt ở đâu ạ?", "en": "Can I ask you something? I'm looking for the bus stop."},
+        "why": {"vi": "Tiếng Việt dùng “xin lỗi” cho cả hai trường hợp, tiếng Anh thì tách ra: “excuse me” nói trước khi làm phiền ai, “sorry” nói sau khi đã làm sai.", "en": "Vietnamese uses “xin lỗi” for both, but English splits them: “excuse me” comes before you bother someone, “sorry” comes after a mistake."},
+        "parts": [{"text": "excuse", "vi": "bỏ qua, thứ lỗi", "en": "to forgive something small"}, {"text": "me", "vi": "tôi", "en": "the person speaking"}]
+      },
+      {
+        "term": "How are you?",
+        "reading": "/ˌhaʊ ˈɑːr juː/",
+        "roman": "",
+        "pos": "phrase",
+        "meaning": {"vi": "Bạn có khỏe không?", "en": "a question to ask if someone is well"},
+        "example": {"text": "Hi, Nam! How are you?", "reading": "", "vi": "Chào Nam! Bạn có khỏe không?", "en": "Hello, Nam! Is everything good with you?"},
+        "why": {"vi": "Nghĩa đen là “bạn đang thế nào?”, trong câu không có từ nào nghĩa là “khỏe”. Đây thường chỉ là lời chào, nên đáp ngắn “Good, thanks. And you?” là đủ.", "en": "It literally asks “in what state are you?”; no word in it means “healthy”. It is often just a greeting, so a short “Good, thanks. And you?” is enough."},
+        "parts": [{"text": "how", "vi": "thế nào", "en": "in what way or state"}, {"text": "are", "vi": "động từ “be”, đi với “you”", "en": "the verb “be” used with “you”"}, {"text": "you", "vi": "bạn", "en": "the person you are talking to"}]
+      },
+      {
+        "term": "nice to meet you",
+        "reading": "/ˌnaɪs tə ˈmiːt juː/",
+        "roman": "",
+        "pos": "phrase",
+        "meaning": {"vi": "rất vui được gặp bạn", "en": "what you say when you talk to someone for the first time"},
+        "example": {"text": "Hi, I'm Mai. Nice to meet you.", "reading": "", "vi": "Chào bạn, mình là Mai. Rất vui được gặp bạn.", "en": "Hello, my name is Mai. I'm happy to know you."},
+        "why": {"vi": "Đây là dạng rút gọn của “It's nice to meet you”. “Meet” ở đây là gặp lần đầu; khi gặp lại người quen, hãy nói “Nice to see you”.", "en": "It is short for “It's nice to meet you”. “Meet” here means meeting for the first time; with people you already know, say “Nice to see you”."},
+        "parts": [{"text": "nice", "vi": "dễ chịu, vui", "en": "pleasant"}, {"text": "to meet", "vi": "gặp (lần đầu)", "en": "to see and talk to for the first time"}, {"text": "you", "vi": "bạn", "en": "the person you are talking to"}]
+      },
+      {
+        "term": "see you later",
+        "reading": "/ˌsiː jə ˈleɪtər/",
+        "roman": "",
+        "pos": "phrase",
+        "meaning": {"vi": "hẹn gặp lại", "en": "a friendly way to say bye when you will meet again"},
+        "example": {"text": "I have to go. See you later!", "reading": "", "vi": "Mình phải đi rồi. Hẹn gặp lại nhé!", "en": "I must leave now. We will meet again soon!"},
+        "why": {"vi": "Câu này rút gọn từ “I will see you later”: “mình sẽ gặp bạn sau”. Bạn có thể thay “later” bằng thời điểm khác: “See you tomorrow”, “See you on Monday”.", "en": "It is short for “I will see you later”. You can change the last word to another time: “See you tomorrow”, “See you on Monday”."},
+        "parts": [{"text": "see", "vi": "nhìn thấy, gặp", "en": "to look at or meet"}, {"text": "you", "vi": "bạn", "en": "the person you are talking to"}, {"text": "later", "vi": "sau, lát nữa", "en": "after some time"}]
+      }
+    ],
+    "people": [
+      {
+        "term": "family",
+        "reading": "/ˈfæməli/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "gia đình", "en": "your parents, brothers, sisters and other people related to you"},
+        "example": {"text": "There are four people in my family.", "reading": "", "vi": "Gia đình tôi có bốn người.", "en": "We are four: me and three people related to me."},
+        "why": {"vi": "Tiếng Việt nói “gia đình tôi có bốn người”, còn tiếng Anh tự nhiên nhất là “there are … in my family” (có … trong gia đình tôi). Đừng ghép hai kiểu thành “my family there are…”.", "en": "Vietnamese says “my family has four people”; the most natural English pattern is “there are … in my family”. Do not mix the two into “my family there are…”."},
+        "parts": []
+      },
+      {
+        "term": "parents",
+        "reading": "/ˈperənts/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "bố mẹ", "en": "your mother and father"},
+        "example": {"text": "My parents live in Hue.", "reading": "", "vi": "Bố mẹ tôi sống ở Huế.", "en": "My mom and dad have their home in Hue."},
+        "why": {"vi": "Một “parent” là bố hoặc mẹ, nên muốn nói cả hai phải thêm -s. Họ hàng nói chung là “relatives”, không phải “parents”.", "en": "One “parent” is a mother or a father, so you need -s to talk about both. Aunts, uncles and others are “relatives”, not “parents”."},
+        "parts": [{"text": "parent", "vi": "bố hoặc mẹ", "en": "a mother or a father"}, {"text": "-s", "vi": "đuôi số nhiều", "en": "more than one"}]
+      },
+      {
+        "term": "brother",
+        "reading": "/ˈbrʌðər/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "anh trai hoặc em trai", "en": "a boy or man who has the same parents as you"},
+        "example": {"text": "My brother is two years older than me.", "reading": "", "vi": "Anh trai tôi hơn tôi hai tuổi.", "en": "He was born two years before me, and we have the same parents."},
+        "why": {"vi": "“Brother” không cho biết là anh hay em, vì tiếng Anh không bắt buộc phân biệt thứ bậc. Khi cần rõ, thêm “older brother” (anh trai) hoặc “younger brother” (em trai).", "en": "The word does not tell you who is older, because English does not have to mark it as Vietnamese does. To be clear, say “older brother” (anh trai) or “younger brother” (em trai)."},
+        "parts": []
+      },
+      {
+        "term": "grandmother",
+        "reading": "/ˈɡrænmʌðər/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "bà (nội hoặc ngoại)", "en": "the mother of your mom or dad"},
+        "example": {"text": "My grandmother cooks very well.", "reading": "", "vi": "Bà tôi nấu ăn rất ngon.", "en": "My mom's mother makes very good food."},
+        "why": {"vi": "“Grand-” trong từ chỉ họ hàng nghĩa là cách thêm một đời: grandmother (bà), grandson (cháu trai). Tiếng Anh dùng một từ cho cả bà nội và bà ngoại; trong nhà thường gọi là “grandma”.", "en": "In family words “grand-” means one more generation away: grandmother, grandson. English has one word for “bà nội” and “bà ngoại”; at home people say “grandma”."},
+        "parts": [{"text": "grand-", "vi": "cách thêm một đời", "en": "one more generation away"}, {"text": "mother", "vi": "mẹ", "en": "a female parent"}]
+      },
+      {
+        "term": "husband",
+        "reading": "/ˈhʌzbənd/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "chồng", "en": "the man that someone is married to"},
+        "example": {"text": "Her husband is a doctor.", "reading": "", "vi": "Chồng cô ấy là bác sĩ.", "en": "The man she married works as a doctor."},
+        "why": {"vi": "Từ chỉ người sở hữu đứng trước: “her husband”, ngược với “chồng cô ấy”. Để ý thêm “a” trước nghề nghiệp: “is a doctor”, dù tiếng Việt chỉ nói “là bác sĩ”.", "en": "The owner word comes first: “her husband”, the reverse of Vietnamese “chồng cô ấy”. Notice also the “a” before a job, “is a doctor”, which Vietnamese does not need."},
+        "parts": []
+      },
+      {
+        "term": "child",
+        "reading": "/tʃaɪld/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "đứa trẻ, con", "en": "a young boy or girl; a son or daughter"},
+        "example": {"text": "The child is playing in the park.", "reading": "", "vi": "Đứa trẻ đang chơi trong công viên.", "en": "A little boy or girl is having fun in the park."},
+        "why": {"vi": "Số nhiều là “children”, không phải “childs”: đuôi -en là dấu số nhiều cổ, giống “ox → oxen”. “Child” vừa là “trẻ em” vừa là “con”: “my child” = “con tôi”.", "en": "The plural is “children”, not “childs”: -en is an old plural ending, as in “ox → oxen”. “Child” covers both “trẻ em” and “con”: “my child” = “con tôi”."},
+        "parts": []
+      },
+      {
+        "term": "friend",
+        "reading": "/frend/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "bạn, bạn bè", "en": "a person you know well and like"},
+        "example": {"text": "She is my best friend.", "reading": "", "vi": "Cô ấy là bạn thân nhất của tôi.", "en": "I am closer to her than to anyone else I know."},
+        "why": {"vi": "“Bạn thân nhất” là “best friend” (người bạn tốt nhất), không dịch từng chữ. Cẩn thận: “girlfriend / boyfriend” thường là người yêu, còn bạn bình thường chỉ cần nói “friend”.", "en": "“Bạn thân nhất” becomes “best friend”, not a word-for-word translation. Be careful: “girlfriend / boyfriend” usually means a romantic partner; for others just say “friend”."},
+        "parts": []
+      },
+      {
+        "term": "neighbor",
+        "reading": "/ˈneɪbər/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "hàng xóm", "en": "a person who lives near you"},
+        "example": {"text": "Our neighbor has a small dog.", "reading": "", "vi": "Người hàng xóm của chúng tôi có một con chó nhỏ.", "en": "The person next door to us has a little dog."},
+        "why": {"vi": "“Hàng xóm” có thể chỉ cả xóm, còn “neighbor” là từng người; cả khu là “neighborhood”. Chữ “gh” câm, và người Anh viết là “neighbour”.", "en": "Vietnamese “hàng xóm” can mean everyone around you, but a “neighbor” is one person; the whole area is the “neighborhood”. The “gh” is silent, and British spelling is “neighbour”."},
+        "parts": []
+      },
+      {
+        "term": "classmate",
+        "reading": "/ˈklæsmeɪt/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "bạn cùng lớp", "en": "a student who is in the same class as you"},
+        "example": {"text": "My classmate helps me with math.", "reading": "", "vi": "Bạn cùng lớp giúp mình học toán.", "en": "A student in my class helps me learn math."},
+        "why": {"vi": "“-mate” là người cùng chung một thứ gì đó, đúng như “bạn cùng…” trong tiếng Việt. Cùng kiểu có “roommate” (bạn cùng phòng), “teammate” (đồng đội).", "en": "“-mate” is a person you share something with, just like Vietnamese “bạn cùng…”. The same pattern gives “roommate” and “teammate”."},
+        "parts": [{"text": "class", "vi": "lớp học", "en": "a group of students"}, {"text": "mate", "vi": "người cùng chung", "en": "a person you share with"}]
+      },
+      {
+        "term": "cousin",
+        "reading": "/ˈkʌzən/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "anh chị em họ", "en": "the son or daughter of your aunt or uncle"},
+        "example": {"text": "I have six cousins.", "reading": "", "vi": "Tôi có sáu anh chị em họ.", "en": "My aunts and uncles have six children in total."},
+        "why": {"vi": "Chỉ một từ “cousin” thay cho anh họ, chị họ, em họ, cả bên nội lẫn bên ngoại, cả nam lẫn nữ. Tiếng Anh không xét vai vế theo tuổi của bố mẹ như tiếng Việt.", "en": "One word covers older or younger, male or female, on your mother's or father's side. English does not rank cousins by their parents' age as Vietnamese does."},
+        "parts": []
+      }
+    ],
+    "numbers": [
+      {
+        "term": "one",
+        "reading": "/wʌn/",
+        "roman": "",
+        "pos": "number",
+        "meaning": {"vi": "một", "en": "the number 1"},
+        "example": {"text": "I have one question.", "reading": "", "vi": "Tôi có một câu hỏi.", "en": "There is a single thing I want to ask."},
+        "why": {"vi": "“One” và “a/an” đều dịch là “một”, nhưng “one” nhấn mạnh số lượng đúng một, còn “a” chỉ giới thiệu “một cái nào đó”. Viết là “one” nhưng đọc giống hệt “won”.", "en": "Vietnamese “một” covers both “one” and “a/an”: “one” stresses the exact number, while “a” just introduces a thing. It is pronounced exactly like “won”."},
+        "parts": []
+      },
+      {
+        "term": "two",
+        "reading": "/tuː/",
+        "roman": "",
+        "pos": "number",
+        "meaning": {"vi": "hai", "en": "the number 2"},
+        "example": {"text": "We need two tickets.", "reading": "", "vi": "Chúng tôi cần hai vé.", "en": "One ticket is not enough; we need one more."},
+        "why": {"vi": "Chữ “w” câm, nhưng vẫn đọc trong các từ cùng gốc: twice (hai lần), twelve, twenty. Từ hai trở lên, danh từ phải thêm -s: “two tickets”, còn “vé” trong tiếng Việt không đổi.", "en": "The “w” is silent here but you hear it in related words: twice, twelve, twenty. From two up, the noun needs -s: “two tickets”, while Vietnamese “vé” never changes."},
+        "parts": []
+      },
+      {
+        "term": "three",
+        "reading": "/θriː/",
+        "roman": "",
+        "pos": "number",
+        "meaning": {"vi": "ba", "en": "the number 3"},
+        "example": {"text": "The shop opens in three days.", "reading": "", "vi": "Ba ngày nữa cửa hàng mở cửa.", "en": "The shop will open 3 days from now."},
+        "why": {"vi": "“In three days” là “ba ngày nữa”, không phải “trong vòng ba ngày”; kéo dài suốt ba ngày là “for three days”. Âm “th” cần đặt đầu lưỡi giữa hai hàm răng, nếu không sẽ thành “tree” (cái cây).", "en": "“In three days” means three days from now; for something that lasts, say “for three days”. Put your tongue between your teeth for “th”, or it becomes “tree”."},
+        "parts": []
+      },
+      {
+        "term": "ten",
+        "reading": "/ten/",
+        "roman": "",
+        "pos": "number",
+        "meaning": {"vi": "mười", "en": "the number 10"},
+        "example": {"text": "It costs ten dollars.", "reading": "", "vi": "Cái này giá mười đô-la.", "en": "You must pay $10 for it."},
+        "why": {"vi": "“Ten” là chìa khóa của các số lớn hơn: đuôi “-teen” (thirteen, fourteen) nghĩa là “thêm mười”, đuôi “-ty” (twenty, thirty) nghĩa là “chục”.", "en": "“Ten” is the key to bigger numbers: “-teen” (thirteen, fourteen) means “plus ten”, and “-ty” (twenty, thirty) means “groups of ten”."},
+        "parts": []
+      },
+      {
+        "term": "twelve",
+        "reading": "/twelv/",
+        "roman": "",
+        "pos": "number",
+        "meaning": {"vi": "mười hai", "en": "the number 12"},
+        "example": {"text": "There are twelve months in a year.", "reading": "", "vi": "Một năm có mười hai tháng.", "en": "A year has 12 months."},
+        "why": {"vi": "Không có “twoteen”: gốc cổ của “twelve” là “còn dư hai” (sau khi đếm đủ mười), cũng như “eleven” là “còn dư một”. Vì vậy 11 và 12 phải học thuộc riêng.", "en": "There is no “twoteen”: in its old Germanic form “twelve” meant “two left” (after ten), and “eleven” meant “one left”. So 11 and 12 must be learnt separately."},
+        "parts": []
+      },
+      {
+        "term": "thirteen",
+        "reading": "/ˌθɜːrˈtiːn/",
+        "roman": "",
+        "pos": "number",
+        "meaning": {"vi": "mười ba", "en": "the number 13"},
+        "example": {"text": "My sister is thirteen years old.", "reading": "", "vi": "Em gái tôi mười ba tuổi.", "en": "My sister was born 13 years ago."},
+        "why": {"vi": "Tiếng Anh nói số lẻ trước rồi mới đến mười: “ba–mười”, ngược với “mười ba”. Nhấn âm cuối (thir-TEEN) để không bị nghe nhầm thành “thirty” (30).", "en": "English says the unit first and then ten, the reverse of Vietnamese “mười ba”. Stress the end (thir-TEEN) so nobody hears “thirty”."},
+        "parts": [{"text": "thir-", "vi": "ba (biến âm của three)", "en": "a form of “three”"}, {"text": "-teen", "vi": "mười", "en": "ten"}]
+      },
+      {
+        "term": "thirty",
+        "reading": "/ˈθɜːrti/",
+        "roman": "",
+        "pos": "number",
+        "meaning": {"vi": "ba mươi", "en": "the number 30"},
+        "example": {"text": "Class starts at seven thirty.", "reading": "", "vi": "Lớp học bắt đầu lúc bảy giờ ba mươi.", "en": "The lesson begins at half past seven."},
+        "why": {"vi": "“Thir-” (ba) + “-ty” (chục) = “ba chục”; nhấn âm đầu: THIR-ty. Khi nói giờ, tiếng Anh đọc thẳng hai số “seven thirty”, không cần từ “giờ” hay “phút”.", "en": "“Thir-” (three) + “-ty” (tens) = three tens; the stress is at the start: THIR-ty. For clock time, English just says the two numbers, “seven thirty”, without “hour” or “minute”."},
+        "parts": [{"text": "thir-", "vi": "ba (biến âm của three)", "en": "a form of “three”"}, {"text": "-ty", "vi": "chục, mươi", "en": "groups of ten"}]
+      },
+      {
+        "term": "hundred",
+        "reading": "/ˈhʌndrəd/",
+        "roman": "",
+        "pos": "number",
+        "meaning": {"vi": "trăm", "en": "the number 100"},
+        "example": {"text": "This book has two hundred pages.", "reading": "", "vi": "Cuốn sách này có hai trăm trang.", "en": "There are 200 pages in this book."},
+        "why": {"vi": "Sau một con số, “hundred” không thêm -s: “two hundred”. Chỉ khi nói áng chừng “hàng trăm” mới dùng “hundreds of”; còn 100 phải nói đủ “a hundred” hoặc “one hundred”.", "en": "After a number it takes no -s: “two hundred”. Only the vague “hundreds of” has -s, and 100 itself needs “a” or “one”: “a hundred”."},
+        "parts": []
+      },
+      {
+        "term": "thousand",
+        "reading": "/ˈθaʊzənd/",
+        "roman": "",
+        "pos": "number",
+        "meaning": {"vi": "nghìn (ngàn)", "en": "the number 1,000"},
+        "example": {"text": "This motorbike costs two thousand dollars.", "reading": "", "vi": "Chiếc xe máy này giá hai nghìn đô-la.", "en": "You must pay $2,000 for this motorbike."},
+        "why": {"vi": "Giống tiếng Việt, tiếng Anh nhóm ba chữ số một: 10.000 là “ten thousand” (mười nghìn). Nhưng dấu ngăn cách thì ngược: người Anh, Mỹ viết 1,000 (dấu phẩy), người Việt viết 1.000 (dấu chấm).", "en": "Like Vietnamese, English groups digits by three: 10,000 is “ten thousand” (mười nghìn). The separator is reversed, though: English writes 1,000 and Vietnamese writes 1.000."},
+        "parts": []
+      },
+      {
+        "term": "first",
+        "reading": "/fɜːrst/",
+        "roman": "",
+        "pos": "number",
+        "meaning": {"vi": "thứ nhất, đầu tiên", "en": "coming before all the others"},
+        "example": {"text": "This is my first day at work.", "reading": "", "vi": "Đây là ngày đầu tiên tôi đi làm.", "en": "I started this job today."},
+        "why": {"vi": "Số thứ tự thường thêm “-th” (fourth, fifth), nhưng 1–3 có dạng riêng: first, second, third. Tiếng Việt cũng vậy: “thứ nhất” chứ không nói “thứ một”.", "en": "Order numbers usually add “-th” (fourth, fifth), but 1–3 are special: first, second, third. Vietnamese does the same: “thứ nhất”, not “thứ một”."},
+        "parts": []
+      }
+    ],
+    "time": [
+      {
+        "term": "today",
+        "reading": "/təˈdeɪ/",
+        "roman": "",
+        "pos": "adverb",
+        "meaning": {"vi": "hôm nay", "en": "on this day"},
+        "example": {"text": "Today is Monday.", "reading": "", "vi": "Hôm nay là thứ Hai.", "en": "It's Monday now."},
+        "why": {"vi": "“To-” ghép với từ chỉ thời gian nghĩa là “này”: today (ngày này), tonight (tối nay). Không thêm “on” phía trước: nói “today”, không nói “on today”.", "en": "In time words “to-” means “this”: today (this day), tonight (this night). It takes no preposition: say “today”, not “on today”."},
+        "parts": [{"text": "to-", "vi": "này (trong từ chỉ thời gian)", "en": "this (in time words)"}, {"text": "day", "vi": "ngày", "en": "24 hours"}]
+      },
+      {
+        "term": "tomorrow",
+        "reading": "/təˈmɑːroʊ/",
+        "roman": "",
+        "pos": "adverb",
+        "meaning": {"vi": "ngày mai", "en": "on the day after this one"},
+        "example": {"text": "I have an English test tomorrow.", "reading": "", "vi": "Ngày mai tôi có bài kiểm tra tiếng Anh.", "en": "My English test is one day from now."},
+        "why": {"vi": "“Morrow” là từ cổ nghĩa là buổi sáng, ngày hôm sau. Tiếng Việt thường đặt “ngày mai” ở đầu câu, còn tiếng Anh hay để “tomorrow” ở cuối.", "en": "“Morrow” is an old word for morning or the next day. Vietnamese usually puts the time first, while English often leaves “tomorrow” to the end of the sentence."},
+        "parts": [{"text": "to-", "vi": "vào (trong từ chỉ thời gian)", "en": "on (in time words)"}, {"text": "morrow", "vi": "buổi sáng, ngày hôm sau (từ cổ)", "en": "morning, the next day (old word)"}]
+      },
+      {
+        "term": "yesterday",
+        "reading": "/ˈjestərdeɪ/",
+        "roman": "",
+        "pos": "adverb",
+        "meaning": {"vi": "hôm qua", "en": "on the day before this one"},
+        "example": {"text": "I called my mom yesterday.", "reading": "", "vi": "Hôm qua tôi đã gọi điện cho mẹ.", "en": "One day ago, I talked to my mom on the phone."},
+        "why": {"vi": "Tiếng Việt chỉ cần “hôm qua” là đủ hiểu chuyện đã xảy ra, nhưng tiếng Anh vẫn bắt buộc đổi động từ sang quá khứ: “I called”, không phải “I call yesterday”.", "en": "In Vietnamese the word “hôm qua” is enough to show the past, but English must also change the verb: “I called”, not “I call yesterday”."},
+        "parts": []
+      },
+      {
+        "term": "afternoon",
+        "reading": "/ˌæftərˈnuːn/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "buổi chiều", "en": "the time from lunch until evening"},
+        "example": {"text": "We play football in the afternoon.", "reading": "", "vi": "Chúng tôi chơi bóng đá vào buổi chiều.", "en": "We play football after lunch."},
+        "why": {"vi": "Từ này tự giải thích: “after” (sau) + “noon” (12 giờ trưa). Đi với “in”: in the morning, in the afternoon, in the evening, nhưng lại nói “at night”.", "en": "The word explains itself: “after” + “noon” (12 o'clock). It goes with “in”: in the morning, in the afternoon, in the evening, but “at night”."},
+        "parts": [{"text": "after", "vi": "sau", "en": "later than"}, {"text": "noon", "vi": "12 giờ trưa", "en": "12 o'clock in the day"}]
+      },
+      {
+        "term": "weekend",
+        "reading": "/ˈwiːkend/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "cuối tuần", "en": "Saturday and Sunday"},
+        "example": {"text": "What do you do on the weekend?", "reading": "", "vi": "Cuối tuần bạn thường làm gì?", "en": "How do you spend Saturday and Sunday?"},
+        "why": {"vi": "“Week” (tuần) + “end” (cuối): đủ hai phần của “cuối tuần” nhưng đảo thứ tự, vì tiếng Anh đặt từ bổ nghĩa lên trước. Người Mỹ nói “on the weekend”, người Anh nói “at the weekend”.", "en": "“Week” + “end” has the same two parts as Vietnamese “cuối tuần”, in reverse order, because English puts the describing word first. Americans say “on the weekend”, British people “at the weekend”."},
+        "parts": [{"text": "week", "vi": "tuần", "en": "seven days"}, {"text": "end", "vi": "phần cuối", "en": "the last part"}]
+      },
+      {
+        "term": "month",
+        "reading": "/mʌnθ/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "tháng", "en": "one of the 12 parts of a year, such as May"},
+        "example": {"text": "I call my grandparents every month.", "reading": "", "vi": "Tháng nào tôi cũng gọi điện cho ông bà.", "en": "I talk to my grandparents on the phone 12 times a year."},
+        "why": {"vi": "“Month” cùng gốc với “moon” (mặt trăng), vì ngày xưa người ta tính tháng theo trăng. Mỗi tháng có tên riêng (January, February…), không ghép số như “tháng Một, tháng Hai”.", "en": "“Month” is related to “moon”, because people once counted time by the moon. English months have their own names (January, February…), not numbers as in Vietnamese."},
+        "parts": []
+      },
+      {
+        "term": "minute",
+        "reading": "/ˈmɪnɪt/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "phút", "en": "60 seconds"},
+        "example": {"text": "Please wait five minutes.", "reading": "", "vi": "Vui lòng chờ năm phút.", "en": "Please stay here for 300 seconds."},
+        "why": {"vi": "Trong hội thoại, “Just a minute” nghĩa là “chờ một chút”, không phải đúng 60 giây. Từ hai phút trở lên nhớ thêm -s: “five minutes”.", "en": "In conversation “Just a minute” means “wait a little”, not exactly 60 seconds. From two up, remember the -s: “five minutes”."},
+        "parts": []
+      },
+      {
+        "term": "o'clock",
+        "reading": "/əˈklɑːk/",
+        "roman": "",
+        "pos": "adverb",
+        "meaning": {"vi": "giờ (khi nói giờ đúng)", "en": "a word you say after 1–12 to give the exact hour"},
+        "example": {"text": "The movie starts at eight o'clock.", "reading": "", "vi": "Bộ phim bắt đầu lúc tám giờ.", "en": "The movie begins at 8:00."},
+        "why": {"vi": "Đây là dạng rút gọn của “of the clock” (theo đồng hồ), chỉ dùng cho giờ chẵn: không nói “eight thirty o'clock”. Khoảng thời gian “tám giờ, tám tiếng” phải là “eight hours”.", "en": "It is short for “of the clock” and only works with full hours: never “eight thirty o'clock”. For a length of time, say “eight hours”."},
+        "parts": [{"text": "o'", "vi": "của, theo (of the)", "en": "of the"}, {"text": "clock", "vi": "đồng hồ", "en": "a machine that shows the time"}]
+      },
+      {
+        "term": "always",
+        "reading": "/ˈɔːlweɪz/",
+        "roman": "",
+        "pos": "adverb",
+        "meaning": {"vi": "luôn luôn", "en": "every time; at all times"},
+        "example": {"text": "She always drinks coffee in the morning.", "reading": "", "vi": "Cô ấy luôn uống cà phê vào buổi sáng.", "en": "She has coffee every morning."},
+        "why": {"vi": "“Always” đứng trước động từ thường, giống “luôn uống”, nhưng lại đứng sau động từ “be”: “She is always late”. Các từ often, usually, never cũng theo quy tắc này.", "en": "It goes before a normal verb, like Vietnamese “luôn uống”, but after “be”: “She is always late”. Often, usually and never follow the same rule."},
+        "parts": []
+      },
+      {
+        "term": "birthday",
+        "reading": "/ˈbɜːrθdeɪ/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "sinh nhật", "en": "the day each year when you become one year older"},
+        "example": {"text": "My birthday is in June.", "reading": "", "vi": "Sinh nhật tôi vào tháng Sáu.", "en": "I was born in June."},
+        "why": {"vi": "“Birth” (sự sinh) + “day” (ngày) khớp từng phần với từ Hán Việt “sinh nhật”: sinh = sinh ra, nhật = ngày. Trên giấy tờ, “ngày sinh” đầy đủ ngày tháng năm là “date of birth”.", "en": "“Birth” + “day” matches the Sino-Vietnamese “sinh nhật” piece by piece: sinh = birth, nhật = day. On forms, the full date with the year is called “date of birth”."},
+        "parts": [{"text": "birth", "vi": "sự sinh ra", "en": "being born"}, {"text": "day", "vi": "ngày", "en": "24 hours"}]
+      }
+    ],
+    "food": [
+      {
+        "term": "breakfast",
+        "reading": "/ˈbrekfəst/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "bữa sáng", "en": "the first meal of the day"},
+        "example": {"text": "I eat breakfast at seven.", "reading": "", "vi": "Tôi ăn sáng lúc bảy giờ.", "en": "I have my first meal of the day at 7:00."},
+        "why": {"vi": "“Break” (phá, chấm dứt) + “fast” (sự nhịn ăn): sau một đêm không ăn, bữa sáng chấm dứt cơn nhịn đó. “Fast” ở đây không phải là “nhanh”, và “break” đọc thành /brek/.", "en": "“Break” + “fast” (a time without food): after a night without eating, this meal ends the fast. “Fast” here does not mean “quick”, and “break” sounds like /brek/."},
+        "parts": [{"text": "break", "vi": "phá, chấm dứt", "en": "to end, to stop"}, {"text": "fast", "vi": "sự nhịn ăn", "en": "a time without food"}]
+      },
+      {
+        "term": "rice",
+        "reading": "/raɪs/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "cơm, gạo", "en": "small white grains that many people in Asia eat every day"},
+        "example": {"text": "We eat rice every day.", "reading": "", "vi": "Ngày nào chúng tôi cũng ăn cơm.", "en": "There is rice in our meals every day."},
+        "why": {"vi": "Tiếng Việt tách lúa (cây), gạo (chưa nấu) và cơm (đã nấu), còn tiếng Anh gọi chung tất cả là “rice”. Đây là danh từ không đếm được: “a bowl of rice” (một bát cơm).", "en": "Vietnamese has lúa (the plant), gạo (uncooked) and cơm (cooked); English uses one word for all three. You cannot count it, so say “a bowl of rice”."},
+        "parts": []
+      },
+      {
+        "term": "water",
+        "reading": "/ˈwɔːtər/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "nước", "en": "the clear liquid you drink and wash with"},
+        "example": {"text": "Can I have a glass of water?", "reading": "", "vi": "Cho tôi xin một cốc nước được không?", "en": "I would like some water to drink. Can you bring me a glass?"},
+        "why": {"vi": "“Nước” trong tiếng Việt rộng hơn “water”: nước cam là “orange juice”, nước mắm là “fish sauce”. “Water” chỉ là nước thường và không đếm được, nên phải nói “a glass of water”.", "en": "Vietnamese “nước” is wider than “water”: nước cam is “orange juice”, nước mắm is “fish sauce”. “Water” is only plain water, and you count it by the glass or bottle."},
+        "parts": []
+      },
+      {
+        "term": "fruit",
+        "reading": "/fruːt/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "trái cây, hoa quả", "en": "sweet food from trees or plants, such as apples and bananas"},
+        "example": {"text": "I like fruit, especially mangoes.", "reading": "", "vi": "Tôi thích trái cây, nhất là xoài.", "en": "Apples and bananas are good, but I like mangoes most of all."},
+        "why": {"vi": "Khi nói chung, “fruit” không đếm được: “eat more fruit”, còn một quả là “a piece of fruit”. Chữ “i” không đọc: “ui” ở đây chỉ là âm /uː/ dài.", "en": "In general “fruit” is uncountable: “eat more fruit”; one item is “a piece of fruit”. The “i” is silent: “ui” is just a long /uː/."},
+        "parts": []
+      },
+      {
+        "term": "vegetable",
+        "reading": "/ˈvedʒtəbəl/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "rau củ", "en": "a plant you eat with a meal, such as a carrot or cabbage"},
+        "example": {"text": "Carrots are my favorite vegetable.", "reading": "", "vi": "Cà rốt là loại rau củ tôi thích nhất.", "en": "I like carrots more than cabbage, beans or potatoes."},
+        "why": {"vi": "“Vegetable” rộng hơn “rau”: gồm cả rau lá, củ (cà rốt, khoai tây) và một số quả dùng nấu ăn, nên dịch là “rau củ”. Khi nói chỉ còn ba âm: VEJ-tuh-bul.", "en": "It is wider than Vietnamese “rau” (leafy greens): it also includes roots like carrots, so “rau củ” fits best. Only three syllables are spoken: VEJ-tuh-bul."},
+        "parts": []
+      },
+      {
+        "term": "chicken",
+        "reading": "/ˈtʃɪkɪn/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "gà, thịt gà", "en": "a farm bird that gives us eggs and meat"},
+        "example": {"text": "I'd like chicken and rice, please.", "reading": "", "vi": "Cho tôi một phần cơm gà ạ.", "en": "Please bring me rice with some meat from this bird."},
+        "why": {"vi": "“Chicken” vừa là con gà vừa là thịt gà, khác với lợn (pig → pork) và bò (cow → beef). “A chicken” là một con gà, còn “chicken” không có “a” là thịt gà.", "en": "One word names both the bird and its meat, unlike pig → pork and cow → beef. “A chicken” is the animal; “chicken” without “a” is the meat."},
+        "parts": []
+      },
+      {
+        "term": "egg",
+        "reading": "/eɡ/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "quả trứng", "en": "a round food with a shell that comes from a hen"},
+        "example": {"text": "I have two eggs for breakfast.", "reading": "", "vi": "Tôi ăn hai quả trứng vào bữa sáng.", "en": "I eat two eggs in the morning."},
+        "why": {"vi": "“Have” + đồ ăn nghĩa là “ăn”, nên câu này không dịch là “tôi có hai quả trứng”. Từ chỉ loại “quả” không cần dịch: tiếng Anh nói thẳng “two eggs”.", "en": "“Have” + food means “eat”, so the example is not about owning eggs. English also needs no word like Vietnamese “quả”: just “two eggs”."},
+        "parts": []
+      },
+      {
+        "term": "soft drink",
+        "reading": "/ˈsɔːft drɪŋk/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "nước ngọt", "en": "something cold and sweet like cola, with no alcohol"},
+        "example": {"text": "Do you want a soft drink or tea?", "reading": "", "vi": "Bạn muốn uống nước ngọt hay trà?", "en": "Would you like cola or tea?"},
+        "why": {"vi": "“Soft” ở đây không phải “mềm” mà trái với “hard” trong “hard drink” (đồ uống có cồn mạnh). Vì thế “soft drink” là đồ uống không cồn, tiếng Việt gọi theo vị là “nước ngọt”.", "en": "“Soft” does not mean the opposite of solid; it is the opposite of “hard” in “hard drink” (strong alcohol). Vietnamese names the same thing by taste: “sweet water”."},
+        "parts": [{"text": "soft", "vi": "nhẹ, ở đây là không cồn", "en": "here: without alcohol"}, {"text": "drink", "vi": "đồ uống", "en": "a liquid like tea or juice"}]
+      },
+      {
+        "term": "eat out",
+        "reading": "/ˌiːt ˈaʊt/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "đi ăn ngoài, ăn tiệm", "en": "to have a meal in a restaurant, not at home"},
+        "example": {"text": "We eat out on Sundays.", "reading": "", "vi": "Chủ nhật chúng tôi đi ăn ngoài.", "en": "Every Sunday we have a meal at a restaurant."},
+        "why": {"vi": "“Out” nghĩa là “ra khỏi nhà”, giống hệt cách nói “ăn ngoài”. Đừng nhầm với “eat outside” là ăn ở ngoài trời, ví dụ ngoài sân.", "en": "“Out” means “away from home”, just like Vietnamese “ăn ngoài”. Do not confuse it with “eat outside”, which means eating in the open air."},
+        "parts": [{"text": "eat", "vi": "ăn", "en": "to have food"}, {"text": "out", "vi": "ra ngoài, không ở nhà", "en": "away from home"}]
+      },
+      {
+        "term": "I'm full",
+        "reading": "/aɪm ˈfʊl/",
+        "roman": "",
+        "pos": "phrase",
+        "meaning": {"vi": "tôi no rồi", "en": "you say this when you cannot eat any more"},
+        "example": {"text": "No more, thanks. I'm full.", "reading": "", "vi": "Thôi, cảm ơn. Tôi no rồi.", "en": "Please don't give me more food. I have eaten enough."},
+        "why": {"vi": "“Full” nghĩa là “đầy”: bụng đã đầy tức là no, nên không có từ riêng cho “no”. Tiếng Anh cũng không cần dịch chữ “rồi”, vì “I'm full” đã tả trạng thái hiện tại.", "en": "“Full” normally describes a cup or a bag; here your stomach is full. Vietnamese adds “rồi” (already), but English does not need it because “I'm full” already describes now."},
+        "parts": [{"text": "I'm", "vi": "tôi (đang ở trạng thái)", "en": "I am"}, {"text": "full", "vi": "đầy", "en": "with no space left"}]
+      }
+    ],
+    "things": [
+      {
+        "term": "phone",
+        "reading": "/foʊn/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "điện thoại", "en": "a thing you use to call and text people"},
+        "example": {"text": "My phone is in my bag.", "reading": "", "vi": "Điện thoại của tôi ở trong túi.", "en": "Look in my bag and you will find my phone."},
+        "why": {"vi": "Đây là dạng ngắn của “telephone”: “tele-” (xa) + “phone” (âm thanh), tức máy truyền tiếng nói đi xa. Điện thoại di động: người Mỹ gọi “cell phone”, người Anh gọi “mobile phone”.", "en": "It is short for “telephone”: “tele-” (far) + “phone” (sound), a machine that sends sound far away. For one you carry, Americans say “cell phone” and British people “mobile phone”."},
+        "parts": []
+      },
+      {
+        "term": "laptop",
+        "reading": "/ˈlæptɑːp/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "máy tính xách tay", "en": "a small computer you can carry"},
+        "example": {"text": "I do my homework on my laptop.", "reading": "", "vi": "Tôi làm bài tập về nhà trên máy tính xách tay.", "en": "I use a small computer to do my schoolwork."},
+        "why": {"vi": "Tiếng Anh đặt tên theo chỗ để máy: “lap” (đùi, khi ngồi) + “top” (mặt trên), trái với “desktop” là máy để trên bàn. Tiếng Việt lại đặt tên theo cách mang đi: “xách tay”.", "en": "English names it by where it sits: on your “lap”, unlike a “desktop”, which sits on a desk. Vietnamese names it by how you carry it: “xách tay” (hand-carried)."},
+        "parts": [{"text": "lap", "vi": "đùi (khi ngồi)", "en": "the top of your legs when you sit"}, {"text": "top", "vi": "mặt trên", "en": "the upper side"}]
+      },
+      {
+        "term": "key",
+        "reading": "/kiː/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "chìa khóa", "en": "a small metal thing that opens a door"},
+        "example": {"text": "I can't find my keys.", "reading": "", "vi": "Tôi không tìm thấy chìa khóa của mình.", "en": "I don't know where my keys are."},
+        "why": {"vi": "“Key” chỉ là cái chìa; ổ khóa là “lock”, dù tiếng Việt gọi cả hai đều có chữ “khóa”. Nghĩa bóng cũng giống tiếng Việt: “the key to success” = “chìa khóa thành công”.", "en": "A “key” opens the “lock”; in Vietnamese both names contain “khóa”, so they are easy to mix up. The figurative use is the same in both languages: “the key to success”."},
+        "parts": []
+      },
+      {
+        "term": "umbrella",
+        "reading": "/ʌmˈbrelə/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "cái ô, cái dù", "en": "you hold this over your head when it rains"},
+        "example": {"text": "Take an umbrella. It's raining.", "reading": "", "vi": "Mang ô theo đi. Trời đang mưa.", "en": "It's raining, so you need something to keep you dry."},
+        "why": {"vi": "Từ này bắt nguồn từ tiếng Latin “umbra” (bóng râm), vì ban đầu nó dùng để che nắng. Nó bắt đầu bằng nguyên âm nên đi với “an”: “an umbrella”.", "en": "It goes back to Latin “umbra” (shade), because it was first used against the sun. It starts with a vowel sound, so say “an umbrella”."},
+        "parts": []
+      },
+      {
+        "term": "glasses",
+        "reading": "/ˈɡlæsɪz/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "kính (đeo mắt)", "en": "you wear these in front of your eyes to see better"},
+        "example": {"text": "My father wears glasses.", "reading": "", "vi": "Bố tôi đeo kính.", "en": "My father needs help to see well, so he wears something over his eyes."},
+        "why": {"vi": "Kính có hai mắt nên luôn ở số nhiều: “my glasses are…”, một chiếc là “a pair of glasses”. Bỏ -es đi thì nghĩa khác hẳn: “a glass” là cái cốc, “glass” là thủy tinh.", "en": "There are two lenses, so the word is always plural: “my glasses are…”, “a pair of glasses”. Without -es it changes meaning: “a glass” is for drinking, “glass” is the material."},
+        "parts": []
+      },
+      {
+        "term": "clothes",
+        "reading": "/kloʊz/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "quần áo", "en": "things you wear, like shirts and pants"},
+        "example": {"text": "I wash my clothes on Saturday.", "reading": "", "vi": "Tôi giặt quần áo vào thứ Bảy.", "en": "On Saturday I clean my shirts and pants."},
+        "why": {"vi": "Tiếng Việt ghép “quần” + “áo” để nói chung, tiếng Anh có sẵn “clothes”, luôn ở số nhiều. Đừng nhầm với “cloth” (vải); hầu hết người bản xứ đọc “clothes” giống động từ “close”.", "en": "Vietnamese joins “quần” (pants) and “áo” (shirt) to mean clothes in general; English has one word that is always plural. Do not mix it up with “cloth” (material); most people say it like the verb “close”."},
+        "parts": []
+      },
+      {
+        "term": "backpack",
+        "reading": "/ˈbækpæk/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "ba lô", "en": "a bag you carry on your shoulders"},
+        "example": {"text": "My books are in my backpack.", "reading": "", "vi": "Sách của tôi ở trong ba lô.", "en": "I carry my books in a bag behind me."},
+        "why": {"vi": "“Back” (lưng) + “pack” (túi đồ, gói đồ): tên gọi cho biết chỗ đeo. Từ này còn là động từ: “go backpacking” là đi du lịch bụi với ba lô.", "en": "“Back” + “pack” (a bag of things): the name tells you where you wear it. It can also be a verb: “go backpacking” is to travel cheaply with one bag."},
+        "parts": [{"text": "back", "vi": "lưng", "en": "the part of your body behind your chest"}, {"text": "pack", "vi": "túi đồ, gói đồ", "en": "a bag of things"}]
+      },
+      {
+        "term": "toothbrush",
+        "reading": "/ˈtuːθbrʌʃ/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "bàn chải đánh răng", "en": "you clean your teeth with this"},
+        "example": {"text": "I need a new toothbrush.", "reading": "", "vi": "Tôi cần một cái bàn chải đánh răng mới.", "en": "The one I clean my teeth with is too old."},
+        "why": {"vi": "Dù chải cả hàm răng (teeth), từ ghép vẫn dùng số ít “tooth”, vì danh từ đứng trước chỉ nêu loại. Cũng vậy, “bookstore” bán nhiều sách nhưng vẫn viết “book” số ít.", "en": "You brush all your teeth, but the first noun in a compound stays singular because it only names the type. In the same way, a “bookstore” sells many books."},
+        "parts": [{"text": "tooth", "vi": "răng", "en": "one of the white things in your mouth"}, {"text": "brush", "vi": "bàn chải", "en": "a tool with many short hairs"}]
+      },
+      {
+        "term": "wallet",
+        "reading": "/ˈwɑːlɪt/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "cái ví", "en": "a small flat case for money and cards"},
+        "example": {"text": "I left my wallet at home.", "reading": "", "vi": "Tôi để quên ví ở nhà.", "en": "My money and cards are at home because I didn't take them."},
+        "why": {"vi": "“Để quên ở đâu” là “leave … at …”, không nói “I forgot my wallet at home”. Ở Mỹ, “purse” là túi xách của phụ nữ, còn “wallet” là ví gập.", "en": "For Vietnamese “để quên ở…”, English says “leave … at …”, not “forget … at home”. In the US a “purse” is a woman's handbag; the flat folding one is a “wallet”."},
+        "parts": []
+      },
+      {
+        "term": "fridge",
+        "reading": "/frɪdʒ/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "tủ lạnh", "en": "a cold box in the kitchen that keeps food fresh"},
+        "example": {"text": "The milk is in the fridge.", "reading": "", "vi": "Sữa ở trong tủ lạnh.", "en": "We keep the milk in the cold box in the kitchen."},
+        "why": {"vi": "Đây là dạng nói gọn của “refrigerator”; phần “frig-” mang nghĩa “lạnh”, như trong “frigid” (giá lạnh). Tiếng Việt gọi thẳng là cái tủ làm lạnh: “tủ lạnh”.", "en": "It is the short everyday form of “refrigerator”; “frig-” carries the idea of cold, as in “frigid”. Vietnamese simply says “cold cabinet”: tủ lạnh."},
+        "parts": []
+      }
+    ],
+    "places": [
+      {
+        "term": "home",
+        "reading": "/hoʊm/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "nhà (nơi mình sống)", "en": "the place where you live"},
+        "example": {"text": "I go home at five.", "reading": "", "vi": "Năm giờ tôi về nhà.", "en": "At 5:00 I go back to the place where I live."},
+        "why": {"vi": "“House” là ngôi nhà (công trình), còn “home” là tổ ấm, nơi mình sống, có thể là căn hộ hay phòng trọ. Nói “go home”, không thêm “to”: cả cụm tương đương “về nhà”.", "en": "A “house” is a building; “home” is where you live, even if it is a rented room. Say “go home” without “to”; together it equals Vietnamese “về nhà”."},
+        "parts": []
+      },
+      {
+        "term": "hospital",
+        "reading": "/ˈhɑːspɪtəl/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "bệnh viện", "en": "a place where doctors and nurses help sick people"},
+        "example": {"text": "She works at a hospital.", "reading": "", "vi": "Cô ấy làm việc ở bệnh viện.", "en": "Her job is in a place for sick people."},
+        "why": {"vi": "Từ này cùng gốc Latin với “hotel” và “host” (chủ nhà), ban đầu chỉ nơi đón tiếp khách. Khi bệnh nhân nằm viện, người Mỹ nói “in the hospital”, người Anh nói “in hospital”.", "en": "It shares a Latin root with “hotel” and “host”; it was first a place that received guests. For a patient, Americans say “in the hospital” and British people “in hospital”."},
+        "parts": []
+      },
+      {
+        "term": "supermarket",
+        "reading": "/ˈsuːpərmɑːrkɪt/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "siêu thị", "en": "a big store that sells food and things for the home"},
+        "example": {"text": "We buy rice at the supermarket.", "reading": "", "vi": "Chúng tôi mua gạo ở siêu thị.", "en": "We get our rice at a big food store."},
+        "why": {"vi": "“Siêu thị” dịch đúng từng phần: “super-” = siêu (vượt trội), “market” = thị (chợ). Chợ truyền thống thì chỉ là “market”.", "en": "Vietnamese “siêu thị” is a piece-by-piece translation: siêu = super, thị = market. A traditional open market is just a “market”."},
+        "parts": [{"text": "super-", "vi": "siêu, rất lớn", "en": "very big, above normal"}, {"text": "market", "vi": "chợ", "en": "a place to buy and sell"}]
+      },
+      {
+        "term": "bookstore",
+        "reading": "/ˈbʊkstɔːr/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "hiệu sách", "en": "a place that sells novels, textbooks and so on"},
+        "example": {"text": "This bookstore is open on Sunday.", "reading": "", "vi": "Hiệu sách này mở cửa vào Chủ nhật.", "en": "You can come and buy books here on Sunday."},
+        "why": {"vi": "“Book” + “store” là “hiệu sách” đảo ngược thứ tự. Đừng nhầm với “library” (thư viện, nơi mượn sách); người Anh gọi hiệu sách là “bookshop”.", "en": "“Book” + “store” is Vietnamese “hiệu sách” in reverse order; British people say “bookshop”. A “library” is different: you borrow books there."},
+        "parts": [{"text": "book", "vi": "sách", "en": "pages you read"}, {"text": "store", "vi": "cửa hàng", "en": "a place where you buy things"}]
+      },
+      {
+        "term": "airport",
+        "reading": "/ˈerpɔːrt/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "sân bay", "en": "a place where planes take off and land"},
+        "example": {"text": "The airport is far from the city.", "reading": "", "vi": "Sân bay ở xa thành phố.", "en": "It takes a long time to go from the city to the planes."},
+        "why": {"vi": "“Air” (không khí) + “port” (cảng): “cảng” của máy bay thay vì tàu thủy. Tên trang trọng trong tiếng Việt cũng vậy: “cảng hàng không”; “sân bay” là cách nói hằng ngày.", "en": "“Air” + “port” (a harbor): a harbor for planes instead of ships. Formal Vietnamese uses the same picture, “cảng hàng không”, while “sân bay” (flying yard) is the everyday word."},
+        "parts": [{"text": "air", "vi": "không khí, bầu trời", "en": "the sky, the space above us"}, {"text": "port", "vi": "cảng", "en": "a place where ships stop"}]
+      },
+      {
+        "term": "bus stop",
+        "reading": "/ˈbʌs stɑːp/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "trạm xe buýt", "en": "a place on the street where you wait for public transport"},
+        "example": {"text": "The bus stop is near my school.", "reading": "", "vi": "Trạm xe buýt ở gần trường tôi.", "en": "I can get on the bus close to my school."},
+        "why": {"vi": "“Stop” ở đây là danh từ: “chỗ dừng”. Bến xe lớn, nơi nhiều tuyến xuất phát, gọi là “bus station” chứ không phải “bus stop”.", "en": "“Stop” is a noun here: the place where the bus stops. A big place where many buses start and end is a “bus station”."},
+        "parts": [{"text": "bus", "vi": "xe buýt", "en": "a big vehicle for many people"}, {"text": "stop", "vi": "chỗ dừng", "en": "a place to stop"}]
+      },
+      {
+        "term": "street",
+        "reading": "/striːt/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "đường phố", "en": "a road in a town with buildings on its sides"},
+        "example": {"text": "Be careful when you cross the street.", "reading": "", "vi": "Hãy cẩn thận khi sang đường.", "en": "Look left and right before you walk to the other side."},
+        "why": {"vi": "“Street” là đường trong phố, hai bên có nhà; “road” là đường nói chung, kể cả đường nối các nơi. Trong địa chỉ, tên riêng đứng trước: “Hue Street” = “phố Huế”.", "en": "A “street” is in a town with buildings; “road” is more general and can connect places. In addresses the name comes first: “Hue Street”, the reverse of Vietnamese “phố Huế”."},
+        "parts": []
+      },
+      {
+        "term": "motorbike",
+        "reading": "/ˈmoʊtərbaɪk/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "xe máy", "en": "a vehicle with two wheels and an engine"},
+        "example": {"text": "I go to work by motorbike.", "reading": "", "vi": "Tôi đi làm bằng xe máy.", "en": "I ride to my job on two wheels, not in a car."},
+        "why": {"vi": "“Motor” (động cơ) + “bike” (xe đạp): chiếc xe đạp có gắn máy. “By” + phương tiện thì bỏ “a” và “my”: “by motorbike”, “by bus”; ở Mỹ còn hay gọi là “motorcycle”.", "en": "“Motor” + “bike” (bicycle): a bicycle with an engine; Americans often say “motorcycle”. After “by” there is no “a” or “my”: “by motorbike”, “by bus”."},
+        "parts": [{"text": "motor", "vi": "động cơ, máy", "en": "an engine"}, {"text": "bike", "vi": "xe đạp", "en": "a bicycle"}]
+      },
+      {
+        "term": "traffic light",
+        "reading": "/ˈtræfɪk laɪt/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "đèn giao thông", "en": "a red, yellow and green signal that tells cars when to stop"},
+        "example": {"text": "Stop! The traffic light is red.", "reading": "", "vi": "Dừng lại! Đèn giao thông đang đỏ.", "en": "Don't go! The signal for cars is red."},
+        "why": {"vi": "“Traffic” (giao thông) đứng trước “light” (đèn) vì tiếng Anh đặt từ bổ nghĩa lên trước. Lưu ý “đèn xanh” là “green light”, không phải “blue light”.", "en": "The describing word “traffic” comes first, the reverse of Vietnamese “đèn giao thông”. Vietnamese “xanh” can be green or blue, but this one is always a “green light”."},
+        "parts": [{"text": "traffic", "vi": "giao thông, xe cộ", "en": "cars and bikes on the road"}, {"text": "light", "vi": "đèn", "en": "a lamp"}]
+      },
+      {
+        "term": "turn left",
+        "reading": "/ˌtɜːrn ˈleft/",
+        "roman": "",
+        "pos": "phrase",
+        "meaning": {"vi": "rẽ trái", "en": "to change direction, not to the right but to the other side"},
+        "example": {"text": "Turn left at the bank.", "reading": "", "vi": "Đến ngân hàng thì rẽ trái.", "en": "When you get to the bank, change direction. Don't go right."},
+        "why": {"vi": "“Turn” là xoay, đổi hướng, nên một từ dùng cho cả “rẽ”, “quẹo” và “quay lại” (turn around). “At” chỉ đúng điểm cần rẽ; tiếng Việt diễn đạt bằng “đến … thì”.", "en": "“Turn” means to change direction, so it covers “rẽ” and also “turn around”. “At” marks the exact point; Vietnamese says “when you reach the bank, then…”."},
+        "parts": [{"text": "turn", "vi": "xoay, đổi hướng", "en": "to change direction"}, {"text": "left", "vi": "bên trái", "en": "the side opposite to right"}]
+      }
+    ],
+    "verbs": [
+      {
+        "term": "go",
+        "reading": "/ɡoʊ/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "đi", "en": "to move from here to another place"},
+        "example": {"text": "I go to school by bus.", "reading": "", "vi": "Tôi đi học bằng xe buýt.", "en": "The bus takes me to school."},
+        "why": {"vi": "“Go” là đi khỏi chỗ người nói, còn đi về phía người nói là “come” (đến). “Đi học” không phải “go learn” mà là “go to school”: tiếng Anh nêu nơi đến.", "en": "“Go” is movement away from the speaker; “come” is towards the speaker. Vietnamese “đi học” is literally “go learn”, but English names the place: “go to school”."},
+        "parts": []
+      },
+      {
+        "term": "drink",
+        "reading": "/drɪŋk/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "uống", "en": "to take water, tea or juice into your mouth"},
+        "example": {"text": "He drinks tea after dinner.", "reading": "", "vi": "Anh ấy uống trà sau bữa tối.", "en": "He has a cup of tea when he finishes dinner."},
+        "why": {"vi": "Không phải mọi “uống” đều là “drink”: “uống thuốc” là “take medicine”. Với he, she, it, động từ thêm -s: “he drinks”.", "en": "Vietnamese “uống” is not always “drink”: for medicine, English says “take medicine”. With he, she or it, add -s: “he drinks”."},
+        "parts": []
+      },
+      {
+        "term": "sleep",
+        "reading": "/sliːp/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "ngủ", "en": "to rest at night with your eyes closed"},
+        "example": {"text": "I sleep eight hours a night.", "reading": "", "vi": "Mỗi đêm tôi ngủ tám tiếng.", "en": "I rest in bed for eight hours every night."},
+        "why": {"vi": "“Sleep” là đang ngủ, một trạng thái kéo dài; hành động “đi ngủ” là “go to bed”, “ngủ thiếp đi” là “fall asleep”. Vì vậy hãy nói “I go to bed at eleven”.", "en": "“Sleep” is the long state; the action “đi ngủ” is “go to bed”, and “ngủ thiếp đi” is “fall asleep”. So say “I go to bed at eleven”."},
+        "parts": []
+      },
+      {
+        "term": "wake up",
+        "reading": "/ˌweɪk ˈʌp/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "thức dậy", "en": "to stop sleeping"},
+        "example": {"text": "I wake up at six every day.", "reading": "", "vi": "Ngày nào tôi cũng thức dậy lúc sáu giờ.", "en": "I open my eyes at 6:00 every morning."},
+        "why": {"vi": "“Wake” là tỉnh, “up” thêm ý “hẳn dậy”, gần như chữ “dậy” trong “thức dậy”. “Wake up” là mở mắt tỉnh giấc, còn “get up” là ra khỏi giường.", "en": "“Wake” means to stop sleeping, and “up” completes it, much like “dậy” in Vietnamese “thức dậy”. “Wake up” is opening your eyes; “get up” is leaving the bed."},
+        "parts": [{"text": "wake", "vi": "tỉnh giấc", "en": "to stop sleeping"}, {"text": "up", "vi": "lên, dậy", "en": "to a higher position"}]
+      },
+      {
+        "term": "buy",
+        "reading": "/baɪ/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "mua", "en": "to get something by paying money"},
+        "example": {"text": "She buys fruit at the market.", "reading": "", "vi": "Cô ấy mua trái cây ở chợ.", "en": "She pays for fruit at the market."},
+        "why": {"vi": "“Buy” + người + đồ nghĩa là mua cho ai: “I'll buy you a coffee” = “mình mời bạn cà phê”. Quá khứ là “bought”, không phải “buyed”.", "en": "“Buy” + person + thing means to pay for someone: “I'll buy you a coffee” is how you treat a friend. The past form is “bought”, not “buyed”."},
+        "parts": []
+      },
+      {
+        "term": "like",
+        "reading": "/laɪk/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "thích", "en": "to enjoy something or think it is nice"},
+        "example": {"text": "I like Vietnamese food.", "reading": "", "vi": "Tôi thích món ăn Việt Nam.", "en": "I think Vietnamese food is good."},
+        "why": {"vi": "“Tôi rất thích” không phải “I very like”, vì “very” không đi trực tiếp với động từ: hãy nói “I like it very much” hoặc “I really like it”. “Would like” lại là “muốn” (lịch sự).", "en": "Vietnamese “rất thích” tempts learners to say “I very like”, but “very” cannot go before a verb: say “I really like it”. “Would like” is different: a polite “want”."},
+        "parts": []
+      },
+      {
+        "term": "watch",
+        "reading": "/wɑːtʃ/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "xem", "en": "to look at something that moves, like TV or a game"},
+        "example": {"text": "We watch TV after dinner.", "reading": "", "vi": "Chúng tôi xem TV sau bữa tối.", "en": "When dinner is over, we sit in front of the TV."},
+        "why": {"vi": "Ba từ gần nhau: “see” là nhìn thấy (tự nhiên), “look at” là chủ động nhìn, “watch” là theo dõi thứ đang chuyển động. Vì vậy xem TV là “watch TV”, còn xem ảnh là “look at a photo”.", "en": "Three close words: “see” just happens, “look at” is on purpose, and “watch” follows something that moves. So you “watch TV” but “look at a photo”, although Vietnamese says “xem” for both."},
+        "parts": []
+      },
+      {
+        "term": "listen",
+        "reading": "/ˈlɪsən/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "nghe, lắng nghe", "en": "to pay attention to a sound"},
+        "example": {"text": "I listen to music on the bus.", "reading": "", "vi": "Tôi nghe nhạc trên xe buýt.", "en": "I play my favorite songs for myself on the bus."},
+        "why": {"vi": "“Listen” là chủ động lắng nghe, còn “hear” là nghe thấy dù không cố ý. Trước thứ được nghe phải có “to”: “listen to music”; chữ “t” trong “listen” câm.", "en": "“Listen” is on purpose, while “hear” just happens. You need “to” before the thing, “listen to music”, and the “t” in “listen” is silent."},
+        "parts": []
+      },
+      {
+        "term": "wear",
+        "reading": "/wer/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "mặc, đội, đeo", "en": "to have clothes, shoes or a hat on your body"},
+        "example": {"text": "You must wear a helmet.", "reading": "", "vi": "Bạn phải đội mũ bảo hiểm.", "en": "You must have a helmet on your head."},
+        "why": {"vi": "Tiếng Việt đổi động từ theo món đồ: mặc áo, đội mũ, đi giày, đeo kính; tiếng Anh dùng “wear” cho tất cả. “Wear” tả trạng thái đang mặc, còn hành động mặc vào là “put on”.", "en": "Vietnamese changes the verb with the item: mặc (clothes), đội (hats), đi (shoes), đeo (glasses); English uses “wear” for all. “Wear” is the state; the action is “put on”."},
+        "parts": []
+      },
+      {
+        "term": "help",
+        "reading": "/help/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "giúp đỡ", "en": "to do something useful for another person"},
+        "example": {"text": "Can you help me, please?", "reading": "", "vi": "Bạn giúp mình được không?", "en": "I can't do this alone. Can you do it with me?"},
+        "why": {"vi": "“Help” + người + việc: “help me carry this” = “giúp tôi mang cái này”, trật tự y như tiếng Việt. Riêng khi hét “Help!”, nghĩa là “Cứu với!”.", "en": "The order “help” + person + action is the same as in Vietnamese: “help me carry this”. Shouted alone, “Help!” means you are in danger."},
+        "parts": []
+      }
+    ],
+    "adjectives": [
+      {
+        "term": "happy",
+        "reading": "/ˈhæpi/",
+        "roman": "",
+        "pos": "adjective",
+        "meaning": {"vi": "vui, hạnh phúc", "en": "feeling good, not sad"},
+        "example": {"text": "I'm happy to see you.", "reading": "", "vi": "Mình vui khi được gặp bạn.", "en": "I feel good because you are here."},
+        "why": {"vi": "Tiếng Việt nói thẳng “tôi vui”, còn tiếng Anh bắt buộc có động từ “be” trước tính từ: “I am happy”. “Happy” dùng cho cả niềm vui nhỏ lẫn hạnh phúc lớn.", "en": "Vietnamese says “tôi vui” with no verb, but English needs “be” before an adjective: “I am happy”. “Happy” covers both small joys (vui) and deep happiness (hạnh phúc)."},
+        "parts": []
+      },
+      {
+        "term": "tired",
+        "reading": "/ˈtaɪərd/",
+        "roman": "",
+        "pos": "adjective",
+        "meaning": {"vi": "mệt", "en": "needing rest or sleep"},
+        "example": {"text": "I'm tired after work.", "reading": "", "vi": "Tôi mệt sau giờ làm.", "en": "When work is over, I need to rest."},
+        "why": {"vi": "Đuôi -ed tả cảm giác của người, đuôi -ing tả thứ gây ra cảm giác: “I'm tired” (tôi mệt) nhưng “a tiring day” (một ngày mệt mỏi).", "en": "The ending -ed describes how a person feels, and -ing describes the cause: “I'm tired”, but “a tiring day”."},
+        "parts": [{"text": "tire", "vi": "làm cho mệt", "en": "to take away someone's energy"}, {"text": "-ed", "vi": "ở trạng thái bị tác động", "en": "in that state"}]
+      },
+      {
+        "term": "busy",
+        "reading": "/ˈbɪzi/",
+        "roman": "",
+        "pos": "adjective",
+        "meaning": {"vi": "bận", "en": "having a lot of things to do"},
+        "example": {"text": "Sorry, I'm busy tonight.", "reading": "", "vi": "Xin lỗi, tối nay mình bận.", "en": "I can't meet tonight because I have many things to do."},
+        "why": {"vi": "Với người, “busy” là bận; với nơi chốn, nó là đông đúc: “a busy street” = “con phố đông đúc”. Chữ “u” ở đây đọc là /ɪ/.", "en": "For a person it means having much to do; for a place it means full of people and cars: “a busy street”. The “u” is pronounced /ɪ/."},
+        "parts": []
+      },
+      {
+        "term": "hot",
+        "reading": "/hɑːt/",
+        "roman": "",
+        "pos": "adjective",
+        "meaning": {"vi": "nóng", "en": "having a high temperature"},
+        "example": {"text": "It's very hot today.", "reading": "", "vi": "Hôm nay trời rất nóng.", "en": "The temperature is high today."},
+        "why": {"vi": "Khi nói thời tiết, tiếng Việt dùng “trời”, tiếng Anh dùng chủ ngữ giả “it”: “It's hot”, không phải “the sky is hot”. Với đồ ăn, “hot” còn có nghĩa là cay.", "en": "For weather, Vietnamese uses “trời” (sky), but English uses an empty “it”: “It's hot”, not “the sky is hot”. For food, “hot” can also mean spicy."},
+        "parts": []
+      },
+      {
+        "term": "expensive",
+        "reading": "/ɪkˈspensɪv/",
+        "roman": "",
+        "pos": "adjective",
+        "meaning": {"vi": "đắt", "en": "costing a lot of money"},
+        "example": {"text": "This bag is too expensive.", "reading": "", "vi": "Cái túi này đắt quá.", "en": "I can't buy this bag because the price is too high."},
+        "why": {"vi": "Từ này cùng họ với “expense” (chi phí). “Too expensive” là đắt quá mức nên không mua; nếu chỉ muốn nói “rất đắt” thì dùng “very expensive”.", "en": "It belongs with “expense” (money you spend). “Too expensive” means more than you can or want to pay; “very expensive” only says the price is high."},
+        "parts": []
+      },
+      {
+        "term": "cheap",
+        "reading": "/tʃiːp/",
+        "roman": "",
+        "pos": "adjective",
+        "meaning": {"vi": "rẻ", "en": "costing little money"},
+        "example": {"text": "The food here is cheap and good.", "reading": "", "vi": "Đồ ăn ở đây rẻ và ngon.", "en": "You don't pay much here, and the food is good."},
+        "why": {"vi": "“Cheap” đôi khi hàm ý kém chất lượng, nên để khen lịch sự người ta hay nói “inexpensive” hoặc “a good price”. Đồ ăn “good” thì tiếng Việt dịch là “ngon”, không phải “tốt”.", "en": "“Cheap” can suggest poor quality, so a more polite choice is “inexpensive” or “a good price”. Note that “good” food is “ngon” in Vietnamese, not “tốt”."},
+        "parts": []
+      },
+      {
+        "term": "beautiful",
+        "reading": "/ˈbjuːtɪfəl/",
+        "roman": "",
+        "pos": "adjective",
+        "meaning": {"vi": "đẹp", "en": "very nice to look at"},
+        "example": {"text": "What a beautiful flower!", "reading": "", "vi": "Bông hoa đẹp quá!", "en": "I love how this flower looks!"},
+        "why": {"vi": "“Beauty” (vẻ đẹp) + “-ful” (đầy) = “đầy vẻ đẹp”; chữ y đổi thành i. Tính từ đứng trước danh từ, “a beautiful flower”, ngược với “bông hoa đẹp”.", "en": "“Beauty” + “-ful” (full of) = full of beauty; the y becomes i. The adjective goes before the noun, the reverse of Vietnamese “bông hoa đẹp”."},
+        "parts": [{"text": "beauty", "vi": "vẻ đẹp", "en": "the quality of looking very nice"}, {"text": "-ful", "vi": "đầy, có nhiều", "en": "full of"}]
+      },
+      {
+        "term": "difficult",
+        "reading": "/ˈdɪfɪkəlt/",
+        "roman": "",
+        "pos": "adjective",
+        "meaning": {"vi": "khó", "en": "not easy"},
+        "example": {"text": "This question is difficult.", "reading": "", "vi": "Câu hỏi này khó.", "en": "It is not easy to answer this question."},
+        "why": {"vi": "“Hard” cũng nghĩa là “khó” và hay gặp hơn khi nói chuyện, “difficult” trang trọng hơn một chút. Cũng như “khó” trong “khó tính”, “a difficult person” là người khó chiều.", "en": "“Hard” means the same and is more common in speech; “difficult” is a little more formal. As with “khó” in Vietnamese, “a difficult person” is someone hard to please."},
+        "parts": []
+      },
+      {
+        "term": "bored",
+        "reading": "/bɔːrd/",
+        "roman": "",
+        "pos": "adjective",
+        "meaning": {"vi": "chán, buồn chán", "en": "feeling unhappy because nothing is interesting"},
+        "example": {"text": "I'm bored. Let's go out.", "reading": "", "vi": "Mình chán quá. Ra ngoài đi.", "en": "I have nothing fun to do. Let's leave the house."},
+        "why": {"vi": "Tiếng Việt nói “chán” cho cả người lẫn việc, tiếng Anh thì tách: “I'm bored” (tôi thấy chán), “the film is boring” (phim chán). Nói nhầm “I'm boring” thành ra “tôi là người tẻ nhạt”.", "en": "Vietnamese “chán” covers both the person and the thing, but English splits them: “I'm bored”, “the film is boring”. If you say “I'm boring”, you mean other people find you dull."},
+        "parts": [{"text": "bore", "vi": "làm cho chán", "en": "to make someone lose interest"}, {"text": "-(e)d", "vi": "ở trạng thái bị tác động", "en": "in that state"}]
+      },
+      {
+        "term": "careful",
+        "reading": "/ˈkerfəl/",
+        "roman": "",
+        "pos": "adjective",
+        "meaning": {"vi": "cẩn thận", "en": "thinking about what you do so that nothing bad happens"},
+        "example": {"text": "Be careful! The floor is wet.", "reading": "", "vi": "Cẩn thận! Sàn nhà ướt.", "en": "Walk slowly, because there is water on the floor."},
+        "why": {"vi": "“Care” (sự để ý) + “-ful” (đầy) = để ý thật nhiều; trái nghĩa là “careless” (-less: không có). Đây là tính từ nên câu nhắc nhở phải có “be”: “Be careful!”.", "en": "“Care” (attention) + “-ful” (full of); the opposite is “careless” (without care). It is an adjective, so a warning needs “be”: “Be careful!”, while Vietnamese just says “Cẩn thận!”."},
+        "parts": [{"text": "care", "vi": "sự để ý, chăm chút", "en": "attention"}, {"text": "-ful", "vi": "đầy, có nhiều", "en": "full of"}]
+      }
+    ],
+    "study-work": [
+      {
+        "term": "teacher",
+        "reading": "/ˈtiːtʃər/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "giáo viên", "en": "a person who gives lessons at school"},
+        "example": {"text": "Our teacher is very kind.", "reading": "", "vi": "Cô giáo của chúng tôi rất tốt bụng.", "en": "The person who gives us lessons is very nice."},
+        "why": {"vi": "“Teach” (dạy) + “-er” (người làm việc đó), như worker, singer. “Teacher” không cho biết thầy hay cô, và người Mỹ gọi “Ms. Lan”, “Mr. Nam” chứ ít khi gọi “Teacher Lan”.", "en": "“Teach” + “-er” (a person who does it), as in worker and singer. It does not show man or woman, and students say “Ms. Lan” or “Mr. Nam”, not usually “Teacher Lan”."},
+        "parts": [{"text": "teach", "vi": "dạy", "en": "to help someone learn"}, {"text": "-er", "vi": "người làm việc đó", "en": "a person who does it"}]
+      },
+      {
+        "term": "student",
+        "reading": "/ˈstuːdənt/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "học sinh, sinh viên", "en": "a person who goes to school or college to learn"},
+        "example": {"text": "There are thirty students in my class.", "reading": "", "vi": "Lớp tôi có ba mươi học sinh.", "en": "Thirty of us learn together in one class."},
+        "why": {"vi": "Tiếng Việt tách “học sinh” (phổ thông) và “sinh viên” (đại học), còn “student” (cùng gốc với “study”) dùng cho cả hai. Muốn rõ, nói “high school student” hoặc “college student”.", "en": "Vietnamese separates “học sinh” (school) and “sinh viên” (university), but “student” covers both; add “high school” or “college” to be clear. It has the same root as “study”."},
+        "parts": []
+      },
+      {
+        "term": "homework",
+        "reading": "/ˈhoʊmwɜːrk/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "bài tập về nhà", "en": "exercises from your teacher that you do after class"},
+        "example": {"text": "I do my homework in the evening.", "reading": "", "vi": "Tôi làm bài tập về nhà vào buổi tối.", "en": "In the evening I do the exercises my teacher gave me."},
+        "why": {"vi": "“Home” (nhà) + “work” (việc) nhưng là bài học làm ở nhà, còn việc nhà (nấu ăn, lau dọn) là “housework”. Nói “do homework”, không nói “make homework”, và không thêm -s.", "en": "It is schoolwork done at home; cooking and cleaning are “housework”. Say “do homework”, not “make homework”, and never add -s."},
+        "parts": [{"text": "home", "vi": "nhà", "en": "the place where you live"}, {"text": "work", "vi": "việc, bài phải làm", "en": "something you must do"}]
+      },
+      {
+        "term": "notebook",
+        "reading": "/ˈnoʊtbʊk/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "quyển vở, sổ tay", "en": "empty pages held together, for you to write in"},
+        "example": {"text": "Write the new words in your notebook.", "reading": "", "vi": "Hãy viết các từ mới vào vở.", "en": "Put the new words on paper so you can read them again."},
+        "why": {"vi": "“Note” (ghi chép) + “book” (quyển): quyển để ghi chép. Tiếng Anh không tách “vở” với “sổ tay” như tiếng Việt; “book” đứng một mình thường là sách in sẵn để đọc.", "en": "“Note” (something you write down) + “book”. English does not separate a school “vở” from a “sổ tay” (small notepad); “book” alone usually means one you read."},
+        "parts": [{"text": "note", "vi": "ghi chú, ghi chép", "en": "something you write to remember"}, {"text": "book", "vi": "quyển, sách", "en": "pages held together"}]
+      },
+      {
+        "term": "exam",
+        "reading": "/ɪɡˈzæm/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "kỳ thi, bài thi", "en": "an important test of what you know"},
+        "example": {"text": "I have a math exam on Friday.", "reading": "", "vi": "Thứ Sáu tôi có bài thi toán.", "en": "On Friday there is a big math test for me."},
+        "why": {"vi": "Đây là dạng ngắn của “examination”, từ động từ “examine” (xem xét kỹ). Đi thi là “take an exam”, thi đỗ là “pass”, thi trượt là “fail”.", "en": "It is short for “examination”, from “examine” (to look at carefully). You “take” an exam; if the result is good you “pass”, if not you “fail”."},
+        "parts": []
+      },
+      {
+        "term": "job",
+        "reading": "/dʒɑːb/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "công việc, việc làm", "en": "the work you do to earn money"},
+        "example": {"text": "My sister has a new job.", "reading": "", "vi": "Chị gái tôi có việc làm mới.", "en": "My sister now works for a different company."},
+        "why": {"vi": "“Job” đếm được (a job, two jobs), chỉ một vị trí cụ thể; “work” không đếm được, chỉ việc nói chung. Hỏi nghề của ai, tự nhiên nhất là “What do you do?”.", "en": "“Job” is countable (a job, two jobs) and means one position; “work” is uncountable and general. To ask about it, the most natural question is “What do you do?”."},
+        "parts": []
+      },
+      {
+        "term": "coworker",
+        "reading": "/ˈkoʊwɜːrkər/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "đồng nghiệp", "en": "a person who has a job at the same place as you"},
+        "example": {"text": "I have lunch with my coworkers.", "reading": "", "vi": "Tôi ăn trưa với đồng nghiệp.", "en": "At noon I eat with people from my office."},
+        "why": {"vi": "“Co-” (cùng) tương ứng với “đồng” trong “đồng nghiệp”; phần còn lại là “worker” (người làm việc). Từ “colleague” cùng nghĩa nhưng trang trọng hơn.", "en": "“Co-” (together) matches “đồng” in Vietnamese “đồng nghiệp”, and “worker” is a person who works. “Colleague” means the same but sounds more formal."},
+        "parts": [{"text": "co-", "vi": "cùng nhau (đồng)", "en": "together"}, {"text": "work", "vi": "làm việc", "en": "to do a job"}, {"text": "-er", "vi": "người làm việc đó", "en": "a person who does it"}]
+      },
+      {
+        "term": "office",
+        "reading": "/ˈɔːfɪs/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "văn phòng", "en": "a room or building where people work at desks"},
+        "example": {"text": "The office is on the third floor.", "reading": "", "vi": "Văn phòng ở tầng ba.", "en": "Go up to floor number three to find our desks."},
+        "why": {"vi": "Ở Mỹ, tầng sát đất là “first floor” nên “third floor” đúng là “tầng ba”; ở Anh tầng sát đất là “ground floor” nên “third floor” cao hơn một tầng. Nhớ dùng “on” với tầng nhà.", "en": "In the US the street-level floor is the “first floor”; in Britain it is the “ground floor”, so the British “third floor” is one level higher. Use “on” with floors."},
+        "parts": []
+      },
+      {
+        "term": "meeting",
+        "reading": "/ˈmiːtɪŋ/",
+        "roman": "",
+        "pos": "noun",
+        "meaning": {"vi": "cuộc họp", "en": "a time when people come together to talk about work"},
+        "example": {"text": "The meeting starts at nine.", "reading": "", "vi": "Cuộc họp bắt đầu lúc chín giờ.", "en": "We begin our talk about work at 9:00."},
+        "why": {"vi": "“Meet” (gặp) + “-ing” biến động từ thành danh từ: “việc gặp nhau”, trong công việc là “cuộc họp”. Nói “have a meeting” = “có cuộc họp, họp”.", "en": "“Meet” + “-ing” turns the verb into a noun, much as “cuộc” does in Vietnamese “cuộc họp”. The usual verb is “have”: “have a meeting”."},
+        "parts": [{"text": "meet", "vi": "gặp", "en": "to come together"}, {"text": "-ing", "vi": "đuôi biến động từ thành danh từ", "en": "makes a noun from a verb"}]
+      },
+      {
+        "term": "practice",
+        "reading": "/ˈpræktɪs/",
+        "roman": "",
+        "pos": "verb",
+        "meaning": {"vi": "luyện tập", "en": "to do something again and again to get better"},
+        "example": {"text": "I practice English every day.", "reading": "", "vi": "Ngày nào tôi cũng luyện tiếng Anh.", "en": "I use English every day so that I get better at it."},
+        "why": {"vi": "Sau “practice” là danh từ hoặc động từ thêm -ing: “practice speaking”, không nói “practice to speak”. Người Anh viết động từ này là “practise”, danh từ vẫn là “practice”.", "en": "It is followed by a noun or an -ing form: “practice speaking”, not “practice to speak”. British people spell the verb “practise” but the noun “practice”."},
+        "parts": []
+      }
+    ]
+  }
+}

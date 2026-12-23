@@ -1,11 +1,22 @@
 from django.urls import path
 
-from . import views
+from . import deck_views, views
 
 app_name = 'lang_quiz'
 
 urlpatterns = [
-    path('', views.home, name='home'),
+    path('', deck_views.language_picker, name='home'),
+    path('learn/<slug:code>/', deck_views.language_hub, name='language_hub'),
+    path('learn/<slug:code>/lesson/<slug:lesson>/', deck_views.lesson, name='lesson'),
+    path('learn/<slug:code>/practice/<slug:mode>/', deck_views.practice, name='practice'),
+    path('learn/<slug:code>/review/', deck_views.review, name='review'),
+    path('learn/<slug:code>/notebook/', deck_views.notebook, name='notebook'),
+    path(
+        'learn/<slug:code>/notebook/<int:entry_id>/delete/',
+        deck_views.notebook_delete,
+        name='notebook_delete',
+    ),
+    path('english-studio/', views.studio, name='studio'),
     path('exercise/', views.exercise, name='exercise'),
     path('setup/<str:section>/', views.material_setup, name='material_setup'),
     path('start/vocabulary/<str:answer_mode>/', views.start_vocabulary, name='start_vocabulary'),

@@ -444,3 +444,946 @@ msgid ""
 msgstr ""
 "Đổi ngôn ngữ của menu, nút bấm và phần hướng dẫn. Nội dung bài tập có thể "
 "vẫn là tiếng Anh."
+
+msgid "Listen"
+msgstr "Nghe"
+
+msgid "Flashcards"
+msgstr "Thẻ ghi nhớ"
+
+msgid "Quiz"
+msgstr "Trắc nghiệm"
+
+msgid "Cram"
+msgstr "Học đến khi thuộc"
+
+msgid "Listening"
+msgstr "Luyện nghe"
+
+msgid "Speed round"
+msgstr "Thử thách tốc độ"
+
+msgid "Recall the meaning, then check yourself."
+msgstr "Tự nhớ lại nghĩa rồi lật thẻ để kiểm tra."
+
+msgid "Pick the right answer from four."
+msgstr "Chọn đáp án đúng trong bốn đáp án."
+
+msgid "Missed words return until you get them all."
+msgstr "Từ làm sai sẽ quay lại cho đến khi bạn đúng hết."
+
+msgid "Hear the word, choose its meaning."
+msgstr "Nghe từ rồi chọn nghĩa."
+
+msgid "As many words as you can in 60 seconds."
+msgstr "Trả lời càng nhiều từ càng tốt trong 60 giây."
+
+msgid "optional"
+msgstr "không bắt buộc"
+
+msgid "noun"
+msgstr "danh từ"
+
+msgid "verb"
+msgstr "động từ"
+
+msgid "adjective"
+msgstr "tính từ"
+
+msgid "adverb"
+msgstr "trạng từ"
+
+msgid "phrase"
+msgstr "cụm từ"
+
+msgid "number"
+msgstr "số từ"
+
+msgid "pronoun"
+msgstr "đại từ"
+
+msgid "interjection"
+msgstr "thán từ"
+
+msgid "Slower"
+msgstr "Chậm hơn"
+
+msgid "Why this translation?"
+msgstr "Vì sao dịch như vậy?"
+
+msgid "Your note"
+msgstr "Ghi chú của bạn"
+
+msgid "Word breakdown"
+msgstr "Tách từ"
+
+msgid "Answers"
+msgstr "Các đáp án"
+
+msgid "Correct"
+msgstr "Đúng rồi"
+
+msgid "Not quite"
+msgstr "Chưa đúng"
+
+msgid "Correct answer"
+msgstr "Đáp án đúng"
+
+msgid "Your answer"
+msgstr "Câu trả lời của bạn"
+
+msgid "Not quite. {term} means: {meaning}"
+msgstr "Chưa đúng. {term} nghĩa là: {meaning}"
+
+msgid "Next"
+msgstr "Tiếp"
+
+msgid "See result"
+msgstr "Xem kết quả"
+
+msgid "Finish"
+msgstr "Kết thúc"
+
+msgid "Words left: {count}"
+msgstr "Số từ còn lại: {count}"
+
+msgid "Question {current} of {total}"
+msgstr "Câu {current}/{total}"
+
+msgid "New word"
+msgstr "Từ mới"
+
+msgid "Show answer"
+msgstr "Xem đáp án"
+
+msgid "Space flips the card, 1 to 4 rate it."
+msgstr "Phím cách để lật thẻ, phím 1 đến 4 để đánh giá."
+
+msgid "How well did you remember it?"
+msgstr "Bạn nhớ từ này tới mức nào?"
+
+msgid "Again"
+msgstr "Quên"
+
+msgid "Hard"
+msgstr "Khó"
+
+msgid "Good"
+msgstr "Nhớ"
+
+msgid "Easy"
+msgstr "Dễ"
+
+msgid "{term}: next review tomorrow"
+msgstr "{term}: ôn lại vào ngày mai"
+
+msgid "{term}: next review in {days} days"
+msgstr "{term}: ôn lại sau {days} ngày"
+
+msgid "What does this word mean?"
+msgstr "Từ này nghĩa là gì?"
+
+msgid "Which word has this meaning?"
+msgstr "Từ nào có nghĩa này?"
+
+msgid "Type the word with this meaning"
+msgstr "Gõ từ có nghĩa này"
+
+msgid "Listen, then choose the meaning"
+msgstr "Nghe rồi chọn nghĩa đúng"
+
+msgid "The audio did not play. Press Listen to try again."
+msgstr "Không phát được âm thanh. Bấm Nghe để thử lại."
+
+msgid "Check"
+msgstr "Kiểm tra"
+
+msgid "I don't know"
+msgstr "Tôi không biết"
+
+msgid "You typed: {answer}"
+msgstr "Bạn đã gõ: {answer}"
+
+msgid "Right, but mind the accents in the correct spelling."
+msgstr "Đúng, nhưng hãy để ý các dấu trong cách viết chuẩn."
+
+msgid "Words to look at again"
+msgstr "Những từ nên xem lại"
+
+msgid "Session finished"
+msgstr "Bạn đã học xong"
+
+msgid "Words reviewed: {count}. Needed another try: {missed}."
+msgstr "Số từ đã ôn: {count}. Số từ phải ôn thêm lần nữa: {missed}."
+
+msgid "Round finished"
+msgstr "Đã xong lượt này"
+
+msgid "All correct on the first try"
+msgstr "Đúng hết ngay lần đầu"
+
+msgid "Correct answers: {right} of {total}."
+msgstr "Trả lời đúng {right}/{total} câu."
+
+msgid "You now have all {total} right. Right on the first try: {first}."
+msgstr "Bạn đã làm đúng cả {total} từ. Đúng ngay lần đầu: {first} từ."
+
+msgid "Practise the missed words again"
+msgstr "Luyện lại các từ làm sai"
+
+msgid "How do you want to answer?"
+msgstr "Bạn muốn trả lời bằng cách nào?"
+
+msgid ""
+"A word leaves the pile once you get it right. Missed words come back a "
+"little later."
+msgstr ""
+"Từ nào trả lời đúng thì được bỏ ra. Từ làm sai sẽ quay lại sau vài từ khác."
+
+msgid "Choose the answer"
+msgstr "Chọn đáp án"
+
+msgid "Type the word"
+msgstr "Tự gõ từ"
+
+msgid "Start"
+msgstr "Bắt đầu"
+
+msgid "Turn your sound on"
+msgstr "Hãy bật âm thanh"
+
+msgid "Each word is read aloud. You can replay it as often as you like."
+msgstr "Từng từ sẽ được đọc lên. Bạn có thể nghe lại bao nhiêu lần tùy thích."
+
+msgid "Checking the voices on this device…"
+msgstr "Đang kiểm tra giọng đọc trên thiết bị này…"
+
+msgid "No voice for this language on this device"
+msgstr "Thiết bị này chưa có giọng đọc cho ngôn ngữ này"
+
+msgid ""
+"Listening needs a voice for this language. You can add one in your device's "
+"language settings, or try another browser."
+msgstr ""
+"Luyện nghe cần có giọng đọc của ngôn ngữ này. Bạn có thể thêm giọng đọc "
+"trong phần cài đặt ngôn ngữ của thiết bị, hoặc thử trình duyệt khác."
+
+msgid "Do the quiz instead"
+msgstr "Làm trắc nghiệm thay thế"
+
+msgid "60 seconds, as many words as you can"
+msgstr "60 giây, trả lời càng nhiều từ càng tốt"
+
+msgid "This round is for fun and does not change your review schedule."
+msgstr "Lượt này chỉ để thử sức, không làm thay đổi lịch ôn tập của bạn."
+
+msgid "Seconds left: {seconds} · Score: {score}"
+msgstr "Còn {seconds} giây · Điểm: {score}"
+
+msgid "10 seconds left"
+msgstr "Còn 10 giây"
+
+msgid "Your score: {score}"
+msgstr "Điểm của bạn: {score}"
+
+msgid "Best score: {best}"
+msgstr "Điểm cao nhất: {best}"
+
+msgid "New best score!"
+msgstr "Kỷ lục mới của bạn!"
+
+msgid "Play again"
+msgstr "Chơi lại"
+
+msgid "Answers not saved: {count}. You can keep practising."
+msgstr "Chưa lưu được {count} câu trả lời. Bạn vẫn có thể luyện tiếp."
+
+msgid "Save again"
+msgstr "Lưu lại"
+
+msgid "Saving…"
+msgstr "Đang lưu…"
+
+msgid "All answers are saved."
+msgstr "Đã lưu tất cả câu trả lời."
+
+msgid "Kanji, kana or romaji all count."
+msgstr "Gõ kanji, kana hay romaji đều được."
+
+msgid "Characters or pinyin; tone marks are optional."
+msgstr "Gõ chữ Hán hoặc pinyin đều được, không cần dấu thanh."
+
+msgid "Hangul or romanization both count."
+msgstr "Gõ Hangul hoặc phiên âm Latinh đều được."
+
+msgid "Include the article if the word has one."
+msgstr "Nếu từ có mạo từ thì gõ cả mạo từ."
+
+msgid "All languages"
+msgstr "Tất cả ngôn ngữ"
+
+msgid "Today's session"
+msgstr "Bài học hôm nay"
+
+msgid "All done for today"
+msgstr "Hôm nay bạn đã học xong"
+
+msgid "Come back tomorrow for the next words, or repeat a lesson below."
+msgstr "Ngày mai sẽ có từ mới. Bạn cũng có thể ôn lại một bài bên dưới."
+
+msgid "Start today's session"
+msgstr "Bắt đầu bài hôm nay"
+
+msgid "Choose a lesson"
+msgstr "Chọn một bài"
+
+msgid "Practise another way"
+msgstr "Luyện theo cách khác"
+
+msgid "Words"
+msgstr "Từ vựng"
+
+msgid "Today's words"
+msgstr "Từ của hôm nay"
+
+msgid "My notebook"
+msgstr "Sổ từ của tôi"
+
+msgid "Lessons"
+msgstr "Các bài học"
+
+msgid "Save words you meet in films, songs or class, then practise them here."
+msgstr ""
+"Lưu lại những từ bạn gặp trong phim, bài hát hay giờ học rồi luyện tại đây."
+
+msgid "Open notebook"
+msgstr "Mở sổ từ"
+
+msgid "Add your first word"
+msgstr "Thêm từ đầu tiên"
+
+msgid "English studio"
+msgstr "Phòng luyện tiếng Anh"
+
+msgid ""
+"Reading, grammar, a level test, and quizzes made from your own material."
+msgstr ""
+"Đọc hiểu, ngữ pháp, kiểm tra trình độ và câu hỏi tạo từ tài liệu của bạn."
+
+msgid "Open the studio"
+msgstr "Vào phòng luyện"
+
+#, python-format
+msgid "%(learned)s of %(total)s words learned"
+msgstr "Đã học %(learned)s/%(total)s từ"
+
+#, python-format
+msgid "%(count)s to learn"
+msgstr "%(count)s từ mới"
+
+#, python-format
+msgid "Daily goal: %(count)s new words"
+msgstr "Mục tiêu mỗi ngày: %(count)s từ mới"
+
+#, python-format
+msgid "%(days)s day streak"
+msgstr "Chuỗi %(days)s ngày liên tiếp"
+
+#, python-format
+msgid "Your own words: %(count)s"
+msgstr "Số từ bạn đã thêm: %(count)s"
+
+msgid "Choose a language"
+msgstr "Chọn ngôn ngữ để học"
+
+msgid ""
+"Ten short lessons per language. Every word comes with a real-life example "
+"and the reason it is translated that way."
+msgstr ""
+"Mỗi ngôn ngữ có mười bài ngắn. Từ nào cũng có ví dụ đời thường và lý do vì "
+"sao dịch như vậy."
+
+msgid "Continue"
+msgstr "Học tiếp"
+
+msgid "Read each word and its reason first, then practise."
+msgstr "Đọc từng từ và lý do dịch trước, rồi luyện tập."
+
+msgid "Practise this lesson"
+msgstr "Luyện bài này"
+
+msgid "Learned"
+msgstr "Đã học"
+
+msgid "Finished reading? Practise these words"
+msgstr "Đọc xong rồi? Luyện các từ này nhé"
+
+msgid "Previous lesson"
+msgstr "Bài trước"
+
+msgid "Next lesson"
+msgstr "Bài tiếp theo"
+
+#, python-format
+msgid "Lesson %(number)s"
+msgstr "Bài %(number)s"
+
+msgid ""
+"Words you add here are practised and reviewed just like the lesson words."
+msgstr "Từ bạn thêm ở đây cũng được luyện và ôn lại như từ trong bài học."
+
+msgid "Add a word"
+msgstr "Thêm từ mới"
+
+msgid "The word was not added. Please check the fields below."
+msgstr "Chưa thêm được từ. Hãy kiểm tra lại các ô bên dưới."
+
+msgid "Add word"
+msgstr "Thêm từ"
+
+msgid "Your words"
+msgstr "Từ của bạn"
+
+msgid "Delete"
+msgstr "Xóa"
+
+msgid "No words yet"
+msgstr "Chưa có từ nào"
+
+msgid ""
+"Heard a word in a film or seen one on a menu? Add it with a note on why it "
+"means what it does, and it will show up in your practice."
+msgstr ""
+"Bạn vừa nghe một từ trong phim hay thấy trên thực đơn? Hãy thêm vào kèm ghi "
+"chú vì sao nó có nghĩa như vậy, từ đó sẽ xuất hiện khi bạn luyện tập."
+
+msgid "Word"
+msgstr "Từ"
+
+msgid "Reading"
+msgstr "Cách đọc"
+
+msgid "Meaning"
+msgstr "Nghĩa"
+
+msgid "Note"
+msgstr "Ghi chú"
+
+msgid "Why does it mean this? Where did you see it?"
+msgstr "Vì sao từ này có nghĩa như vậy? Bạn gặp nó ở đâu?"
+
+#, python-format
+msgid "Delete “%(term)s” from your notebook?"
+msgstr "Xóa “%(term)s” khỏi sổ từ của bạn?"
+
+msgid "Back"
+msgstr "Quay lại"
+
+msgid ""
+"Practice needs JavaScript. Please turn it on, or read the words in the "
+"lesson pages."
+msgstr ""
+"Phần luyện tập cần JavaScript. Hãy bật JavaScript, hoặc đọc từ trong các "
+"trang bài học."
+
+msgid "Practise the same words another way"
+msgstr "Luyện các từ này theo cách khác"
+
+msgid "Your notebook is empty"
+msgstr "Sổ từ của bạn đang trống"
+
+msgid "Add a few words first, then come back to practise them."
+msgstr "Hãy thêm vài từ trước rồi quay lại luyện tập."
+
+msgid "Nothing to practise right now"
+msgstr "Hiện chưa có từ nào cần luyện"
+
+msgid ""
+"You are up to date. Come back later for more words, or repeat any lesson "
+"now."
+msgstr ""
+"Bạn đã học đủ. Hãy quay lại sau để học tiếp, hoặc ôn lại một bài bất kỳ ngay"
+" bây giờ."
+
+msgid "English"
+msgstr "Tiếng Anh"
+
+msgid "Japanese"
+msgstr "Tiếng Nhật"
+
+msgid "Chinese"
+msgstr "Tiếng Trung"
+
+msgid "Korean"
+msgstr "Tiếng Hàn"
+
+msgid "French"
+msgstr "Tiếng Pháp"
+
+msgid "German"
+msgstr "Tiếng Đức"
+
+msgid "Spanish"
+msgstr "Tiếng Tây Ban Nha"
+
+msgid "Kana"
+msgstr "Kana"
+
+msgid "Pinyin"
+msgstr "Pinyin"
+
+msgid "Romanization"
+msgstr "Phiên âm Latinh"
+
+msgid "IPA"
+msgstr "Phiên âm IPA"
+
+msgid "Due for review"
+msgstr "Từ cần ôn"
+
+#, python-format
+msgid "Your notebook is full (%(limit)s words). Delete a word to add another."
+msgstr "Sổ từ đã đầy (%(limit)s từ). Hãy xóa bớt một từ để thêm từ khác."
+
+#, python-format
+msgid "%(language)s vocabulary"
+msgstr "%(language)s: từ vựng"
+
+msgid "Study notes"
+msgstr "Ôn thi từ slide"
+
+msgid "All documents"
+msgstr "Tất cả tài liệu"
+
+msgid "From"
+msgstr "Từ tệp"
+
+msgid "This page needs JavaScript to write and show the summary."
+msgstr "Trang này cần bật JavaScript để tạo và hiển thị bản tóm tắt."
+
+msgid "Try again"
+msgstr "Thử lại"
+
+msgid "Ways to read the summary"
+msgstr "Các cách xem bản tóm tắt"
+
+msgid "Text"
+msgstr "Văn bản"
+
+msgid "Diagram"
+msgstr "Sơ đồ"
+
+msgid "Narrated lesson"
+msgstr "Bài giảng có lời đọc"
+
+msgid "Contents"
+msgstr "Mục lục"
+
+msgid "Print or save as PDF"
+msgstr "In hoặc lưu thành PDF"
+
+msgid "Select a section to read its text."
+msgstr "Bấm vào một phần để đọc nội dung chi tiết của phần đó."
+
+msgid "Zoom out"
+msgstr "Thu nhỏ"
+
+msgid "Reset zoom"
+msgstr "Về kích thước ban đầu"
+
+msgid "Zoom in"
+msgstr "Phóng to"
+
+msgid "Download as SVG"
+msgstr "Tải về dạng SVG"
+
+msgid ""
+"Slides with a spoken explanation, played live by your browser. This is not a"
+" video file."
+msgstr ""
+"Các slide kèm lời giảng do trình duyệt đọc trực tiếp, không phải là tệp "
+"video."
+
+msgid "Play the lesson"
+msgstr "Phát bài giảng"
+
+msgid "Position in the lesson"
+msgstr "Vị trí trong bài giảng"
+
+msgid "Previous part"
+msgstr "Phần trước"
+
+msgid "Play"
+msgstr "Phát"
+
+msgid "Next part"
+msgstr "Phần tiếp theo"
+
+msgid "Speed"
+msgstr "Tốc độ"
+
+msgid "Voice"
+msgstr "Giọng đọc"
+
+msgid "Captions"
+msgstr "Phụ đề"
+
+msgid "Full screen"
+msgstr "Toàn màn hình"
+
+msgid "Check your understanding"
+msgstr "Kiểm tra mức độ hiểu bài"
+
+msgid ""
+"Leave the notes and answer from memory first. What you miss shows you which "
+"part to read again."
+msgstr ""
+"Hãy tạm cất bản tóm tắt và trả lời theo trí nhớ trước. Câu nào sai sẽ cho "
+"bạn biết cần đọc lại phần nào."
+
+msgid "Start the questions"
+msgstr "Bắt đầu trả lời câu hỏi"
+
+msgid "Only wrong or unanswered ones"
+msgstr "Chỉ làm câu sai hoặc chưa làm"
+
+msgid "The connection was lost or the server took too long."
+msgstr "Mất kết nối hoặc máy chủ phản hồi quá lâu."
+
+msgid "{ready} of {total} sections ready"
+msgstr "Đã xong {ready}/{total} phần"
+
+msgid "Now writing: {title}. You can start reading the finished sections."
+msgstr "Đang tóm tắt: {title}. Bạn có thể đọc trước những phần đã xong."
+
+msgid "Now writing: {title}. The first section takes a few seconds."
+msgstr "Đang tóm tắt: {title}. Phần đầu tiên mất vài giây."
+
+msgid "The remaining sections are already being written. Waiting for them…"
+msgstr "Các phần còn lại đang được tóm tắt rồi. Vui lòng chờ một chút…"
+
+msgid "All {total} sections are ready."
+msgstr "Đã xong cả {total} phần."
+
+msgid "The summary stopped at section {number}. Finished sections are saved."
+msgstr "Việc tóm tắt bị dừng ở phần {number}. Các phần đã xong vẫn được lưu."
+
+msgid ""
+"Written by AI from your document. Check anything important against the "
+"original slides."
+msgstr ""
+"Do AI viết dựa trên tài liệu của bạn. Những ý quan trọng bạn nên đối chiếu "
+"lại với slide gốc."
+
+msgid "Put together from the document’s own sentences, without AI."
+msgstr "Được ghép từ chính các câu trong tài liệu, không dùng AI."
+
+msgid ""
+"Written by AI from your document, except the sections marked “Without AI”, "
+"which use the document’s own sentences."
+msgstr ""
+"Do AI viết dựa trên tài liệu của bạn, trừ các phần ghi “Không dùng AI” được "
+"ghép từ chính các câu trong tài liệu."
+
+msgid "Without AI"
+msgstr "Không dùng AI"
+
+msgid "Key points"
+msgstr "Ý chính"
+
+msgid "Real-life example"
+msgstr "Ví dụ thực tế"
+
+msgid "Key terms"
+msgstr "Thuật ngữ quan trọng"
+
+msgid "Questions on this part ({count})"
+msgstr "Câu hỏi về phần này ({count})"
+
+msgid "Not written yet"
+msgstr "Chưa tóm tắt"
+
+msgid "Nothing to show until the first section is ready."
+msgstr "Nội dung sẽ hiện ra khi phần đầu tiên tóm tắt xong."
+
+msgid "Questions: {total}"
+msgstr "Số câu hỏi: {total}"
+
+msgid "Questions: {total} ({answered} answered, {correct} correct)"
+msgstr "Số câu hỏi: {total} (đã trả lời {answered}, đúng {correct})"
+
+msgid "More questions arrive with the remaining sections."
+msgstr "Sẽ có thêm câu hỏi khi các phần còn lại tóm tắt xong."
+
+msgid "Pause"
+msgstr "Tạm dừng"
+
+msgid "Play the lesson ({time})"
+msgstr "Phát bài giảng ({time})"
+
+msgid "{now} of {total}, part {number}: {title}"
+msgstr "{now} trên {total}, phần {number}: {title}"
+
+msgid "Part {number} of {total}"
+msgstr "Phần {number}/{total}"
+
+msgid ""
+"This device has no {language} voice, so the lesson plays silently with "
+"captions."
+msgstr ""
+"Thiết bị này không có giọng đọc {language}, nên bài giảng sẽ chạy không "
+"tiếng, kèm phụ đề."
+
+msgid ""
+"The voice did not start on this device, so the lesson plays silently with "
+"captions."
+msgstr ""
+"Không bật được giọng đọc trên thiết bị này, nên bài giảng sẽ chạy không "
+"tiếng, kèm phụ đề."
+
+msgid "Voice off. Captions show the narration."
+msgstr "Đã tắt giọng đọc. Lời giảng hiện ở phụ đề."
+
+msgid ""
+"The next part is still being written. The lesson continues when it is ready."
+msgstr ""
+"Phần tiếp theo đang được tóm tắt. Bài giảng sẽ chạy tiếp khi phần đó xong."
+
+msgid "End of the lesson. Now try the questions below without looking back."
+msgstr ""
+"Hết bài giảng. Giờ hãy thử trả lời các câu hỏi bên dưới mà không xem lại."
+
+msgid "Turn your slides into study notes"
+msgstr "Biến slide thành bản tóm tắt để ôn thi"
+
+msgid ""
+"Upload slides or handouts from class. You get the main theory with real-life"
+" examples, then questions that show which parts to read again."
+msgstr ""
+"Tải lên slide hoặc tài liệu trên lớp. Bạn sẽ có phần lý thuyết chính kèm ví "
+"dụ thực tế, rồi trả lời câu hỏi để biết cần đọc lại phần nào."
+
+msgid "New summary"
+msgstr "Tạo bản tóm tắt mới"
+
+msgid "Drag your files here"
+msgstr "Kéo tệp vào đây"
+
+msgid "Choose files"
+msgstr "Chọn tệp"
+
+msgid ""
+"PDF, PowerPoint (.pptx), Word (.docx) or text (.txt, .md). Up to 5 files, 10"
+" MB each, 20 MB together."
+msgstr ""
+"PDF, PowerPoint (.pptx), Word (.docx) hoặc văn bản (.txt, .md). Tối đa 5 "
+"tệp, mỗi tệp 10 MB, tổng cộng 20 MB."
+
+msgid "Title (optional)"
+msgstr "Tiêu đề (không bắt buộc)"
+
+msgid "Language of the summary"
+msgstr "Ngôn ngữ của bản tóm tắt"
+
+msgid "Create the summary"
+msgstr "Tạo bản tóm tắt"
+
+msgid ""
+"The text in your files is sent to an AI service to write the summary. The "
+"files themselves are not stored."
+msgstr ""
+"Nội dung chữ trong tệp được gửi đến một dịch vụ AI để viết bản tóm tắt. Tệp "
+"gốc không được lưu lại."
+
+msgid ""
+"AI is off here, so the summary is put together from the document's own "
+"sentences, in the document's own language. The files themselves are not "
+"stored."
+msgstr ""
+"AI hiện đang tắt, nên bản tóm tắt được ghép từ chính các câu trong tài liệu "
+"và giữ nguyên ngôn ngữ của tài liệu. Tệp gốc không được lưu lại."
+
+msgid ""
+"The document was too long to use in full, so this summary leaves out part of"
+" it. Upload one chapter at a time to cover everything."
+msgstr ""
+"Tài liệu quá dài nên bản tóm tắt này bỏ qua một phần nội dung. Để có đủ nội "
+"dung, hãy tải lên từng chương một."
+
+#, python-format
+msgid ""
+"Pages skipped because they have no readable text: %(count)s. Scans and "
+"pictures cannot be read."
+msgstr ""
+"Số trang bị bỏ qua vì không đọc được chữ: %(count)s. Trang quét và hình ảnh "
+"hiện chưa đọc được."
+
+msgid "Your documents"
+msgstr "Tài liệu của bạn"
+
+#, python-format
+msgid "Summary: %(ready)s of %(total)s sections ready"
+msgstr "Tóm tắt: xong %(ready)s/%(total)s phần"
+
+#, python-format
+msgid "Questions: %(answered)s of %(total)s answered, %(correct)s correct"
+msgstr "Câu hỏi: đã trả lời %(answered)s/%(total)s, đúng %(correct)s"
+
+msgid "No questions answered yet"
+msgstr "Chưa trả lời câu hỏi nào"
+
+msgid "Open"
+msgstr "Mở"
+
+msgid "Delete this summary and its answers? This cannot be undone."
+msgstr ""
+"Xóa bản tóm tắt này cùng các câu trả lời? Bạn sẽ không khôi phục lại được."
+
+msgid "Yes, delete"
+msgstr "Xóa luôn"
+
+msgid ""
+"Nothing here yet. Your summaries appear here and only this browser can open "
+"them."
+msgstr ""
+"Chưa có tài liệu nào. Các bản tóm tắt của bạn sẽ hiện ở đây và chỉ mở được "
+"trên trình duyệt này."
+
+msgid "Uploading and reading your files…"
+msgstr "Đang tải lên và đọc tệp…"
+
+msgid "Choose at most {max} files."
+msgstr "Chọn tối đa {max} tệp."
+
+msgid "{name} is not a supported type. Use {types}."
+msgstr "Không hỗ trợ định dạng của {name}. Hãy dùng {types}."
+
+msgid "{name} is larger than {max} MB."
+msgstr "{name} lớn hơn {max} MB."
+
+msgid "Together the files are larger than {max} MB."
+msgstr "Tổng dung lượng các tệp lớn hơn {max} MB."
+
+msgid "Choose at least one file."
+msgstr "Hãy chọn ít nhất một tệp."
+
+msgid "Back to the summary"
+msgstr "Quay lại bản tóm tắt"
+
+msgid "This page needs JavaScript to ask the questions."
+msgstr "Trang này cần bật JavaScript để hiển thị câu hỏi."
+
+msgid "Question {number} of {total}"
+msgstr "Câu {number}/{total}"
+
+msgid ""
+"Answer from memory first, even if you are unsure. Trying to recall is what "
+"makes it stick."
+msgstr ""
+"Hãy trả lời theo trí nhớ trước, dù chưa chắc chắn. Chính việc cố nhớ lại sẽ "
+"giúp bạn nhớ lâu."
+
+msgid "Tip: press {first}–{last} to choose."
+msgstr "Mẹo: bấm phím {first}–{last} để chọn."
+
+msgid "One or two sentences in your own words are enough."
+msgstr "Chỉ cần một, hai câu bằng lời của bạn."
+
+msgid "Check my answer"
+msgstr "Kiểm tra câu trả lời"
+
+msgid "Checking…"
+msgstr "Đang kiểm tra…"
+
+msgid "Write an answer first. A rough one is fine."
+msgstr "Hãy viết câu trả lời trước, sơ sài cũng được."
+
+msgid "Your answer was not saved, but it is still here."
+msgstr "Câu trả lời chưa lưu được, nhưng nội dung bạn nhập vẫn còn đây."
+
+msgid "Partly right"
+msgstr "Đúng một phần"
+
+msgid "Not right yet"
+msgstr "Chưa đúng"
+
+msgid "Compare with the key points"
+msgstr "So sánh với các ý chính"
+
+msgid ""
+"AI is not available to mark this one, so you decide: does your answer cover "
+"these points?"
+msgstr ""
+"Câu này chưa có AI chấm, nên bạn hãy tự đánh giá: câu trả lời của bạn đã có "
+"đủ các ý này chưa?"
+
+msgid "Yes, I got it"
+msgstr "Có, tôi đã nắm được"
+
+msgid "Not yet"
+msgstr "Chưa đủ"
+
+msgid "Right answer"
+msgstr "Đáp án đúng"
+
+msgid "Model answer"
+msgstr "Câu trả lời mẫu"
+
+msgid "Next question"
+msgstr "Câu tiếp theo"
+
+msgid "See the result"
+msgstr "Xem kết quả"
+
+msgid "{correct} of {total} right"
+msgstr "đúng {correct}/{total} câu"
+
+msgid "{correct} of {total} right, {partly} partly"
+msgstr "đúng {correct}/{total} câu, {partly} câu đúng một phần"
+
+msgid ""
+"You have the main theory. Come back in a few days and try once more to keep "
+"it."
+msgstr ""
+"Bạn đã nắm được phần lý thuyết chính. Vài ngày nữa hãy quay lại làm một lần "
+"nữa để nhớ lâu hơn."
+
+msgid ""
+"Start with the first part below: read it again, then retry the questions you"
+" missed."
+msgstr ""
+"Hãy bắt đầu từ phần đầu tiên bên dưới: đọc lại rồi làm lại những câu bạn "
+"sai."
+
+msgid "Result by section"
+msgstr "Kết quả theo từng phần"
+
+msgid "Needs another read"
+msgstr "Cần đọc lại"
+
+msgid "Solid"
+msgstr "Đã nắm chắc"
+
+msgid "Read this part again"
+msgstr "Đọc lại phần này"
+
+msgid "Retry the wrong questions"
+msgstr "Làm lại các câu sai"
+
+msgid "Nothing left to retry"
+msgstr "Không còn câu nào cần làm lại"
+
+msgid "Every question has been answered correctly."
+msgstr "Bạn đã trả lời đúng tất cả các câu."
+
+msgid "No questions yet"
+msgstr "Chưa có câu hỏi nào"
+
+msgid "Questions are written together with each section of the summary."
+msgstr "Câu hỏi được tạo cùng lúc với từng phần của bản tóm tắt."
+
+msgid "Answer all questions again"
+msgstr "Làm lại tất cả câu hỏi"
+
+msgid "Turn your slides into a short summary, then test yourself."
+msgstr "Biến slide thành bản tóm tắt ngắn, rồi tự kiểm tra."

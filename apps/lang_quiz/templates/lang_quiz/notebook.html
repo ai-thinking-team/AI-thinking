@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "My notebook" %} · {% trans language.name_en %} | Trellis{% endblock %}
+{% block extra_head %}{% include "lang_quiz/_head.html" %}{% endblock %}
+{% block body_class %}lang-page{% endblock %}
+{% block navbar %}{% include "components/navbar.html" with subject_name="Languages" subject_icon="languages" %}{% endblock %}
+
+{% block content %}
+{% trans language.name_en as language_name %}
+{% trans language.reading_label as reading_label %}
+<div class="lang-scope" data-code="{{ language.code }}" data-speech-tag="{{ language.speech_tag }}">
+  <a class="back-link" href="{% url 'lang_quiz:language_hub' language.code %}">← {{ language_name }}</a>
+  <header class="lang-intro">
+    <h1>{% trans "My notebook" %}</h1>
+    <p>{% trans "Words you add here are practised and reviewed just like the lesson words." %}</p>
+  </header>
+
+  <div class="notebook">
+    <section class="notebook-form" aria-labelledby="add-heading">
+      <h2 id="add-heading">{% trans "Add a word" %}</h2>
+      <form method="post" action="{% url 'lang_quiz:notebook' language.code %}">
+        {% csrf_token %}
+        {% if form.errors %}
+        <div class="error-summary" role="alert">
+          <p>{% trans "The word was not added. Please check the fields below." %}</p>
+          {{ form.non_field_errors }}
+        </div>
+        {% endif %}
+        {% include "lang_quiz/_notebook_field.html" with field=form.term label=_("Word") text_lang=language.code %}
+        {% include "lang_quiz/_notebook_field.html" with field=form.reading label=_("Reading") detail=reading_label %}
+        {% include "lang_quiz/_notebook_field.html" with field=form.meaning label=_("Meaning") %}
+        {% include "lang_quiz/_notebook_field.html" with field=form.note label=_("Note") help=_("Why does it mean this? Where did you see it?") multiline=True %}
+        <button type="submit">{% trans "Add word" %}</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="entries-heading">
+      {% if entries %}
+      <h2 id="entries-heading">{% trans "Your words" %} <span class="count">{{ entries|length }}</span></h2>
+      {% include "lang_quiz/_mode_links.html" with query="?source=notebook" %}
+      <ul class="entries">
+        {% for entry in entries %}
+        <li class="entry">
+          <div>
+            <h3><span lang="{{ language.code }}">{{ entry.term }}</span>{% if entry.reading %} <span class="reading">{{ entry.reading }}</span>{% endif %}</h3>
+            <p>{{ entry.meaning }}</p>
+            {% if entry.note %}<p class="entry-note">{{ entry.note|linebreaksbr }}</p>{% endif %}
+          </div>
+          <div class="entry-actions">
+            {% include "lang_quiz/_listen_button.html" with text=entry.term small=True %}
+            <form method="post" action="{% url 'lang_quiz:notebook_delete' language.code entry.id %}" data-confirm="{% blocktrans with term=entry.term %}Delete “{{ term }}” from your notebook?{% endblocktrans %}">
+              {% csrf_token %}
+              <button type="submit" class="delete-button" aria-label="{% trans 'Delete' %}: {{ entry.term }}">{% trans "Delete" %}</button>
+            </form>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="lang-empty">
+        <h2 id="entries-heading">{% trans "No words yet" %}</h2>
+        <p>{% trans "Heard a word in a film or seen one on a menu? Add it with a note on why it means what it does, and it will show up in your practice." %}</p>
+      </div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

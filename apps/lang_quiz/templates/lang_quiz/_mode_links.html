@@ -1,0 +1,4 @@
+{% comment %}Links for practising one set of words. Needs language, modes and query, such as "?lesson=food".{% endcomment %}
+<ul class="mode-links">
+  {% for mode in modes %}{% include "lang_quiz/_mode_link.html" with primary=forloop.first %}{% endfor %}
+</ul>

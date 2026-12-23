@@ -1,16 +1,19 @@
 from dataclasses import dataclass
 
 from django.db.models import Prefetch
+from django.utils import timezone
 from django.utils.translation import gettext
 
 from apps.learning_core.models import LearningSession, MisconceptionRecord, Subject
 from apps.learning_core.state_machine import WorkflowState
+from apps.lang_quiz.decks import LANGUAGES as DECK_LANGUAGES
 from apps.lang_quiz.models import LanguageQuizRun
 # Imported rather than repeated so the Progress page cannot drift from the
 # mark the Languages app itself treats as a pass.
 from apps.lang_quiz.quiz_engine import ALL_STAGES as LANGUAGE_STAGES
 from apps.lang_quiz.quiz_engine import COURSES as LANGUAGE_COURSES
 from apps.lang_quiz.quiz_engine import STAGE_CLEAR_PERCENT as LANGUAGE_PASS_PERCENT
+from apps.lang_quiz.srs import DECK_SIZE, vocabulary_overview
 
 # This module stays subject-neutral; the one exception is asking coding.py
 # whether a row has a drill-down page, so subject_progress_detail() can link
@@ -158,10 +161,31 @@ def _language_run_label(run):
     return run.source_name or run.course_slug
 
 
-def _language_topics(browser_session_key):
-    """Language quizzes this browser has run.
+def _vocabulary_topics(browser_session_key):
+    """One row per language whose word deck this browser has reviewed.
 
-    Read from LanguageQuizRun because every way into a language quiz goes
+    A mastered deck always has a few words due, because that is how it stays
+    mastered, so mastery outranks review here like it does for quiz runs.
+    """
+    overview = vocabulary_overview(browser_session_key, timezone.now())
+    return [
+        {
+            'name': gettext('%(language)s vocabulary') % {'language': gettext(language.name_en)},
+            'state_label': gettext('%(learned)s of %(total)s words learned') % {
+                'learned': overview[code]['learned'], 'total': DECK_SIZE,
+            },
+            'is_review_item': overview[code]['due'] > 0 and not overview[code]['is_mastered'],
+            'is_mastered': overview[code]['is_mastered'],
+            'detail_session_id': None,
+        }
+        for code, language in DECK_LANGUAGES.items() if code in overview
+    ]
+
+
+def _language_topics(browser_session_key):
+    """Language quizzes this browser has run, then the word decks it has studied.
+
+    Quizzes are read from LanguageQuizRun because every way into a language quiz goes
     through it (views._create_run), while the two records that might look
     like better sources do not: LearningSession is only written by the older
     exercise page, and LanguageCourseProgress is skipped entirely for a plain
@@ -209,7 +233,7 @@ def _language_topics(browser_session_key):
             'is_mastered': is_mastered,
             'detail_session_id': None,
         })
-    return topics
+    return topics + _vocabulary_topics(browser_session_key)
 
 
 def _merge_adapted_topics(by_subject, slug, topics):

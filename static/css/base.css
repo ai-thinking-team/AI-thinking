@@ -329,6 +329,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--color-prima
      (2026-08-14) — pair with an icon/shape where this marks state, not text. */
   --color-success: #22c55e;
   --color-accent: #b45309;
+  --color-destructive: #b91c1c;
   --color-bg: #faf9f5;
   --color-surface: #ffffff;
   --color-fg: #1c1917;

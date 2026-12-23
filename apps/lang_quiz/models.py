@@ -118,3 +118,68 @@ class LanguageCourseProgress(models.Model):
                 name='unique_language_course_progress',
             )
         ]
+
+
+class WordProgress(models.Model):
+    """When one browser should see one word again. See srs.py for the rules."""
+
+    browser_session_key = models.CharField(max_length=40)
+    language = models.CharField(max_length=8)
+    # A deck position such as "verbs-01", or "note-<id>" for a NotebookEntry.
+    card_key = models.CharField(max_length=40)
+    # Successful reviews since the last lapse; the word counts as learned above zero.
+    repetitions = models.PositiveIntegerField(default=0)
+    interval_days = models.PositiveIntegerField(default=0)
+    ease = models.FloatField(default=2.5)
+    lapses = models.PositiveIntegerField(default=0)
+    due_at = models.DateTimeField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=('browser_session_key', 'language', 'card_key'),
+                name='unique_word_progress',
+            )
+        ]
+
+
+class StudyDay(models.Model):
+    """One browser's vocabulary reviews in one language on one of its local dates."""
+
+    browser_session_key = models.CharField(max_length=40)
+    language = models.CharField(max_length=8)
+    date = models.DateField()
+    reviews = models.PositiveIntegerField(default=0)
+    correct = models.PositiveIntegerField(default=0)
+    new_words = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=('browser_session_key', 'language', 'date'),
+                name='unique_study_day',
+            )
+        ]
+
+
+class NotebookEntry(models.Model):
+    """A word the learner added to their own list for one language."""
+
+    browser_session_key = models.CharField(max_length=40)
+    language = models.CharField(max_length=8)
+    term = models.CharField(max_length=100)
+    reading = models.CharField(max_length=100, blank=True)
+    meaning = models.CharField(max_length=200)
+    note = models.TextField(max_length=500, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes = [
+            models.Index(
+                fields=('browser_session_key', 'language'),
+                name='notebook_browser_language',
+            )
+        ]
+        ordering = ('-created_at', '-pk')
