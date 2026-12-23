@@ -430,6 +430,33 @@ class OtherSubjectProgressTests(TestCase):
         self.assertEqual(self._other_entry()['topics'], [])
 
 
+class TemplateCommentTests(TestCase):
+    """Django's {# #} only works on one line; split over several it is sent
+    to the learner as page text."""
+
+    def setUp(self):
+        self.client.get(reverse('coding_quiz:exercise_detail', args=('double-numbers',)))
+        self.learning_session = LearningSession.objects.get(
+            browser_session_key=self.client.session.session_key,
+        )
+
+    def test_dashboard_topic_rows_do_not_show_template_comments(self):
+        for params in ({}, {'subject': 'coding'}):
+            with self.subTest(params=params):
+                response = self.client.get(reverse('progress:dashboard'), params)
+
+                # Proves a topic row rendered, which is where the comment lives.
+                self.assertContains(response, 'topic-link')
+                self.assertNotContains(response, '{#')
+
+    def test_session_detail_does_not_show_template_comments(self):
+        response = self.client.get(
+            reverse('progress:coding_session_detail', args=(self.learning_session.pk,)),
+        )
+
+        self.assertNotContains(response, '{#')
+
+
 class CodingSessionEvidenceTests(TestCase):
     """The Coding drill-down at progress:coding_session_detail. Its own
     class because these build real Coding evidence via coding_quiz views,
