@@ -1,0 +1,51 @@
+{% load i18n static %}
+<button type="button" class="settings-open" id="settings-open" aria-haspopup="dialog" aria-label="{% trans 'Settings' %}" title="{% trans 'Settings' %}" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.07l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.09 14H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.17-2.8l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 2.8-1.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+</button>
+
+<dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+  <div class="settings-body">
+    <div class="settings-head">
+      <h2 id="settings-title">{% trans "Settings" %}</h2>
+      <button type="button" class="settings-close" id="settings-close" aria-label="{% trans 'Close' %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+
+    <fieldset class="settings-group">
+      <legend>{% trans "Appearance" %}</legend>
+      <div class="settings-options">
+        <label><input type="radio" name="theme" value="light" data-pref="theme"><span>{% trans "Light" %}</span></label>
+        <label><input type="radio" name="theme" value="dark" data-pref="theme"><span>{% trans "Dark" %}</span></label>
+        <label><input type="radio" name="theme" value="system" data-pref="theme"><span>{% trans "Match device" %}</span></label>
+      </div>
+    </fieldset>
+
+    <form class="settings-group" action="{% url 'set_language' %}" method="post" aria-labelledby="settings-language">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <p class="settings-label" id="settings-language">{% trans "Language" %}</p>
+      <div class="settings-options">
+        {% for code, name in LANGUAGES %}
+        <button type="submit" name="language" value="{{ code }}" lang="{{ code }}"{% if code == LANGUAGE_CODE %} aria-current="true"{% endif %}>{{ name }}</button>
+        {% endfor %}
+      </div>
+      <p class="settings-note">{% trans "Applies to the home page, menus and Mathematics. Other sections are not translated yet." %}</p>
+    </form>
+
+    <fieldset class="settings-group">
+      <legend>{% trans "Text size" %}</legend>
+      <div class="settings-options">
+        <label><input type="radio" name="text-size" value="normal" data-pref="text-size"><span>{% trans "Normal" %}</span></label>
+        <label><input type="radio" name="text-size" value="large" data-pref="text-size"><span>{% trans "Large" %}</span></label>
+        <label><input type="radio" name="text-size" value="larger" data-pref="text-size"><span>{% trans "Extra large" %}</span></label>
+      </div>
+    </fieldset>
+
+    <label class="settings-switch">
+      <span>{% trans "Reduce motion" %}</span>
+      <input type="checkbox" role="switch" data-pref="reduce-motion">
+    </label>
+  </div>
+</dialog>
+<script src="{% static 'js/settings.js' %}" defer></script>

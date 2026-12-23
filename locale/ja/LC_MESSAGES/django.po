@@ -408,3 +408,111 @@ msgid ""
 msgstr ""
 "%(total)s問中%(correct)s問正解でした。理解度は「要復習」です。"
 "基礎のセクションから順番に進めることをおすすめします。"
+
+msgid "Skip to main content"
+msgstr "本文へスキップ"
+
+msgid "Primary navigation"
+msgstr "メインナビゲーション"
+
+msgid "Back to home"
+msgstr "ホームに戻る"
+
+msgid "Home"
+msgstr "ホーム"
+
+msgid "Progress"
+msgstr "進捗"
+
+msgid "Trellis is an AI tutor that makes you think<br class=\"tagline-break\"> before it helps."
+msgstr "Trellisは、答えを教える前に<br class=\"tagline-break\">まず考えさせるAIチューターです。"
+
+msgid "Learning areas"
+msgstr "学習分野"
+
+msgid "Not started yet"
+msgstr "未着手"
+
+msgid "Mathematics"
+msgstr "数学"
+
+msgid "Coding"
+msgstr "プログラミング"
+
+msgid "Languages"
+msgstr "語学"
+
+msgid "Other Subjects"
+msgstr "その他の科目"
+
+msgid "Calculations &amp; concepts."
+msgstr "計算と概念。"
+
+msgid "Write, diagnose, transfer."
+msgstr "書く、診断する、応用する。"
+
+msgid "Vocabulary &amp; grammar."
+msgstr "語彙と文法。"
+
+msgid "Rubrics &amp; evidence."
+msgstr "評価基準と根拠。"
+
+msgid "Needs review"
+msgstr "要復習"
+
+msgid "In progress"
+msgstr "学習中"
+
+msgid "View progress"
+msgstr "進捗を見る"
+
+msgid "%(total)s topics started"
+msgstr "%(total)s件のトピックを開始"
+
+msgid "%(count)s mastered"
+msgstr "習得 %(count)s"
+
+msgid "%(count)s to review"
+msgstr "要復習 %(count)s"
+
+msgid "%(count)s in progress"
+msgstr "学習中 %(count)s"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Appearance"
+msgstr "外観"
+
+msgid "Light"
+msgstr "ライト"
+
+msgid "Dark"
+msgstr "ダーク"
+
+msgid "Match device"
+msgstr "端末に合わせる"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Applies to the home page, menus and Mathematics. Other sections are not translated yet."
+msgstr "ホーム、メニュー、数学に適用されます。その他のページはまだ翻訳されていません。"
+
+msgid "Text size"
+msgstr "文字サイズ"
+
+msgid "Normal"
+msgstr "標準"
+
+msgid "Large"
+msgstr "大"
+
+msgid "Extra large"
+msgstr "特大"
+
+msgid "Reduce motion"
+msgstr "動きを減らす"

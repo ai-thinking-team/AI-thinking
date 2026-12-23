@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load i18n static %}
 
 {% block title %}Trellis{% endblock %}
 
@@ -11,12 +11,13 @@
     <span class="home-orb home-orb-1"></span>
     <span class="home-orb home-orb-2"></span>
   </div>
+  {% include "core/_settings.html" %}
   <div class="home-main">
     <div class="home-hero-text">
       <h1 class="home-logo">
         <img src="{% static 'img/trellis-logo.png' %}" alt="Trellis" width="900" height="422">
       </h1>
-      <p class="home-tagline">Trellis is an AI tutor that makes you think<br class="tagline-break"> before it helps.</p>
+      <p class="home-tagline">{% blocktrans %}Trellis is an AI tutor that makes you think<br class="tagline-break"> before it helps.{% endblocktrans %}</p>
     </div>
     <div class="home-cards-panel">
       {% include "core/subject_selection.html" %}

@@ -1,0 +1,325 @@
+/* User preferences (see apps/core/templates/core/_settings.html): dark theme,
+   text size, reduced motion, plus the settings dialog itself.
+
+   Loaded right after base.css. Dark rules use :where() so they keep the same
+   specificity as the base.css rule they replace, and page-level <style> blocks
+   (e.g. math_quiz/_style.html) still win over them. */
+
+:root[data-text-size="large"] { font-size: 112.5%; }
+:root[data-text-size="larger"] { font-size: 125%; }
+:root[data-reduce-motion="on"] *,
+:root[data-reduce-motion="on"] *::before,
+:root[data-reduce-motion="on"] *::after { transition: none !important; animation: none !important; }
+
+/* ---- Settings button and dialog ---- */
+.settings-open {
+  position: absolute;
+  z-index: 2;
+  top: 1.25rem;
+  right: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  box-shadow: 0 4px 14px var(--color-shadow);
+}
+.settings-open[hidden] { display: none; }
+.settings-open:hover, .settings-open:focus-visible { background: var(--color-muted); }
+.settings-open:focus-visible { outline-color: #ffffff; }
+.settings-open svg { width: 1.4rem; height: 1.4rem; }
+
+.settings-dialog {
+  width: min(27rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 1.1rem;
+  background: var(--color-surface);
+  color: var(--color-fg);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+}
+.settings-dialog::backdrop { background: rgba(0, 0, 0, .5); }
+.settings-body { padding: 1.5rem; }
+.settings-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.settings-head h2 { margin: 0; font-size: 1.3rem; }
+.settings-close { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border-radius: 999px; background: transparent; color: var(--color-muted-fg); }
+.settings-close:hover, .settings-close:focus-visible { background: var(--color-muted); }
+.settings-close svg { width: 1.2rem; height: 1.2rem; }
+.settings-group { margin: 0 0 1.25rem; padding: 0; border: 0; min-width: 0; }
+.settings-group legend, .settings-label { margin: 0 0 .5rem; padding: 0; font-size: .9rem; font-weight: 700; }
+.settings-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; padding: .3rem; border-radius: .75rem; background: var(--color-muted); }
+.settings-options label { position: relative; display: block; margin: 0; }
+.settings-options input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.settings-options span, .settings-options button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 2.6rem;
+  padding: .3rem .4rem;
+  border-radius: .55rem;
+  background: transparent;
+  color: var(--color-muted-fg);
+  font-size: .88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+.settings-options button:hover, .settings-options button:focus-visible { background: transparent; color: var(--color-fg); }
+.settings-options input:checked + span, .settings-options button[aria-current] {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  box-shadow: 0 1px 4px var(--color-shadow);
+}
+[data-theme="dark"] .settings-options input:checked + span,
+[data-theme="dark"] .settings-options button[aria-current] { background: #14532d; color: #ffffff; }
+.settings-options input:focus-visible + span { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+.settings-note { margin: .5rem 0 0; color: var(--color-muted-fg); font-size: .8rem; }
+.settings-switch { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0; font-size: .9rem; font-weight: 700; cursor: pointer; }
+.settings-switch input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--color-primary); cursor: pointer; }
+@media (max-width: 900px) {
+  /* The green block is at the bottom here, so the button sits on the page background. */
+  .settings-open:focus-visible { outline-color: var(--color-accent); }
+}
+
+/* ---- Dark theme: tokens ---- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-primary: #4ade80;
+  --color-primary-hover: #86efac;
+  --color-primary-tint: rgba(74, 222, 128, .14);
+  --color-primary-ring: rgba(74, 222, 128, .3);
+  --color-shadow: rgba(0, 0, 0, .45);
+  --color-success: #22c55e;
+  --color-accent: #fbbf24;
+  --color-destructive: #fca5a5;
+  --color-bg: #161513;
+  --color-surface: #211f1d;
+  --color-fg: #f1efea;
+  --color-muted: #2e2b28;
+  --color-muted-fg: #b8b2a9;
+  --color-border: #3b3733;
+  /* Brand green dark enough to carry white text; --color-primary is not. */
+  --dark-brand: #15803d;
+  --dark-brand-hover: #166534;
+  --dark-green: #14301f;
+  --dark-amber: #362a12;
+  --dark-red: #3b1d1d;
+  --dark-indigo: #23264a;
+  /* math_quiz/_style.html tokens */
+  --success: #34d399;
+  --success-soft: var(--dark-green);
+  --warning-soft: var(--dark-amber);
+  --danger: #f87171;
+  --danger-soft: var(--dark-red);
+}
+
+/* ---- Dark theme: brand fills that carry white text ---- */
+:where([data-theme="dark"]) .navbar,
+:where([data-theme="dark"]) .home-bg-block,
+:where([data-theme="dark"]) .overall-summary.style-indigo { background: #14532d; }
+:where([data-theme="dark"]) button,
+:where([data-theme="dark"]) .btn,
+:where([data-theme="dark"]) .btn-primary,
+:where([data-theme="dark"]) .button-link,
+:where([data-theme="dark"]) .empty-state .button-link,
+:where([data-theme="dark"]) .step-pill.active,
+:where([data-theme="dark"]) .workflow li.current { background: var(--dark-brand); }
+:where([data-theme="dark"]) button:hover,
+:where([data-theme="dark"]) button:focus-visible,
+:where([data-theme="dark"]) .btn:hover,
+:where([data-theme="dark"]) .button-link:hover,
+:where([data-theme="dark"]) .button-link:focus-visible,
+:where([data-theme="dark"]) .empty-state .button-link:hover { background: var(--dark-brand-hover); }
+/* Full specificity: the maths page styles set these from --primary. */
+[data-theme="dark"] .btn-primary { background: var(--dark-brand); }
+[data-theme="dark"] .btn-primary:hover { background: var(--dark-brand-hover); }
+:where([data-theme="dark"]) .btn-secondary,
+:where([data-theme="dark"]) .button-secondary { background: #57534e; }
+:where([data-theme="dark"]) .btn-secondary:hover,
+:where([data-theme="dark"]) .button-link.button-secondary:hover,
+:where([data-theme="dark"]) .button-link.button-secondary:focus-visible { background: #44403c; }
+:where([data-theme="dark"]) .workflow li.current span { color: var(--dark-brand); }
+:where([data-theme="dark"]) .skip-link { background: var(--color-surface); }
+:where([data-theme="dark"]) .home-logo img { filter: brightness(2.1) saturate(.85); }
+:where([data-theme="dark"]) .home-orb { opacity: .18; }
+
+/* ---- Dark theme: neutral surfaces ---- */
+:where([data-theme="dark"]) .hero-section,
+:where([data-theme="dark"]) .how-it-works,
+:where([data-theme="dark"]) .setup-section,
+:where([data-theme="dark"]) .question-main,
+:where([data-theme="dark"]) .smart-hint,
+:where([data-theme="dark"]) .result-summary,
+:where([data-theme="dark"]) .process-card { background: var(--color-surface); border-color: var(--color-border); }
+/* No border-color shorthand here: the top edge carries each section's own colour. */
+:where([data-theme="dark"]) .language-section-card { background: var(--color-surface); border-right-color: var(--color-border); border-bottom-color: var(--color-border); border-left-color: var(--color-border); }
+:where([data-theme="dark"]) .question-box,
+:where([data-theme="dark"]) .course-card,
+:where([data-theme="dark"]) .hint-card,
+:where([data-theme="dark"]) .hint-disabled-note,
+:where([data-theme="dark"]) .interaction-entry,
+:where([data-theme="dark"]) .progress-table th,
+:where([data-theme="dark"]) .question-meta span,
+:where([data-theme="dark"]) .question-type,
+:where([data-theme="dark"]) .step-pill:not(.active):not(.completed),
+:where([data-theme="dark"]) .quiz-answer-form #id_answer > div label { background: var(--color-muted); border-color: var(--color-border); }
+:where([data-theme="dark"]) .quiz-answer-form #id_answer > div label:hover { background: var(--dark-green); border-color: var(--color-primary); }
+:where([data-theme="dark"]) .quiz-answer-form input,
+:where([data-theme="dark"]) input:focus,
+:where([data-theme="dark"]) textarea:focus,
+:where([data-theme="dark"]) select:focus { background: var(--color-surface); }
+:where([data-theme="dark"]) .how-it-works div,
+:where([data-theme="dark"]) .workflow-checklist li,
+:where([data-theme="dark"]) .progress-table th,
+:where([data-theme="dark"]) .progress-table td { border-color: var(--color-border); }
+:where([data-theme="dark"]) .quiz-progress,
+:where([data-theme="dark"]) .course-progress,
+:where([data-theme="dark"]) .world-progress-track,
+:where([data-theme="dark"]) .hint-levels i:not(.active) { background: var(--color-border); }
+:where([data-theme="dark"]) .score-ring { background: radial-gradient(closest-side, var(--color-surface) 78%, transparent 80% 99%), conic-gradient(var(--color-primary) calc(var(--score) * 1%), var(--color-border) 0); }
+/* These use --color-fg as a dark background in base.css. */
+:where([data-theme="dark"]) pre { background: #0d0c0b; }
+:where([data-theme="dark"]) .upload-studio { background: #0f172a; }
+:where([data-theme="dark"]) .diagnostic-button,
+:where([data-theme="dark"]) .diagnostic-button:hover { color: #1c1917; }
+
+/* ---- Dark theme: muted text ---- */
+:where([data-theme="dark"]) label { color: var(--color-fg); }
+:where([data-theme="dark"]) .hero-lead,
+:where([data-theme="dark"]) .eyebrow,
+:where([data-theme="dark"]) .step-pill:not(.active):not(.completed),
+:where([data-theme="dark"]) .question-type,
+:where([data-theme="dark"]) .question-meta span,
+:where([data-theme="dark"]) .hint-ladder-list,
+:where([data-theme="dark"]) .hint-disabled-note,
+:where([data-theme="dark"]) .progress-table th,
+:where([data-theme="dark"]) .workflow-checklist li:not(.checked),
+:where([data-theme="dark"]) .process-card p,
+:where([data-theme="dark"]) .section-kicker,
+:where([data-theme="dark"]) .language-section-card p,
+:where([data-theme="dark"]) .how-it-works strong,
+:where([data-theme="dark"]) .page-heading p,
+:where([data-theme="dark"]) .course-topline span,
+:where([data-theme="dark"]) .course-card p,
+:where([data-theme="dark"]) .micro-note,
+:where([data-theme="dark"]) .quiz-title strong,
+:where([data-theme="dark"]) .quiz-counter span,
+:where([data-theme="dark"]) .smart-hint p,
+:where([data-theme="dark"]) .smart-hint small,
+:where([data-theme="dark"]) .score-ring span,
+:where([data-theme="dark"]) .result-summary > p,
+:where([data-theme="dark"]) .recommendation-grid p,
+:where([data-theme="dark"]) .world-map-header p,
+:where([data-theme="dark"]) .world-legend,
+:where([data-theme="dark"]) .stage-stop small { color: var(--color-muted-fg); }
+
+/* ---- Dark theme: status tints ---- */
+:where([data-theme="dark"]) .hero-badge,
+:where([data-theme="dark"]) .mastered-card,
+:where([data-theme="dark"]) .alert-info,
+:where([data-theme="dark"]) .alert-success,
+:where([data-theme="dark"]) .badge-success,
+:where([data-theme="dark"]) .badge-info,
+:where([data-theme="dark"]) .badge.badge-success,
+:where([data-theme="dark"]) .step-num,
+:where([data-theme="dark"]) .course-card.course-complete,
+:where([data-theme="dark"]) .answer-correct,
+:where([data-theme="dark"]) .complete-banner,
+:where([data-theme="dark"]) .recommendation-grid article,
+:where([data-theme="dark"]) .skill-focus-badge,
+:where([data-theme="dark"]) .workflow li.complete,
+:where([data-theme="dark"]) .message.success,
+:where([data-theme="dark"]) .metric-success,
+:where([data-theme="dark"]) .evidence-callout-success { background: var(--dark-green); border-color: #2f6b45; }
+:where([data-theme="dark"]) .alert-success,
+:where([data-theme="dark"]) .badge-success,
+:where([data-theme="dark"]) .badge.badge-success,
+:where([data-theme="dark"]) .answer-correct,
+:where([data-theme="dark"]) .complete-banner,
+:where([data-theme="dark"]) .workflow li.complete,
+:where([data-theme="dark"]) .workflow-checklist li.checked,
+:where([data-theme="dark"]) .course-topline strong { color: #86efac; }
+
+:where([data-theme="dark"]) .alert-warning,
+:where([data-theme="dark"]) .diagnosis-banner,
+:where([data-theme="dark"]) .badge-warning,
+:where([data-theme="dark"]) .badge.badge-warning,
+:where([data-theme="dark"]) .badge.badge-fallback,
+:where([data-theme="dark"]) .current-hint-card,
+:where([data-theme="dark"]) .stage-retry-banner,
+:where([data-theme="dark"]) .hint-panel,
+:where([data-theme="dark"]) .solution-reveal,
+:where([data-theme="dark"]) .metric-review,
+:where([data-theme="dark"]) .evidence-callout-review,
+:where([data-theme="dark"]) .hint-history { background: var(--dark-amber); border-color: #8a6a1f; }
+:where([data-theme="dark"]) .alert-warning,
+:where([data-theme="dark"]) .diagnosis-banner,
+:where([data-theme="dark"]) .badge-warning,
+:where([data-theme="dark"]) .badge.badge-warning,
+:where([data-theme="dark"]) .badge.badge-fallback,
+:where([data-theme="dark"]) .stage-retry-banner,
+:where([data-theme="dark"]) .hint-level,
+:where([data-theme="dark"]) .hint-heading span,
+:where([data-theme="dark"]) .world-legend strong { color: #fcd34d; }
+/* The maths section reuses this class name for an unboxed list. */
+[data-theme="dark"] .hint-block .hint-history { background: transparent; }
+
+:where([data-theme="dark"]) .alert-error,
+:where([data-theme="dark"]) .text-button,
+:where([data-theme="dark"]) .answer-wrong,
+:where([data-theme="dark"]) .form-field-error,
+:where([data-theme="dark"]) .error-summary,
+:where([data-theme="dark"]) .badge.badge-danger,
+:where([data-theme="dark"]) .evidence-callout-danger { background: var(--dark-red); border-color: #7f3434; }
+:where([data-theme="dark"]) .form-field-error textarea,
+:where([data-theme="dark"]) .form-field-error input,
+:where([data-theme="dark"]) .form-field-error select { background: var(--color-surface); }
+:where([data-theme="dark"]) .alert-error,
+:where([data-theme="dark"]) .text-button,
+:where([data-theme="dark"]) .answer-wrong,
+:where([data-theme="dark"]) .error-summary { color: #fca5a5; }
+:where([data-theme="dark"]) .text-button:hover { background: #7f1d1d; color: #ffffff; }
+:where([data-theme="dark"]) .answer-reveal { background: rgba(0, 0, 0, .25); }
+
+:where([data-theme="dark"]) .message:not(.success),
+:where([data-theme="dark"]) .question,
+:where([data-theme="dark"]) .locked-note,
+:where([data-theme="dark"]) .evidence-callout:not(.evidence-callout-success):not(.evidence-callout-danger):not(.evidence-callout-review),
+:where([data-theme="dark"]) .badge.badge-ai { background: var(--dark-indigo); border-color: #4a4f8a; }
+/* The maths section reuses this class name for a plain muted line. */
+[data-theme="dark"] .stage-form .locked-note { background: transparent; }
+
+/* ---- Dark theme: language hub and stage map ---- */
+:where([data-theme="dark"]) .vocab-card,
+:where([data-theme="dark"]) .reading-card { --card-tint: #1d4a2e; }
+:where([data-theme="dark"]) .grammar-card { --card-tint: #45275f; }
+:where([data-theme="dark"]) .myself-card { --card-tint: #5a3216; }
+:where([data-theme="dark"]) .missing-card { --card-tint: #5a2323; }
+:where([data-theme="dark"]) .world-map { border-color: #24506a; background: linear-gradient(180deg, #12293a 0%, #16303f 54%, #15331f 54%, #1b4028 100%); }
+:where([data-theme="dark"]) .world-map-reading { border-color: #4c3f86; background: linear-gradient(180deg, #241f3d 0%, #2a2547 54%, #182a45 54%, #1d3456 100%); }
+:where([data-theme="dark"]) .world-map-grammar { border-color: #7a5d1c; background: linear-gradient(180deg, #33290f 0%, #3a2f14 54%, #15331f 54%, #1b4028 100%); }
+:where([data-theme="dark"]) .world-map-myself { border-color: #7d4a20; background: linear-gradient(180deg, #3a2413 0%, #402a18 54%, #33290f 54%, #40340f 100%); }
+:where([data-theme="dark"]) .world-progress { background: rgba(0, 0, 0, .3); }
+:where([data-theme="dark"]) .world-progress > div:first-child { color: var(--color-fg); }
+:where([data-theme="dark"]) .world-legend { border-top-color: rgba(255, 255, 255, .2); }
+:where([data-theme="dark"]) .stage-stop > a,
+:where([data-theme="dark"]) .stage-locked-card { color: var(--color-fg); background: var(--color-surface); }
+:where([data-theme="dark"]) .stage-locked-card { border-color: var(--color-border); }
+:where([data-theme="dark"]) .stage-score { color: #7dd3fc; }
+:where([data-theme="dark"]) .stage-complete > a { background: var(--dark-green); }
+:where([data-theme="dark"]) .stage-complete .stage-score { color: #86efac; }
+:where([data-theme="dark"]) .stage-final > a,
+:where([data-theme="dark"]) .stage-final .stage-locked-card { background: var(--dark-amber); }
+
+/* ---- Dark theme: hard-coded colours in the maths page styles ---- */
+[data-theme="dark"] .status-banner.success { color: #6ee7b7; }
+[data-theme="dark"] .status-banner.warning { color: #fcd34d; }
+[data-theme="dark"] .new-card,
+[data-theme="dark"] #dropzone { border-color: #2f6b45; }
+[data-theme="dark"] #dropzone.dragover { background: var(--dark-green); }
+[data-theme="dark"] .hint-card .level-tag { color: #1c1917; }

@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
 from django.db.models import Count, Prefetch
+from django.utils.translation import gettext
 
 from apps.learning_core.models import LearningSession, MisconceptionRecord, Subject
 from apps.learning_core.state_machine import WorkflowState
@@ -77,12 +78,12 @@ def _is_review_item(session):
 def _badge_text(bucket):
     parts = []
     if bucket['mastered']:
-        parts.append(f"{bucket['mastered']} mastered")
+        parts.append(gettext('%(count)s mastered') % {'count': bucket['mastered']})
     if bucket['needs_review']:
-        parts.append(f"{bucket['needs_review']} to review")
+        parts.append(gettext('%(count)s to review') % {'count': bucket['needs_review']})
     if bucket['in_progress']:
-        parts.append(f"{bucket['in_progress']} in progress")
-    return ' · '.join(parts) if parts else 'Not started yet'
+        parts.append(gettext('%(count)s in progress') % {'count': bucket['in_progress']})
+    return ' · '.join(parts) if parts else gettext('Not started yet')
 
 
 def subject_progress_summary(browser_session_key):

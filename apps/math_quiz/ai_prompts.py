@@ -21,6 +21,7 @@ correctness judgment plus the learner's confidence, decides that.
 LANGUAGE_INSTRUCTIONS = {
     'ja': '日本語で答えてください。',
     'en': 'Answer in English.',
+    'vi': 'Answer in Vietnamese (tiếng Việt).',
 }
 
 SECTIONS_SYSTEM_PROMPT = (

@@ -1,6 +1,8 @@
+from django.conf import settings
 from django.test import TestCase
 from django.urls import reverse
 
+from apps.math_quiz.ai_prompts import LANGUAGE_INSTRUCTIONS
 from apps.math_quiz.models import ConceptMastery, MasteryState, Section, Unit
 
 
@@ -46,3 +48,41 @@ class CoreRouteTests(TestCase):
         response = self.client.get(reverse('core:subject_selection'))
 
         self.assertContains(response, '1 mastered')
+
+
+class SettingsTests(TestCase):
+    def test_home_offers_theme_text_size_motion_and_every_language(self):
+        response = self.client.get(reverse('core:home'))
+
+        self.assertContains(response, 'id="settings-dialog"')
+        for theme in ('light', 'dark', 'system'):
+            self.assertContains(response, f'name="theme" value="{theme}"')
+        self.assertContains(response, 'data-pref="text-size"', count=3)
+        self.assertContains(response, 'data-pref="reduce-motion"', count=1)
+        for code, name in settings.LANGUAGES:
+            self.assertContains(response, f'value="{code}"')
+            self.assertContains(response, name)
+
+    def test_choosing_a_language_translates_home_and_the_shared_navbar(self):
+        home = reverse('core:home')
+        for code, not_started, nav_home in (
+            ('vi', 'Chưa bắt đầu', 'Trang chủ'),
+            ('ja', '未着手', 'ホーム'),
+        ):
+            with self.subTest(code=code):
+                response = self.client.post(
+                    reverse('set_language'), {'language': code, 'next': home}, follow=True,
+                )
+                self.assertRedirects(response, home)
+                self.assertContains(response, f'<html lang="{code}">')
+                self.assertContains(response, not_started, count=4)
+                self.assertContains(self.client.get(reverse('coding_quiz:home')), nav_home)
+
+    def test_saved_theme_is_applied_before_stylesheets_on_every_page(self):
+        for name in ('core:home', 'math_quiz:home', 'progress:dashboard'):
+            with self.subTest(page=name):
+                html = self.client.get(reverse(name)).content.decode()
+                self.assertLess(html.index('window.trellisPrefs ='), html.index('rel="stylesheet"'))
+
+    def test_every_language_has_an_ai_output_instruction(self):
+        self.assertEqual(set(LANGUAGE_INSTRUCTIONS), {code for code, _ in settings.LANGUAGES})

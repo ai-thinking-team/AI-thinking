@@ -182,6 +182,7 @@ LANGUAGE_CODE = 'en'
 LANGUAGES = [
     ('ja', '日本語'),
     ('en', 'English'),
+    ('vi', 'Tiếng Việt'),
 ]
 
 LOCALE_PATHS = [BASE_DIR / 'locale']

@@ -1,6 +1,7 @@
-<nav class="navbar" aria-label="Primary navigation">
+{% load i18n %}
+<nav class="navbar" aria-label="{% trans 'Primary navigation' %}">
   <div class="navbar-back">
-    <a class="navbar-back-btn" href="{% url 'core:home' %}" aria-label="Back to home">
+    <a class="navbar-back-btn" href="{% url 'core:home' %}" aria-label="{% trans 'Back to home' %}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
     </a>
   </div>
@@ -18,12 +19,12 @@
             {% endif %}
           </svg>
         </span>
-        {{ subject_name }}
+        {% trans subject_name %}
       </span>
     {% endif %}
   </div>
   <div class="navbar-links">
-    <a href="{% url 'core:home' %}">Home</a>
-    <a href="{% url 'progress:dashboard' %}">Progress</a>
+    <a href="{% url 'core:home' %}">{% trans "Home" %}</a>
+    <a href="{% url 'progress:dashboard' %}">{% trans "Progress" %}</a>
   </div>
 </nav>
