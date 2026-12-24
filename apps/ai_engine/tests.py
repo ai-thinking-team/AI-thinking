@@ -1,4 +1,6 @@
 import json
+import threading
+import time
 from io import BytesIO
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
@@ -815,6 +817,9 @@ class FallbackProviderTests(SimpleTestCase):
         mock_generate.assert_called_once()
 
 
+REAL_MONOTONIC = time.monotonic
+
+
 class RestingProviderTests(SimpleTestCase):
     """A provider that failed is left out for a while, so learners do not
     wait for the same timeout on every request."""
@@ -899,6 +904,43 @@ class RestingProviderTests(SimpleTestCase):
         self.First.generate.side_effect = [InvalidAIResponse('cut off'), {'from': 'first'}]
         self.assertEqual(self.ask(), {'from': 'second'})
         self.assertEqual(self.ask(), {'from': 'first'})
+
+    def test_the_next_provider_overtakes_a_slow_one(self):
+        late = threading.Event()
+        self.addCleanup(late.set)
+        self.First.generate = Mock(side_effect=lambda **_: late.wait(5) and {'from': 'first'})
+        with patch.object(fallback, 'ASK_NEXT_AFTER_SECONDS', .02):
+            with self.assertLogs(fallback.logger, 'WARNING') as logs:
+                self.assertEqual(self.ask(), {'from': 'second'})
+            self.assertIn('First failed (no answer); skipped for 60 seconds', logs.output[0])
+            self.assertEqual(self.ask(), {'from': 'second'})
+        self.First.generate.assert_called_once()
+
+    def test_a_slow_provider_still_answers_when_the_next_one_fails(self):
+        failed = threading.Event()
+
+        def fail(**_kwargs):
+            failed.set()
+            raise AIServiceUnavailable('down')
+
+        self.First.generate = Mock(side_effect=lambda **_: failed.wait(5) and {'from': 'first'})
+        self.Second.generate = Mock(side_effect=fail)
+        with patch.object(fallback, 'ASK_NEXT_AFTER_SECONDS', .02), self.assertLogs(fallback.logger, 'WARNING'):
+            self.assertEqual(self.ask(), {'from': 'first'})
+
+    def test_no_learner_waits_for_providers_that_never_answer(self):
+        late = threading.Event()
+        self.addCleanup(late.set)
+        self.First.generate = self.Second.generate = Mock(side_effect=lambda **_: late.wait(5))
+        with (
+            patch.object(fallback, 'ASK_NEXT_AFTER_SECONDS', .02),
+            patch.object(fallback, 'GIVE_UP_AFTER_SECONDS', .05),
+            patch.object(fallback.time, 'monotonic', REAL_MONOTONIC),
+            self.assertLogs(fallback.logger, 'WARNING') as logs,
+            self.assertRaises(AIServiceUnavailable),
+        ):
+            self.ask()
+        self.assertEqual(len(logs.output), 2)
 
     def test_no_further_provider_after_a_very_slow_one(self):
         def slow(**_kwargs):

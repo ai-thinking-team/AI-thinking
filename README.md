@@ -368,7 +368,8 @@ Remove-Item Env:RUN_LIVE_CODING_INTEGRATION
 Do not commit or paste any key into source code. When `AI_PROVIDER_CLASS` is omitted, Django tries
 every provider that has a key (`DEEPSEEK_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, in this order) and
 skips one that failed for a minute, or ten minutes when it rejected the key or the model. Gemini's main
-model is often overloaded, so `GEMINI_BACKUP_MODEL` follows it with the same key. The log line
+model is often overloaded, so `GEMINI_BACKUP_MODEL` follows it with the same key. When one has not
+answered after 8 seconds, the next is asked as well and the first answer counts. The log line
 `GeminiProvider gemini-flash-latest failed (404); skipped for 600 seconds.` names what to repair. The Coding coach sends only privacy-minimized
 signals: the target concept, execution category, aggregate test counts, and boolean
 code-structure features. Raw learner source code and reasoning are not sent to the provider. Provider

@@ -1,6 +1,7 @@
 import logging
 import os
 import time
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 from django.conf import settings
 
@@ -14,8 +15,10 @@ logger = logging.getLogger(__name__)
 # repair itself, so those rest longer. Other failures in a row double the time.
 REST_AFTER_REJECTION = 600
 REST_AFTER_FAILURE = 60
-# No further provider is tried once a request has taken this long.
-TRY_NEXT_WITHIN_SECONDS = 45
+# A provider that has not answered by then is joined by the next one; the first answer counts.
+ASK_NEXT_AFTER_SECONDS = 8
+# A learner never waits longer than this.
+GIVE_UP_AFTER_SECONDS = 30
 
 # Provider and model -> (monotonic time until which it is left out, seconds of that rest),
 # in this process. Removed when the provider answers again.
@@ -68,8 +71,8 @@ class FallbackProvider:
     still propagates immediately. Mirrors the provider fallback loop
     already used on the mathquiz branch (apps/ai_engine/client.py there).
 
-    A provider that could not be reached is then skipped for a while, so
-    only the first request pays for its timeout.
+    A provider that could not be reached, or was overtaken by the next one,
+    is then skipped for a while, so only the first request pays for it.
 
     `providers`, when given, overrides the real key-driven chain — used
     by tests to inject canned providers without touching os.environ.
@@ -82,24 +85,50 @@ class FallbackProvider:
     def generate(self, *, system_prompt, user_prompt, response_schema=None):
         if not self._providers:
             raise AIServiceUnavailable('No external AI provider is configured.')
-        started = time.monotonic()
+        waiting = [
+            provider for provider in self._providers
+            if not self._remember_failures or time.monotonic() >= _resting.get(_name(provider), (0, 0))[0]
+        ]
         last_error = AIServiceUnavailable('Every configured AI provider failed recently.')
-        for provider in self._providers:
-            name = _name(provider)
-            if self._remember_failures and time.monotonic() < _resting.get(name, (0, 0))[0]:
-                continue
-            try:
-                response = provider.generate(
-                    system_prompt=system_prompt,
-                    user_prompt=user_prompt,
-                    response_schema=response_schema,
+        deadline = time.monotonic() + GIVE_UP_AFTER_SECONDS
+        asked = {}
+        executor = ThreadPoolExecutor(max_workers=len(self._providers))
+        try:
+            while waiting or asked:
+                if waiting:
+                    provider = waiting.pop(0)
+                    asked[executor.submit(
+                        provider.generate,
+                        system_prompt=system_prompt,
+                        user_prompt=user_prompt,
+                        response_schema=response_schema,
+                    )] = _name(provider)
+                left = deadline - time.monotonic()
+                done, _ = wait(
+                    asked, timeout=max(0, min(left, ASK_NEXT_AFTER_SECONDS) if waiting else left),
+                    return_when=FIRST_COMPLETED,
                 )
-                _resting.pop(name, None)
-                return response
-            except AIEngineError as exc:
-                last_error = exc
-                if self._remember_failures and isinstance(exc, AIServiceUnavailable):
-                    _rest(name, exc)
-                if time.monotonic() - started > TRY_NEXT_WITHIN_SECONDS:
+                for future in done:
+                    name = asked.pop(future)
+                    try:
+                        response = future.result()
+                    except AIEngineError as exc:
+                        last_error = exc
+                        if self._remember_failures and isinstance(exc, AIServiceUnavailable):
+                            _rest(name, exc)
+                        continue
+                    _resting.pop(name, None)
+                    self._rest_the_slow(asked.values())
+                    return response
+                if time.monotonic() >= deadline:
+                    self._rest_the_slow(asked.values())
                     break
+        finally:
+            # A slow answer may still arrive; nobody waits for it.
+            executor.shutdown(wait=False, cancel_futures=True)
         raise last_error
+
+    def _rest_the_slow(self, names):
+        if self._remember_failures:
+            for name in names:
+                _rest(name, AIServiceUnavailable('Too slow.'))
