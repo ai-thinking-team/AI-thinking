@@ -27,15 +27,27 @@ SECTION_LABELS = {
     'diagnostic': '診断テスト',
 }
 
-AI_QUESTION_SCHEMA = [{
-    'prompt': 'string',
-    'answer': 'string',
-    'skill_focus': 'string',
-    'explanation': 'string',
-    'next_step': 'string',
-    'hints': ['string'],
-    'choices': ['string'],
-}]
+_AI_QUESTION_FIELDS = {
+    **{name: {'type': 'string'} for name in ('prompt', 'answer', 'skill_focus', 'explanation', 'next_step')},
+    **{name: {'type': 'array', 'items': {'type': 'string'}} for name in ('hints', 'choices')},
+}
+# The providers require a JSON Schema with an object at the top.
+AI_QUESTION_SCHEMA = {
+    'type': 'object',
+    'additionalProperties': False,
+    'required': ['questions'],
+    'properties': {
+        'questions': {
+            'type': 'array',
+            'items': {
+                'type': 'object',
+                'additionalProperties': False,
+                'required': list(_AI_QUESTION_FIELDS),
+                'properties': _AI_QUESTION_FIELDS,
+            },
+        },
+    },
+}
 
 
 VOCABULARY_ANSWER_MODES = {'multiple_choice', 'typing'}
@@ -607,6 +619,8 @@ def difficulty_from_diagnostic(session_key, section):
 
 
 def _questions_from_ai(specs, section, count, *, answer_mode='multiple_choice', difficulty='intermediate'):
+    if isinstance(specs, dict):
+        specs = specs.get('questions')
     if not isinstance(specs, list) or len(specs) < count:
         return []
     questions = []
@@ -1062,7 +1076,7 @@ def generate_uploaded_questions(
         if section == 'myself' and answer_mode == 'multiple_choice':
             raise ValueError(
                 'AIへ接続できないため、教材に沿った5択を作成できませんでした。'
-                'Groqの設定と接続を確認して、もう一度お試しください。'
+                'AIの設定と接続を確認して、もう一度お試しください。'
             ) from exc
 
     # --- Smart rule-based fallback (when AI is unavailable) ---

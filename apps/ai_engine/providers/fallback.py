@@ -16,6 +16,7 @@ logger = logging.getLogger(__name__)
 REST_AFTER_REJECTION = 600
 REST_AFTER_FAILURE = 60
 # A provider that has not answered by then is joined by the next one; the first answer counts.
+# A provider can set its own `ask_next_after`.
 ASK_NEXT_AFTER_SECONDS = 8
 # A learner never waits longer than this.
 GIVE_UP_AFTER_SECONDS = 30
@@ -49,13 +50,15 @@ def _rest(name, error):
 def _default_providers():
     """The real provider chain, built from whichever API keys are set —
     same priority AI_PROVIDER_CLASS used when only one provider could be
-    picked: DeepSeek, then Gemini, then Groq. Gemini's main model is often
+    picked, with Claude in front: Claude, DeepSeek, Gemini, Groq. Gemini's main model is often
     overloaded (503), so its lighter one follows with the same key."""
+    from .claude import ClaudeProvider
     from .deepseek import DeepSeekProvider
     from .gemini import GeminiProvider
     from .groq import GroqProvider
 
     candidates = (
+        ('ANTHROPIC_API_KEY', ClaudeProvider),
         ('DEEPSEEK_API_KEY', DeepSeekProvider),
         ('GEMINI_API_KEY', GeminiProvider),
         ('GEMINI_API_KEY', lambda: GeminiProvider(model=settings.GEMINI_BACKUP_MODEL)),
@@ -100,6 +103,7 @@ class FallbackProvider:
             while waiting or asked:
                 if waiting:
                     provider = waiting.pop(0)
+                    ask_next_after = getattr(provider, 'ask_next_after', ASK_NEXT_AFTER_SECONDS)
                     asked[executor.submit(
                         provider.generate,
                         system_prompt=system_prompt,
@@ -108,7 +112,7 @@ class FallbackProvider:
                     )] = _name(provider)
                 left = deadline - time.monotonic()
                 done, _ = wait(
-                    asked, timeout=max(0, min(left, ASK_NEXT_AFTER_SECONDS) if waiting else left),
+                    asked, timeout=max(0, min(left, ask_next_after) if waiting else left),
                     return_when=FIRST_COMPLETED,
                 )
                 for future in done:

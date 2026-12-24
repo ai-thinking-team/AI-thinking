@@ -298,7 +298,7 @@ E. 手表
 
     @patch('apps.lang_quiz.quiz_engine.generate_ai_response')
     def test_stage_ai_prompt_and_metadata_increase_from_a1_to_c1(self, mock_ai):
-        mock_ai.return_value = [
+        mock_ai.return_value = {'questions': [
             {
                 'prompt': f'Stage vocabulary question {index}',
                 'answer': f'answer-{index}',
@@ -309,7 +309,7 @@ E. 手表
                 'choices': [f'answer-{index}', 'one', 'two', 'three', 'four'],
             }
             for index in range(10)
-        ]
+        ]}
 
         first_stage = get_stage_questions('world-1-stage-1')
         first_prompt = mock_ai.call_args.kwargs['user_prompt']

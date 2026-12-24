@@ -7,6 +7,7 @@ from unittest.mock import Mock, patch
 from urllib.error import HTTPError
 
 import httpx
+from django.conf import settings
 from django.test import SimpleTestCase, override_settings
 
 from .client import generate_ai_response
@@ -18,6 +19,7 @@ from .orchestrator import (
     orchestrate_teach_back,
 )
 from .providers import fallback
+from .providers.claude import ClaudeProvider
 from .providers.deepseek import DeepSeekProvider
 from .providers.fallback import FallbackProvider
 from .providers.gemini import GeminiProvider, _gemini_compatible_schema
@@ -514,6 +516,121 @@ class GeminiProviderTests(SimpleTestCase):
                 self.assertEqual('thinking_config' in config, sent)
 
 
+class ClaudeProviderTests(SimpleTestCase):
+    """The real SDK with a fake connection, so the request itself is checked."""
+
+    SCHEMA = {
+        'type': 'object',
+        'required': ['points'],
+        'properties': {'points': {'type': 'array', 'items': {'type': 'string'}, 'maxItems': 5}},
+    }
+
+    def ask(self, *answers, model='claude-test', schema=SCHEMA):
+        import anthropic
+        import httpx2
+
+        self.requests = []
+        answers = iter(answers)
+
+        def handle(request):
+            self.requests.append(request)
+            answer = next(answers)
+            return answer if isinstance(answer, httpx2.Response) else httpx2.Response(200, json=answer)
+
+        client = anthropic.Anthropic(
+            api_key='test-key', max_retries=0,
+            http_client=anthropic.DefaultHttpxClient(transport=httpx2.MockTransport(handle)),
+        )
+        return ClaudeProvider(model=model, client=client).generate(
+            system_prompt='system', user_prompt='learner', response_schema=schema,
+        )
+
+    @staticmethod
+    def message(*texts, stop_reason='end_turn'):
+        return {
+            'id': 'msg_1', 'type': 'message', 'role': 'assistant', 'model': 'claude-test',
+            'content': [
+                {'type': 'thinking', 'thinking': '', 'signature': 's'},
+                *({'type': 'text', 'text': text} for text in texts),
+            ],
+            'stop_reason': stop_reason, 'stop_sequence': None,
+            'usage': {'input_tokens': 1, 'output_tokens': 1},
+        }
+
+    def test_asks_for_a_structured_answer_with_little_thinking(self):
+        self.assertEqual(self.ask(self.message('{"points": ["a"]}')), {'points': ['a']})
+
+        request = self.requests[0]
+        body = json.loads(request.content)
+        self.assertIn('test-key', request.headers['authorization'])
+        self.assertIn('server-side-fallback', request.headers['anthropic-beta'])
+        self.assertEqual(body['fallbacks'], 'default')
+        self.assertEqual((body['model'], body['system']), ('claude-test', 'system'))
+        self.assertEqual(body['messages'], [{'role': 'user', 'content': 'learner'}])
+        self.assertEqual(body['output_config']['effort'], 'low')
+        schema = body['output_config']['format']['schema']
+        self.assertIs(schema['additionalProperties'], False)
+        self.assertNotIn('maxItems', schema['properties']['points'])
+        self.assertFalse({'temperature', 'thinking', 'tool_choice'} & set(body))
+
+    def test_haiku_is_asked_without_the_refusal_fallback(self):
+        self.ask(self.message('{}'), model='claude-haiku-test')
+        self.assertNotIn('fallbacks', json.loads(self.requests[0].content))
+        self.assertNotIn('anthropic-beta', self.requests[0].headers)
+
+    def test_unusable_answers_are_rejected(self):
+        for answer in (
+            self.message('{"points": [', stop_reason='max_tokens'),
+            self.message('{}', stop_reason='refusal'),
+            self.message('{}', stop_reason='schema_enforcement_failed'),
+            self.message(),
+            self.message('Sorry'),
+        ):
+            with self.subTest(answer=answer), self.assertRaises(InvalidAIResponse):
+                self.ask(answer)
+
+    def test_failures_keep_what_the_fallback_needs(self):
+        import httpx2
+
+        error = {'type': 'error', 'error': {'type': 'x', 'message': 'secret detail'}}
+        for status, headers, wait in ((401, {}, None), (402, {}, None), (429, {'retry-after': '7'}, 7), (529, {}, None)):
+            with self.subTest(status=status), self.assertRaises(AIServiceUnavailable) as failure:
+                self.ask(httpx2.Response(status, json=error, headers=headers))
+            self.assertEqual((failure.exception.status, failure.exception.retry_after), (status, wait))
+            self.assertNotIn('secret', str(failure.exception))
+
+    def test_connection_failure_is_normalized(self):
+        import anthropic
+        import httpx2
+
+        def fail(request):
+            raise httpx2.ReadTimeout('slow', request=request)
+
+        client = anthropic.Anthropic(
+            api_key='test-key', max_retries=0,
+            http_client=anthropic.DefaultHttpxClient(transport=httpx2.MockTransport(fail)),
+        )
+        with self.assertRaises(AIServiceUnavailable):
+            ClaudeProvider(client=client).generate(system_prompt='s', user_prompt='u')
+
+    @patch.dict('os.environ', {'ANTHROPIC_API_KEY': ''})
+    def test_missing_key_fails_safely(self):
+        with self.assertRaises(AIServiceUnavailable):
+            ClaudeProvider().generate(system_prompt='s', user_prompt='u')
+
+    def test_every_schema_of_the_app_is_accepted_by_the_sdk(self):
+        from anthropic import transform_schema
+
+        from apps.lang_quiz.quiz_engine import AI_QUESTION_SCHEMA
+        from apps.lang_quiz.services import ERROR_SCHEMA
+        from apps.study_notes.generation import GRADE_SCHEMA, NOTES_SCHEMA
+
+        for schema in (AI_QUESTION_SCHEMA, ERROR_SCHEMA, GRADE_SCHEMA, NOTES_SCHEMA):
+            sent = transform_schema(schema)
+            self.assertEqual(sent['type'], 'object')
+            self.assertEqual(set(sent['properties']), set(schema['properties']))
+
+
 class DeepSeekProviderTests(SimpleTestCase):
     class Response:
         def __init__(self, payload):
@@ -820,7 +937,10 @@ class FallbackProviderTests(SimpleTestCase):
 
     @patch.dict(
         'os.environ',
-        {'GEMINI_API_KEY': 'gm-test', 'GROQ_API_KEY': 'gsk-test', 'DEEPSEEK_API_KEY': ''},
+        {
+            'ANTHROPIC_API_KEY': 'sk-test', 'GEMINI_API_KEY': 'gm-test', 'GROQ_API_KEY': 'gsk-test',
+            'DEEPSEEK_API_KEY': '',
+        },
         clear=True,
     )
     def test_default_chain_is_built_from_configured_keys_in_priority_order(self):
@@ -828,6 +948,7 @@ class FallbackProviderTests(SimpleTestCase):
         self.assertEqual(
             [fallback._name(p) for p in provider._providers],
             [
+                f'ClaudeProvider {settings.CLAUDE_MODEL}',
                 'GeminiProvider gemini-flash-latest',
                 'GeminiProvider gemini-flash-lite-latest',
                 'GroqProvider openai/gpt-oss-120b',
@@ -835,7 +956,9 @@ class FallbackProviderTests(SimpleTestCase):
         )
 
     @override_settings(AI_PROVIDER_CLASS='apps.ai_engine.providers.fallback.FallbackProvider')
-    @patch.dict('os.environ', {'GEMINI_API_KEY': '', 'GROQ_API_KEY': 'gsk-test', 'DEEPSEEK_API_KEY': ''})
+    @patch.dict('os.environ', {
+        'ANTHROPIC_API_KEY': '', 'GEMINI_API_KEY': '', 'GROQ_API_KEY': 'gsk-test', 'DEEPSEEK_API_KEY': '',
+    })
     def test_generate_ai_response_uses_the_fallback_chain_end_to_end(self):
         with patch(
             'apps.ai_engine.providers.groq.GroqProvider.generate',
@@ -951,6 +1074,14 @@ class RestingProviderTests(SimpleTestCase):
             self.assertIn('First failed (no answer); skipped for 60 seconds', logs.output[0])
             self.assertEqual(self.ask(), {'from': 'second'})
         self.First.generate.assert_called_once()
+
+    def test_a_provider_can_ask_for_more_time(self):
+        self.First.ask_next_after = 5
+        self.addCleanup(delattr, self.First, 'ask_next_after')
+        self.First.generate = Mock(side_effect=lambda **_: time.sleep(.1) or {'from': 'first'})
+        with patch.object(fallback, 'ASK_NEXT_AFTER_SECONDS', .02):
+            self.assertEqual(self.ask(), {'from': 'first'})
+        self.Second.generate.assert_not_called()
 
     def test_a_slow_provider_still_answers_when_the_next_one_fails(self):
         failed = threading.Event()

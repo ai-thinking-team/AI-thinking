@@ -24,6 +24,17 @@ from apps.learning_core.state_machine import WorkflowState, hints_allowed
 from apps.learning_core.validators import validate_first_attempt
 
 LANGUAGE_GAP_TYPES = ('vocabulary_gap', 'grammar_misconception', 'context_misunderstanding')
+ERROR_SCHEMA = {
+    'type': 'object',
+    'additionalProperties': False,
+    'required': ['gap_type', 'is_correct', 'confidence', 'explanation'],
+    'properties': {
+        'gap_type': {'enum': [*LANGUAGE_GAP_TYPES, None]},
+        'is_correct': {'type': 'boolean'},
+        'confidence': {'type': 'number', 'minimum': 0, 'maximum': 1},
+        'explanation': {'type': 'string'},
+    },
+}
 
 CURATED_HINTS = (
     'Consider which element in the overall sentence or context you should focus on.',
@@ -261,12 +272,7 @@ def classify_language_error(*, answer, reasoning, question_type=None, reference_
         response = generate_ai_response(
             system_prompt=system_prompt,
             user_prompt=user_prompt,
-            response_schema={
-                'gap_type': 'string',
-                'is_correct': 'boolean',
-                'confidence': 'number',
-                'explanation': 'string',
-            },
+            response_schema=ERROR_SCHEMA,
         )
         if isinstance(response, dict):
             gap_type = response.get('gap_type')

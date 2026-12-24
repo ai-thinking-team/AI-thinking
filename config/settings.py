@@ -270,21 +270,24 @@ if IS_PRODUCTION and CODE_RUNNER_REQUIRED:
 # same as before (many tests override this to force a single provider —
 # see apps/ai_engine/tests.py, apps/coding_quiz/tests.py). Left
 # unset, it now points at FallbackProvider whenever *any* provider key is
-# configured — FallbackProvider itself builds the real DeepSeek -> Gemini
-# -> Groq chain from whichever keys are present (see
+# configured — FallbackProvider itself builds the real Claude -> DeepSeek
+# -> Gemini -> Groq chain from whichever keys are present (see
 # apps/ai_engine/providers/fallback.py), so a single failing provider (out
 # of quota, a deprecated model name, ...) no longer takes AI assistance
 # down entirely when another one is available.
 AI_PROVIDER_CLASS = os.environ.get('AI_PROVIDER_CLASS') or (
     'apps.ai_engine.providers.fallback.FallbackProvider'
     if (
-        os.environ.get('DEEPSEEK_API_KEY')
+        os.environ.get('ANTHROPIC_API_KEY')
+        or os.environ.get('DEEPSEEK_API_KEY')
         or os.environ.get('GEMINI_API_KEY')
         or os.environ.get('GROQ_API_KEY')
     )
     else ''
 )
 AI_CONTEXT_POLICY = 'privacy_minimized'
+CLAUDE_MODEL = os.environ.get('CLAUDE_MODEL') or 'claude-opus-5-6'
+CLAUDE_TIMEOUT_SECONDS = int(os.environ.get('CLAUDE_TIMEOUT_SECONDS', '30'))
 # 'gemini-2.5-flash' (a pinned version) was retired for new callers —
 # 'gemini-flash-latest' is Google's unpinned alias to the current default
 # flash model, so it doesn't go stale the same way a pinned version does.

@@ -321,7 +321,16 @@ venv\Scripts\python.exe manage.py check
 The session uniqueness rule uses a nullable active slot instead of a conditional index, so it is
 enforced by MySQL while still allowing any number of ended sessions to remain as history.
 
-### Optional DeepSeek or Gemini AI Coach
+### Optional Claude, DeepSeek or Gemini AI Coach
+
+Claude answers first when its key is set. The key comes from the
+[Claude Console](https://platform.claude.com/settings/keys) and every answer is billed there, so set a
+spend limit before the site is public. The default model keeps requests for 30 days at Anthropic.
+
+```env
+ANTHROPIC_API_KEY=your-key-here
+CLAUDE_MODEL=claude-opus-5-6
+```
 
 DeepSeek is the preferred fallback when Gemini quota is unavailable. Add a DeepSeek API key to
 `.env`; the adapter uses the OpenAI-compatible HTTP endpoint and requires no additional SDK:
@@ -366,10 +375,10 @@ Remove-Item Env:RUN_LIVE_CODING_INTEGRATION
 ```
 
 Do not commit or paste any key into source code. When `AI_PROVIDER_CLASS` is omitted, Django tries
-every provider that has a key (`DEEPSEEK_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, in this order) and
+every provider that has a key (`ANTHROPIC_API_KEY`, `DEEPSEEK_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, in this order) and
 skips one that failed for a minute, or ten minutes when it rejected the key or the model. Gemini's main
 model is often overloaded, so `GEMINI_BACKUP_MODEL` follows it with the same key. When one has not
-answered after 8 seconds, the next is asked as well and the first answer counts. The log line
+answered after 8 seconds (Claude: 20), the next is asked as well and the first answer counts. The log line
 `GeminiProvider gemini-flash-latest failed (404); skipped for 600 seconds.` names what to repair. The Coding coach sends only privacy-minimized
 signals: the target concept, execution category, aggregate test counts, and boolean
 code-structure features. Raw learner source code and reasoning are not sent to the provider. Provider

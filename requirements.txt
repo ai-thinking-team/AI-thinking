@@ -1,3 +1,4 @@
+anthropic==2.25.0
 asgiref==3.12.1
 Django==6.1
 google-genai==2.13.0
