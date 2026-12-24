@@ -45,7 +45,7 @@ AIに聞けば、考えなくてもすぐ答えが返ってくる。その結果
 
 ### 技術的な工夫
 
-- **Claude を主役にしたAIプロバイダーのフォールバック**（Claude → DeepSeek → Gemini → Groq）。1つのサービスが落ちても、次のプロバイダーに自動で切り替わり、学習が止まらないようにした
+- **AIプロバイダーの自動フォールバック**（Claude → DeepSeek → Gemini → Groq のうち、キーを設定したもの）。1つのサービスが落ちても、次のプロバイダーに自動で切り替わり、学習が止まらないようにした
 - **コードはDockerの隔離環境か、学習者自身のブラウザーで実行**。学習者が書いたコードの不具合（無限ループなど）が、サーバー全体に影響しないようにした
 - **理解度の判定基準（ルーブリック）を事前にコードで定義**。AIの気分で採点基準が揺れないよう、AIの役割は「決められた基準を満たしているか」を意味ベースで判定することに限定した
 - **誤解の記録は追記型、判定は「最新の1件だけ」を見る設計**。一度解決した誤解が、古い記録のせいで永久に「要復習」のままにならないようにした
@@ -158,7 +158,7 @@ Upload class slides or handouts (PDF / PowerPoint / Word) to get a short theory 
 
 ### Technical Highlights
 
-- **Claude first, with other AI providers as backup** (Claude → DeepSeek → Gemini → Groq). If one provider is down, the app automatically falls through to the next so learning never stops
+- **Automatic AI provider fallback** (Claude → DeepSeek → Gemini → Groq, whichever have a key). If one provider is down, the app automatically falls through to the next so learning never stops
 - **Learner code runs in isolated Docker or in the learner's own browser.** A learner's buggy code (infinite loops, etc.) can't affect the rest of the server
 - **Grading rubrics are defined in code ahead of time**, not invented by the AI at request time. The AI's job is limited to judging semantically whether a fixed set of criteria is met
 - **Misconception records are append-only, but only the latest one per code counts** — so a misconception that was already resolved doesn't stay flagged "needs review" forever because of a stale row
@@ -358,7 +358,7 @@ Remove-Item Env:RUN_LIVE_CODING_INTEGRATION
 
 Do not commit or paste any key into source code. When `AI_PROVIDER_CLASS` is omitted, Django tries
 every provider that has a key (`ANTHROPIC_API_KEY`, `DEEPSEEK_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, in this order) and
-skips one that failed for a minute, or ten minutes when it rejected the key or the model. Gemini's main
+skips one that failed for a minute (15 seconds when it refused at once), or ten minutes when it rejected the key or the model. Gemini's main
 model is often overloaded, so `GEMINI_BACKUP_MODEL` follows it with the same key. When one has not
 answered after 8 seconds (Claude: 20), the next is asked as well and the first answer counts. The log line
 `GeminiProvider gemini-flash-latest failed (404); skipped for 600 seconds.` names what to repair. The Coding coach sends only privacy-minimized
@@ -409,7 +409,7 @@ Tải lên slide hoặc tài liệu ở trường (PDF / PowerPoint / Word) đ�
 
 ### Điểm kỹ thuật nổi bật
 
-- **Claude là AI chính, các nhà cung cấp khác dự phòng** (Claude → DeepSeek → Gemini → Groq). Nếu một dịch vụ gặp sự cố, ứng dụng tự động chuyển sang nhà cung cấp tiếp theo để việc học không bị gián đoạn
+- **Tự động chuyển đổi giữa các nhà cung cấp AI** (Claude → DeepSeek → Gemini → Groq, chỉ dùng những nơi đã có khoá). Nếu một dịch vụ gặp sự cố, ứng dụng tự động chuyển sang nhà cung cấp tiếp theo để việc học không bị gián đoạn
 - **Code của người học chạy trong Docker cách ly hoặc ngay trong trình duyệt của họ.** Lỗi trong code của người học (như vòng lặp vô hạn) không ảnh hưởng đến toàn bộ máy chủ
 - **Tiêu chí chấm điểm được định nghĩa sẵn trong code**, không phải do AI tự nghĩ ra tại thời điểm xử lý. Vai trò của AI chỉ giới hạn ở việc đánh giá theo ngữ nghĩa xem các tiêu chí đã định có được đáp ứng hay không
 - **Bản ghi hiểu lầm chỉ được thêm vào (append-only), nhưng chỉ bản ghi mới nhất theo mã được tính** — để một hiểu lầm đã được giải quyết không bị đánh dấu "cần ôn lại" mãi mãi vì một bản ghi cũ

@@ -23,6 +23,7 @@
   <p class="st-progress-title" id="generation-title" role="status"></p>
   <div class="st-bar" id="generation-bar" role="progressbar" aria-labelledby="generation-title" aria-valuemin="0"><span></span></div>
   <p class="st-progress-detail" id="generation-detail"></p>
+  <button type="button" class="st-quiet st-progress-skip" id="generation-skip" hidden>{% trans "Continue without waiting" %}</button>
   <div class="st-progress-failed" id="generation-failed" role="alert" hidden>
     <p id="generation-error"></p>
     <button type="button" id="generation-retry">{% trans "Try again" %}</button>
@@ -117,6 +118,7 @@
   "progressNow": "{% filter escapejs %}{% trans 'Now writing: {title}. You can start reading the finished sections.' %}{% endfilter %}",
   "progressFirst": "{% filter escapejs %}{% trans 'Now writing: {title}. The first section takes a few seconds.' %}{% endfilter %}",
   "progressWaiting": "{% filter escapejs %}{% trans 'The remaining sections are already being written. Waiting for them…' %}{% endfilter %}",
+  "progressBusy": "{% filter escapejs %}{% trans 'The AI is overloaded. Trying again in about {seconds} seconds. If you do not want to wait, sections it cannot write use the document’s own sentences.' %}{% endfilter %}",
   "progressDone": "{% filter escapejs %}{% trans 'All {total} sections are ready.' %}{% endfilter %}",
   "progressFailed": "{% filter escapejs %}{% trans 'The summary stopped at section {number}. Finished sections are saved.' %}{% endfilter %}",
   "originAi": "{% filter escapejs %}{% trans 'Written by AI from your document. Check anything important against the original slides.' %}{% endfilter %}",

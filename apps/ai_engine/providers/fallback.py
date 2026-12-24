@@ -15,6 +15,10 @@ logger = logging.getLogger(__name__)
 # repair itself, so those rest longer. Other failures in a row double the time.
 REST_AFTER_REJECTION = 600
 REST_AFTER_FAILURE = 60
+# An overloaded provider that says so at once costs the next learner little: ask it again soon.
+QUICK_REFUSAL_SECONDS = 3
+REST_AFTER_QUICK_REFUSAL = 15
+LONGEST_REST_AFTER_QUICK_REFUSALS = 60
 # A provider that has not answered by then is joined by the next one; the first answer counts.
 # A provider can set its own `ask_next_after`.
 ASK_NEXT_AFTER_SECONDS = 8
@@ -30,7 +34,7 @@ def _name(provider):
     return f"{type(provider).__name__} {getattr(provider, 'model', '')}".strip()
 
 
-def _rest(name, error):
+def _rest(name, error, took):
     if error.status == 400:
         # About this one request, such as its answer format; the next may well work.
         logger.warning('%s rejected a request (400).', name)
@@ -40,8 +44,11 @@ def _rest(name, error):
     elif error.retry_after:
         seconds = min(error.retry_after, REST_AFTER_REJECTION)
     else:
+        first, longest = REST_AFTER_FAILURE, REST_AFTER_REJECTION
+        if error.status and took <= QUICK_REFUSAL_SECONDS:
+            first, longest = REST_AFTER_QUICK_REFUSAL, LONGEST_REST_AFTER_QUICK_REFUSALS
         previous = _resting.get(name, (0, 0))[1]
-        seconds = min(max(REST_AFTER_FAILURE, previous * 2), REST_AFTER_REJECTION)
+        seconds = min(max(first, previous * 2), longest)
     _resting[name] = (time.monotonic() + seconds, seconds)
     # The status says what to repair; provider messages are left out of the log.
     logger.warning('%s failed (%s); skipped for %s seconds.', name, error.status or 'no answer', seconds)
@@ -78,7 +85,8 @@ class FallbackProvider:
     already used on the mathquiz branch (apps/ai_engine/client.py there).
 
     A provider that could not be reached, or was overtaken by the next one,
-    is then skipped for a while, so only the first request pays for it.
+    is then skipped for a while, so only the first request pays for it. When
+    nobody answers, the error's `retry_after` says when the first one is asked again.
 
     `providers`, when given, overrides the real key-driven chain — used
     by tests to inject canned providers without touching os.environ.
@@ -110,20 +118,20 @@ class FallbackProvider:
                         system_prompt=system_prompt,
                         user_prompt=user_prompt,
                         response_schema=response_schema,
-                    )] = _name(provider)
+                    )] = _name(provider), time.monotonic()
                 left = deadline - time.monotonic()
                 done, _ = wait(
                     asked, timeout=max(0, min(left, ask_next_after) if waiting else left),
                     return_when=FIRST_COMPLETED,
                 )
                 for future in done:
-                    name = asked.pop(future)
+                    name, asked_at = asked.pop(future)
                     try:
                         response = future.result()
                     except AIEngineError as exc:
                         last_error = exc
                         if self._remember_failures and isinstance(exc, AIServiceUnavailable):
-                            _rest(name, exc)
+                            _rest(name, exc, time.monotonic() - asked_at)
                         continue
                     _resting.pop(name, None)
                     self._rest_the_slow(asked.values())
@@ -136,9 +144,16 @@ class FallbackProvider:
         finally:
             # A slow answer may still arrive; nobody waits for it.
             executor.shutdown(wait=False, cancel_futures=True)
+        if self._remember_failures and isinstance(last_error, AIServiceUnavailable):
+            last_error.retry_after = self._seconds_until_one_has_rested()
         raise last_error
 
-    def _rest_the_slow(self, names):
+    def _rest_the_slow(self, still_asked):
         if self._remember_failures:
-            for name in names:
-                _rest(name, AIServiceUnavailable('Too slow.'))
+            for name, asked_at in still_asked:
+                _rest(name, AIServiceUnavailable('Too slow.'), time.monotonic() - asked_at)
+
+    def _seconds_until_one_has_rested(self):
+        now = time.monotonic()
+        rests = [_resting.get(_name(provider), (0, 0))[0] - now for provider in self._providers]
+        return min((rest for rest in rests if rest > 0), default=None)

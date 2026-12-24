@@ -119,6 +119,8 @@
 .st-progress-title { margin: 0 0 .5rem; font-weight: 700; }
 .st-progress-detail { margin: .5rem 0 0; color: var(--color-muted-fg); font-size: .92rem; }
 .st-progress-detail:empty { display: none; }
+.st-progress-skip { margin-top: .75rem; }
+.st-progress-skip[hidden] { display: none; }
 .st-progress.is-busy .st-bar { position: relative; }
 .st-progress.is-busy .st-bar::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--color-primary-ring), transparent); animation: st-sweep 1.6s linear infinite; }
 @keyframes st-sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }

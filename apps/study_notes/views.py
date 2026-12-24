@@ -1,4 +1,5 @@
 import json
+import math
 from functools import wraps
 
 from django.http import Http404, JsonResponse
@@ -10,6 +11,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 
 from apps.accounts.learners import learner_key
 from apps.ai_engine.client import is_ai_configured
+from apps.ai_engine.exceptions import AIServiceUnavailable
 
 from .extraction import ExtractionError
 from .forms import ACCEPTED, UploadForm
@@ -125,7 +127,13 @@ def document(request, document_id):
 def generate(request, document_id):
     study_document = _own_document(request, document_id)
     check_rate(learner_key(request), 'generate')
-    section, remaining = generate_next_section(study_document)
+    try:
+        section, remaining = generate_next_section(
+            study_document, patient=_json_body(request).get('patient') is True,
+        )
+    except AIServiceUnavailable as exc:
+        # The page asks again after `busy` seconds, or stops being patient.
+        return {'section': None, 'busy': max(1, math.ceil(exc.retry_after))}
     return {
         'section': section_data(section, study_document) if section else None,
         'remaining': remaining,

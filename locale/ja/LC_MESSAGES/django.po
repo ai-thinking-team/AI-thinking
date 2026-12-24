@@ -1220,3 +1220,11 @@ msgstr "まだ何もありません。作成したまとめはここに表示さ
 msgid ""
 "This document does not exist, or it belongs to another account or browser."
 msgstr "この資料は存在しないか、別のアカウントまたはブラウザーのものです。"
+
+msgid "Continue without waiting"
+msgstr "待たずに続ける"
+
+msgid ""
+"The AI is overloaded. Trying again in about {seconds} seconds. If you do not"
+" want to wait, sections it cannot write use the document’s own sentences."
+msgstr "AIが混み合っています。約{seconds}秒後にもう一度試します。待たない場合、AIが書けないセクションには資料の文をそのまま使います。"

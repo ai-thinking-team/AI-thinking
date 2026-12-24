@@ -149,8 +149,11 @@ def _save_notes(section, notes, source):
     return bool(saved)
 
 
-def generate_next_section(document):
-    """Write the notes of the next waiting section. Returns (section or None, sections left)."""
+def generate_next_section(document, *, patient=False):
+    """Write the notes of the next waiting section. Returns (section or None, sections left).
+
+    A patient caller gets AIServiceUnavailable when the AI is back soon; the section keeps waiting.
+    """
     section = _claim_next_section(document)
     if section is not None:
         try:
@@ -160,6 +163,7 @@ def generate_next_section(document):
                 document_text='\n'.join(texts),
                 title=section.title,
                 language=document.language,
+                patient=patient,
             )
             _save_notes(section, notes, source)
         except Exception:

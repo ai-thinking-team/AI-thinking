@@ -1001,7 +1001,7 @@ class RestingProviderTests(SimpleTestCase):
     def test_unreachable_provider_is_skipped_until_it_has_rested(self):
         for error, rest in (
             (AIServiceUnavailable('timeout'), 60),
-            (AIServiceUnavailable('busy', status=503), 60),
+            (AIServiceUnavailable('busy', status=503), 15),
             (AIServiceUnavailable('limit', status=429, retry_after=5), 5),
             (AIServiceUnavailable('limit', status=429, retry_after=90000), 600),
             (AIServiceUnavailable('unknown model', status=404), 600),
@@ -1027,18 +1027,28 @@ class RestingProviderTests(SimpleTestCase):
         self.assertEqual(self.ask(), {'from': 'first'})
 
     def test_failures_in_a_row_make_the_rest_longer_until_it_answers(self):
-        self.First.generate = Mock(side_effect=AIServiceUnavailable('busy', status=503))
-        for rest in (60, 120, 240, 480, 600, 600):
-            with self.assertLogs(fallback.logger, 'WARNING') as logs:
-                self.assertEqual(self.ask(), {'from': 'second'})
-            self.assertIn(f'skipped for {rest} seconds', logs.output[0])
-            self.now += rest
-        self.First.generate = Mock(return_value={'from': 'first'})
-        self.assertEqual(self.ask(), {'from': 'first'})
-        self.First.generate = Mock(side_effect=AIServiceUnavailable('busy', status=503))
-        with self.assertLogs(fallback.logger, 'WARNING') as logs:
-            self.ask()
-        self.assertIn('skipped for 60 seconds', logs.output[0])
+        def refuse_late(**_kwargs):
+            self.now += 10
+            raise AIServiceUnavailable('busy', status=503)
+
+        refuse_quickly = AIServiceUnavailable('busy', status=503)
+        for failure, rests in (
+            (AIServiceUnavailable('timeout'), (60, 120, 240, 480, 600, 600)),
+            (refuse_late, (60, 120, 240, 480, 600, 600)),
+            (refuse_quickly, (15, 30, 60, 60)),
+        ):
+            with self.subTest(failure=failure):
+                fallback._resting.clear()
+                for rest in (*rests, None, rests[0]):
+                    if rest is None:
+                        self.First.generate = Mock(return_value={'from': 'first'})
+                        self.assertEqual(self.ask(), {'from': 'first'})
+                        continue
+                    self.First.generate = Mock(side_effect=failure)
+                    with self.assertLogs(fallback.logger, 'WARNING') as logs:
+                        self.assertEqual(self.ask(), {'from': 'second'})
+                    self.assertIn(f'skipped for {rest} seconds', logs.output[0])
+                    self.now += rest
 
     def test_one_model_resting_leaves_the_same_providers_other_model_available(self):
         main, backup = self.First(), self.First()
@@ -1058,6 +1068,28 @@ class RestingProviderTests(SimpleTestCase):
         with self.assertRaises(AIServiceUnavailable):
             self.ask()
         self.assertEqual((self.First.generate.call_count, self.Second.generate.call_count), (1, 1))
+
+    def test_the_error_says_when_the_first_provider_is_asked_again(self):
+        for first, second, expected in (
+            (AIServiceUnavailable('busy', status=503), AIServiceUnavailable('key', status=401), 15),
+            (AIServiceUnavailable('key', status=401), AIServiceUnavailable('timeout'), 60),
+            (AIServiceUnavailable('credit', status=402), AIServiceUnavailable('key', status=401), 600),
+            # A rejected request would be rejected again, so there is nothing to wait for.
+            (AIServiceUnavailable('schema', status=400), AIServiceUnavailable('schema', status=400), None),
+        ):
+            with self.subTest(first=str(first), second=str(second)):
+                self.now += 10_000
+                fallback._resting.clear()
+                self.First.generate = Mock(side_effect=first)
+                self.Second.generate = Mock(side_effect=second)
+                with self.assertLogs(fallback.logger, 'WARNING'), self.assertRaises(AIServiceUnavailable) as failed:
+                    self.ask()
+                self.assertEqual(failed.exception.retry_after, expected)
+                if expected:
+                    self.now += 5
+                    with self.assertRaises(AIServiceUnavailable) as failed:
+                        self.ask()
+                    self.assertEqual(failed.exception.retry_after, expected - 5)
 
     def test_unusable_answer_does_not_make_a_provider_rest(self):
         self.First.generate.side_effect = [InvalidAIResponse('cut off'), {'from': 'first'}]

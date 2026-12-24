@@ -169,6 +169,28 @@
     } catch (error) { /* offline: the caller sees that sections are still missing */ }
   };
 
+  // An overloaded AI often answers again within a minute. The page waits this many seconds in
+  // all; after that, sections the AI cannot write use the document's own sentences.
+  let patience = 240;
+  let stopWaiting = () => {};
+  const skip = byId('generation-skip');
+  const waitForAi = async (seconds) => {
+    patience -= seconds;
+    showProgress(t('progressBusy', { seconds }));
+    skip.hidden = false;
+    await Promise.race([wait(seconds * 1000), new Promise((resolve) => { stopWaiting = resolve; })]);
+    skip.hidden = true;
+  };
+  const focusProgress = () => {
+    byId('generation-title').tabIndex = -1;
+    byId('generation-title').focus();
+  };
+  skip.addEventListener('click', () => {
+    patience = 0;
+    stopWaiting();
+    focusProgress();
+  });
+
   const write = async () => {
     showProgress();
     progress.classList.add('is-busy');
@@ -177,12 +199,18 @@
     while (sections.some(isPending)) {
       let result;
       try {
-        result = await post(data.generateUrl);
+        result = await post(data.generateUrl, { patient: patience > 0 });
         mistakes = 0;
       } catch (error) {
         mistakes += 1;
         if (mistakes > 1) { showFailure(error.message); return; }
         await wait(2000);
+        continue;
+      }
+      if (result.busy) {
+        waits = 0;
+        await waitForAi(result.busy);
+        showProgress();
         continue;
       }
       if (result.section) {
@@ -201,8 +229,7 @@
     progress.classList.remove('is-busy');
   };
   byId('generation-retry').addEventListener('click', () => {
-    byId('generation-title').tabIndex = -1;
-    byId('generation-title').focus();
+    focusProgress();
     write();
   });
 

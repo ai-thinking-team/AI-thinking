@@ -8,6 +8,7 @@ from xml.sax.saxutils import escape
 
 import docx
 import pypdf
+from django.conf import settings
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import connection
@@ -680,8 +681,10 @@ class BasicNotesTests(SimpleTestCase):
 
 @with_ai
 class GenerationTests(SimpleTestCase):
-    def write(self, text=ENGLISH, language='en'):
-        return generation.write_section_notes(text, document_text=text, title='Processes', language=language)
+    def write(self, text=ENGLISH, language='en', **options):
+        return generation.write_section_notes(
+            text, document_text=text, title='Processes', language=language, **options,
+        )
 
     def test_valid_response(self):
         FakeProvider.replay(ai_notes())
@@ -755,6 +758,20 @@ class GenerationTests(SimpleTestCase):
         with patch.object(generation.time, 'monotonic', side_effect=lambda: next(clock)):
             FakeProvider.replay(AIServiceUnavailable('timeout'))
             with self.assertLogs(generation.logger, 'WARNING'):
+                self.assertEqual(self.write()[1], 'basic')
+
+    def test_a_patient_caller_is_told_when_the_ai_is_back_soon(self):
+        for retry_after, waits in ((15, True), (120, True), (600, False), (None, False)):
+            busy = [AIServiceUnavailable('busy', status=503, retry_after=retry_after) for _ in range(2)]
+            with self.subTest(retry_after=retry_after), self.assertLogs(generation.logger, 'WARNING'):
+                FakeProvider.replay(*busy)
+                if waits:
+                    with self.assertRaises(AIServiceUnavailable):
+                        self.write(patient=True)
+                    self.assertEqual(len(FakeProvider.calls), 1)
+                else:
+                    self.assertEqual(self.write(patient=True)[1], 'basic')
+                FakeProvider.replay(*busy)
                 self.assertEqual(self.write()[1], 'basic')
 
     def test_without_ai_nothing_is_called(self):
@@ -926,6 +943,8 @@ class PageTests(TestCase):
         return document
 
     def test_home_for_a_new_visitor(self):
+        # The page leaves its language active, and later tests expect English.
+        self.addCleanup(translation.activate, settings.LANGUAGE_CODE)
         response = self.client.get(reverse('study_notes:home'))
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.context['documents'], [])
@@ -1015,6 +1034,26 @@ class PageTests(TestCase):
         page = self.client.get(self.url('document', document)).context
         self.assertEqual(page['sections'][-1], result['section'])
         self.assertEqual(page['quiz_summary']['total'], sum(section['question_count'] for section in page['sections']))
+
+    @with_ai
+    def test_a_patient_page_waits_for_an_overloaded_ai(self):
+        document = self.document()
+        busy = AIServiceUnavailable('busy', status=503, retry_after=14.2)
+        FakeProvider.replay(busy, ai_notes(), busy, busy)
+        with self.assertLogs(generation.logger, 'WARNING'):
+            result = self.post_json('generate', document, {'patient': True}).json()
+        self.assertEqual(result, {'ok': True, 'section': None, 'busy': 15})
+        section = document.sections.first()
+        self.assertEqual((section.status, section.claim, section.claimed_at), ('pending', None, None))
+        # The next request takes the same section at once.
+        result = self.post_json('generate', document, {'patient': True}).json()
+        self.assertEqual((result['section']['number'], result['section']['source']), (1, 'ai'))
+        # Without patience the learner gets basic notes at once.
+        document.sections.all().delete()
+        StudySection.objects.create(document=document, number=1, title='One', source_text=ENGLISH)
+        with self.assertLogs(generation.logger, 'WARNING'):
+            result = self.post_json('generate', document, {'patient': False}).json()
+        self.assertEqual((result['section']['source'], result['remaining']), ('basic', 0))
 
     @with_ai
     def test_generation_with_ai(self):

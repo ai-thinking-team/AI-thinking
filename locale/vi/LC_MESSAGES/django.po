@@ -1321,3 +1321,13 @@ msgid ""
 "This document does not exist, or it belongs to another account or browser."
 msgstr ""
 "Tài liệu này không tồn tại, hoặc thuộc về tài khoản hay trình duyệt khác."
+
+msgid "Continue without waiting"
+msgstr "Tiếp tục, không chờ"
+
+msgid ""
+"The AI is overloaded. Trying again in about {seconds} seconds. If you do not"
+" want to wait, sections it cannot write use the document’s own sentences."
+msgstr ""
+"AI đang quá tải. Trang sẽ thử lại sau khoảng {seconds} giây. Nếu bạn không "
+"muốn chờ, phần nào AI không viết được sẽ dùng chính các câu trong tài liệu."

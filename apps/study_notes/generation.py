@@ -25,6 +25,8 @@ logger = logging.getLogger(__name__)
 # A second attempt starts only while the request is still young: one attempt
 # may already have waited for several providers.
 RETRY_WITHIN_SECONDS = 20
+# An AI that is back within this time is worth waiting for.
+LONGEST_WAIT_SECONDS = 120
 RESULTS = ('correct', 'partly', 'wrong')
 
 _TEXT = {'type': 'string'}
@@ -265,8 +267,11 @@ def _delimited(marker, content):
     return f'BEGIN {marker}\n{content}\nEND {marker}'
 
 
-def _ask(*, system_prompt, user_prompt, schema, validate):
-    """Validated response, or None after a failed second attempt."""
+def _ask(*, system_prompt, user_prompt, schema, validate, patient=False):
+    """Validated response, or None after a failed second attempt.
+
+    A patient caller gets AIServiceUnavailable instead when the AI is back soon.
+    """
     if not is_ai_configured():
         return None
     started = time.monotonic()
@@ -284,19 +289,23 @@ def _ask(*, system_prompt, user_prompt, schema, validate):
             correction = '\n\nYour previous response was not valid JSON or was cut off. Be brief.'
         except AIEngineError as exc:
             logger.warning('Study notes: AI call failed on attempt %s (%s).', attempt, type(exc).__name__)
+            retry_after = getattr(exc, 'retry_after', None)
+            if patient and retry_after is not None and retry_after <= LONGEST_WAIT_SECONDS:
+                raise
         if time.monotonic() - started > RETRY_WITHIN_SECONDS:
             break
     return None
 
 
-def write_section_notes(section_text, *, document_text='', title='', language='en'):
-    """(notes, 'ai' or 'basic'). Always returns usable notes."""
+def write_section_notes(section_text, *, document_text='', title='', language='en', patient=False):
+    """(notes, 'ai' or 'basic'). Always returns usable notes, unless the caller is patient (see _ask)."""
     marker = f'MATERIAL-{secrets.token_hex(6)}'
     notes = _ask(
         system_prompt=NOTES_PROMPT.format(marker=marker, language=LANGUAGE_INSTRUCTIONS[language]),
         user_prompt=_delimited(marker, section_text) + '\n\nWrite the notes for this section.',
         schema=NOTES_SCHEMA,
         validate=lambda value: validate_notes(value, language),
+        patient=patient,
     )
     if notes is not None:
         return notes | {'language': language}, 'ai'

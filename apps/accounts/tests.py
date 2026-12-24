@@ -2,13 +2,14 @@ import os
 from datetime import timedelta
 from unittest.mock import patch
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.hashers import check_password, identify_hasher, make_password
 from django.core.cache import cache
 from django.core.exceptions import ImproperlyConfigured
 from django.test import Client, SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
 
 from apps.coding_quiz.models import CodingExercise
 from apps.learning_core.models import LearnerAttempt, LearningSession
@@ -102,6 +103,8 @@ class SignUpTests(AccountTestCase):
             self.assertRedirects(self.client.get(reverse(f'accounts:{name}')), reverse('core:home'))
 
     def test_the_forms_are_translated(self):
+        # The page leaves its language active, and later tests expect English.
+        self.addCleanup(translation.activate, settings.LANGUAGE_CODE)
         self.client.cookies.load({'django_language': 'vi'})
         self.assertContains(self.client.get(reverse('accounts:signup')), 'Nhập lại mật khẩu')
         self.assertContains(self.log_in(), 'Tên đăng nhập hoặc mật khẩu chưa đúng')
@@ -325,7 +328,7 @@ class PageTests(AccountTestCase):
             self.assertNotContains(self.client.get(reverse(name)), note)
 
     def test_home_does_not_wake_the_database_for_a_visitor_without_a_session(self):
-        """Health checks and the keep-alive job ask for Home all day; a free database has to sleep."""
+        """Health checks ask for Home all day; a free database has to sleep."""
         with self.assertNumQueries(0):
             self.client.get(reverse('core:home'))
 
