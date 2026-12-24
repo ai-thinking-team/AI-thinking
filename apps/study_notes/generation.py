@@ -27,6 +27,9 @@ logger = logging.getLogger(__name__)
 RETRY_WITHIN_SECONDS = 20
 # An AI that is back within this time is worth waiting for.
 LONGEST_WAIT_SECONDS = 120
+# The prompt asks for 3 questions. Smaller models miscount, and asking again costs a whole
+# answer, so a few more or less are fine.
+FEWEST_QUESTIONS, MOST_QUESTIONS = 2, 4
 RESULTS = ('correct', 'partly', 'wrong')
 
 _TEXT = {'type': 'string'}
@@ -103,7 +106,8 @@ agree with the section text.
 are none.
 - narration: 70 to 110 words to be read aloud by a calm teacher. Short spoken sentences that connect the points; no \
 symbols, abbreviations or lists.
-- questions: 3 or 4 questions that check understanding of the main ideas, not trivia. Include at least one of each type.
+- questions: a list of exactly 3 questions that check understanding of the main ideas, not trivia: the first and \
+the second of type "choice", the third of type "short".
   - type "choice": exactly 4 different options in choices, only one of them right; answer repeats the right option \
 word for word; key_points is empty; wrong options are plausible mistakes, similar in length to the right one.
   - type "short": answerable in one or two sentences; choices is empty; answer is a model answer; key_points lists \
@@ -200,6 +204,15 @@ def _question(value):
     raise _Rejected('type must be "choice" or "short"')
 
 
+def _most_useful(questions):
+    """At most MOST_QUESTIONS in their order; the first question of each type always stays."""
+    first_of_type = {}
+    for number, question in enumerate(questions):
+        first_of_type.setdefault(question['type'], number)
+    others = [number for number in range(len(questions)) if number not in first_of_type.values()]
+    return [questions[number] for number in sorted([*first_of_type.values(), *others][:MOST_QUESTIONS])]
+
+
 def _check_language(texts, language):
     """Models sometimes answer in the language of the document instead."""
     if detect_language(' '.join(texts)) != language:
@@ -214,8 +227,9 @@ def validate_notes(value, language):
     if not isinstance(terms, list) or len(terms) > 5 or not all(isinstance(term, dict) for term in terms):
         raise _Rejected('terms must be a list of at most 5 objects')
     questions = value.get('questions')
-    if not isinstance(questions, list) or not 3 <= len(questions) <= 4:
-        raise _Rejected('questions must have 3 or 4 items')
+    if not isinstance(questions, list) or len(questions) < FEWEST_QUESTIONS:
+        count = len(questions) if isinstance(questions, list) else 'none'
+        raise _Rejected(f'questions must be a list of exactly 3 items, but there were {count}')
     notes = {
         'title': _text(value.get('title'), 'title', limit=150),
         'points': _text_list(value.get('points'), 'points', minimum=2, maximum=5, limit=400),
@@ -237,6 +251,7 @@ def validate_notes(value, language):
     if len({_fold(question['prompt']) for question in notes['questions']}) != len(questions):
         raise _Rejected('questions contains duplicates')
     _check_language([*notes['points'], notes['narration']], language)
+    notes['questions'] = _most_useful(notes['questions'])
     return notes
 
 

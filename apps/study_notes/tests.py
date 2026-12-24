@@ -715,7 +715,8 @@ class GenerationTests(SimpleTestCase):
         invalid = [
             'text', [], {}, ai_notes(points=['Only one']), ai_notes(points=['Same', 'same.']), ai_notes(points='text'),
             ai_notes(title=''), ai_notes(title='x' * 500), ai_notes(example=None), ai_notes(terms=[{'term': 'x'}]),
-            ai_notes(narration='Too short'), ai_notes(questions=others), ai_notes(questions=[question] * 3),
+            ai_notes(narration='Too short'), ai_notes(questions=[question]), ai_notes(questions=[question] * 3),
+            ai_notes(questions=None), ai_notes(questions=[question, others[0]]),
             ai_notes(questions=[question | {'answer': 'Something else'}, *others]),
             ai_notes(questions=[question | {'choices': ['a', 'b', 'c'], 'answer': 'a'}, *others]),
             ai_notes(questions=[question | {'choices': ['a', 'A', 'b', 'c'], 'answer': 'a'}, *others]),
@@ -730,6 +731,24 @@ class GenerationTests(SimpleTestCase):
                 FakeProvider.replay(response, ai_notes())
                 self.assertEqual(self.write()[1], 'ai')
                 self.assertIn('rejected', FakeProvider.calls[1]['user'])
+
+    def test_a_miscounted_list_of_questions_is_used(self):
+        first, second, short = ai_notes()['questions']
+        more = [first | {'prompt': f'Which one is right, number {number}?'} for number in range(4)]
+        for questions, kept in (
+            ([first, short], [first, short]),
+            ([first, second, short, more[0]], [first, second, short, more[0]]),
+            # Only four stay, and the only short question is one of them.
+            ([first, second, *more, short], [first, second, more[0], short]),
+        ):
+            with self.subTest(count=len(questions)):
+                FakeProvider.replay(ai_notes(questions=questions))
+                notes, source = self.write()
+                self.assertEqual(source, 'ai')
+                self.assertEqual(
+                    [question['prompt'] for question in notes['questions']], [question['prompt'] for question in kept],
+                )
+                self.assertEqual(len(FakeProvider.calls), 1)
 
     def test_numbered_options_are_cleaned(self):
         question = ai_notes()['questions'][0]
