@@ -304,35 +304,37 @@ def record_language_attempt_evaluation(*, learner_attempt, question_type=None, r
     return evaluation
 
 
-@transaction.atomic
 def submit_first_attempt(*, learning_session, question, answer, reasoning, confidence):
     """Process first attempt submission enforcing Think-First Gate (answer, reasoning, confidence)."""
     validate_first_attempt(answer=answer, reasoning=reasoning, confidence=confidence)
     if learning_session.current_state != WorkflowState.DIAGNOSTIC_QUIZ:
         raise ValidationError('A first attempt is accepted only after the diagnostic stage begins.')
 
-    attempt = LearnerAttempt.objects.create(
-        learning_session=learning_session,
-        activity=question.activity,
+    # Asked before the transaction: a slow AI answer must not keep other learners from saving.
+    evaluation = classify_language_error(
         answer=answer,
         reasoning=reasoning,
-        confidence=confidence,
-    )
-    transition_session(learning_session, WorkflowState.FIRST_ATTEMPT)
-    transition_session(learning_session, WorkflowState.RESPONSE_EVALUATION)
-
-    evaluation = record_language_attempt_evaluation(
-        learner_attempt=attempt,
         question_type=question.question_type,
         reference_answer=question.reference_answer,
         rubric=question.rubric,
     )
+    with transaction.atomic():
+        attempt = LearnerAttempt.objects.create(
+            learning_session=learning_session,
+            activity=question.activity,
+            answer=answer,
+            reasoning=reasoning,
+            confidence=confidence,
+            evaluation=evaluation,
+        )
+        transition_session(learning_session, WorkflowState.FIRST_ATTEMPT)
+        transition_session(learning_session, WorkflowState.RESPONSE_EVALUATION)
 
-    if evaluation.get('is_correct'):
-        transition_session(learning_session, WorkflowState.TEACH_BACK)
-    else:
-        transition_session(learning_session, WorkflowState.DIAGNOSIS)
-        transition_session(learning_session, WorkflowState.GUIDED_REVISION)
+        if evaluation.get('is_correct'):
+            transition_session(learning_session, WorkflowState.TEACH_BACK)
+        else:
+            transition_session(learning_session, WorkflowState.DIAGNOSIS)
+            transition_session(learning_session, WorkflowState.GUIDED_REVISION)
 
     return attempt, evaluation
 
@@ -365,38 +367,41 @@ def request_curated_hint(*, learning_session):
     )
 
 
-@transaction.atomic
 def submit_revised_attempt(*, learning_session, question, answer, reasoning, confidence):
     """Process revised attempt submission after hint usage."""
     validate_first_attempt(answer=answer, reasoning=reasoning, confidence=confidence)
     if learning_session.current_state != WorkflowState.GUIDED_REVISION:
         raise ValidationError('Revised attempt is accepted only during guided revision.')
 
-    latest_attempt = learning_session.attempts.order_by('-created_at').first()
-    revision_num = (latest_attempt.revision_number + 1) if latest_attempt else 1
-
-    attempt = LearnerAttempt.objects.create(
-        learning_session=learning_session,
-        activity=question.activity,
+    # Asked before the transaction: a slow AI answer must not keep other learners from saving.
+    evaluation = classify_language_error(
         answer=answer,
         reasoning=reasoning,
-        confidence=confidence,
-        revision_number=revision_num,
-    )
-
-    transition_session(learning_session, WorkflowState.RESPONSE_EVALUATION)
-    evaluation = record_language_attempt_evaluation(
-        learner_attempt=attempt,
         question_type=question.question_type,
         reference_answer=question.reference_answer,
         rubric=question.rubric,
     )
+    with transaction.atomic():
+        latest_attempt = learning_session.attempts.order_by('-created_at').first()
+        revision_num = (latest_attempt.revision_number + 1) if latest_attempt else 1
 
-    if evaluation.get('is_correct'):
-        transition_session(learning_session, WorkflowState.TEACH_BACK)
-    else:
-        transition_session(learning_session, WorkflowState.DIAGNOSIS)
-        transition_session(learning_session, WorkflowState.GUIDED_REVISION)
+        attempt = LearnerAttempt.objects.create(
+            learning_session=learning_session,
+            activity=question.activity,
+            answer=answer,
+            reasoning=reasoning,
+            confidence=confidence,
+            evaluation=evaluation,
+            revision_number=revision_num,
+        )
+
+        transition_session(learning_session, WorkflowState.RESPONSE_EVALUATION)
+
+        if evaluation.get('is_correct'):
+            transition_session(learning_session, WorkflowState.TEACH_BACK)
+        else:
+            transition_session(learning_session, WorkflowState.DIAGNOSIS)
+            transition_session(learning_session, WorkflowState.GUIDED_REVISION)
 
     return attempt, evaluation
 

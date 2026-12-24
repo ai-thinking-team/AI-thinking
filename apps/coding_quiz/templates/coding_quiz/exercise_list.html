@@ -52,6 +52,7 @@
               {% if row.status == 'completed' %}<span class="oj-status is-completed" role="img" aria-label="{% trans 'Completed' %}" title="{% trans 'Completed' %}">✓</span>
               {% elif row.status == 'in_progress' %}<span class="oj-status is-progress" role="img" aria-label="{% trans 'In progress' %}" title="{% trans 'In progress' %}">…</span>
               {% else %}<span class="oj-status" role="img" aria-label="{% trans 'Not started yet' %}" title="{% trans 'Not started yet' %}">–</span>{% endif %}
+              {% if row.score %}<span class="oj-score" title="{% trans 'Best submission: tests passed' %}">{{ row.score.0 }}/{{ row.score.1 }}</span>{% endif %}
             </td>
           </tr>
           {% empty %}

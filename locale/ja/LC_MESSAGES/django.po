@@ -240,9 +240,6 @@ msgstr "考え方は同じ、課題は新しいものです。ヒントなしで
 msgid "Example"
 msgstr "例"
 
-msgid "Starter code"
-msgstr "最初のコード"
-
 msgid "Your submissions"
 msgstr "提出履歴"
 
@@ -346,9 +343,6 @@ msgstr "考えを1〜2文で（任意）"
 
 msgid "Your explanation"
 msgstr "あなたの説明"
-
-msgid "All tests passed. One last step: explain why it works."
-msgstr "すべてのテストに合格しました。最後に、なぜ動くのかを説明しましょう。"
 
 msgid "Your code is saved but could not be checked. You can submit it again."
 msgstr "コードは保存されましたが、確認できませんでした。もう一度提出できます。"
@@ -1475,3 +1469,46 @@ msgid ""
 "The text in your files is sent to an AI service, which writes the summary "
 "and adds real-life examples. The files themselves are not stored."
 msgstr "ファイル内の文章はAIサービスに送られ、要約と身近な例が作られます。ファイル自体は保存されません。"
+
+msgid "Function to write"
+msgstr "書く関数"
+
+msgid "Matching output"
+msgstr "対応する出力"
+
+#, python-format
+msgid "%(passed)s/%(total)s tests"
+msgstr "テスト %(passed)s/%(total)s"
+
+#, python-format
+msgid "%(passed)s/%(total)s tests passed"
+msgstr "テスト %(total)s 件中 %(passed)s 件合格"
+
+#, python-format
+msgid ""
+"%(passed)s/%(total)s tests passed. One last step: explain why it works."
+msgstr "テスト %(total)s 件中 %(passed)s 件合格。最後のステップ：なぜ動くのか説明しましょう。"
+
+#, python-format
+msgid "Showing the latest %(shown)s of %(submission_count)s."
+msgstr "全 %(submission_count)s 件のうち最新の %(shown)s 件を表示しています。"
+
+msgid ""
+"Nothing submitted yet. Every submission is kept here with the number of "
+"tests it passed."
+msgstr "まだ提出がありません。提出するたびに、合格したテストの数と一緒にここに残ります。"
+
+msgid "Test"
+msgstr "テスト"
+
+msgid "hidden"
+msgstr "非公開"
+
+msgid "not run"
+msgstr "未実行"
+
+msgid "Not passed"
+msgstr "不合格"
+
+msgid "Best submission: tests passed"
+msgstr "最も良い提出：合格したテスト数"

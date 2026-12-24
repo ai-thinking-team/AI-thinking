@@ -138,12 +138,62 @@ def _exercise_for_activity(activity):
     return exercise
 
 
-def _execution_evidence(result):
-    return {
+def _execution_evidence(result, test_case_ids):
+    evidence = {
         'status': result.status.value,
         'message': result.message,
         'tests': list(result.tests),
     }
+    if result.status not in NOT_JUDGED:
+        passed_ids = {test.get('id') for test in result.tests if test.get('passed') is True}
+        evidence['total_tests'] = len(test_case_ids)
+        evidence['passed_tests'] = (
+            len(test_case_ids) if result.status == ExecutionStatus.PASSED
+            else len(passed_ids.intersection(test_case_ids))
+        )
+    return evidence
+
+
+def outcomes_by_test(evaluation, exercise):
+    """One entry per test of the exercise, in order, for a stored evaluation."""
+    results = {test.get('id'): test for test in evaluation.get('tests', ())}
+    all_passed = evaluation.get('status') == ExecutionStatus.PASSED.value
+    outcomes = []
+    for number, test_id in enumerate(_original_test_case_ids(exercise), 1):
+        result = results.get(test_id, {})
+        state = 'not_run'
+        if all_passed or result.get('passed') is True:
+            state = 'passed'
+        elif result:
+            state = 'failed'
+        outcomes.append({
+            'number': number, 'state': state, 'error': result.get('error', ''),
+            'hidden': test_id not in exercise.public_test_ids,
+        })
+    return outcomes
+
+
+def submission_history(*, browser_session_key, exercise, limit=50):
+    """(submissions, newest first; how many there are), including those from before "Start again"."""
+    attempts = LearnerAttempt.objects.filter(
+        learning_session__browser_session_key=browser_session_key,
+        learning_session__activity=exercise.activity,
+    ).order_by('-created_at', '-pk')
+    total = attempts.count()
+    return [
+        {
+            'number': total - index,
+            'created_at': attempt.created_at,
+            'label': execution_status_feedback(attempt.evaluation.get('status'))['label'],
+            'passed': attempt.evaluation.get('status') == ExecutionStatus.PASSED.value,
+            # Missing when the code was never judged.
+            'passed_tests': attempt.evaluation.get('passed_tests'),
+            'total_tests': attempt.evaluation.get('total_tests'),
+            'code': attempt.answer,
+            'note': attempt.reasoning,
+        }
+        for index, attempt in enumerate(attempts[:limit])
+    ], total
 
 
 def execution_status_feedback(status):
@@ -272,25 +322,26 @@ def _ensure_diagnostic_interaction(*, learning_session, exercise, attempt, ai_pr
         allowed_misconception_codes=allowed_codes,
         provider=ai_provider,
     )
-    interaction = CoachInteraction.objects.create(
-        learning_session=learning_session,
-        learner_attempt=attempt,
-        interaction_type=CoachInteraction.InteractionType.DIAGNOSTIC,
-        source=orchestration.source,
-        request_context=context,
-        response=orchestration.response.to_dict(),
-        failure_code=orchestration.failure_code,
-    )
-    MisconceptionRecord.objects.create(
-        learning_session=learning_session,
-        concept=exercise.activity.concept,
-        code=orchestration.response.possible_misconception,
-        status=MisconceptionRecord.Status.HYPOTHESIS,
-        evidence=(
-            f'{orchestration.source} diagnostic hypothesis with confidence '
-            f'{orchestration.response.diagnostic_confidence:.2f}.'
-        ),
-    )
+    with transaction.atomic():
+        interaction = CoachInteraction.objects.create(
+            learning_session=learning_session,
+            learner_attempt=attempt,
+            interaction_type=CoachInteraction.InteractionType.DIAGNOSTIC,
+            source=orchestration.source,
+            request_context=context,
+            response=orchestration.response.to_dict(),
+            failure_code=orchestration.failure_code,
+        )
+        MisconceptionRecord.objects.create(
+            learning_session=learning_session,
+            concept=exercise.activity.concept,
+            code=orchestration.response.possible_misconception,
+            status=MisconceptionRecord.Status.HYPOTHESIS,
+            evidence=(
+                f'{orchestration.source} diagnostic hypothesis with confidence '
+                f'{orchestration.response.diagnostic_confidence:.2f}.'
+            ),
+        )
     return interaction
 
 
@@ -313,7 +364,6 @@ def _require_code(source_code):
         raise ValidationError('Write some code before submitting.')
 
 
-@transaction.atomic
 def submit_code(*, learning_session, exercise, source_code, reasoning='', gateway=None, ai_provider=None):
     """Grade one submission and keep it as evidence.
 
@@ -321,6 +371,21 @@ def submit_code(*, learning_session, exercise, source_code, reasoning='', gatewa
     the learner resubmits until the code passes. Code that could not be run is saved
     without moving the learner, because nothing is known about it.
     """
+    was_first_step = learning_session.current_state == WorkflowState.FIRST_ATTEMPT
+    attempt, result = _save_submission(
+        learning_session=learning_session, exercise=exercise,
+        source_code=source_code, reasoning=reasoning, gateway=gateway,
+    )
+    # Outside the transaction: a slow AI answer must not keep other learners from saving.
+    if was_first_step and learning_session.current_state == WorkflowState.GUIDED_REVISION:
+        _ensure_diagnostic_interaction(
+            learning_session=learning_session, exercise=exercise, attempt=attempt, ai_provider=ai_provider,
+        )
+    return attempt, result
+
+
+@transaction.atomic
+def _save_submission(*, learning_session, exercise, source_code, reasoning, gateway):
     _require_valid_exercise_configuration(exercise)
     _require_code(source_code)
     locked_session = LearningSession.objects.select_for_update().get(pk=learning_session.pk)
@@ -336,12 +401,10 @@ def submit_code(*, learning_session, exercise, source_code, reasoning='', gatewa
         reasoning=reasoning,
         revision_number=0 if latest_number is None else latest_number + 1,
     )
+    test_case_ids = _original_test_case_ids(exercise)
     runner = gateway or get_code_execution_gateway()
-    result = runner.run(build_python_request(
-        source_code=source_code,
-        test_case_ids=_original_test_case_ids(exercise),
-    ))
-    attempt.evaluation = _execution_evidence(result)
+    result = runner.run(build_python_request(source_code=source_code, test_case_ids=test_case_ids))
+    attempt.evaluation = _execution_evidence(result, test_case_ids)
     attempt.save(update_fields=('evaluation',))
 
     if result.status in NOT_JUDGED:
@@ -350,12 +413,6 @@ def submit_code(*, learning_session, exercise, source_code, reasoning='', gatewa
         transition_session(locked_session, WorkflowState.RESPONSE_EVALUATION)
         if result.status != ExecutionStatus.PASSED:
             transition_session(locked_session, WorkflowState.DIAGNOSIS)
-            _ensure_diagnostic_interaction(
-                learning_session=locked_session,
-                exercise=exercise,
-                attempt=attempt,
-                ai_provider=ai_provider,
-            )
             transition_session(locked_session, WorkflowState.GUIDED_REVISION)
     if result.status == ExecutionStatus.PASSED:
         transition_session(locked_session, WorkflowState.TEACH_BACK)
@@ -404,22 +461,23 @@ def _teach_back_prompt_context(explanation, rubric, *, operation=''):
     }
 
 
-@transaction.atomic
+def _require_teach_back_step(learning_session):
+    if learning_session.current_state != WorkflowState.TEACH_BACK:
+        raise ValidationError('Teach-Back is not available at this step.')
+
+
 def submit_teach_back(*, learning_session, explanation, ai_provider=None):
     explanation = str(explanation).strip()
     if not explanation:
         raise ValidationError('Write your explanation before submitting.')
-    locked_session = LearningSession.objects.select_for_update().get(pk=learning_session.pk)
-    if locked_session.current_state != WorkflowState.TEACH_BACK:
-        raise ValidationError('Teach-Back is not available at this step.')
-    verified_revision = locked_session.attempts.order_by('-revision_number', '-created_at').first()
+    current_session = LearningSession.objects.get(pk=learning_session.pk)
+    _require_teach_back_step(current_session)
+    verified_revision = current_session.attempts.order_by('-revision_number', '-created_at').first()
     if not verified_revision or verified_revision.evaluation.get('status') != ExecutionStatus.PASSED.value:
         raise ValidationError('Teach-Back requires a revision verified as PASSED by the isolated runner.')
     activity_rubric = verified_revision.activity.rubric
     _exercise_for_activity(verified_revision.activity)
     rubric = _explanation_rubric(verified_revision.activity)
-    # One follow-up question, then the model explanation: this step must not become a wall.
-    already_asked = locked_session.teach_back_attempts.exists()
     # The single explanation is judged against every criterion that applies.
     response = {criterion['field']: explanation for criterion in rubric['criteria']}
     # The local evaluator both validates the rubric and provides a deterministic fallback.
@@ -442,6 +500,20 @@ def submit_teach_back(*, learning_session, explanation, ai_provider=None):
         allowed_misconception_codes=allowed_misconceptions,
         provider=ai_provider,
     )
+    # The lock is only taken now: a slow AI answer must not keep other learners from saving.
+    return _save_teach_back(
+        learning_session=learning_session, verified_revision=verified_revision,
+        explanation=explanation, rubric=rubric, orchestration=orchestration,
+    )
+
+
+@transaction.atomic
+def _save_teach_back(*, learning_session, verified_revision, explanation, rubric, orchestration):
+    locked_session = LearningSession.objects.select_for_update().get(pk=learning_session.pk)
+    _require_teach_back_step(locked_session)
+    # One follow-up question, then the model explanation: this step must not become a wall.
+    already_asked = locked_session.teach_back_attempts.exists()
+    activity_rubric = verified_revision.activity.rubric
     evaluations = {item.field: item for item in orchestration.response.field_evaluations}
     unmet = [item for item in rubric['criteria'] if not evaluations[item['field']].understood]
     misconception_code = orchestration.response.misconception_code
@@ -555,7 +627,7 @@ def submit_transfer_check(*, learning_session, exercise, source_code, reasoning=
         reasoning=reasoning,
         used_assistance=False,
         passed=result.status == ExecutionStatus.PASSED,
-        evaluation=_execution_evidence(result),
+        evaluation=_execution_evidence(result, test_case_ids),
     )
     if result.status in {ExecutionStatus.NOT_EXECUTED, ExecutionStatus.RUNNER_ERROR}:
         learning_session.current_state = locked_session.current_state
@@ -618,18 +690,17 @@ def submit_transfer_check(*, learning_session, exercise, source_code, reasoning=
     return transfer, result
 
 
-@transaction.atomic
-def request_curated_hint(*, learning_session, ai_provider=None):
-    locked_session = LearningSession.objects.select_for_update().get(pk=learning_session.pk)
-    if not hints_allowed(locked_session.current_state):
+def _attempt_and_last_hint(learning_session):
+    """(latest attempt, latest hint or None), or PermissionDenied while no new hint is due."""
+    if not hints_allowed(learning_session.current_state):
         raise PermissionDenied('Hints are available only during guided revision.')
-    latest_attempt = locked_session.attempts.order_by(
+    latest_attempt = learning_session.attempts.order_by(
         '-revision_number', '-created_at', '-pk'
     ).first()
     if latest_attempt is None:
         raise PermissionDenied('Submit an attempt before requesting a hint.')
 
-    existing_reveal = locked_session.coach_interactions.filter(
+    existing_reveal = learning_session.coach_interactions.filter(
         interaction_type=CoachInteraction.InteractionType.HINT,
         request_context__phase='revision',
         response__should_reveal_solution=True,
@@ -637,12 +708,17 @@ def request_curated_hint(*, learning_session, ai_provider=None):
     if existing_reveal:
         raise PermissionDenied('The final Revision solution has already been unlocked.')
     latest_hint = HintUsage.objects.select_related('learner_attempt').filter(
-        learner_attempt__learning_session=locked_session
+        learner_attempt__learning_session=learning_session
     ).order_by('-created_at', '-pk').first()
     if latest_hint and latest_hint.learner_attempt_id == latest_attempt.pk:
         raise PermissionDenied('Try the last hint and submit again before asking for another one.')
     if latest_hint and latest_hint.learner_attempt.answer.strip() == latest_attempt.answer.strip():
         raise PermissionDenied('Change your code before asking for another hint.')
+    return latest_attempt, latest_hint
+
+
+def request_curated_hint(*, learning_session, ai_provider=None):
+    latest_attempt, latest_hint = _attempt_and_last_hint(LearningSession.objects.get(pk=learning_session.pk))
     reveal_solution = bool(latest_hint and latest_hint.level == 4)
     next_level = 4 if reveal_solution else (1 if latest_hint is None else latest_hint.level + 1)
     response_type = (
@@ -698,20 +774,25 @@ def request_curated_hint(*, learning_session, ai_provider=None):
         should_reveal_solution=reveal_solution,
         provider=ai_provider,
     )
-    CoachInteraction.objects.create(
-        learning_session=locked_session,
-        learner_attempt=latest_attempt,
-        interaction_type=CoachInteraction.InteractionType.HINT,
-        source=orchestration.source,
-        request_context={**context, 'phase': 'revision'},
-        response=orchestration.response.to_dict(),
-        failure_code=orchestration.failure_code,
-    )
-    hint = HintUsage.objects.create(
-        learner_attempt=latest_attempt,
-        level=next_level,
-        content=orchestration.response.message,
-    )
+    # The lock is only taken now: a slow AI answer must not keep other learners from saving.
+    with transaction.atomic():
+        locked_session = LearningSession.objects.select_for_update().get(pk=learning_session.pk)
+        # A double click must not use up two hints.
+        _attempt_and_last_hint(locked_session)
+        CoachInteraction.objects.create(
+            learning_session=locked_session,
+            learner_attempt=latest_attempt,
+            interaction_type=CoachInteraction.InteractionType.HINT,
+            source=orchestration.source,
+            request_context={**context, 'phase': 'revision'},
+            response=orchestration.response.to_dict(),
+            failure_code=orchestration.failure_code,
+        )
+        hint = HintUsage.objects.create(
+            learner_attempt=latest_attempt,
+            level=next_level,
+            content=orchestration.response.message,
+        )
     hint.solution_revealed = reveal_solution
     return hint
 

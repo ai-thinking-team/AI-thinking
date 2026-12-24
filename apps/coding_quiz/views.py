@@ -16,6 +16,7 @@ from apps.code_runner.browser import BrowserExecutionGateway, browser_cases
 from apps.code_runner.runner import isolated_runner_configured
 from apps.learning_core.models import Concept, Topic
 from apps.learning_core.state_machine import WorkflowState
+from runner_service.harness import TEST_CATALOG
 
 from . import exercise_list
 from .forms import CodeForm, ExplainForm
@@ -24,12 +25,15 @@ from .services import (
     execution_status_feedback,
     get_demo_session,
     open_session,
+    outcomes_by_test,
     request_curated_hint,
     reset_demo_session,
+    submission_history,
     submit_code,
     submit_teach_back,
     submit_transfer_check,
 )
+from .statement import problem_statement
 
 
 STEPS = (
@@ -70,12 +74,14 @@ def _exercise_list(request, group=None):
         return redirect('coding_quiz:exercise_detail', slug=random.choice(exercises).slug)
 
     stats = exercise_list.acceptance_stats()
+    scores = exercise_list.best_scores(request.session.session_key)
     page = Paginator(exercises, exercise_list.PAGE_SIZE).get_page(request.GET.get('page'))
     rows = [
         {
             'exercise': item,
             'stats': stats.get(item.activity_id),
             'status': statuses.get(item.activity_id, exercise_list.NOT_STARTED),
+            'score': scores.get(item.activity_id),
         }
         for item in page
     ]
@@ -144,7 +150,7 @@ def _handle_action(request, learning_session, exercise, forms):
         return None
 
     if action == 'submit':
-        _attempt, result = submit_code(
+        attempt, result = submit_code(
             learning_session=learning_session,
             exercise=exercise,
             source_code=form.cleaned_data['source_code'],
@@ -152,7 +158,9 @@ def _handle_action(request, learning_session, exercise, forms):
             gateway=_gateway(form),
         )
         if result.status.value == 'PASSED':
-            messages.success(request, _t('All tests passed. One last step: explain why it works.'))
+            messages.success(request, _t('%(passed)s/%(total)s tests passed. One last step: explain why it works.') % {
+                'passed': attempt.evaluation['passed_tests'], 'total': attempt.evaluation['total_tests'],
+            })
     elif action == 'hint':
         request_curated_hint(learning_session=learning_session)
     elif action == 'explain':
@@ -185,18 +193,23 @@ def _handle_action(request, learning_session, exercise, forms):
     return redirect(request.path)
 
 
-def _run_config(exercise, *, challenge):
+def _run_config(exercise, statement, *, challenge):
     test_ids = exercise.transfer_test_ids if challenge else [
         *exercise.public_test_ids, *exercise.hidden_test_ids,
     ]
-    cases = browser_cases(test_ids)
+    sample = statement['samples'][0]
     in_browser = not isolated_runner_configured()
     return {
         'workerUrl': static('js/python-worker.js'),
         'pythonUrl': settings.BROWSER_PYTHON_URL,
         'gradeInBrowser': in_browser,
+        # What "Run" tries; the page shows this one with its output anyway.
+        'example': browser_cases([sample['id']])[0] | {
+            'expected': TEST_CATALOG[sample['id']]['expected'],
+            'input': sample['input'], 'output': sample['output'],
+        },
         # Hidden inputs are only sent when this browser has to run them.
-        'cases': cases if in_browser else [case for case in cases if case['public']],
+        'cases': browser_cases(test_ids) if in_browser else [],
     }
 
 
@@ -209,10 +222,7 @@ def exercise(request, slug='double-numbers'):
         active=True,
     )
     learning_session = _browser_learning_session(request, selected_exercise)
-    attempts = list(learning_session.attempts.order_by('revision_number', 'created_at'))
-    for attempt in attempts:
-        attempt.result_label = execution_status_feedback(attempt.evaluation.get('status'))['label']
-    latest_attempt = attempts[-1] if attempts else None
+    latest_attempt = learning_session.attempts.order_by('-revision_number', '-created_at').first()
     solution = learning_session.coach_interactions.filter(
         interaction_type='HINT',
         request_context__phase='revision',
@@ -265,6 +275,16 @@ def exercise(request, slug='double-numbers'):
         interaction_type='DIAGNOSTIC',
     ).order_by('-created_at', '-pk').first()
 
+    if stage == 'challenge':
+        # The challenge has no public test, so its largest input doubles as the example.
+        sample = max(selected_exercise.transfer_test_ids, key=lambda test_id: len(repr(TEST_CATALOG[test_id]['args'])))
+        statement = problem_statement([sample])
+    else:
+        statement = problem_statement(selected_exercise.public_test_ids, selected_exercise.starter_code)
+    submissions, submission_count = submission_history(
+        browser_session_key=request.session.session_key, exercise=selected_exercise,
+    )
+
     return render(request, 'coding_quiz/exercise.html', {
         'exercise': selected_exercise,
         'learning_session': learning_session,
@@ -276,8 +296,11 @@ def exercise(request, slug='double-numbers'):
         'code_form': forms['submit'],
         'explain_form': forms['explain'],
         'challenge_form': forms['challenge'],
-        'attempts': attempts,
+        'statement': statement,
+        'submissions': submissions,
+        'submission_count': submission_count,
         'evaluation': evaluation,
+        'test_outcomes': outcomes_by_test(evaluation, selected_exercise) if evaluation else [],
         'execution_feedback': execution_status_feedback(evaluation['status']) if evaluation else None,
         'failed_public_tests': [
             test for test in (evaluation or {}).get('tests', ()) if 'expected' in test
@@ -292,6 +315,6 @@ def exercise(request, slug='double-numbers'):
         'teach_back': learning_session.teach_back_attempts.order_by('-created_at', '-pk').first(),
         'challenge_attempt': latest_challenge,
         'mastery_record': learning_session.mastery_records.order_by('-created_at').first(),
-        'run_config': _run_config(selected_exercise, challenge=stage == 'challenge'),
+        'run_config': _run_config(selected_exercise, statement, challenge=stage == 'challenge'),
         'ai_status': ai_provider_status(),
     })

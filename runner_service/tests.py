@@ -177,6 +177,16 @@ class HarnessTests(TestCase):
         self.assertEqual(result['tests'][0]['expected'], [2, 6])
         self.assertEqual(result['tests'][0]['actual'], [1, 3])
 
+    def test_every_case_runs_so_that_the_passed_ones_can_be_counted(self):
+        result = execute({
+            'language': 'python',
+            'source_code': 'def double_numbers(numbers):\n    return [numbers[0] * 2] and [2 * n for n in numbers]',
+            'test_case_ids': ['empty-list', 'double-public', 'negative-values'],
+        })
+
+        self.assertEqual(result['status'], 'RUNTIME_ERROR')
+        self.assertEqual([test['passed'] for test in result['tests']], [False, True, True])
+
     def test_missing_required_function_is_classified_as_logic_error(self):
         result = execute({
             'language': 'python',

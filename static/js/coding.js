@@ -62,7 +62,12 @@ class PythonRunner {
       this.worker.postMessage({
         run,
         source,
-        cases: cases.map((item) => ({ id: item.id, function: item.function, args: JSON.stringify(item.args) })),
+        cases: cases.map((item) => ({
+          id: item.id,
+          function: item.function,
+          args: JSON.stringify(item.args),
+          expected: JSON.stringify(item.expected),
+        })),
       });
     });
   }
@@ -104,20 +109,13 @@ function runAndSubmit(textarea, editor) {
     return python.run(textarea.value, cases);
   };
 
-  // The learner sees Python's own notation, taken from the raw JSON.
-  const shown = (raw) => raw.replace(/\bnull\b/g, 'None').replace(/\btrue\b/g, 'True').replace(/\bfalse\b/g, 'False');
   const report = (item, raw) => {
     const outcome = JSON.parse(raw);
     const lines = [];
-    const rows = [[text.input, item.args.map((value) => JSON.stringify(value)).join(', ')]];
+    const rows = [[text.input, item.input], [text.expected, item.output]];
     if (outcome.kind === 'ok') {
-      const actual = JSON.stringify(outcome.value);
-      if ('expected' in item) {
-        const matches = actual === JSON.stringify(item.expected);
-        lines.push(`${matches ? '✓' : '✗'} ${matches ? text.exampleOk : text.exampleWrong}`);
-        rows.push([text.expected, JSON.stringify(item.expected)]);
-      }
-      rows.push([text.result, actual]);
+      lines.push(outcome.matches ? `✓ ${text.exampleOk}` : `✗ ${text.exampleWrong}`);
+      rows.push([text.result, outcome.shown]);
     } else if (outcome.kind === 'timeout') lines.push(`✗ ${text.timeout}`);
     else if (outcome.kind === 'missing_function') lines.push(`✗ ${text.missing} ${item.function}`);
     else lines.push(`✗ ${outcome.error_type || 'SyntaxError'}: ${outcome.message}`);
@@ -128,7 +126,7 @@ function runAndSubmit(textarea, editor) {
     rows.forEach(([label, value]) => {
       const row = table.insertRow();
       row.append(Object.assign(document.createElement('th'), { scope: 'row', textContent: label }));
-      const code = Object.assign(document.createElement('code'), { textContent: shown(value) });
+      const code = Object.assign(document.createElement('code'), { textContent: value });
       row.insertCell().append(code);
     });
     output.append(table);
@@ -141,7 +139,7 @@ function runAndSubmit(textarea, editor) {
     output.scrollIntoView({ block: 'nearest' });
   };
 
-  const example = config.cases.find((item) => item.public) || config.cases[0];
+  const { example } = config;
   if (python && example) {
     runButton.hidden = false;
     runButton.addEventListener('click', async () => {
@@ -169,6 +167,37 @@ function runAndSubmit(textarea, editor) {
     form.elements.browser_results.value = results;
     form.submit();
   });
+}
+
+// The server only knows UTC.
+function localTimes() {
+  const format = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'short', timeStyle: 'medium' });
+  document.querySelectorAll('time[data-local]').forEach((item) => {
+    item.textContent = format.format(new Date(item.dateTime));
+  });
+}
+
+// Without this script the submissions simply follow the problem.
+function problemTabs() {
+  const tabs = [...document.querySelectorAll('.ide-tabs [role="tab"]')];
+  const select = (tab) => tabs.forEach((item) => {
+    const selected = item === tab;
+    item.setAttribute('aria-selected', selected);
+    item.tabIndex = selected ? 0 : -1;
+    document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+  });
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (event) => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const next = tabs[(index + step + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+  if (tabs.length) select(tabs[0]);
 }
 
 (() => {
@@ -219,6 +248,8 @@ function runAndSubmit(textarea, editor) {
   }
 
   runAndSubmit(textarea, editor);
+  localTimes();
+  problemTabs();
   document.querySelector('[data-error-summary]')?.focus();
 
   const split = document.querySelector('.ide-split');

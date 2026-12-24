@@ -14,18 +14,15 @@ MAX_RESULT_CHARS = 64_000
 
 
 def browser_cases(test_case_ids):
-    """What the page needs to run the tests. Hidden tests keep their expected value here."""
-    cases = []
-    for test_id in test_case_ids:
-        test = TEST_CATALOG[test_id]
-        case = {
-            'id': test_id, 'function': test['function'],
-            'args': list(test['args']), 'public': test['public'],
+    """What the page needs to run the tests. Expected values stay on the server."""
+    return [
+        {
+            'id': test_id,
+            'function': TEST_CATALOG[test_id]['function'],
+            'args': list(TEST_CATALOG[test_id]['args']),
         }
-        if test['public']:
-            case['expected'] = test['expected']
-        cases.append(case)
-    return cases
+        for test_id in test_case_ids
+    ]
 
 
 class BrowserExecutionGateway:

@@ -7,6 +7,8 @@ Git, while MySQL stores the published runtime records used by the web app.
 
 Validation checks required exercise fields, unique slug/order/title, rubric structure, public versus
 hidden runner IDs, Transfer Check IDs, and known IDs in `runner_service.harness.TEST_CATALOG`.
+The input and output shown to learners come from the public tests in that catalog; parameter names come
+from the starter code.
 
 ```powershell
 .\venv\Scripts\python.exe manage.py validate_coding_catalog

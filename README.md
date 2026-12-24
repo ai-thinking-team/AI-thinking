@@ -23,7 +23,7 @@ AIに聞けば、考えなくてもすぐ答えが返ってくる。その結果
 <td width="50%">
 
 **コーディング**
-コードを書いて実行 → 間違えたらAIコーチの質問と段階的なヒントで直す → 自分の言葉で説明 →（任意）ヒントなしのチャレンジで習得判定
+問題文・入力・出力を読んでコードを書く → 提出すると全テストを実行し、合格数（例 2/3）を履歴に保存 → 間違えたらAIコーチの質問と段階的なヒントで直す → 自分の言葉で説明 →（任意）ヒントなしのチャレンジで習得判定
 
 <img src="static/img/screenshots/coding.png" alt="コーディング教科のトピック選択画面" width="380">
 
@@ -145,7 +145,7 @@ Design a learning experience that lets students think, judge, and grow for thems
 <td width="50%">
 
 **Coding**
-Write code and run it → if it fails, fix it with the AI coach's question and step-by-step hints → explain it in your own words → optional challenge without hints for the mastery decision
+Read the task with its input and output, then write code → submitting runs every test and keeps the score (such as 2/3) in your history → if it fails, fix it with the AI coach's question and step-by-step hints → explain it in your own words → optional challenge without hints for the mastery decision
 
 <img src="static/img/screenshots/coding.png" alt="Coding topic selection screen" width="380">
 
@@ -394,7 +394,7 @@ Trong thời đại AI được sử dụng như một điều hiển nhiên, h�
 <td width="50%">
 
 **Lập trình (Coding)**
-Viết code và chạy thử → nếu sai, sửa cùng câu hỏi và gợi ý từng bước của gia sư AI → giải thích lại bằng lời của mình → thử thách không gợi ý (tự chọn) để xác nhận thành thạo
+Đọc đề bài kèm input và output rồi viết code → khi nộp, hệ thống chạy hết các test và lưu số test đúng (ví dụ 2/3) vào lịch sử → nếu sai, sửa cùng câu hỏi và gợi ý từng bước của gia sư AI → giải thích lại bằng lời của mình → thử thách không gợi ý (tự chọn) để xác nhận thành thạo
 
 <img src="static/img/screenshots/coding.png" alt="Màn hình chọn chủ đề lập trình" width="380">
 

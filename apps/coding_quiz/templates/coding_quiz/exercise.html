@@ -29,9 +29,13 @@
 </header>
 
 <div class="ide-split">
-<section class="ide-pane" aria-labelledby="ide-problem-title">
-<h2 class="ide-pane-head" id="ide-problem-title">{% trans "Problem" %}</h2>
+<section class="ide-pane" aria-label="{% trans 'Problem' %}">
+<div class="ide-pane-head ide-tabs" role="tablist" aria-label="{% trans 'Problem' %}">
+  <button type="button" role="tab" id="tab-problem" aria-controls="panel-problem" aria-selected="true">{% trans "Problem" %}</button>
+  <button type="button" role="tab" id="tab-submissions" aria-controls="panel-submissions" aria-selected="false">{% trans "Your submissions" %} ({{ submission_count }})</button>
+</div>
 <div class="ide-pane-body">
+<div role="tabpanel" id="panel-problem" aria-labelledby="tab-problem">
 {% if stage == 'fix' %}
 <section class="ide-coach" id="coach">
   <h3>{% trans "AI coach" %}</h3>
@@ -55,28 +59,42 @@
 {% endif %}
 
 <section class="problem-panel">
-{% if stage == 'challenge' %}
-  <h3>{% trans "Challenge" %}</h3>
-  <p>{{ exercise.transfer_prompt }}</p>
-  <p class="locked-note">{% trans "Same idea, new task. No hints here: this shows what you can do on your own." %}</p>
-{% else %}
-  <h3>{% trans "Exercise" %}</h3>
-  <p>{{ exercise.activity.prompt }}</p>
-  <h3>{% trans "Example" %}</h3>
-  <p>{{ exercise.public_test_description }}</p>
-  <h3>{% trans "Starter code" %}</h3>
-  <pre><code>{{ exercise.starter_code }}</code></pre>
-{% endif %}
+  <h3>{% if stage == 'challenge' %}{% trans "Challenge" %}{% else %}{% trans "Problem" %}{% endif %}</h3>
+  <p>{% if stage == 'challenge' %}{{ exercise.transfer_prompt }}{% else %}{{ exercise.activity.prompt }}{% endif %}</p>
+  <p>{% trans "Function to write" %}: <code>{{ statement.function }}</code></p>
+  <table class="ide-samples">
+    <thead><tr><th scope="col">{% trans "Input" %}</th><th scope="col">{% trans "Matching output" %}</th></tr></thead>
+    <tbody>
+    {% for sample in statement.samples %}<tr><td><pre>{{ sample.input }}</pre></td><td><pre>{{ sample.output }}</pre></td></tr>{% endfor %}
+    </tbody>
+  </table>
+  {% if stage == 'challenge' %}<p class="locked-note">{% trans "Same idea, new task. No hints here: this shows what you can do on your own." %}</p>{% endif %}
 </section>
+</div>
 
-{% if attempts and stage != 'challenge' %}
-<section>
-  <h3>{% trans "Your submissions" %}</h3>
-  {% for attempt in attempts reversed %}
-    <details><summary>#{{ forloop.revcounter }} · {{ attempt.result_label }}</summary><pre><code>{{ attempt.answer }}</code></pre>{% if attempt.reasoning %}<p>{{ attempt.reasoning }}</p>{% endif %}</details>
-  {% endfor %}
-</section>
-{% endif %}
+<div role="tabpanel" id="panel-submissions" aria-labelledby="tab-submissions">
+  {% if submissions %}
+  <ol class="ide-history">
+    {% for item in submissions %}
+    <li>
+      <details>
+        <summary>
+          <span class="ide-history-number">#{{ item.number }}</span>
+          <span class="ide-history-label{% if item.passed %} is-passed{% endif %}">{{ item.label }}</span>
+          <span class="ide-history-score">{% if item.total_tests %}{% blocktrans with passed=item.passed_tests total=item.total_tests %}{{ passed }}/{{ total }} tests{% endblocktrans %}{% endif %}</span>
+          <time datetime="{{ item.created_at|date:'c' }}" data-local>{{ item.created_at|date:"Y-m-d H:i" }} UTC</time>
+        </summary>
+        <pre><code>{{ item.code }}</code></pre>
+        {% if item.note %}<p>{{ item.note }}</p>{% endif %}
+      </details>
+    </li>
+    {% endfor %}
+  </ol>
+  {% if submission_count > submissions|length %}<p class="locked-note">{% blocktrans with shown=submissions|length %}Showing the latest {{ shown }} of {{ submission_count }}.{% endblocktrans %}</p>{% endif %}
+  {% else %}
+  <p>{% trans "Nothing submitted yet. Every submission is kept here with the number of tests it passed." %}</p>
+  {% endif %}
+</div>
 </div>
 </section>
 
@@ -89,10 +107,22 @@
 {% if stage == 'code' or stage == 'fix' %}
   {% if evaluation %}
   <div class="status">
+    {% if evaluation.total_tests %}
+    <p class="ide-score">{% blocktrans with passed=evaluation.passed_tests total=evaluation.total_tests %}{{ passed }}/{{ total }} tests passed{% endblocktrans %}</p>
+    <ul class="ide-test-list">
+      {% for test in test_outcomes %}
+      <li class="is-{{ test.state }}">{% if test.state == 'passed' %}<span role="img" aria-label="{% trans 'Passed' %}">✓</span>{% elif test.state == 'failed' %}<span role="img" aria-label="{% trans 'Not passed' %}">✗</span>{% else %}–{% endif %} {% trans "Test" %} {{ test.number }}{% if test.hidden %} ({% trans "hidden" %}){% endif %}{% if test.error %} · {{ test.error }}{% elif test.state == 'not_run' %} · {% trans "not run" %}{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if evaluation.status == 'LOGIC_ERROR' and evaluation.total_tests and not evaluation.tests %}
+    <p><strong>{% trans "Define this function first:" %}</strong> <code>{{ statement.function }}</code></p>
+    {% else %}
     <p><strong>{{ execution_feedback.label }}.</strong> {{ execution_feedback.guidance }}</p>
+    {% endif %}
     {% if evaluation.status == 'SYNTAX_ERROR' or evaluation.status == 'RUNTIME_ERROR' %}<p><code>{{ evaluation.message }}</code></p>{% endif %}
     {% for test in failed_public_tests %}
-      <p>{% trans "Expected" %}: <code>{{ test.expected }}</code> · {% trans "Your result" %}: <code>{{ test.actual }}</code></p>
+      <p>{% trans "Expected" %}: <code>{{ test.expected|stringformat:'r' }}</code> · {% trans "Your result" %}: <code>{{ test.actual|stringformat:'r' }}</code></p>
     {% endfor %}
   </div>
   {% endif %}
@@ -122,6 +152,7 @@
       <p>{% trans "Your code works. Compare your explanation with this one:" %}</p>
       <blockquote>{{ teach_back.feedback }}</blockquote>
     {% endif %}
+    {% if challenge_attempt.evaluation.total_tests %}<p class="ide-score">{% blocktrans with passed=challenge_attempt.evaluation.passed_tests total=challenge_attempt.evaluation.total_tests %}{{ passed }}/{{ total }} tests passed{% endblocktrans %}</p>{% endif %}
     {% if mastery_record.status == 'MASTERED' %}
       <p><strong>{% trans "Challenge passed: you can use this idea on your own." %}</strong></p>
     {% elif mastery_record %}

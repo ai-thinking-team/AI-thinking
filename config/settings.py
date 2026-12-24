@@ -148,6 +148,9 @@ elif DB_ENGINE == 'sqlite':
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
             'NAME': BASE_DIR / 'db.sqlite3',
+            # Learners save at the same time: queue for the lock when a transaction starts.
+            # SQLite's default fails at once with "database is locked" when it upgrades later.
+            'OPTIONS': {'transaction_mode': 'IMMEDIATE', 'timeout': 20},
         }
     }
 else:

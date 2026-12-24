@@ -3,7 +3,7 @@
 const HARNESS = `
 import contextlib, io, json, traceback
 
-def run_case(source, function, args):
+def run_case(source, function, args, expected):
     printed = io.StringIO()
     def report(**outcome):
         return json.dumps({**outcome, 'printed': printed.getvalue()[-2000:]})
@@ -22,7 +22,9 @@ def run_case(source, function, args):
                 return report(kind='missing_function')
             value = target(*json.loads(args))
         json.dumps(value)
-        return report(kind='ok', value=value)
+        # The server judges submissions; this only tells the learner about the example.
+        matches = expected is not None and json.loads(json.dumps(value)) == json.loads(expected)
+        return report(kind='ok', value=value, shown=repr(value)[:500], matches=matches)
     except BaseException as error:
         lines = [frame.lineno for frame in traceback.extract_tb(error.__traceback__) if frame.filename == 'solution.py']
         where = f' (line {lines[-1]})' if lines else ''
@@ -51,9 +53,10 @@ self.onmessage = async ({ data }) => {
   }
   // Python writes the JSON itself, so 2 and 2.0 stay different.
   for (const item of data.cases) {
-    const outcome = runCase(data.source, item.function, item.args);
+    const outcome = runCase(data.source, item.function, item.args, item.expected);
     self.postMessage({ type: 'case', run: data.run, id: item.id, outcome });
-    if (JSON.parse(outcome).kind !== 'ok') break;
+    // Nothing more to learn from the other cases when the program itself is unusable.
+    if (['syntax_error', 'missing_function'].includes(JSON.parse(outcome).kind)) break;
   }
   self.postMessage({ type: 'done', run: data.run });
 };

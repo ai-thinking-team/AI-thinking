@@ -54,7 +54,7 @@ from, not the all-subjects grid, which is one level further up.{% endcomment %}
       <h3>Revision {{ attempt.revision_number }} · {{ attempt.created_at|date:"Y-m-d H:i:s" }}</h3>
       <pre><code>{{ attempt.answer }}</code></pre>
       <p><strong>Reasoning:</strong> {{ attempt.reasoning }}</p>
-      <p>{% if attempt.confidence %}<strong>Confidence:</strong> {{ attempt.confidence }}/5 · {% endif %}<strong>Evaluation:</strong> {{ attempt.evaluation.status|default:"not evaluated" }}{% if attempt.evaluation.message %} — {{ attempt.evaluation.message }}{% endif %}</p>
+      <p>{% if attempt.confidence %}<strong>Confidence:</strong> {{ attempt.confidence }}/5 · {% endif %}<strong>Evaluation:</strong> {{ attempt.evaluation.status|default:"not evaluated" }}{% if attempt.evaluation.total_tests %} ({{ attempt.evaluation.passed_tests }}/{{ attempt.evaluation.total_tests }} tests){% endif %}{% if attempt.evaluation.message %} — {{ attempt.evaluation.message }}{% endif %}</p>
       {% if attempt.hint_usage.all %}
         <div class="hint-history">
           <strong>Unlocked hints</strong>

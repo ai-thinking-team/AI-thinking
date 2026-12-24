@@ -483,28 +483,32 @@ def _run_learner(source_code, test):
 
 
 def grade(test_case_ids, run_case):
-    """Judge cases in order and stop at the first failure.
+    """Judge every case, so the learner sees how many pass; the first failure decides the status.
 
     `run_case(test_id)` reports what the learner's function did, as `worker.py` does.
     Shared with Django, which judges results computed in the learner's browser.
     """
     test_results = []
+    verdict = None
     for test_id in test_case_ids:
         test = TEST_CATALOG[test_id]
         outcome = run_case(test_id)
         kind = outcome.get('kind')
+        # These two concern the whole submission, not one case.
         if kind == 'syntax_error':
             return _result('SYNTAX_ERROR', f"Syntax error on {outcome.get('message', 'an unknown line')}")
-        if kind == 'timeout':
-            return _result('TIMEOUT', 'The code did not finish in time.')
         if kind == 'missing_function':
             return _result('LOGIC_ERROR', f"Required function `{test['function']}` was not defined.")
+        if kind == 'timeout':
+            # The remaining cases would most likely hang as well, so they are not run.
+            test_results.append({'id': test_id, 'passed': False, 'error': 'TimeoutError'})
+            verdict = verdict or ('TIMEOUT', 'The code did not finish in time.')
+            break
         if kind != 'ok':
-            return _result(
-                'RUNTIME_ERROR',
-                f"{outcome.get('error_type', 'RuntimeError')}: "
-                f"{outcome.get('message', 'Learner code failed.')}",
-            )
+            error = outcome.get('error_type', 'RuntimeError')
+            test_results.append({'id': test_id, 'passed': False, 'error': error})
+            verdict = verdict or ('RUNTIME_ERROR', f"{error}: {outcome.get('message', 'Learner code failed.')}")
+            continue
         actual = outcome.get('value')
         passed = actual == test['expected']
         evidence = {'id': test_id, 'passed': passed}
@@ -513,10 +517,12 @@ def grade(test_case_ids, run_case):
             evidence['actual'] = actual
         test_results.append(evidence)
         if not passed:
-            if test['public']:
-                return _result('OUTPUT_MISMATCH', 'A public test returned an unexpected result.', test_results)
-            return _result('LOGIC_ERROR', 'A hidden boundary test failed.', test_results)
-    return _result('PASSED', 'All requested public and hidden tests passed.', test_results)
+            verdict = verdict or (
+                ('OUTPUT_MISMATCH', 'A public test returned an unexpected result.') if test['public']
+                else ('LOGIC_ERROR', 'A hidden boundary test failed.')
+            )
+    status, message = verdict or ('PASSED', 'All requested public and hidden tests passed.')
+    return _result(status, message, test_results)
 
 
 def execute(payload):
@@ -540,9 +546,15 @@ def execute(payload):
             f'Syntax error on line {exc.lineno}: {clean_msg}',
         )
 
+    def run_case(test_id):
+        try:
+            return _run_learner(source_code, TEST_CATALOG[test_id])
+        except ExecutionTimedOut:
+            return {'kind': 'timeout'}
+
     _start_timeout()
     try:
-        return grade(test_case_ids, lambda test_id: _run_learner(source_code, TEST_CATALOG[test_id]))
+        return grade(test_case_ids, run_case)
     except ExecutionTimedOut:
         return _result('TIMEOUT', 'Execution exceeded the 2-second limit.')
     finally:

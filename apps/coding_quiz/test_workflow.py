@@ -6,9 +6,11 @@ from unittest import skipUnless
 from unittest.mock import Mock
 
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import connection
 from django.test import SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 
+from apps.ai_engine.exceptions import AIServiceUnavailable
 from apps.code_runner.browser import BrowserExecutionGateway, browser_cases
 from apps.code_runner.runner import ExecutionResult, ExecutionStatus
 from apps.code_runner.test_service import build_python_request
@@ -59,10 +61,9 @@ class BrowserGradingTests(SimpleTestCase):
         return BrowserExecutionGateway(results).run(request)
 
     def test_hidden_expectations_never_reach_the_page(self):
-        cases = {case['id']: case for case in browser_cases(TEST_IDS)}
-        self.assertEqual(cases['double-public']['expected'], [2, 6])
-        self.assertNotIn('expected', cases['empty-list'])
-        self.assertNotIn('expected', cases['negative-values'])
+        cases = browser_cases(TEST_IDS)
+        self.assertEqual([case['id'] for case in cases], list(TEST_IDS))
+        self.assertFalse(any('expected' in case for case in cases))
 
     def test_values_are_judged_by_the_server(self):
         self.assertEqual(self.grade(PASSED).status, ExecutionStatus.PASSED)
@@ -81,7 +82,21 @@ class BrowserGradingTests(SimpleTestCase):
             ({'kind': 'timeout'}, ExecutionStatus.TIMEOUT),
         ):
             with self.subTest(outcome=outcome['kind']):
-                self.assertEqual(self.grade(json.dumps({TEST_IDS[0]: outcome})).status, status)
+                results = json.loads(PASSED) | {TEST_IDS[0]: outcome}
+                self.assertEqual(self.grade(json.dumps(results)).status, status)
+
+    def test_one_failure_does_not_hide_the_other_tests(self):
+        crash = {'kind': 'runtime_error', 'error_type': 'IndexError', 'message': 'x'}
+        result = self.grade(json.dumps(json.loads(PASSED) | {'empty-list': crash}))
+        self.assertEqual(result.status, ExecutionStatus.RUNTIME_ERROR)
+        self.assertEqual([test['passed'] for test in result.tests], [True, False, True])
+        self.assertEqual(result.tests[1]['error'], 'IndexError')
+
+    def test_nothing_runs_after_an_endless_loop(self):
+        results = json.loads(browser_results([2, 6])) | {'empty-list': {'kind': 'timeout'}}
+        result = self.grade(json.dumps(results))
+        self.assertEqual(result.status, ExecutionStatus.TIMEOUT)
+        self.assertEqual([test['passed'] for test in result.tests], [True, False])
 
     def test_unusable_results_mean_not_checked_rather_than_wrong(self):
         for raw in ('', None, 'nope', '[]', '{"double-public": 1}', '{}', browser_results([2, 6]),
@@ -112,7 +127,9 @@ class ExerciseFlowTests(TestCase):
             ['Write code', 'Fix it with the AI coach', 'Explain it'],
         )
         problem, work = page.content.decode().split('class="ide-splitter"')
-        self.assertIn('should return [2, 6]', problem)
+        self.assertIn('double_numbers(numbers)', problem)
+        self.assertIn('<pre>numbers = [1, 3]</pre>', problem)
+        self.assertIn('<pre>[2, 6]</pre>', problem)
         self.assertNotIn('name="source_code"', problem)
         self.assertIn('name="source_code"', work)
         self.assertIn('class="skip-link"', problem)
@@ -149,7 +166,36 @@ class ExerciseFlowTests(TestCase):
             page = self.submit(RIGHT, PASSED)
             self.assertEqual(page.context['stage'], 'code')
             self.assertFalse(page.context['run_config']['gradeInBrowser'])
-            self.assertTrue(all(case['public'] for case in page.context['run_config']['cases']))
+            self.assertEqual(page.context['run_config']['cases'], [])
+            self.assertEqual(page.context['run_config']['example']['id'], 'double-public')
+
+    def test_every_submission_is_kept_with_the_number_of_tests_it_passed(self):
+        page = self.submit(WRONG, browser_results([1, 3], [], [-2, 0, 5]))
+        self.assertContains(page, '1/3 tests passed')
+        self.assertEqual([test['state'] for test in page.context['test_outcomes']], ['failed', 'passed', 'failed'])
+        self.submit(WRONG + '  # syntax', json.dumps({TEST_IDS[0]: {'kind': 'syntax_error', 'message': 'line 1'}}))
+        self.submit(RIGHT, '')
+        page = self.submit(RIGHT, PASSED)
+        self.assertContains(page, '3/3 tests passed')
+
+        def history(page):
+            return [(item['number'], item['passed_tests'], item['total_tests'], item['code']) for item in page.context['submissions']]
+
+        expected = [(4, 3, 3, RIGHT), (3, None, None, RIGHT), (2, 0, 3, WRONG + '  # syntax'), (1, 1, 3, WRONG)]
+        self.assertEqual(history(page), expected)
+        self.assertEqual(history(self.post('reset')), expected)
+        self.assertEqual(self.submit(WRONG, MISMATCH).context['submissions'][0]['number'], 5)
+
+        rows = self.client.get(reverse('coding_quiz:home')).context['rows']
+        self.assertEqual([row['score'] for row in rows if row['score']], [(3, 3)])
+        self.client.cookies.clear()
+        self.assertEqual(self.client.get(self.url).context['submissions'], [])
+
+    def test_a_missing_function_is_named_instead_of_blamed_on_the_logic(self):
+        page = self.submit('def other():\n    pass', json.dumps({TEST_IDS[0]: {'kind': 'missing_function'}}))
+        self.assertContains(page, '0/3 tests passed')
+        self.assertContains(page, '<strong>Define this function first:</strong> <code>double_numbers(numbers)</code>')
+        self.assertNotContains(page, 'Try an empty, zero or very small input')
 
     def test_empty_code_shows_an_inline_error(self):
         page = self.submit('', '')
@@ -199,6 +245,10 @@ class ExerciseFlowTests(TestCase):
         page = self.client.get(self.url, {'challenge': 1})
         self.assertEqual(page.context['stage'], 'challenge')
         self.assertNotContains(page, 'id="coach"')
+        self.assertEqual(page.context['statement'], {
+            'function': 'word_lengths',
+            'samples': [{'id': 'mixed-word-lengths', 'input': "['a', 'loop', 'python']", 'output': '[1, 4, 6]'}],
+        })
         self.assertContains(self.post('hint'), 'Hints are available only during guided revision')
 
         code = 'def word_lengths(words):\n    return [len(word) for word in words]'
@@ -213,6 +263,7 @@ class ExerciseFlowTests(TestCase):
         page = self.submit(code, results, action='challenge')
         self.assertEqual(self.state(), WorkflowState.MASTERED)
         self.assertContains(page, 'Challenge passed')
+        self.assertContains(page, '2/2 tests passed')
 
     def test_steps_cannot_be_skipped(self):
         self.client.get(self.url)
@@ -291,6 +342,24 @@ class ExerciseServiceTests(TestCase):
         attempt, result = self.submit(gateway=None)
         self.assertEqual(result.status, ExecutionStatus.NOT_EXECUTED)
         self.assertEqual(attempt.evaluation['status'], 'NOT_EXECUTED')
+
+    def test_a_slow_ai_never_holds_the_database(self):
+        depth = len(connection.savepoint_ids)
+
+        def slow(**kwargs):
+            self.assertEqual(len(connection.savepoint_ids), depth)
+            raise AIServiceUnavailable('offline')
+
+        provider = Mock()
+        provider.generate.side_effect = slow
+        self.gateway.run.return_value = ExecutionResult(ExecutionStatus.OUTPUT_MISMATCH, 'Wrong')
+        self.submit(WRONG, ai_provider=provider)
+        request_curated_hint(learning_session=self.session, ai_provider=provider)
+        self.gateway.run.return_value = ExecutionResult(ExecutionStatus.PASSED, 'Passed')
+        self.submit()
+        self.explain(provider=provider)
+        self.assertEqual(provider.generate.call_count, 3)
+        self.assertEqual(self.session.current_state, WorkflowState.TRANSFER_TASK)
 
     def test_coach_receives_only_privacy_minimized_signals(self):
         self.gateway.run.return_value = ExecutionResult(ExecutionStatus.FAILED, 'Wrong')

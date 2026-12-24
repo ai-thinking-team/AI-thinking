@@ -20,6 +20,13 @@ unassisted challenge. Where the sections below differ, this summary describes th
 - The Transfer Check is the optional challenge. An exercise counts as completed without it, but `MASTERED`
   still requires it.
 - Without `CODE_RUNNER_URL`, Python runs in the learner's browser and Django compares the results.
+- The problem page shows the task, the function to write, and an input with its matching output. The example
+  is built from the public test itself (`apps/coding_quiz/statement.py`), so it always agrees with the grading.
+- A submission runs every test, not only up to the first failure. The number of passed tests is stored in
+  `LearnerAttempt.evaluation` (`passed_tests`, `total_tests`). Hidden tests show only pass or fail.
+  An endless loop stops the run; the remaining tests count as not passed.
+- "Your submissions" lists every submission of this browser for the exercise with its score, including those
+  from before "Start again".
 
 ## 2. Project context
 

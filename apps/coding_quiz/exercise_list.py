@@ -60,6 +60,21 @@ def learner_statuses(browser_session_key):
     return statuses
 
 
+def best_scores(browser_session_key):
+    """{activity_id: (passed, total)} of this browser's best judged submission."""
+    if not browser_session_key:
+        return {}
+    best = {}
+    rows = LearnerAttempt.objects.filter(
+        learning_session__browser_session_key=browser_session_key,
+        learning_session__activity__coding_exercise__isnull=False,
+        evaluation__has_key='total_tests',
+    ).values_list('learning_session__activity_id', 'evaluation__passed_tests', 'evaluation__total_tests')
+    for activity_id, passed, total in rows:
+        best[activity_id] = max(best.get(activity_id, (0, total)), (passed, total))
+    return best
+
+
 def acceptance_stats():
     """{activity_id: {'attempts', 'solvers', 'rate'}} from submissions that really ran.
 

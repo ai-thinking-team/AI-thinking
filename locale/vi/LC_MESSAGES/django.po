@@ -249,9 +249,6 @@ msgstr ""
 msgid "Example"
 msgstr "Ví dụ"
 
-msgid "Starter code"
-msgstr "Code cho sẵn"
-
 msgid "Your submissions"
 msgstr "Các lần nộp"
 
@@ -329,7 +326,7 @@ msgid "Does not match the example yet."
 msgstr "Chưa khớp với ví dụ."
 
 msgid "Input"
-msgstr "Đầu vào"
+msgstr "Input"
 
 msgid "Printed output"
 msgstr "Nội dung in ra"
@@ -363,9 +360,6 @@ msgstr "Ý tưởng của bạn trong một hai câu (không bắt buộc)"
 
 msgid "Your explanation"
 msgstr "Lời giải thích của bạn"
-
-msgid "All tests passed. One last step: explain why it works."
-msgstr "Đã qua mọi test. Bước cuối: giải thích vì sao code chạy đúng."
 
 msgid "Your code is saved but could not be checked. You can submit it again."
 msgstr "Code đã được lưu nhưng chưa chấm được. Bạn có thể nộp lại."
@@ -1571,3 +1565,49 @@ msgid ""
 msgstr ""
 "Nội dung chữ trong tệp được gửi đến một dịch vụ AI để viết bản tóm tắt và "
 "thêm ví dụ thực tế. Tệp gốc không được lưu lại."
+
+msgid "Function to write"
+msgstr "Hàm cần viết"
+
+msgid "Matching output"
+msgstr "Output tương ứng"
+
+#, python-format
+msgid "%(passed)s/%(total)s tests"
+msgstr "%(passed)s/%(total)s test"
+
+#, python-format
+msgid "%(passed)s/%(total)s tests passed"
+msgstr "Đúng %(passed)s/%(total)s test"
+
+#, python-format
+msgid ""
+"%(passed)s/%(total)s tests passed. One last step: explain why it works."
+msgstr ""
+"Đúng %(passed)s/%(total)s test. Còn một bước cuối: giải thích vì sao code "
+"chạy đúng."
+
+#, python-format
+msgid "Showing the latest %(shown)s of %(submission_count)s."
+msgstr ""
+"Đang hiện %(shown)s lần nộp gần nhất trong tổng số %(submission_count)s lần."
+
+msgid ""
+"Nothing submitted yet. Every submission is kept here with the number of "
+"tests it passed."
+msgstr "Chưa có lần nộp nào. Mỗi lần nộp sẽ được lưu ở đây kèm số test đúng."
+
+msgid "Test"
+msgstr "Test"
+
+msgid "hidden"
+msgstr "ẩn"
+
+msgid "not run"
+msgstr "chưa chạy"
+
+msgid "Not passed"
+msgstr "Chưa đúng"
+
+msgid "Best submission: tests passed"
+msgstr "Lần nộp tốt nhất: số test đúng"

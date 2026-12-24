@@ -26,6 +26,7 @@ from .misconception_rules import (
 )
 from .models import CodingExercise
 from .services import execution_status_feedback
+from .statement import problem_statement
 from .teach_back_rubric import LOOP_VALUES_TEACH_BACK_RUBRIC, evaluate_teach_back
 
 
@@ -226,7 +227,7 @@ class CodingWorkflowBrowserTests(TestCase):
         square_url = reverse('coding_quiz:exercise_detail', args=('square-numbers',))
         self.assertContains(topic_page, square_url)
         square_page = self.client.get(square_url)
-        self.assertContains(square_page, 'square_numbers([2, -3])')
+        self.assertContains(square_page, 'numbers = [2, -3]')
 
     def test_unknown_coding_topic_returns_not_found(self):
         response = self.client.get(
@@ -308,7 +309,7 @@ class CodingWorkflowBrowserTests(TestCase):
             {'double-numbers', 'square-numbers'},
         )
         self.assertContains(square_page, 'Write code')
-        self.assertContains(square_page, 'square_numbers([2, -3])')
+        self.assertContains(square_page, 'numbers = [2, -3]')
 
     def test_database_rejects_two_active_sessions_for_same_exercise(self):
         self.client.get(self.url)
@@ -321,6 +322,15 @@ class CodingWorkflowBrowserTests(TestCase):
                 activity=existing.activity,
                 active_slot=True,
             )
+
+    def test_every_exercise_shows_its_parameters_with_the_example(self):
+        for item in CodingExercise.objects.filter(active=True):
+            with self.subTest(exercise=item.slug):
+                statement = problem_statement(item.public_test_ids, item.starter_code)
+                self.assertIn('(', statement['function'])
+                for sample in statement['samples']:
+                    self.assertTrue(all(' = ' in line for line in sample['input'].splitlines()))
+                    self.assertTrue(sample['output'])
 
     def test_catalog_validation_command_accepts_the_versioned_catalog(self):
         output = StringIO()
