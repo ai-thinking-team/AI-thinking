@@ -7,6 +7,8 @@ This document defines the shared learning process for the learning areas in the 
 1. Languages
 2. Programming
 
+The Study notes section supports exam revision and is not a learning area of its own: it condenses the learner's slides, asks recall questions, and points to the parts to read again.
+
 Every area must follow the same learning philosophy: learners think first, receive only the support they need, explain what they understand, and demonstrate that understanding on a new task.
 
 This is the project-level workflow. More detailed rules for the Programming area are defined in `CODING_WORKFLOW.md`.

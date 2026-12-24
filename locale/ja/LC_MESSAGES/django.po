@@ -1104,11 +1104,6 @@ msgstr "講義はここまでです。次は、見返さずに下の問題に答
 msgid "Turn your slides into study notes"
 msgstr "スライドを試験勉強用のまとめに"
 
-msgid ""
-"Upload slides or handouts from class. You get the main theory with real-life"
-" examples, then questions that show which parts to read again."
-msgstr "授業のスライドや配布資料をアップロードすると、理論の要点を身近な例つきでまとめます。そのあと問題に答えると、読み直すべき部分がわかります。"
-
 msgid "New summary"
 msgstr "新しい要約"
 
@@ -1132,11 +1127,6 @@ msgstr "要約の言語"
 
 msgid "Create the summary"
 msgstr "要約を作成"
-
-msgid ""
-"The text in your files is sent to an AI service to write the summary. The "
-"files themselves are not stored."
-msgstr "要約を書くため、ファイル内の文章をAIサービスに送信します。ファイル自体は保存しません。"
 
 msgid ""
 "AI is off here, so the summary is put together from the document's own "
@@ -1313,3 +1303,175 @@ msgstr "すべての問題をもう一度解く"
 
 msgid "Turn your slides into a short summary, then test yourself."
 msgstr "スライドを短い要約にして、理解度を確認しましょう。"
+
+#, python-format
+msgid "The document says: “%(sentence)s”"
+msgstr "資料の記述：「%(sentence)s」"
+
+msgid "Without looking back, what are the main ideas of this part?"
+msgstr "見返さずに、この部分の要点を書いてください。"
+
+#, python-format
+msgid "In your own words, what does “%(term)s” mean?"
+msgstr "「%(term)s」とは何か、自分の言葉で説明してください。"
+
+#, python-format
+msgid "Without looking back, what are the main ideas of “%(title)s”?"
+msgstr "見返さずに、「%(title)s」の要点を書いてください。"
+
+#, python-format
+msgid "Choose the term that fits the blank: “%(sentence)s”"
+msgstr "空欄に入る言葉を選んでください：「%(sentence)s」"
+
+#, python-format
+msgid "Which word or phrase is missing? “%(sentence)s”"
+msgstr "空欄に入る言葉は何ですか？「%(sentence)s」"
+
+#, python-format
+msgid ""
+"“%(name)s” is damaged and could not be read. Open it, save a new copy and "
+"upload that one."
+msgstr "「%(name)s」は壊れていて読み込めません。開いて新しく保存し直してからアップロードしてください。"
+
+#, python-format
+msgid ""
+"“%(name)s” is protected with a password. Save a copy without the password "
+"and upload that one."
+msgstr "「%(name)s」はパスワードで保護されています。パスワードなしで保存し直してからアップロードしてください。"
+
+#, python-format
+msgid ""
+"The content of “%(name)s” does not match its file type. Save it again as "
+"PDF, PowerPoint (.pptx) or Word (.docx)."
+msgstr ""
+"「%(name)s」の中身がファイル形式と一致しません。PDF、PowerPoint（.pptx）、Word（.docx）のいずれかで保存し直してください。"
+
+#, python-format
+msgid ""
+"“%(name)s” has no readable text; it looks like scanned pages or pictures. "
+"Upload the original slides or document, or run text recognition (OCR) on it "
+"first."
+msgstr ""
+"「%(name)s」には読み取れる文字がありません。スキャンか画像のようです。元のスライドや文書をアップロードするか、先に文字認識（OCR）をかけてください。"
+
+#, python-format
+msgid ""
+"The text in “%(name)s” could not be read. Save the file as UTF-8 and upload "
+"it again."
+msgstr "「%(name)s」の文字を読み取れません。UTF-8で保存し直してからアップロードしてください。"
+
+msgid "The server is busy reading another document. Try again in a minute."
+msgstr "サーバーが別の資料を読み込んでいます。1分ほどしてからもう一度お試しください。"
+
+msgid ""
+"There is too little text to summarise. Upload a document with at least a few"
+" sentences."
+msgstr "要約するには文字が少なすぎます。数文以上ある資料をアップロードしてください。"
+
+#, python-format
+msgid ""
+"“%(name)s” is too large once unpacked. Split it into smaller files or export"
+" it as PDF."
+msgstr "「%(name)s」は展開すると大きすぎます。小さく分割するか、PDFに書き出してください。"
+
+#, python-format
+msgid ""
+"“%(name)s” has more than %(limit)s pages. Upload only the chapters you are "
+"revising."
+msgstr "「%(name)s」は%(limit)sページを超えています。復習する章だけをアップロードしてください。"
+
+#, python-format
+msgid ""
+"“%(name)s” is protected with a password or saved in an old Office format. "
+"Save it again as .pptx or .docx without a password."
+msgstr ""
+"「%(name)s」はパスワードで保護されているか、古いOffice形式です。パスワードなしの.pptxか.docxで保存し直してください。"
+
+#, python-format
+msgid ""
+"“%(name)s” is not a supported file. Upload PDF, PowerPoint (.pptx), Word "
+"(.docx), .txt or .md files."
+msgstr ""
+"「%(name)s」は対応していない形式です。PDF、PowerPoint（.pptx）、Word（.docx）、.txt、.mdをアップロードしてください。"
+
+#, python-format
+msgid ""
+"“%(name)s” is larger than %(limit)s MB. Remove large pictures or split it "
+"into parts."
+msgstr "「%(name)s」は%(limit)s MBを超えています。大きな画像を減らすか、分割してください。"
+
+#, python-format
+msgid "“%(name)s” is empty."
+msgstr "「%(name)s」は空のファイルです。"
+
+#, python-format
+msgid ""
+"The letters in “%(name)s” come out wrong because of its fonts. Upload the "
+"original PowerPoint or Word file, or convert the text to Unicode first."
+msgstr ""
+"「%(name)s」はフォントの影響で文字化けしています。元のPowerPointかWordをアップロードするか、先に文字をUnicodeに変換してください。"
+
+msgid "Slides or handouts"
+msgstr "スライドや資料"
+
+#, python-format
+msgid "Upload at most %(count)s files at a time."
+msgstr "一度にアップロードできるのは%(count)sファイルまでです。"
+
+#, python-format
+msgid ""
+"These files are larger than %(limit)s MB together. Upload fewer at a time."
+msgstr "ファイルの合計が%(limit)s MBを超えています。一度にアップロードする数を減らしてください。"
+
+msgid ""
+"That was a lot of requests in a short time. Wait a few minutes and try "
+"again."
+msgstr "短い時間に多くのリクエストがありました。数分待ってからもう一度お試しください。"
+
+msgid "Write or choose an answer first."
+msgstr "先に答えを書くか選んでください。"
+
+msgid "That answer is too long. Keep it to a few sentences."
+msgstr "答えが長すぎます。数文にまとめてください。"
+
+msgid "Answer the question before you rate it."
+msgstr "自己評価の前に、まず質問に答えてください。"
+
+#, python-format
+msgid ""
+"You already have %(count)s documents. Delete one you no longer need before "
+"adding another."
+msgstr "資料はすでに%(count)s件あります。追加する前に、不要なものを削除してください。"
+
+msgid "Choose one of the options."
+msgstr "選択肢から1つ選んでください。"
+
+#, python-format
+msgid "Part %(number)s"
+msgstr "パート%(number)s"
+
+#, python-format
+msgid "%(correct)s/%(total)s correct"
+msgstr "%(total)s問中%(correct)s問正解"
+
+msgid "The request could not be read. Reload the page and try again."
+msgstr "リクエストを読み取れませんでした。ページを再読み込みしてもう一度お試しください。"
+
+msgid "This document does not exist in this browser."
+msgstr "この資料はこのブラウザーにはありません。"
+
+msgid "This question does not exist."
+msgstr "この質問は存在しません。"
+
+msgid "This section does not exist."
+msgstr "このセクションは存在しません。"
+
+msgid ""
+"Upload slides or handouts from class. You get the main theory in short form,"
+" then questions that show which parts to read again."
+msgstr "授業のスライドや資料をアップロードすると、主な理論を短くまとめます。そのあと質問に答えると、読み返すべき部分がわかります。"
+
+msgid ""
+"The text in your files is sent to an AI service, which writes the summary "
+"and adds real-life examples. The files themselves are not stored."
+msgstr "ファイル内の文章はAIサービスに送られ、要約と身近な例が作られます。ファイル自体は保存されません。"

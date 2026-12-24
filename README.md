@@ -31,9 +31,19 @@ AIに聞けば、考えなくてもすぐ答えが返ってくる。その結果
 <td width="50%">
 
 **語学**
-語彙・読解・文法の練習。自分の教材（PDF/Word）をアップロードすると専用コースを自動生成
+英語・日本語・中国語・韓国語・フランス語・ドイツ語・スペイン語の7言語。各10レッスン、例文と「なぜその訳になるのか」の説明つき。間隔反復、カード・クイズ・聞き取りなど5つの練習、自分の単語帳
 
 <img src="static/img/screenshots/languages.png" alt="語学教科のトップ画面" width="380">
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+**スライドから試験対策**
+授業のスライドや資料（PDF / PowerPoint / Word）をアップロードすると、短い理論のまとめを文章・図・音声つきレッスンで作成し、要点を理解できたかを質問で確認
+
+<img src="static/img/screenshots/study-notes.png" alt="スライドから試験対策の画面" width="380">
 
 </td>
 </tr>
@@ -45,7 +55,7 @@ AIに聞けば、考えなくてもすぐ答えが返ってくる。その結果
 ### 技術的な工夫
 
 - **AIプロバイダーの3段フォールバック**（DeepSeek → Gemini → Groq）。1つのサービスが落ちても、次のプロバイダーに自動で切り替わり、学習が止まらないようにした
-- **コード実行はDockerで隔離**。学習者が書いたコードの不具合（無限ループなど）が、サーバー全体に影響しないようにした
+- **コードはDockerの隔離環境か、学習者自身のブラウザーで実行**。学習者が書いたコードの不具合（無限ループなど）が、サーバー全体に影響しないようにした
 - **理解度の判定基準（ルーブリック）を事前にコードで定義**。AIの気分で採点基準が揺れないよう、AIの役割は「決められた基準を満たしているか」を意味ベースで判定することに限定した
 - **誤解の記録は追記型、判定は「最新の1件だけ」を見る設計**。一度解決した誤解が、古い記録のせいで永久に「要復習」のままにならないようにした
 - **学習の進み方を状態機械で管理**。AIが答えを出せる段階をサーバー側のコードで固定し、プロンプトでの指示だけに頼らない設計にした
@@ -56,14 +66,12 @@ AIに聞けば、考えなくてもすぐ答えが返ってくる。その結果
 python manage.py test
 ```
 
-現在466件のテストが通っている（2026年8月時点）。
-
 ### 技術スタック
 
 - **バックエンド**：Python / Django
 - **データベース**：SQLite（開発）/ MySQL（本番）
 - **AI**：Gemini / DeepSeek / Groq（フォールバック構成）
-- **コード実行**：Docker（隔離されたコード実行サービス、`runner_service`）
+- **コード実行**：Docker（隔離されたコード実行サービス、`runner_service`）/ Pyodide（ブラウザー）
 - **デプロイ**：waitress / whitenoise
 
 > 本番環境へのデプロイ手順・セキュリティ設定は [`PRODUCTION.md`](PRODUCTION.md)、コーディング演習の作り方・カタログへの取り込み方は [`CODING_CATALOG.md`](CODING_CATALOG.md) に別途まとめてある。
@@ -145,9 +153,19 @@ Write code and run it → if it fails, fix it with the AI coach's question and s
 <td width="50%">
 
 **Languages**
-Vocabulary, reading, and grammar practice. Upload your own material (PDF/Word) to auto-generate a custom course
+Seven languages: English, Japanese, Chinese, Korean, French, German, Spanish. Ten lessons each, with real-life examples and the reason behind every translation, spaced review, five practice modes and a personal notebook
 
 <img src="static/img/screenshots/languages.png" alt="Languages home screen" width="380">
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+**Study notes**
+Upload class slides or handouts (PDF / PowerPoint / Word) to get a short theory summary as text, a diagram and a narrated lesson, then answer questions that show which part to read again
+
+<img src="static/img/screenshots/study-notes.png" alt="Study notes screen" width="380">
 
 </td>
 </tr>
@@ -159,7 +177,7 @@ Vocabulary, reading, and grammar practice. Upload your own material (PDF/Word) t
 ### Technical Highlights
 
 - **Three-tier AI provider fallback** (DeepSeek → Gemini → Groq). If one provider is down, the app automatically falls through to the next so learning never stops
-- **Code execution isolated in Docker.** A learner's buggy code (infinite loops, etc.) can't affect the rest of the server
+- **Learner code runs in isolated Docker or in the learner's own browser.** A learner's buggy code (infinite loops, etc.) can't affect the rest of the server
 - **Grading rubrics are defined in code ahead of time**, not invented by the AI at request time. The AI's job is limited to judging semantically whether a fixed set of criteria is met
 - **Misconception records are append-only, but only the latest one per code counts** — so a misconception that was already resolved doesn't stay flagged "needs review" forever because of a stale row
 - **Learning progression is enforced by a state machine.** Which steps the AI is allowed to answer in is fixed in server-side code, not left to a prompt instruction alone
@@ -170,14 +188,12 @@ Vocabulary, reading, and grammar practice. Upload your own material (PDF/Word) t
 python manage.py test
 ```
 
-466 tests passing as of August 2026.
-
 ### Tech Stack
 
 - **Backend**: Python / Django
 - **Database**: SQLite (development) / MySQL (production)
 - **AI**: Gemini / DeepSeek / Groq (fallback chain)
-- **Code execution**: Docker (isolated runner service, `runner_service`)
+- **Code execution**: Docker (isolated runner service, `runner_service`) / Pyodide (browser)
 - **Deployment**: waitress / whitenoise
 
 ### Setup (Mac / Linux)
@@ -385,9 +401,19 @@ Viết code và chạy thử → nếu sai, sửa cùng câu hỏi và gợi ý 
 <td width="50%">
 
 **Ngôn ngữ (Languages)**
-Luyện từ vựng, đọc hiểu, ngữ pháp. Tải lên tài liệu của bạn (PDF/Word) để tự động tạo khóa học riêng
+7 ngôn ngữ: Anh, Nhật, Trung, Hàn, Pháp, Đức, Tây Ban Nha. Mỗi ngôn ngữ 10 bài, có ví dụ đời thường và lý do vì sao dịch như vậy, ôn lặp lại ngắt quãng, 5 cách luyện và sổ từ riêng
 
 <img src="static/img/screenshots/languages.png" alt="Màn hình chính của phần Ngôn ngữ" width="380">
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+**Ôn thi từ slide (Study notes)**
+Tải lên slide hoặc tài liệu ở trường (PDF / PowerPoint / Word) để có bản lý thuyết ngắn dạng văn bản, sơ đồ và bài giảng có lời đọc, rồi trả lời câu hỏi để biết cần đọc lại phần nào
+
+<img src="static/img/screenshots/study-notes.png" alt="Màn hình phần Ôn thi từ slide" width="380">
 
 </td>
 </tr>
@@ -399,7 +425,7 @@ Luyện từ vựng, đọc hiểu, ngữ pháp. Tải lên tài liệu của b�
 ### Điểm kỹ thuật nổi bật
 
 - **Chuyển đổi dự phòng 3 tầng cho nhà cung cấp AI** (DeepSeek → Gemini → Groq). Nếu một dịch vụ gặp sự cố, ứng dụng tự động chuyển sang nhà cung cấp tiếp theo để việc học không bị gián đoạn
-- **Thực thi code được cách ly trong Docker.** Lỗi trong code của người học (như vòng lặp vô hạn) không ảnh hưởng đến toàn bộ máy chủ
+- **Code của người học chạy trong Docker cách ly hoặc ngay trong trình duyệt của họ.** Lỗi trong code của người học (như vòng lặp vô hạn) không ảnh hưởng đến toàn bộ máy chủ
 - **Tiêu chí chấm điểm được định nghĩa sẵn trong code**, không phải do AI tự nghĩ ra tại thời điểm xử lý. Vai trò của AI chỉ giới hạn ở việc đánh giá theo ngữ nghĩa xem các tiêu chí đã định có được đáp ứng hay không
 - **Bản ghi hiểu lầm chỉ được thêm vào (append-only), nhưng chỉ bản ghi mới nhất theo mã được tính** — để một hiểu lầm đã được giải quyết không bị đánh dấu "cần ôn lại" mãi mãi vì một bản ghi cũ
 - **Tiến trình học tập được quản lý bằng máy trạng thái (state machine).** Giai đoạn nào AI được phép trả lời được cố định trong code phía máy chủ, không chỉ dựa vào chỉ dẫn trong prompt
@@ -410,14 +436,12 @@ Luyện từ vựng, đọc hiểu, ngữ pháp. Tải lên tài liệu của b�
 python manage.py test
 ```
 
-466 bài kiểm thử đã pass (tính đến tháng 8/2026).
-
 ### Công nghệ sử dụng
 
 - **Backend**: Python / Django
 - **Cơ sở dữ liệu**: SQLite (phát triển) / MySQL (production)
 - **AI**: Gemini / DeepSeek / Groq (cấu hình dự phòng)
-- **Thực thi code**: Docker (dịch vụ chạy code cách ly, `runner_service`)
+- **Thực thi code**: Docker (dịch vụ chạy code cách ly, `runner_service`) / Pyodide (trình duyệt)
 - **Triển khai**: waitress / whitenoise
 
 ### Cài đặt (Mac / Linux)

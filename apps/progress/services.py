@@ -14,6 +14,7 @@ from apps.lang_quiz.quiz_engine import ALL_STAGES as LANGUAGE_STAGES
 from apps.lang_quiz.quiz_engine import COURSES as LANGUAGE_COURSES
 from apps.lang_quiz.quiz_engine import STAGE_CLEAR_PERCENT as LANGUAGE_PASS_PERCENT
 from apps.lang_quiz.srs import DECK_SIZE, vocabulary_overview
+from apps.study_notes.services import progress_topics as study_notes_topics
 
 # This module stays subject-neutral; the one exception is asking coding.py
 # whether a row has a drill-down page, so subject_progress_detail() can link
@@ -141,6 +142,7 @@ class _SubjectStandIn:
 KNOWN_SUBJECTS = (
     ('coding', 'Coding'),
     ('languages', 'Languages'),
+    ('study', 'Study notes'),
 )
 
 
@@ -280,6 +282,8 @@ def subject_progress_detail(browser_session_key):
     # it. (It does write learning_core sessions, but only from its older
     # exercise page — never from the quiz runs the app actually leads you to.)
     _merge_adapted_topics(by_subject, 'languages', _language_topics(browser_session_key))
+    # Study notes never writes learning_core sessions at all.
+    _merge_adapted_topics(by_subject, 'study', study_notes_topics(browser_session_key))
 
     for entry in by_subject.values():
         entry['topics'].sort(key=lambda topic: not topic['is_review_item'])

@@ -14,7 +14,7 @@ class CoreRouteTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertNotContains(response, '<nav class="navbar"')
-        for label in ('Coding', 'Languages'):
+        for label in ('Coding', 'Languages', 'Study notes'):
             self.assertContains(response, label)
 
     def test_no_subject_card_is_stuck_on_a_hardcoded_label(self):
@@ -23,7 +23,7 @@ class CoreRouteTests(TestCase):
         response = self.client.get(reverse('core:home'))
 
         self.assertNotContains(response, 'Coming soon')
-        self.assertContains(response, 'Not started yet', count=2)
+        self.assertContains(response, 'Not started yet', count=3)
 
     def _master_one_topic(self):
         session = self.client.session
@@ -82,7 +82,7 @@ class SettingsTests(TestCase):
                 )
                 self.assertRedirects(response, home)
                 self.assertContains(response, f'<html lang="{code}">')
-                self.assertContains(response, not_started, count=2)
+                self.assertContains(response, not_started, count=3)
                 self.assertContains(self.client.get(reverse('coding_quiz:home')), nav_home)
 
     def test_saved_theme_is_applied_before_stylesheets_on_every_page(self):

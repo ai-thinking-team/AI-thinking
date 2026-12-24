@@ -78,6 +78,7 @@ INSTALLED_APPS = [
     'apps.coding_quiz.apps.CodingQuizConfig',
     'apps.code_runner.apps.CodeRunnerConfig',
     'apps.lang_quiz.apps.LangQuizConfig',
+    'apps.study_notes.apps.StudyNotesConfig',
 ]
 
 MIDDLEWARE = [

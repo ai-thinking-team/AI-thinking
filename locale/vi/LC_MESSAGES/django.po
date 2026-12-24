@@ -1156,13 +1156,6 @@ msgstr ""
 msgid "Turn your slides into study notes"
 msgstr "Biến slide thành bản tóm tắt để ôn thi"
 
-msgid ""
-"Upload slides or handouts from class. You get the main theory with real-life"
-" examples, then questions that show which parts to read again."
-msgstr ""
-"Tải lên slide hoặc tài liệu trên lớp. Bạn sẽ có phần lý thuyết chính kèm ví "
-"dụ thực tế, rồi trả lời câu hỏi để biết cần đọc lại phần nào."
-
 msgid "New summary"
 msgstr "Tạo bản tóm tắt mới"
 
@@ -1187,13 +1180,6 @@ msgstr "Ngôn ngữ của bản tóm tắt"
 
 msgid "Create the summary"
 msgstr "Tạo bản tóm tắt"
-
-msgid ""
-"The text in your files is sent to an AI service to write the summary. The "
-"files themselves are not stored."
-msgstr ""
-"Nội dung chữ trong tệp được gửi đến một dịch vụ AI để viết bản tóm tắt. Tệp "
-"gốc không được lưu lại."
 
 msgid ""
 "AI is off here, so the summary is put together from the document's own "
@@ -1387,3 +1373,201 @@ msgstr "Làm lại tất cả câu hỏi"
 
 msgid "Turn your slides into a short summary, then test yourself."
 msgstr "Biến slide thành bản tóm tắt ngắn, rồi tự kiểm tra."
+
+#, python-format
+msgid "The document says: “%(sentence)s”"
+msgstr "Trong tài liệu viết: “%(sentence)s”"
+
+msgid "Without looking back, what are the main ideas of this part?"
+msgstr "Không xem lại, bạn hãy nêu các ý chính của phần này."
+
+#, python-format
+msgid "In your own words, what does “%(term)s” mean?"
+msgstr "Theo cách hiểu của bạn, “%(term)s” nghĩa là gì?"
+
+#, python-format
+msgid "Without looking back, what are the main ideas of “%(title)s”?"
+msgstr "Không xem lại, bạn hãy nêu các ý chính của phần “%(title)s”."
+
+#, python-format
+msgid "Choose the term that fits the blank: “%(sentence)s”"
+msgstr "Chọn từ phù hợp để điền vào chỗ trống: “%(sentence)s”"
+
+#, python-format
+msgid "Which word or phrase is missing? “%(sentence)s”"
+msgstr "Từ hoặc cụm từ nào còn thiếu? “%(sentence)s”"
+
+#, python-format
+msgid ""
+"“%(name)s” is damaged and could not be read. Open it, save a new copy and "
+"upload that one."
+msgstr ""
+"“%(name)s” bị hỏng nên không đọc được. Hãy mở tệp, lưu thành bản mới rồi tải"
+" bản đó lên."
+
+#, python-format
+msgid ""
+"“%(name)s” is protected with a password. Save a copy without the password "
+"and upload that one."
+msgstr ""
+"“%(name)s” có mật khẩu. Hãy lưu một bản không đặt mật khẩu rồi tải bản đó "
+"lên."
+
+#, python-format
+msgid ""
+"The content of “%(name)s” does not match its file type. Save it again as "
+"PDF, PowerPoint (.pptx) or Word (.docx)."
+msgstr ""
+"Nội dung của “%(name)s” không đúng với loại tệp. Hãy lưu lại dưới dạng PDF, "
+"PowerPoint (.pptx) hoặc Word (.docx)."
+
+#, python-format
+msgid ""
+"“%(name)s” has no readable text; it looks like scanned pages or pictures. "
+"Upload the original slides or document, or run text recognition (OCR) on it "
+"first."
+msgstr ""
+"“%(name)s” không có chữ đọc được, có vẻ là trang quét hoặc hình ảnh. Hãy tải"
+" lên tệp gốc, hoặc chạy nhận dạng chữ (OCR) trước."
+
+#, python-format
+msgid ""
+"The text in “%(name)s” could not be read. Save the file as UTF-8 and upload "
+"it again."
+msgstr ""
+"Không đọc được chữ trong “%(name)s”. Hãy lưu tệp với bảng mã UTF-8 rồi tải "
+"lên lại."
+
+msgid "The server is busy reading another document. Try again in a minute."
+msgstr "Máy chủ đang đọc một tài liệu khác. Hãy thử lại sau một phút."
+
+msgid ""
+"There is too little text to summarise. Upload a document with at least a few"
+" sentences."
+msgstr "Có quá ít chữ để tóm tắt. Hãy tải lên tài liệu có ít nhất vài câu."
+
+#, python-format
+msgid ""
+"“%(name)s” is too large once unpacked. Split it into smaller files or export"
+" it as PDF."
+msgstr ""
+"“%(name)s” quá lớn sau khi giải nén. Hãy chia thành các tệp nhỏ hơn hoặc "
+"xuất ra PDF."
+
+#, python-format
+msgid ""
+"“%(name)s” has more than %(limit)s pages. Upload only the chapters you are "
+"revising."
+msgstr ""
+"“%(name)s” có hơn %(limit)s trang. Hãy chỉ tải lên những chương bạn đang ôn."
+
+#, python-format
+msgid ""
+"“%(name)s” is protected with a password or saved in an old Office format. "
+"Save it again as .pptx or .docx without a password."
+msgstr ""
+"“%(name)s” có mật khẩu hoặc thuộc định dạng Office cũ. Hãy lưu lại thành "
+".pptx hoặc .docx, không đặt mật khẩu."
+
+#, python-format
+msgid ""
+"“%(name)s” is not a supported file. Upload PDF, PowerPoint (.pptx), Word "
+"(.docx), .txt or .md files."
+msgstr ""
+"Không hỗ trợ tệp “%(name)s”. Hãy tải lên tệp PDF, PowerPoint (.pptx), Word "
+"(.docx), .txt hoặc .md."
+
+#, python-format
+msgid ""
+"“%(name)s” is larger than %(limit)s MB. Remove large pictures or split it "
+"into parts."
+msgstr ""
+"“%(name)s” lớn hơn %(limit)s MB. Hãy bỏ bớt ảnh lớn hoặc chia thành nhiều "
+"phần."
+
+#, python-format
+msgid "“%(name)s” is empty."
+msgstr "“%(name)s” là tệp rỗng."
+
+#, python-format
+msgid ""
+"The letters in “%(name)s” come out wrong because of its fonts. Upload the "
+"original PowerPoint or Word file, or convert the text to Unicode first."
+msgstr ""
+"Chữ trong “%(name)s” bị lỗi do phông chữ. Hãy tải lên tệp PowerPoint hoặc "
+"Word gốc, hoặc chuyển chữ sang Unicode trước."
+
+msgid "Slides or handouts"
+msgstr "Slide hoặc tài liệu"
+
+#, python-format
+msgid "Upload at most %(count)s files at a time."
+msgstr "Mỗi lần chỉ tải lên tối đa %(count)s tệp."
+
+#, python-format
+msgid ""
+"These files are larger than %(limit)s MB together. Upload fewer at a time."
+msgstr ""
+"Tổng dung lượng các tệp lớn hơn %(limit)s MB. Hãy tải lên ít tệp hơn mỗi "
+"lần."
+
+msgid ""
+"That was a lot of requests in a short time. Wait a few minutes and try "
+"again."
+msgstr ""
+"Bạn vừa gửi quá nhiều yêu cầu trong thời gian ngắn. Hãy đợi vài phút rồi thử"
+" lại."
+
+msgid "Write or choose an answer first."
+msgstr "Hãy viết hoặc chọn câu trả lời trước."
+
+msgid "That answer is too long. Keep it to a few sentences."
+msgstr "Câu trả lời quá dài. Chỉ cần vài câu thôi."
+
+msgid "Answer the question before you rate it."
+msgstr "Hãy trả lời câu hỏi trước khi tự đánh giá."
+
+#, python-format
+msgid ""
+"You already have %(count)s documents. Delete one you no longer need before "
+"adding another."
+msgstr ""
+"Bạn đã có %(count)s tài liệu. Hãy xóa bớt một tài liệu không còn cần trước "
+"khi thêm mới."
+
+msgid "Choose one of the options."
+msgstr "Hãy chọn một trong các đáp án."
+
+#, python-format
+msgid "Part %(number)s"
+msgstr "Phần %(number)s"
+
+#, python-format
+msgid "%(correct)s/%(total)s correct"
+msgstr "Đúng %(correct)s/%(total)s câu"
+
+msgid "The request could not be read. Reload the page and try again."
+msgstr "Không đọc được yêu cầu. Hãy tải lại trang rồi thử lại."
+
+msgid "This document does not exist in this browser."
+msgstr "Tài liệu này không có trong trình duyệt của bạn."
+
+msgid "This question does not exist."
+msgstr "Câu hỏi này không tồn tại."
+
+msgid "This section does not exist."
+msgstr "Phần này không tồn tại."
+
+msgid ""
+"Upload slides or handouts from class. You get the main theory in short form,"
+" then questions that show which parts to read again."
+msgstr ""
+"Tải lên slide hoặc tài liệu trên lớp. Bạn sẽ có bản lý thuyết chính ngắn "
+"gọn, rồi trả lời câu hỏi để biết cần đọc lại phần nào."
+
+msgid ""
+"The text in your files is sent to an AI service, which writes the summary "
+"and adds real-life examples. The files themselves are not stored."
+msgstr ""
+"Nội dung chữ trong tệp được gửi đến một dịch vụ AI để viết bản tóm tắt và "
+"thêm ví dụ thực tế. Tệp gốc không được lưu lại."

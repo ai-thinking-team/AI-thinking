@@ -833,7 +833,7 @@
         "roman": "",
         "pos": "adjective",
         "meaning": {"vi": "nhỏ, bé", "en": "small, little"},
-        "example": {"text": "Die Wohnung ist klein.", "reading": "", "vi": "Căn hộ nhỏ.", "en": "The apartment is small."},
+        "example": {"text": "Unsere Wohnung ist klein.", "reading": "", "vi": "Căn hộ của chúng tôi nhỏ.", "en": "Our apartment is small."},
         "why": {"vi": "Trông giống “clean” nhưng nghĩa là “nhỏ”; “sạch” là “sauber”. Sau “ist” tính từ giữ nguyên, còn trước danh từ phải thêm đuôi: “eine kleine Wohnung”.", "en": "It looks like “clean” but means “small”; “clean” is “sauber”. After “ist” the adjective does not change, but before a noun it takes an ending: “eine kleine Wohnung”."},
         "parts": []
       },
@@ -843,7 +843,7 @@
         "roman": "",
         "pos": "adjective",
         "meaning": {"vi": "tốt, giỏi", "en": "good, well"},
-        "example": {"text": "Das Hotel ist gut.", "reading": "", "vi": "Khách sạn này tốt.", "en": "The hotel is good."},
+        "example": {"text": "Dieses Hotel ist gut.", "reading": "", "vi": "Khách sạn này tốt.", "en": "This hotel is good."},
         "why": {"vi": "Một từ “gut” gánh cả “good” lẫn “well”: “Du sprichst gut Deutsch” = “bạn nói tiếng Đức giỏi”. Đọc là /ɡuːt/ với âm “u” dài.", "en": "One word covers both “good” and “well”: “Du sprichst gut Deutsch” = you speak German well. It has a long “oo” sound, not the vowel of English “gut”."},
         "parts": []
       },
@@ -893,7 +893,7 @@
         "roman": "",
         "pos": "adjective",
         "meaning": {"vi": "nhàm chán", "en": "boring"},
-        "example": {"text": "Der Film ist langweilig.", "reading": "", "vi": "Bộ phim nhàm chán.", "en": "The film is boring."},
+        "example": {"text": "Dieser Film ist langweilig.", "reading": "", "vi": "Bộ phim này nhàm chán.", "en": "This film is boring."},
         "why": {"vi": "“Lang” (dài) + “Weile” (một khoảng thời gian): khi chán, thời gian thấy dài lê thê. “Tôi thấy chán” là “Mir ist langweilig”; nói “Ich bin langweilig” là tự chê mình tẻ nhạt.", "en": "“Lang” (long) + “Weile” (a while): when you are bored, time feels long. “I'm bored” is “Mir ist langweilig”; “Ich bin langweilig” means “I am a boring person”."},
         "parts": [{"text": "lang", "vi": "dài", "en": "long"}, {"text": "weil", "vi": "một lúc, khoảng thời gian (Weile)", "en": "a while (Weile)"}, {"text": "-ig", "vi": "đuôi tạo tính từ", "en": "makes an adjective"}]
       },
@@ -913,7 +913,7 @@
         "roman": "",
         "pos": "adjective",
         "meaning": {"vi": "miễn phí", "en": "free (costing nothing)"},
-        "example": {"text": "Das WLAN ist kostenlos.", "reading": "", "vi": "Wi-Fi miễn phí.", "en": "The Wi-Fi is free."},
+        "example": {"text": "Das WLAN hier ist kostenlos.", "reading": "", "vi": "Wi-Fi ở đây miễn phí.", "en": "The Wi-Fi here is free."},
         "why": {"vi": "“Kosten” (chi phí) + “-los” (không có, như “-less”) = “không tốn phí”. Tiếng Anh dùng “free” cho cả “miễn phí” lẫn “tự do”, còn “tự do, rảnh” trong tiếng Đức là “frei”.", "en": "“Kosten” (costs) + “-los” (without, like “-less”). English uses “free” for both no cost and freedom; in German “frei” usually means free to move or not busy."},
         "parts": [{"text": "Kosten", "vi": "chi phí", "en": "costs"}, {"text": "-los", "vi": "không có (như -less)", "en": "without, -less"}]
       }

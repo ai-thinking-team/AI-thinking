@@ -106,7 +106,7 @@ class KnownSubjectTests(TestCase):
         Languages waits until a learner's first visit — so the grid must not depend on those rows existing."""
         slugs = [entry['subject'].slug for entry in subject_progress_detail('unused-browser')]
 
-        self.assertEqual(sorted(slugs), ['coding', 'languages'])
+        self.assertEqual(sorted(slugs), ['coding', 'languages', 'study'])
 
     def test_a_real_subject_row_is_preferred_over_the_stand_in(self):
         Subject.objects.get_or_create(slug='languages', defaults={'name': 'Languages'})
@@ -197,11 +197,11 @@ class QueryCountTests(TestCase):
     def test_dashboard_grid_query_count_does_not_scale_with_topic_count(self):
         """Guards against the N+1 query pattern in _is_review_item() coming back.
 
-        5 queries, none of them per-topic: all subjects, sessions, prefetched
-        misconceptions, then those for Languages, which keeps progress outside
-        learning_core.
+        6 queries, none of them per-topic: all subjects, sessions, prefetched
+        misconceptions, then those for Languages and Study notes, which keep
+        progress outside learning_core.
         """
-        with self.assertNumQueries(5):
+        with self.assertNumQueries(6):
             self.client.get(reverse('progress:dashboard'))
 
 
