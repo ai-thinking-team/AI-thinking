@@ -19,8 +19,6 @@ from apps.learning_core.models import (
     Topic,
     TransferAttempt,
 )
-from apps.lang_quiz.models import LanguageQuizRun
-from apps.lang_quiz.quiz_engine import ALL_STAGES as LANGUAGE_STAGES
 from apps.learning_core.state_machine import WorkflowState
 
 from .services import subject_progress_detail, subject_progress_summary
@@ -102,20 +100,31 @@ class SubjectFilterTests(TestCase):
 
 class KnownSubjectTests(TestCase):
     def test_every_subject_appears_before_anything_is_used(self):
-        """learning_core only grows a Subject row once a subject writes one —
-        Languages waits until a learner's first visit — so the grid must not depend on those rows existing."""
+        """Study notes never writes a Subject row, so the grid must not depend on one existing."""
         slugs = [entry['subject'].slug for entry in subject_progress_detail('unused-browser')]
 
-        self.assertEqual(sorted(slugs), ['coding', 'languages', 'study'])
+        self.assertEqual(sorted(slugs), ['coding', 'study'])
 
     def test_a_real_subject_row_is_preferred_over_the_stand_in(self):
-        Subject.objects.get_or_create(slug='languages', defaults={'name': 'Languages'})
+        Subject.objects.get_or_create(slug='study', defaults={'name': 'Study notes'})
 
         entry = next(
             entry for entry in subject_progress_detail('unused-browser')
-            if entry['subject'].slug == 'languages'
+            if entry['subject'].slug == 'study'
         )
         self.assertIsInstance(entry['subject'], Subject)
+
+    def test_a_removed_section_left_in_an_old_database_is_not_shown(self):
+        subject = Subject.objects.create(slug='languages', name='Languages')
+        LearningSession.objects.create(
+            browser_session_key='old-browser',
+            topic=Topic.objects.create(subject=subject, name='Greetings', slug='greetings'),
+            current_state=WorkflowState.MASTERED,
+        )
+
+        slugs = [entry['subject'].slug for entry in subject_progress_detail('old-browser')]
+
+        self.assertEqual(slugs, ['coding', 'study'])
 
 
 class EmptySubjectTests(TestCase):
@@ -124,7 +133,7 @@ class EmptySubjectTests(TestCase):
 
         response = self.client.get(reverse('progress:dashboard'))
         self.assertContains(response, 'Coding')
-        self.assertContains(response, 'Languages')
+        self.assertContains(response, 'Study notes')
         self.assertContains(response, 'Not started yet')
 
 
@@ -197,114 +206,12 @@ class QueryCountTests(TestCase):
     def test_dashboard_grid_query_count_does_not_scale_with_topic_count(self):
         """Guards against the N+1 query pattern in _is_review_item() coming back.
 
-        6 queries, none of them per-topic: all subjects, sessions, prefetched
-        misconceptions, then those for Languages and Study notes, which keep
+        4 queries, none of them per-topic: all subjects, sessions, prefetched
+        misconceptions, then the documents of Study notes, which keeps its
         progress outside learning_core.
         """
-        with self.assertNumQueries(6):
+        with self.assertNumQueries(4):
             self.client.get(reverse('progress:dashboard'))
-
-
-class LanguageProgressTests(TestCase):
-    """Languages records quiz runs in its own LanguageQuizRun, so the grid
-    only sees them via services._language_topics()."""
-
-    def setUp(self):
-        self.session_key = 'language-progress-browser'
-
-    def _run(self, *, correct, finished=True, section='vocabulary', course_slug=''):
-        return LanguageQuizRun.objects.create(
-            browser_session_key=self.session_key,
-            section=section,
-            course_slug=course_slug,
-            questions=[{'key': f'q{index}'} for index in range(10)],
-            correct_count=correct,
-            finished=finished,
-        )
-
-    def _language_entry(self):
-        return next(
-            entry for entry in subject_progress_detail(self.session_key)
-            if entry['subject'].slug == 'languages'
-        )
-
-    def test_reaching_the_pass_mark_counts_as_mastered(self):
-        self._run(correct=7)
-
-        topic = self._language_entry()['topics'][0]
-        self.assertEqual(topic['name'], 'Vocabulary')
-        self.assertEqual(topic['state_label'], '70% best score')
-        self.assertTrue(topic['is_mastered'])
-
-    def test_finishing_below_the_pass_mark_counts_as_review(self):
-        self._run(correct=4)
-
-        topic = self._language_entry()['topics'][0]
-        self.assertTrue(topic['is_review_item'])
-        self.assertFalse(topic['is_mastered'])
-
-    def test_a_later_better_run_replaces_an_early_weak_one(self):
-        self._run(correct=3)
-        self._run(correct=9)
-
-        topics = self._language_entry()['topics']
-        self.assertEqual(len(topics), 1)
-        self.assertTrue(topics[0]['is_mastered'])
-        self.assertEqual(topics[0]['state_label'], '90% best score')
-
-    def test_an_unfinished_run_counts_as_in_progress(self):
-        self._run(correct=2, finished=False)
-
-        topic = self._language_entry()['topics'][0]
-        self.assertEqual(topic['state_label'], 'In progress')
-        self.assertFalse(topic['is_mastered'])
-        self.assertFalse(topic['is_review_item'])
-
-    def test_each_section_gets_its_own_row(self):
-        self._run(correct=9, section='vocabulary')
-        self._run(correct=2, section='grammar')
-
-        names = sorted(topic['name'] for topic in self._language_entry()['topics'])
-        self.assertEqual(names, ['Grammar', 'Vocabulary'])
-
-    def test_a_course_stays_separate_from_the_section_it_draws_from(self):
-        """A stage run carries section='vocabulary' too, so grouping by section
-        alone would hide a weak plain quiz behind a strong stage result."""
-        stage_slug = next(iter(LANGUAGE_STAGES))
-        self._run(correct=9, course_slug=stage_slug)
-        self._run(correct=2)
-
-        topics = {topic['name']: topic for topic in self._language_entry()['topics']}
-        self.assertEqual(len(topics), 2)
-        self.assertTrue(topics[LANGUAGE_STAGES[stage_slug]['title']]['is_mastered'])
-        self.assertTrue(topics['Vocabulary']['is_review_item'])
-
-    def test_a_course_is_labelled_by_its_title_not_its_slug(self):
-        stage_slug = next(iter(LANGUAGE_STAGES))
-        self._run(correct=9, course_slug=stage_slug)
-
-        names = [topic['name'] for topic in self._language_entry()['topics']]
-        self.assertEqual(names, [LANGUAGE_STAGES[stage_slug]['title']])
-        self.assertNotIn(stage_slug, names)
-
-    def test_an_uncatalogued_course_falls_back_to_its_own_name(self):
-        run = self._run(correct=9, course_slug='uploaded-pack')
-        run.source_name = 'My uploaded notes'
-        run.save(update_fields=['source_name'])
-
-        names = [topic['name'] for topic in self._language_entry()['topics']]
-        self.assertEqual(names, ['My uploaded notes'])
-
-    def test_another_browsers_runs_are_not_shown(self):
-        LanguageQuizRun.objects.create(
-            browser_session_key='someone-else',
-            section='vocabulary',
-            questions=[{'key': 'q0'}],
-            correct_count=1,
-            finished=True,
-        )
-
-        self.assertEqual(self._language_entry()['topics'], [])
 
 
 class CodingSessionEvidenceTests(TestCase):

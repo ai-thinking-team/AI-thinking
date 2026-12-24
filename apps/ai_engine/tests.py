@@ -621,11 +621,9 @@ class ClaudeProviderTests(SimpleTestCase):
     def test_every_schema_of_the_app_is_accepted_by_the_sdk(self):
         from anthropic import transform_schema
 
-        from apps.lang_quiz.quiz_engine import AI_QUESTION_SCHEMA
-        from apps.lang_quiz.services import ERROR_SCHEMA
         from apps.study_notes.generation import GRADE_SCHEMA, NOTES_SCHEMA
 
-        for schema in (AI_QUESTION_SCHEMA, ERROR_SCHEMA, GRADE_SCHEMA, NOTES_SCHEMA):
+        for schema in (GRADE_SCHEMA, NOTES_SCHEMA):
             sent = transform_schema(schema)
             self.assertEqual(sent['type'], 'object')
             self.assertEqual(set(sent['properties']), set(schema['properties']))

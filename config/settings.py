@@ -77,7 +77,6 @@ INSTALLED_APPS = [
     'apps.progress.apps.ProgressConfig',
     'apps.coding_quiz.apps.CodingQuizConfig',
     'apps.code_runner.apps.CodeRunnerConfig',
-    'apps.lang_quiz.apps.LangQuizConfig',
     'apps.study_notes.apps.StudyNotesConfig',
 ]
 
@@ -222,7 +221,7 @@ STORAGES = {
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = 'DENY'
 SECURE_REFERRER_POLICY = 'same-origin'
-# There are no accounts: the session is what a learner's progress, words and
+# There are no accounts: the session is what a learner's progress and
 # documents belong to, so it must outlive Django's default two weeks.
 SESSION_COOKIE_AGE = 365 * 24 * 60 * 60
 SESSION_COOKIE_HTTPONLY = True

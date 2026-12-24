@@ -5,9 +5,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "わからない"
-msgstr "Tôi không biết"
-
 msgid "Mastered"
 msgstr "Đã thành thạo"
 
@@ -47,9 +44,6 @@ msgstr "Ngoại ngữ"
 
 msgid "Write, diagnose, transfer."
 msgstr "Viết code, tìm lỗi, vận dụng."
-
-msgid "Vocabulary &amp; grammar."
-msgstr "Từ vựng và ngữ pháp."
 
 msgid "Needs review"
 msgstr "Cần ôn lại"
@@ -442,35 +436,8 @@ msgstr ""
 msgid "Listen"
 msgstr "Nghe"
 
-msgid "Flashcards"
-msgstr "Thẻ ghi nhớ"
-
 msgid "Quiz"
 msgstr "Trắc nghiệm"
-
-msgid "Cram"
-msgstr "Học đến khi thuộc"
-
-msgid "Listening"
-msgstr "Luyện nghe"
-
-msgid "Speed round"
-msgstr "Thử thách tốc độ"
-
-msgid "Recall the meaning, then check yourself."
-msgstr "Tự nhớ lại nghĩa rồi lật thẻ để kiểm tra."
-
-msgid "Pick the right answer from four."
-msgstr "Chọn đáp án đúng trong bốn đáp án."
-
-msgid "Missed words return until you get them all."
-msgstr "Từ làm sai sẽ quay lại cho đến khi bạn đúng hết."
-
-msgid "Hear the word, choose its meaning."
-msgstr "Nghe từ rồi chọn nghĩa."
-
-msgid "As many words as you can in 60 seconds."
-msgstr "Trả lời càng nhiều từ càng tốt trong 60 giây."
 
 msgid "optional"
 msgstr "không bắt buộc"
@@ -481,375 +448,41 @@ msgstr "danh từ"
 msgid "verb"
 msgstr "động từ"
 
-msgid "adjective"
-msgstr "tính từ"
-
-msgid "adverb"
-msgstr "trạng từ"
-
 msgid "phrase"
 msgstr "cụm từ"
 
 msgid "number"
 msgstr "số từ"
 
-msgid "pronoun"
-msgstr "đại từ"
-
-msgid "interjection"
-msgstr "thán từ"
-
-msgid "Slower"
-msgstr "Chậm hơn"
-
-msgid "Why this translation?"
-msgstr "Vì sao dịch như vậy?"
-
-msgid "Your note"
-msgstr "Ghi chú của bạn"
-
-msgid "Word breakdown"
-msgstr "Tách từ"
-
-msgid "Answers"
-msgstr "Các đáp án"
-
 msgid "Correct"
 msgstr "Đúng rồi"
-
-msgid "Not quite"
-msgstr "Chưa đúng"
-
-msgid "Correct answer"
-msgstr "Đáp án đúng"
 
 msgid "Your answer"
 msgstr "Câu trả lời của bạn"
 
-msgid "Not quite. {term} means: {meaning}"
-msgstr "Chưa đúng. {term} nghĩa là: {meaning}"
-
 msgid "Next"
 msgstr "Tiếp"
-
-msgid "See result"
-msgstr "Xem kết quả"
 
 msgid "Finish"
 msgstr "Kết thúc"
 
-msgid "Words left: {count}"
-msgstr "Số từ còn lại: {count}"
-
-msgid "Question {current} of {total}"
-msgstr "Câu {current}/{total}"
-
-msgid "New word"
-msgstr "Từ mới"
-
-msgid "Show answer"
-msgstr "Xem đáp án"
-
-msgid "Space flips the card, 1 to 4 rate it."
-msgstr "Phím cách để lật thẻ, phím 1 đến 4 để đánh giá."
-
-msgid "How well did you remember it?"
-msgstr "Bạn nhớ từ này tới mức nào?"
-
 msgid "Again"
 msgstr "Quên"
-
-msgid "Hard"
-msgstr "Khó"
-
-msgid "Good"
-msgstr "Nhớ"
-
-msgid "Easy"
-msgstr "Dễ"
-
-msgid "{term}: next review tomorrow"
-msgstr "{term}: ôn lại vào ngày mai"
-
-msgid "{term}: next review in {days} days"
-msgstr "{term}: ôn lại sau {days} ngày"
-
-msgid "What does this word mean?"
-msgstr "Từ này nghĩa là gì?"
-
-msgid "Which word has this meaning?"
-msgstr "Từ nào có nghĩa này?"
-
-msgid "Type the word with this meaning"
-msgstr "Gõ từ có nghĩa này"
-
-msgid "Listen, then choose the meaning"
-msgstr "Nghe rồi chọn nghĩa đúng"
-
-msgid "The audio did not play. Press Listen to try again."
-msgstr "Không phát được âm thanh. Bấm Nghe để thử lại."
 
 msgid "Check"
 msgstr "Kiểm tra"
 
-msgid "I don't know"
-msgstr "Tôi không biết"
-
-msgid "You typed: {answer}"
-msgstr "Bạn đã gõ: {answer}"
-
-msgid "Right, but mind the accents in the correct spelling."
-msgstr "Đúng, nhưng hãy để ý các dấu trong cách viết chuẩn."
-
-msgid "Words to look at again"
-msgstr "Những từ nên xem lại"
-
-msgid "Session finished"
-msgstr "Bạn đã học xong"
-
-msgid "Words reviewed: {count}. Needed another try: {missed}."
-msgstr "Số từ đã ôn: {count}. Số từ phải ôn thêm lần nữa: {missed}."
-
-msgid "Round finished"
-msgstr "Đã xong lượt này"
-
-msgid "All correct on the first try"
-msgstr "Đúng hết ngay lần đầu"
-
-msgid "Correct answers: {right} of {total}."
-msgstr "Trả lời đúng {right}/{total} câu."
-
-msgid "You now have all {total} right. Right on the first try: {first}."
-msgstr "Bạn đã làm đúng cả {total} từ. Đúng ngay lần đầu: {first} từ."
-
-msgid "Practise the missed words again"
-msgstr "Luyện lại các từ làm sai"
-
-msgid "How do you want to answer?"
-msgstr "Bạn muốn trả lời bằng cách nào?"
-
-msgid ""
-"A word leaves the pile once you get it right. Missed words come back a "
-"little later."
-msgstr ""
-"Từ nào trả lời đúng thì được bỏ ra. Từ làm sai sẽ quay lại sau vài từ khác."
-
-msgid "Choose the answer"
-msgstr "Chọn đáp án"
-
-msgid "Type the word"
-msgstr "Tự gõ từ"
-
 msgid "Start"
 msgstr "Bắt đầu"
-
-msgid "Turn your sound on"
-msgstr "Hãy bật âm thanh"
-
-msgid "Each word is read aloud. You can replay it as often as you like."
-msgstr "Từng từ sẽ được đọc lên. Bạn có thể nghe lại bao nhiêu lần tùy thích."
-
-msgid "Checking the voices on this device…"
-msgstr "Đang kiểm tra giọng đọc trên thiết bị này…"
-
-msgid "No voice for this language on this device"
-msgstr "Thiết bị này chưa có giọng đọc cho ngôn ngữ này"
-
-msgid ""
-"Listening needs a voice for this language. You can add one in your device's "
-"language settings, or try another browser."
-msgstr ""
-"Luyện nghe cần có giọng đọc của ngôn ngữ này. Bạn có thể thêm giọng đọc "
-"trong phần cài đặt ngôn ngữ của thiết bị, hoặc thử trình duyệt khác."
-
-msgid "Do the quiz instead"
-msgstr "Làm trắc nghiệm thay thế"
-
-msgid "60 seconds, as many words as you can"
-msgstr "60 giây, trả lời càng nhiều từ càng tốt"
-
-msgid "This round is for fun and does not change your review schedule."
-msgstr "Lượt này chỉ để thử sức, không làm thay đổi lịch ôn tập của bạn."
-
-msgid "Seconds left: {seconds} · Score: {score}"
-msgstr "Còn {seconds} giây · Điểm: {score}"
-
-msgid "10 seconds left"
-msgstr "Còn 10 giây"
-
-msgid "Your score: {score}"
-msgstr "Điểm của bạn: {score}"
-
-msgid "Best score: {best}"
-msgstr "Điểm cao nhất: {best}"
-
-msgid "New best score!"
-msgstr "Kỷ lục mới của bạn!"
-
-msgid "Play again"
-msgstr "Chơi lại"
-
-msgid "Answers not saved: {count}. You can keep practising."
-msgstr "Chưa lưu được {count} câu trả lời. Bạn vẫn có thể luyện tiếp."
-
-msgid "Save again"
-msgstr "Lưu lại"
-
-msgid "Saving…"
-msgstr "Đang lưu…"
-
-msgid "All answers are saved."
-msgstr "Đã lưu tất cả câu trả lời."
-
-msgid "Kanji, kana or romaji all count."
-msgstr "Gõ kanji, kana hay romaji đều được."
-
-msgid "Characters or pinyin; tone marks are optional."
-msgstr "Gõ chữ Hán hoặc pinyin đều được, không cần dấu thanh."
-
-msgid "Hangul or romanization both count."
-msgstr "Gõ Hangul hoặc phiên âm Latinh đều được."
-
-msgid "Include the article if the word has one."
-msgstr "Nếu từ có mạo từ thì gõ cả mạo từ."
-
-msgid "All languages"
-msgstr "Tất cả ngôn ngữ"
-
-msgid "Today's session"
-msgstr "Bài học hôm nay"
-
-msgid "All done for today"
-msgstr "Hôm nay bạn đã học xong"
-
-msgid "Come back tomorrow for the next words, or repeat a lesson below."
-msgstr "Ngày mai sẽ có từ mới. Bạn cũng có thể ôn lại một bài bên dưới."
-
-msgid "Start today's session"
-msgstr "Bắt đầu bài hôm nay"
-
-msgid "Choose a lesson"
-msgstr "Chọn một bài"
-
-msgid "Practise another way"
-msgstr "Luyện theo cách khác"
 
 msgid "Words"
 msgstr "Từ vựng"
 
-msgid "Today's words"
-msgstr "Từ của hôm nay"
-
-msgid "My notebook"
-msgstr "Sổ từ của tôi"
-
-msgid "Lessons"
-msgstr "Các bài học"
-
-msgid "Save words you meet in films, songs or class, then practise them here."
-msgstr ""
-"Lưu lại những từ bạn gặp trong phim, bài hát hay giờ học rồi luyện tại đây."
-
-msgid "Open notebook"
-msgstr "Mở sổ từ"
-
-msgid "Add your first word"
-msgstr "Thêm từ đầu tiên"
-
-msgid "English studio"
-msgstr "Phòng luyện tiếng Anh"
-
-msgid ""
-"Reading, grammar, a level test, and quizzes made from your own material."
-msgstr ""
-"Đọc hiểu, ngữ pháp, kiểm tra trình độ và câu hỏi tạo từ tài liệu của bạn."
-
-msgid "Open the studio"
-msgstr "Vào phòng luyện"
-
-#, python-format
-msgid "%(learned)s of %(total)s words learned"
-msgstr "Đã học %(learned)s/%(total)s từ"
-
-#, python-format
-msgid "%(count)s to learn"
-msgstr "%(count)s từ mới"
-
-#, python-format
-msgid "Daily goal: %(count)s new words"
-msgstr "Mục tiêu mỗi ngày: %(count)s từ mới"
-
-#, python-format
-msgid "%(days)s day streak"
-msgstr "Chuỗi %(days)s ngày liên tiếp"
-
-#, python-format
-msgid "Your own words: %(count)s"
-msgstr "Số từ bạn đã thêm: %(count)s"
-
-msgid "Choose a language"
-msgstr "Chọn ngôn ngữ để học"
-
-msgid ""
-"Ten short lessons per language. Every word comes with a real-life example "
-"and the reason it is translated that way."
-msgstr ""
-"Mỗi ngôn ngữ có mười bài ngắn. Từ nào cũng có ví dụ đời thường và lý do vì "
-"sao dịch như vậy."
-
 msgid "Continue"
 msgstr "Học tiếp"
 
-msgid "Read each word and its reason first, then practise."
-msgstr "Đọc từng từ và lý do dịch trước, rồi luyện tập."
-
-msgid "Practise this lesson"
-msgstr "Luyện bài này"
-
-msgid "Learned"
-msgstr "Đã học"
-
-msgid "Finished reading? Practise these words"
-msgstr "Đọc xong rồi? Luyện các từ này nhé"
-
-msgid "Previous lesson"
-msgstr "Bài trước"
-
-msgid "Next lesson"
-msgstr "Bài tiếp theo"
-
-#, python-format
-msgid "Lesson %(number)s"
-msgstr "Bài %(number)s"
-
-msgid ""
-"Words you add here are practised and reviewed just like the lesson words."
-msgstr "Từ bạn thêm ở đây cũng được luyện và ôn lại như từ trong bài học."
-
-msgid "Add a word"
-msgstr "Thêm từ mới"
-
-msgid "The word was not added. Please check the fields below."
-msgstr "Chưa thêm được từ. Hãy kiểm tra lại các ô bên dưới."
-
-msgid "Add word"
-msgstr "Thêm từ"
-
-msgid "Your words"
-msgstr "Từ của bạn"
-
 msgid "Delete"
 msgstr "Xóa"
-
-msgid "No words yet"
-msgstr "Chưa có từ nào"
-
-msgid ""
-"Heard a word in a film or seen one on a menu? Add it with a note on why it "
-"means what it does, and it will show up in your practice."
-msgstr ""
-"Bạn vừa nghe một từ trong phim hay thấy trên thực đơn? Hãy thêm vào kèm ghi "
-"chú vì sao nó có nghĩa như vậy, từ đó sẽ xuất hiện khi bạn luyện tập."
 
 msgid "Word"
 msgstr "Từ"
@@ -857,91 +490,17 @@ msgstr "Từ"
 msgid "Reading"
 msgstr "Cách đọc"
 
-msgid "Meaning"
-msgstr "Nghĩa"
-
 msgid "Note"
 msgstr "Ghi chú"
 
-msgid "Why does it mean this? Where did you see it?"
-msgstr "Vì sao từ này có nghĩa như vậy? Bạn gặp nó ở đâu?"
-
-#, python-format
-msgid "Delete “%(term)s” from your notebook?"
-msgstr "Xóa “%(term)s” khỏi sổ từ của bạn?"
-
 msgid "Back"
 msgstr "Quay lại"
-
-msgid ""
-"Practice needs JavaScript. Please turn it on, or read the words in the "
-"lesson pages."
-msgstr ""
-"Phần luyện tập cần JavaScript. Hãy bật JavaScript, hoặc đọc từ trong các "
-"trang bài học."
-
-msgid "Practise the same words another way"
-msgstr "Luyện các từ này theo cách khác"
-
-msgid "Your notebook is empty"
-msgstr "Sổ từ của bạn đang trống"
-
-msgid "Add a few words first, then come back to practise them."
-msgstr "Hãy thêm vài từ trước rồi quay lại luyện tập."
-
-msgid "Nothing to practise right now"
-msgstr "Hiện chưa có từ nào cần luyện"
-
-msgid ""
-"You are up to date. Come back later for more words, or repeat any lesson "
-"now."
-msgstr ""
-"Bạn đã học đủ. Hãy quay lại sau để học tiếp, hoặc ôn lại một bài bất kỳ ngay"
-" bây giờ."
 
 msgid "English"
 msgstr "Tiếng Anh"
 
 msgid "Japanese"
 msgstr "Tiếng Nhật"
-
-msgid "Chinese"
-msgstr "Tiếng Trung"
-
-msgid "Korean"
-msgstr "Tiếng Hàn"
-
-msgid "French"
-msgstr "Tiếng Pháp"
-
-msgid "German"
-msgstr "Tiếng Đức"
-
-msgid "Spanish"
-msgstr "Tiếng Tây Ban Nha"
-
-msgid "Kana"
-msgstr "Kana"
-
-msgid "Pinyin"
-msgstr "Pinyin"
-
-msgid "Romanization"
-msgstr "Phiên âm Latinh"
-
-msgid "IPA"
-msgstr "Phiên âm IPA"
-
-msgid "Due for review"
-msgstr "Từ cần ôn"
-
-#, python-format
-msgid "Your notebook is full (%(limit)s words). Delete a word to add another."
-msgstr "Sổ từ đã đầy (%(limit)s từ). Hãy xóa bớt một từ để thêm từ khác."
-
-#, python-format
-msgid "%(language)s vocabulary"
-msgstr "%(language)s: từ vựng"
 
 msgid "Study notes"
 msgstr "Ôn thi từ slide"

@@ -11,14 +11,6 @@ DEMO_SUBJECTS = {
         ('dictionaries', 'Dictionaries', WorkflowState.TEACH_BACK),
         ('error-handling', 'Error handling', WorkflowState.TOPIC_SELECTED),
     ]),
-    'languages': ('Languages', [
-        ('basic-greetings', 'Basic greetings', WorkflowState.MASTERED),
-        ('verb-conjugation', 'Verb conjugation', WorkflowState.MASTERED),
-        ('adjective-order', 'Adjective order', WorkflowState.NEEDS_REVIEW),
-        ('past-tense', 'Past tense', WorkflowState.FIRST_ATTEMPT),
-        ('reading-comprehension', 'Reading comprehension', WorkflowState.TEACH_BACK),
-        ('idioms', 'Idioms', WorkflowState.TOPIC_SELECTED),
-    ]),
 }
 
 

@@ -2,10 +2,9 @@
 
 ## 1. Purpose
 
-This document defines the shared learning process for the learning areas in the web application:
+This document defines the learning process of the web application, for its learning area and for any added later:
 
-1. Languages
-2. Programming
+1. Programming
 
 The Study notes section supports exam revision and is not a learning area of its own: it condenses the learner's slides, asks recall questions, and points to the parts to read again.
 
@@ -54,7 +53,6 @@ The learner selects one learning area and then chooses a topic.
 
 Examples:
 
-- Languages: vocabulary, grammar, reading comprehension
 - Programming: variables, conditions, loops, functions
 
 The system creates or resumes a learning session for the selected topic.
@@ -201,22 +199,9 @@ The common workflow remains unchanged, but each learning area uses different ans
 
 | Learning area | Typical learner submission | Main evaluation focus | Example transfer task |
 |---|---|---|---|
-| Languages | Selected answer, written response, definition, translation, or recording | Meaning, grammar, vocabulary use, comprehension, communication | Use the same language concept in a new sentence or passage |
 | Programming | Source code, explanation, expected output, confidence | Correctness, tests, debugging process, code reasoning, misconception | Solve a similar programming problem without hints |
 
-### 5.1 Languages
-
-The Languages area should support:
-
-- Vocabulary and definition questions.
-- Grammar questions.
-- Reading comprehension.
-- Sentence construction.
-- Written explanations and, in later versions, speaking or pronunciation practice.
-
-The AI should distinguish between a vocabulary gap, a grammar misconception, and misunderstanding of context.
-
-### 5.2 Programming
+### 5.1 Programming
 
 The Programming area should support:
 

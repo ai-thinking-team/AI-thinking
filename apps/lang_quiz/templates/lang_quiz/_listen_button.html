@@ -1,4 +1,0 @@
-{% load i18n %}<button type="button" class="listen-button{% if small %} is-small{% endif %}" data-speak="{{ text }}" aria-label="{% trans 'Listen' %}: {{ text }}" hidden>
-  <svg class="lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"></path><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"></path></svg>
-  {% if not small %}<span>{% trans "Listen" %}</span>{% endif %}
-</button>

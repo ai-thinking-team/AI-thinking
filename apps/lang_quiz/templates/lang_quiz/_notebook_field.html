@@ -1,8 +1,0 @@
-{% load i18n %}
-<div class="form-field{% if field.errors %} form-field-error{% endif %}">
-  <label for="{{ field.id_for_label }}">{{ label }}{% if detail %} <span class="field-detail">({{ detail }})</span>{% endif %}{% if not field.field.required %} <span class="field-detail">· {% trans "optional" %}</span>{% endif %}</label>
-  {% if multiline %}<textarea id="{{ field.id_for_label }}" name="{{ field.html_name }}" rows="3"{% if field.field.max_length %} maxlength="{{ field.field.max_length }}"{% endif %}{% if field.field.required %} required{% endif %}{% if help or field.errors %} aria-describedby="{% if help %}{{ field.id_for_label }}_help{% endif %}{% if field.errors %} {{ field.id_for_label }}_error{% endif %}"{% endif %}{% if field.errors %} aria-invalid="true"{% endif %}>{{ field.value|default_if_none:"" }}</textarea>
-  {% else %}<input type="text" id="{{ field.id_for_label }}" name="{{ field.html_name }}" value="{{ field.value|default_if_none:'' }}" autocomplete="off"{% if text_lang %} lang="{{ text_lang }}"{% endif %}{% if field.field.max_length %} maxlength="{{ field.field.max_length }}"{% endif %}{% if field.field.required %} required{% endif %}{% if field.errors %} aria-invalid="true" aria-describedby="{{ field.id_for_label }}_error"{% endif %}>{% endif %}
-  {% if help %}<p class="field-help" id="{{ field.id_for_label }}_help">{{ help }}</p>{% endif %}
-  {% if field.errors %}<ul class="errorlist" id="{{ field.id_for_label }}_error">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
-</div>

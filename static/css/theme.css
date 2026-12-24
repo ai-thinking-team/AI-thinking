@@ -117,21 +117,15 @@
 :where([data-theme="dark"]) .home-bg-block,
 :where([data-theme="dark"]) .overall-summary.style-indigo { background: #14532d; }
 :where([data-theme="dark"]) button,
-:where([data-theme="dark"]) .btn,
-:where([data-theme="dark"]) .btn-primary,
 :where([data-theme="dark"]) .button-link,
 :where([data-theme="dark"]) .empty-state .button-link,
-:where([data-theme="dark"]) .step-pill.active,
 :where([data-theme="dark"]) .workflow li.current { background: var(--dark-brand); }
 :where([data-theme="dark"]) button:hover,
 :where([data-theme="dark"]) button:focus-visible,
-:where([data-theme="dark"]) .btn:hover,
 :where([data-theme="dark"]) .button-link:hover,
 :where([data-theme="dark"]) .button-link:focus-visible,
 :where([data-theme="dark"]) .empty-state .button-link:hover { background: var(--dark-brand-hover); }
-:where([data-theme="dark"]) .btn-secondary,
 :where([data-theme="dark"]) .button-secondary { background: #57534e; }
-:where([data-theme="dark"]) .btn-secondary:hover,
 :where([data-theme="dark"]) .button-link.button-secondary:hover,
 :where([data-theme="dark"]) .button-link.button-secondary:focus-visible { background: #44403c; }
 :where([data-theme="dark"]) .workflow li.current span { color: var(--dark-brand); }
@@ -140,129 +134,53 @@
 :where([data-theme="dark"]) .home-orb { opacity: .18; }
 
 /* ---- Dark theme: neutral surfaces ---- */
-:where([data-theme="dark"]) .hero-section,
-:where([data-theme="dark"]) .how-it-works,
-:where([data-theme="dark"]) .setup-section,
-:where([data-theme="dark"]) .question-main,
-:where([data-theme="dark"]) .smart-hint,
-:where([data-theme="dark"]) .result-summary,
-:where([data-theme="dark"]) .process-card { background: var(--color-surface); border-color: var(--color-border); }
+:where([data-theme="dark"]) .hero-section { background: var(--color-surface); border-color: var(--color-border); }
 /* No border-color shorthand here: the top edge carries each section's own colour. */
-:where([data-theme="dark"]) .language-section-card { background: var(--color-surface); border-right-color: var(--color-border); border-bottom-color: var(--color-border); border-left-color: var(--color-border); }
-:where([data-theme="dark"]) .question-box,
-:where([data-theme="dark"]) .course-card,
-:where([data-theme="dark"]) .hint-card,
-:where([data-theme="dark"]) .hint-disabled-note,
+
 :where([data-theme="dark"]) .interaction-entry,
-:where([data-theme="dark"]) .progress-table th,
-:where([data-theme="dark"]) .question-meta span,
-:where([data-theme="dark"]) .question-type,
-:where([data-theme="dark"]) .step-pill:not(.active):not(.completed),
-:where([data-theme="dark"]) .quiz-answer-form #id_answer > div label { background: var(--color-muted); border-color: var(--color-border); }
-:where([data-theme="dark"]) .quiz-answer-form #id_answer > div label:hover { background: var(--dark-green); border-color: var(--color-primary); }
-:where([data-theme="dark"]) .quiz-answer-form input,
+:where([data-theme="dark"]) .progress-table th { background: var(--color-muted); border-color: var(--color-border); }
 :where([data-theme="dark"]) input:focus,
 :where([data-theme="dark"]) textarea:focus,
 :where([data-theme="dark"]) select:focus { background: var(--color-surface); }
-:where([data-theme="dark"]) .how-it-works div,
-:where([data-theme="dark"]) .workflow-checklist li,
 :where([data-theme="dark"]) .progress-table th,
 :where([data-theme="dark"]) .progress-table td { border-color: var(--color-border); }
-:where([data-theme="dark"]) .quiz-progress,
-:where([data-theme="dark"]) .course-progress,
-:where([data-theme="dark"]) .world-progress-track,
-:where([data-theme="dark"]) .hint-levels i:not(.active) { background: var(--color-border); }
-:where([data-theme="dark"]) .score-ring { background: radial-gradient(closest-side, var(--color-surface) 78%, transparent 80% 99%), conic-gradient(var(--color-primary) calc(var(--score) * 1%), var(--color-border) 0); }
 /* These use --color-fg as a dark background in base.css. */
 :where([data-theme="dark"]) pre { background: #0d0c0b; }
-:where([data-theme="dark"]) .upload-studio { background: #0f172a; }
-:where([data-theme="dark"]) .diagnostic-button,
-:where([data-theme="dark"]) .diagnostic-button:hover { color: #1c1917; }
 
 /* ---- Dark theme: muted text ---- */
 :where([data-theme="dark"]) label { color: var(--color-fg); }
 :where([data-theme="dark"]) .hero-lead,
 :where([data-theme="dark"]) .eyebrow,
-:where([data-theme="dark"]) .step-pill:not(.active):not(.completed),
-:where([data-theme="dark"]) .question-type,
-:where([data-theme="dark"]) .question-meta span,
-:where([data-theme="dark"]) .hint-ladder-list,
-:where([data-theme="dark"]) .hint-disabled-note,
-:where([data-theme="dark"]) .progress-table th,
-:where([data-theme="dark"]) .workflow-checklist li:not(.checked),
-:where([data-theme="dark"]) .process-card p,
-:where([data-theme="dark"]) .section-kicker,
-:where([data-theme="dark"]) .language-section-card p,
-:where([data-theme="dark"]) .how-it-works strong,
-:where([data-theme="dark"]) .page-heading p,
-:where([data-theme="dark"]) .course-topline span,
-:where([data-theme="dark"]) .course-card p,
-:where([data-theme="dark"]) .micro-note,
-:where([data-theme="dark"]) .quiz-title strong,
-:where([data-theme="dark"]) .quiz-counter span,
-:where([data-theme="dark"]) .smart-hint p,
-:where([data-theme="dark"]) .smart-hint small,
-:where([data-theme="dark"]) .score-ring span,
-:where([data-theme="dark"]) .result-summary > p,
-:where([data-theme="dark"]) .recommendation-grid p,
-:where([data-theme="dark"]) .world-map-header p,
-:where([data-theme="dark"]) .world-legend,
-:where([data-theme="dark"]) .stage-stop small { color: var(--color-muted-fg); }
+:where([data-theme="dark"]) .progress-table th { color: var(--color-muted-fg); }
 
 /* ---- Dark theme: status tints ---- */
-:where([data-theme="dark"]) .hero-badge,
 :where([data-theme="dark"]) .mastered-card,
-:where([data-theme="dark"]) .alert-info,
-:where([data-theme="dark"]) .alert-success,
 :where([data-theme="dark"]) .badge-success,
 :where([data-theme="dark"]) .badge-info,
 :where([data-theme="dark"]) .badge.badge-success,
 :where([data-theme="dark"]) .step-num,
-:where([data-theme="dark"]) .course-card.course-complete,
-:where([data-theme="dark"]) .answer-correct,
-:where([data-theme="dark"]) .complete-banner,
-:where([data-theme="dark"]) .recommendation-grid article,
-:where([data-theme="dark"]) .skill-focus-badge,
 :where([data-theme="dark"]) .workflow li.complete,
 :where([data-theme="dark"]) .message.success,
 :where([data-theme="dark"]) .metric-success,
 :where([data-theme="dark"]) .evidence-callout-success { background: var(--dark-green); border-color: #2f6b45; }
-:where([data-theme="dark"]) .alert-success,
 :where([data-theme="dark"]) .badge-success,
 :where([data-theme="dark"]) .badge.badge-success,
-:where([data-theme="dark"]) .answer-correct,
-:where([data-theme="dark"]) .complete-banner,
-:where([data-theme="dark"]) .workflow li.complete,
-:where([data-theme="dark"]) .workflow-checklist li.checked,
-:where([data-theme="dark"]) .course-topline strong { color: #86efac; }
+:where([data-theme="dark"]) .workflow li.complete { color: #86efac; }
 
-:where([data-theme="dark"]) .alert-warning,
-:where([data-theme="dark"]) .diagnosis-banner,
 :where([data-theme="dark"]) .badge-warning,
 :where([data-theme="dark"]) .badge.badge-warning,
 :where([data-theme="dark"]) .badge.badge-fallback,
-:where([data-theme="dark"]) .current-hint-card,
-:where([data-theme="dark"]) .stage-retry-banner,
 :where([data-theme="dark"]) .hint-panel,
 :where([data-theme="dark"]) .solution-reveal,
 :where([data-theme="dark"]) .metric-review,
 :where([data-theme="dark"]) .evidence-callout-review,
 :where([data-theme="dark"]) .hint-history { background: var(--dark-amber); border-color: #8a6a1f; }
-:where([data-theme="dark"]) .alert-warning,
-:where([data-theme="dark"]) .diagnosis-banner,
 :where([data-theme="dark"]) .badge-warning,
 :where([data-theme="dark"]) .badge.badge-warning,
-:where([data-theme="dark"]) .badge.badge-fallback,
-:where([data-theme="dark"]) .stage-retry-banner,
-:where([data-theme="dark"]) .hint-level,
-:where([data-theme="dark"]) .hint-heading span,
-:where([data-theme="dark"]) .world-legend strong { color: #fcd34d; }
+:where([data-theme="dark"]) .badge.badge-fallback { color: #fcd34d; }
 /* The maths section reuses this class name for an unboxed list. */
 [data-theme="dark"] .hint-block .hint-history { background: transparent; }
 
-:where([data-theme="dark"]) .alert-error,
-:where([data-theme="dark"]) .text-button,
-:where([data-theme="dark"]) .answer-wrong,
 :where([data-theme="dark"]) .form-field-error,
 :where([data-theme="dark"]) .error-summary,
 :where([data-theme="dark"]) .badge.badge-danger,
@@ -270,12 +188,7 @@
 :where([data-theme="dark"]) .form-field-error textarea,
 :where([data-theme="dark"]) .form-field-error input,
 :where([data-theme="dark"]) .form-field-error select { background: var(--color-surface); }
-:where([data-theme="dark"]) .alert-error,
-:where([data-theme="dark"]) .text-button,
-:where([data-theme="dark"]) .answer-wrong,
 :where([data-theme="dark"]) .error-summary { color: #fca5a5; }
-:where([data-theme="dark"]) .text-button:hover { background: #7f1d1d; color: #ffffff; }
-:where([data-theme="dark"]) .answer-reveal { background: rgba(0, 0, 0, .25); }
 
 :where([data-theme="dark"]) .message:not(.success),
 :where([data-theme="dark"]) .question,
@@ -285,32 +198,9 @@
 /* The maths section reuses this class name for a plain muted line. */
 [data-theme="dark"] .stage-form .locked-note { background: transparent; }
 
-/* ---- Dark theme: language hub and stage map ---- */
-:where([data-theme="dark"]) .vocab-card,
-:where([data-theme="dark"]) .reading-card { --card-tint: #1d4a2e; }
-:where([data-theme="dark"]) .grammar-card { --card-tint: #45275f; }
-:where([data-theme="dark"]) .myself-card { --card-tint: #5a3216; }
-:where([data-theme="dark"]) .missing-card { --card-tint: #5a2323; }
-:where([data-theme="dark"]) .world-map { border-color: #24506a; background: linear-gradient(180deg, #12293a 0%, #16303f 54%, #15331f 54%, #1b4028 100%); }
-:where([data-theme="dark"]) .world-map-reading { border-color: #4c3f86; background: linear-gradient(180deg, #241f3d 0%, #2a2547 54%, #182a45 54%, #1d3456 100%); }
-:where([data-theme="dark"]) .world-map-grammar { border-color: #7a5d1c; background: linear-gradient(180deg, #33290f 0%, #3a2f14 54%, #15331f 54%, #1b4028 100%); }
-:where([data-theme="dark"]) .world-map-myself { border-color: #7d4a20; background: linear-gradient(180deg, #3a2413 0%, #402a18 54%, #33290f 54%, #40340f 100%); }
-:where([data-theme="dark"]) .world-progress { background: rgba(0, 0, 0, .3); }
-:where([data-theme="dark"]) .world-progress > div:first-child { color: var(--color-fg); }
-:where([data-theme="dark"]) .world-legend { border-top-color: rgba(255, 255, 255, .2); }
-:where([data-theme="dark"]) .stage-stop > a,
-:where([data-theme="dark"]) .stage-locked-card { color: var(--color-fg); background: var(--color-surface); }
-:where([data-theme="dark"]) .stage-locked-card { border-color: var(--color-border); }
-:where([data-theme="dark"]) .stage-score { color: #7dd3fc; }
-:where([data-theme="dark"]) .stage-complete > a { background: var(--dark-green); }
-:where([data-theme="dark"]) .stage-complete .stage-score { color: #86efac; }
-:where([data-theme="dark"]) .stage-final > a,
-:where([data-theme="dark"]) .stage-final .stage-locked-card { background: var(--dark-amber); }
-
 /* ---- Dark theme: hard-coded colours in the maths page styles ---- */
 [data-theme="dark"] .status-banner.success { color: #6ee7b7; }
 [data-theme="dark"] .status-banner.warning { color: #fcd34d; }
 [data-theme="dark"] .new-card,
 [data-theme="dark"] #dropzone { border-color: #2f6b45; }
 [data-theme="dark"] #dropzone.dragover { background: var(--dark-green); }
-[data-theme="dark"] .hint-card .level-tag { color: #1c1917; }

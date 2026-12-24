@@ -30,16 +30,6 @@ AIに聞けば、考えなくてもすぐ答えが返ってくる。その結果
 </td>
 <td width="50%">
 
-**語学**
-英語・日本語・中国語・韓国語・フランス語・ドイツ語・スペイン語の7言語。各10レッスン、例文と「なぜその訳になるのか」の説明つき。間隔反復、カード・クイズ・聞き取りなど5つの練習、自分の単語帳
-
-<img src="static/img/screenshots/languages.png" alt="語学教科のトップ画面" width="380">
-
-</td>
-</tr>
-<tr>
-<td colspan="2">
-
 **スライドから試験対策**
 授業のスライドや資料（PDF / PowerPoint / Word）をアップロードすると、短い理論のまとめを文章・図・音声つきレッスンで作成し、要点を理解できたかを質問で確認
 
@@ -151,16 +141,6 @@ Read the task with its input and output, then write code → submitting runs eve
 
 </td>
 <td width="50%">
-
-**Languages**
-Seven languages: English, Japanese, Chinese, Korean, French, German, Spanish. Ten lessons each, with real-life examples and the reason behind every translation, spaced review, five practice modes and a personal notebook
-
-<img src="static/img/screenshots/languages.png" alt="Languages home screen" width="380">
-
-</td>
-</tr>
-<tr>
-<td colspan="2">
 
 **Study notes**
 Upload class slides or handouts (PDF / PowerPoint / Word) to get a short theory summary as text, a diagram and a narrated lesson, then answer questions that show which part to read again
@@ -411,16 +391,6 @@ Trong thời đại AI được sử dụng như một điều hiển nhiên, h�
 
 </td>
 <td width="50%">
-
-**Ngôn ngữ (Languages)**
-7 ngôn ngữ: Anh, Nhật, Trung, Hàn, Pháp, Đức, Tây Ban Nha. Mỗi ngôn ngữ 10 bài, có ví dụ đời thường và lý do vì sao dịch như vậy, ôn lặp lại ngắt quãng, 5 cách luyện và sổ từ riêng
-
-<img src="static/img/screenshots/languages.png" alt="Màn hình chính của phần Ngôn ngữ" width="380">
-
-</td>
-</tr>
-<tr>
-<td colspan="2">
 
 **Ôn thi từ slide (Study notes)**
 Tải lên slide hoặc tài liệu ở trường (PDF / PowerPoint / Word) để có bản lý thuyết ngắn dạng văn bản, sơ đồ và bài giảng có lời đọc, rồi trả lời câu hỏi để biết cần đọc lại phần nào

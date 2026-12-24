@@ -7,13 +7,6 @@
       {% if progress_summary.coding %}{{ progress_summary.coding.badge }}{% else %}{% trans "Not started yet" %}{% endif %}
     </p>
   </a>
-  <a class="card" href="{% url 'lang_quiz:home' %}">
-    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{% include "components/icons/languages.html" %}</svg>
-    <h2>{% trans "Languages" %}</h2><p>{% trans "Vocabulary &amp; grammar." %}</p>
-    <p class="card-progress">
-      {% if progress_summary.languages %}{{ progress_summary.languages.badge }}{% else %}{% trans "Not started yet" %}{% endif %}
-    </p>
-  </a>
   <a class="card" href="{% url 'study_notes:home' %}">
     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{% include "components/icons/study.html" %}</svg>
     <h2>{% trans "Study notes" %}</h2><p>{% trans "Turn your slides into a short summary, then test yourself." %}</p>
