@@ -27,9 +27,8 @@ logger = logging.getLogger(__name__)
 RETRY_WITHIN_SECONDS = 20
 # An AI that is back within this time is worth waiting for.
 LONGEST_WAIT_SECONDS = 120
-# The prompt asks for 3 questions. Smaller models miscount, and asking again costs a whole
-# answer, so a few more or less are fine.
-FEWEST_QUESTIONS, MOST_QUESTIONS = 2, 4
+# The prompt asks for 3 questions, but smaller models miscount.
+MOST_QUESTIONS = 4
 RESULTS = ('correct', 'partly', 'wrong')
 
 _TEXT = {'type': 'string'}
@@ -204,6 +203,24 @@ def _question(value):
     raise _Rejected('type must be "choice" or "short"')
 
 
+def _good_questions(values):
+    """The usable questions, at least one of each type.
+
+    Asking again costs a whole answer, so a bad or repeated question is only left out.
+    """
+    questions, problems = {}, []
+    for value in values:
+        try:
+            question = _question(value)
+        except _Rejected as exc:
+            problems.append(str(exc))
+        else:
+            questions.setdefault(_fold(question['prompt']), question)
+    if {question['type'] for question in questions.values()} != {'choice', 'short'}:
+        raise _Rejected('; '.join(['questions must be different and include both types', *problems[:3]]))
+    return _most_useful(list(questions.values()))
+
+
 def _most_useful(questions):
     """At most MOST_QUESTIONS in their order; the first question of each type always stays."""
     first_of_type = {}
@@ -226,10 +243,8 @@ def validate_notes(value, language):
     terms = value.get('terms')
     if not isinstance(terms, list) or len(terms) > 5 or not all(isinstance(term, dict) for term in terms):
         raise _Rejected('terms must be a list of at most 5 objects')
-    questions = value.get('questions')
-    if not isinstance(questions, list) or len(questions) < FEWEST_QUESTIONS:
-        count = len(questions) if isinstance(questions, list) else 'none'
-        raise _Rejected(f'questions must be a list of exactly 3 items, but there were {count}')
+    if not isinstance(value.get('questions'), list):
+        raise _Rejected('questions must be a list')
     notes = {
         'title': _text(value.get('title'), 'title', limit=150),
         'points': _text_list(value.get('points'), 'points', minimum=2, maximum=5, limit=400),
@@ -242,16 +257,11 @@ def validate_notes(value, language):
             for term in terms
         ],
         'narration': _text(value.get('narration'), 'narration', limit=2000, minimum=60),
-        'questions': [_question(question) for question in questions],
+        'questions': _good_questions(value['questions']),
     }
     if len({_fold(term['term']) for term in notes['terms']}) != len(terms):
         raise _Rejected('terms contains duplicates')
-    if {question['type'] for question in notes['questions']} != {'choice', 'short'}:
-        raise _Rejected('questions must include both types')
-    if len({_fold(question['prompt']) for question in notes['questions']}) != len(questions):
-        raise _Rejected('questions contains duplicates')
     _check_language([*notes['points'], notes['narration']], language)
-    notes['questions'] = _most_useful(notes['questions'])
     return notes
 
 

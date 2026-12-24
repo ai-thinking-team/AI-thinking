@@ -318,12 +318,17 @@ AI_PROVIDER_CLASS = os.environ.get('AI_PROVIDER_CLASS') or (
 AI_CONTEXT_POLICY = 'privacy_minimized'
 CLAUDE_MODEL = os.environ.get('CLAUDE_MODEL') or 'claude-opus-5-6'
 CLAUDE_TIMEOUT_SECONDS = int(os.environ.get('CLAUDE_TIMEOUT_SECONDS', '30'))
-# 'gemini-2.5-flash' (a pinned version) was retired for new callers —
-# 'gemini-flash-latest' is Google's unpinned alias to the current default
-# flash model, so it doesn't go stale the same way a pinned version does.
-GEMINI_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-flash-latest')
-# Asked with the same key when the model above does not answer.
-GEMINI_BACKUP_MODEL = os.environ.get('GEMINI_BACKUP_MODEL', 'gemini-flash-lite-latest')
+# Google's '-latest' names always mean its current model, so they do not go stale. The light
+# model answers in seconds; the bigger ones are usually overloaded for users without a plan.
+GEMINI_MODEL = os.environ.get('GEMINI_MODEL') or 'gemini-flash-lite-latest'
+# Asked in this order, with the same key, when the model above does not answer. Google
+# overloads and limits each model separately, so several rarely fail together.
+GEMINI_BACKUP_MODELS = [
+    model.strip() for model in (
+        os.environ.get('GEMINI_BACKUP_MODELS')
+        or 'gemini-3.1-flash-lite,gemini-3.6-flash,gemini-4-hydrogen,gemini-flash-latest,gemma-4-26b-a4b-it'
+    ).split(',') if model.strip()
+]
 GEMINI_TIMEOUT_SECONDS = int(os.environ.get('GEMINI_TIMEOUT_SECONDS', '30'))
 DEEPSEEK_MODEL = os.environ.get('DEEPSEEK_MODEL', 'deepseek-flash')
 DEEPSEEK_BASE_URL = os.environ.get('DEEPSEEK_BASE_URL', 'https://api.deepseek.com')

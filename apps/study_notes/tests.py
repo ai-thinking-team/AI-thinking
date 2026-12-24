@@ -717,12 +717,9 @@ class GenerationTests(SimpleTestCase):
             ai_notes(title=''), ai_notes(title='x' * 500), ai_notes(example=None), ai_notes(terms=[{'term': 'x'}]),
             ai_notes(narration='Too short'), ai_notes(questions=[question]), ai_notes(questions=[question] * 3),
             ai_notes(questions=None), ai_notes(questions=[question, others[0]]),
-            ai_notes(questions=[question | {'answer': 'Something else'}, *others]),
-            ai_notes(questions=[question | {'choices': ['a', 'b', 'c'], 'answer': 'a'}, *others]),
-            ai_notes(questions=[question | {'choices': ['a', 'A', 'b', 'c'], 'answer': 'a'}, *others]),
-            ai_notes(questions=[question | {'type': 'essay'}, *others]),
-            ai_notes(questions=[*others, others[1] | {'prompt': 'Another one?', 'key_points': []}]),
-            ai_notes(questions=[*others, others[0] | {'prompt': 'Only choices?'}][:1] * 3),
+            ai_notes(questions=[question | {'answer': 'Something else'}, others[1]]),
+            ai_notes(questions=[question | {'choices': ['a', 'b', 'c'], 'answer': 'a'}, others[1]]),
+            ai_notes(questions=[question, others[0], others[1] | {'key_points': []}]),
             ai_notes(points=['Tiến trình là chương trình đang chạy.', 'Luồng dùng chung bộ nhớ của tiến trình.'],
                      narration='Tiến trình là một chương trình đang được thực thi, còn luồng là đơn vị nhỏ hơn ở bên trong.'),
         ]
@@ -749,6 +746,21 @@ class GenerationTests(SimpleTestCase):
                     [question['prompt'] for question in notes['questions']], [question['prompt'] for question in kept],
                 )
                 self.assertEqual(len(FakeProvider.calls), 1)
+
+    def test_a_bad_question_is_left_out(self):
+        question, *others = ai_notes()['questions']
+        for bad in (
+            question | {'answer': 'Something else'}, question | {'choices': ['a', 'b', 'c'], 'answer': 'a'},
+            question | {'choices': ['a', 'A', 'b', 'c'], 'answer': 'a'}, question | {'type': 'essay'},
+            others[1] | {'prompt': 'Another one?', 'key_points': []}, others[0], 'text',
+        ):
+            with self.subTest(bad=str(bad)[:80]):
+                FakeProvider.replay(ai_notes(questions=[*others, bad]))
+                notes, source = self.write()
+                self.assertEqual((source, len(FakeProvider.calls)), ('ai', 1))
+                self.assertEqual(
+                    [question['prompt'] for question in notes['questions']], [question['prompt'] for question in others],
+                )
 
     def test_numbered_options_are_cleaned(self):
         question = ai_notes()['questions'][0]

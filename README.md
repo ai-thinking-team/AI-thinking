@@ -328,7 +328,7 @@ Gemini remains available by configuration:
 
 ```env
 GEMINI_API_KEY=your-key-here
-GEMINI_MODEL=gemini-flash-latest
+GEMINI_MODEL=gemini-flash-lite-latest
 AI_PROVIDER_CLASS=apps.ai_engine.providers.gemini.GeminiProvider
 ```
 
@@ -358,10 +358,10 @@ Remove-Item Env:RUN_LIVE_CODING_INTEGRATION
 
 Do not commit or paste any key into source code. When `AI_PROVIDER_CLASS` is omitted, Django tries
 every provider that has a key (`ANTHROPIC_API_KEY`, `DEEPSEEK_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, in this order) and
-skips one that failed for a minute (15 seconds when it refused at once), or ten minutes when it rejected the key or the model. Gemini's main
-model is often overloaded, so `GEMINI_BACKUP_MODEL` follows it with the same key. When one has not
+skips one that failed for a minute (15 seconds when it refused at once), or ten minutes when it rejected the key or the model. Gemini's
+models are often overloaded, one at a time, so those in `GEMINI_BACKUP_MODELS` follow with the same key. When one has not
 answered after 8 seconds (Claude: 20), the next is asked as well and the first answer counts. The log line
-`GeminiProvider gemini-flash-latest failed (404); skipped for 600 seconds.` names what to repair. The Coding coach sends only privacy-minimized
+`GeminiProvider gemini-3.6-flash failed (404); skipped for 600 seconds.` names what to repair. The Coding coach sends only privacy-minimized
 signals: the target concept, execution category, aggregate test counts, and boolean
 code-structure features. Raw learner source code and reasoning are not sent to the provider. Provider
 failure or invalid structured output falls back to the curated diagnostic question.

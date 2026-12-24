@@ -2,6 +2,7 @@ import logging
 import os
 import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from functools import partial
 
 from django.conf import settings
 
@@ -37,6 +38,7 @@ def _name(provider):
 def _rest(name, error, took):
     if error.status == 400:
         # About this one request, such as its answer format; the next may well work.
+        _resting.pop(name, None)
         logger.warning('%s rejected a request (400).', name)
         return
     if error.status in (401, 402, 403, 404):
@@ -57,8 +59,8 @@ def _rest(name, error, took):
 def _default_providers():
     """The real provider chain, built from whichever API keys are set —
     same priority AI_PROVIDER_CLASS used when only one provider could be
-    picked, with Claude in front: Claude, DeepSeek, Gemini, Groq. Gemini's main model is often
-    overloaded (503), so its lighter one follows with the same key."""
+    picked, with Claude in front: Claude, DeepSeek, Gemini, Groq. Gemini's models are often
+    overloaded (503), one at a time, so its other ones follow with the same key."""
     from .claude import ClaudeProvider
     from .deepseek import DeepSeekProvider
     from .gemini import GeminiProvider
@@ -67,8 +69,10 @@ def _default_providers():
     candidates = (
         ('ANTHROPIC_API_KEY', ClaudeProvider),
         ('DEEPSEEK_API_KEY', DeepSeekProvider),
-        ('GEMINI_API_KEY', GeminiProvider),
-        ('GEMINI_API_KEY', lambda: GeminiProvider(model=settings.GEMINI_BACKUP_MODEL)),
+        *(
+            ('GEMINI_API_KEY', partial(GeminiProvider, model=model))
+            for model in dict.fromkeys([settings.GEMINI_MODEL, *settings.GEMINI_BACKUP_MODELS])
+        ),
         ('GROQ_API_KEY', GroqProvider),
     )
     return [build() for env_var, build in candidates if os.environ.get(env_var)]
@@ -155,5 +159,6 @@ class FallbackProvider:
 
     def _seconds_until_one_has_rested(self):
         now = time.monotonic()
-        rests = [_resting.get(_name(provider), (0, 0))[0] - now for provider in self._providers]
-        return min((rest for rest in rests if rest > 0), default=None)
+        rests = [_resting[name][0] - now for name in map(_name, self._providers) if name in _resting]
+        # The rest of one may have ended while the others were asked: it can be asked at once.
+        return max(1, min(rests)) if rests else None

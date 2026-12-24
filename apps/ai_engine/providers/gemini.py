@@ -33,7 +33,7 @@ def _gemini_compatible_schema(schema):
 class GeminiProvider:
     def __init__(self, *, api_key=None, model=None, timeout=None, client=None):
         self.api_key = api_key or os.environ.get('GEMINI_API_KEY', '')
-        self.model = model or getattr(settings, 'GEMINI_MODEL', 'gemini-flash-latest')
+        self.model = model or getattr(settings, 'GEMINI_MODEL', 'gemini-flash-lite-latest')
         self.timeout = timeout or getattr(settings, 'GEMINI_TIMEOUT_SECONDS', 30)
         self._client = client
 
@@ -58,9 +58,11 @@ class GeminiProvider:
         from google.genai import errors as genai_errors, types as genai_types
 
         # Thinking counts towards the output tokens and the timeout. Models before Gemini 3
-        # reject the parameter; Flash-Lite hardly thinks by default.
+        # reject the parameter; Flash-Lite hardly thinks by default; Gemma knows only "minimal" and "high".
         thinking = {}
-        if not re.match(r'gemini-[12]\b', self.model) and 'lite' not in self.model:
+        if self.model.startswith('gemma-4'):
+            thinking = {'thinking_config': genai_types.ThinkingConfig(thinking_level='minimal')}
+        elif not re.match(r'gemini-[12]\b', self.model) and 'lite' not in self.model:
             thinking = {'thinking_config': genai_types.ThinkingConfig(thinking_level='low')}
 
         def ask(system_instruction, **schema):

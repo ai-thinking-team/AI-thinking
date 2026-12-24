@@ -503,8 +503,9 @@ class GeminiProviderTests(SimpleTestCase):
 
     def test_thinking_level_is_only_sent_to_models_that_accept_it(self):
         for model, sent in (
-            ('gemini-flash-latest', True), ('gemini-3.8-flash', True), ('gemini-10-flash', True),
-            ('gemini-2.5-flash', False), ('gemini-2.0-flash', False), ('gemini-flash-lite-latest', False),
+            ('gemini-flash-latest', 'LOW'), ('gemini-3.8-flash', 'LOW'), ('gemini-10-flash', 'LOW'),
+            ('gemini-2.5-flash', None), ('gemini-2.0-flash', None), ('gemini-flash-lite-latest', None),
+            ('gemma-4-26b-a4b-it', 'MINIMAL'),
         ):
             with self.subTest(model=model):
                 models = Mock()
@@ -513,7 +514,8 @@ class GeminiProviderTests(SimpleTestCase):
                     system_prompt='system', user_prompt='learner',
                 )
                 config = models.generate_content.call_args.kwargs['config']
-                self.assertEqual('thinking_config' in config, sent)
+                thinking = config.get('thinking_config')
+                self.assertEqual(thinking and thinking.thinking_level.name, sent)
 
 
 class ClaudeProviderTests(SimpleTestCase):
@@ -943,14 +945,15 @@ class FallbackProviderTests(SimpleTestCase):
         },
         clear=True,
     )
+    @override_settings(GEMINI_MODEL='main', GEMINI_BACKUP_MODELS=['backup', 'main'])
     def test_default_chain_is_built_from_configured_keys_in_priority_order(self):
         provider = FallbackProvider()
         self.assertEqual(
             [fallback._name(p) for p in provider._providers],
             [
                 f'ClaudeProvider {settings.CLAUDE_MODEL}',
-                'GeminiProvider gemini-flash-latest',
-                'GeminiProvider gemini-flash-lite-latest',
+                'GeminiProvider main',
+                'GeminiProvider backup',
                 'GroqProvider openai/gpt-oss-120b',
             ],
         )
@@ -1090,6 +1093,17 @@ class RestingProviderTests(SimpleTestCase):
                     with self.assertRaises(AIServiceUnavailable) as failed:
                         self.ask()
                     self.assertEqual(failed.exception.retry_after, expected - 5)
+
+    def test_a_provider_that_rested_while_the_next_was_asked_can_be_asked_at_once(self):
+        def refuse_late(**_kwargs):
+            self.now += 20
+            raise AIServiceUnavailable('busy', status=504)
+
+        self.First.generate = Mock(side_effect=AIServiceUnavailable('busy', status=503))
+        self.Second.generate = Mock(side_effect=refuse_late)
+        with self.assertLogs(fallback.logger, 'WARNING'), self.assertRaises(AIServiceUnavailable) as failed:
+            self.ask()
+        self.assertEqual(failed.exception.retry_after, 1)
 
     def test_unusable_answer_does_not_make_a_provider_rest(self):
         self.First.generate.side_effect = [InvalidAIResponse('cut off'), {'from': 'first'}]
