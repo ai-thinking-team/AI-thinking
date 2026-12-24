@@ -2,7 +2,9 @@ import json
 from io import BytesIO
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
+from urllib.error import HTTPError
 
+import httpx
 from django.test import SimpleTestCase, override_settings
 
 from .client import generate_ai_response
@@ -13,6 +15,7 @@ from .orchestrator import (
     orchestrate_diagnosis_evaluation,
     orchestrate_teach_back,
 )
+from .providers import fallback
 from .providers.deepseek import DeepSeekProvider
 from .providers.fallback import FallbackProvider
 from .providers.gemini import GeminiProvider
@@ -420,7 +423,8 @@ class GeminiProviderTests(SimpleTestCase):
         self.assertEqual(call['model'], 'gemini-test-model')
         self.assertEqual(call['contents'], 'privacy-minimized signals')
         self.assertEqual(call['config']['response_mime_type'], 'application/json')
-        self.assertEqual(call['config']['max_output_tokens'], 2048)
+        self.assertEqual(call['config']['thinking_config'].thinking_level.value, 'LOW')
+        self.assertEqual(call['config']['max_output_tokens'], 8192)
         encoded_schema = json.dumps(call['config']['response_json_schema'])
         self.assertNotIn('additionalProperties', encoded_schema)
         self.assertNotIn('const', encoded_schema)
@@ -448,16 +452,34 @@ class GeminiProviderTests(SimpleTestCase):
             provider.generate(system_prompt='system', user_prompt='learner')
 
     def test_connection_failure_is_normalized_to_aiengineerror(self):
-        models = Mock()
-        models.generate_content.side_effect = OSError('offline')
-        provider = GeminiProvider(
-            api_key='test-key',
-            model='gemini-test-model',
-            client=SimpleNamespace(models=models),
-        )
+        # httpx timeouts are not OSErrors; unrecognized, they kept the
+        # FallbackProvider from trying the next provider.
+        for failure in (OSError('offline'), httpx.ReadTimeout('slow'), httpx.ConnectError('offline')):
+            with self.subTest(failure=type(failure).__name__):
+                models = Mock()
+                models.generate_content.side_effect = failure
+                provider = GeminiProvider(
+                    api_key='test-key',
+                    model='gemini-test-model',
+                    client=SimpleNamespace(models=models),
+                )
 
-        with self.assertRaises(AIServiceUnavailable):
-            provider.generate(system_prompt='system', user_prompt='learner')
+                with self.assertRaises(AIServiceUnavailable):
+                    provider.generate(system_prompt='system', user_prompt='learner')
+
+    def test_thinking_level_is_only_sent_to_models_that_accept_it(self):
+        for model, sent in (
+            ('gemini-flash-latest', True), ('gemini-3.8-flash', True), ('gemini-10-flash', True),
+            ('gemini-2.5-flash', False), ('gemini-2.0-flash', False),
+        ):
+            with self.subTest(model=model):
+                models = Mock()
+                models.generate_content.return_value = SimpleNamespace(parsed={'status': 'ok'}, text='')
+                GeminiProvider(api_key='test-key', model=model, client=SimpleNamespace(models=models)).generate(
+                    system_prompt='system', user_prompt='learner',
+                )
+                config = models.generate_content.call_args.kwargs['config']
+                self.assertEqual('thinking_config' in config, sent)
 
 
 class DeepSeekProviderTests(SimpleTestCase):
@@ -507,6 +529,7 @@ class DeepSeekProviderTests(SimpleTestCase):
         sent_payload = json.loads(sent_request.data)
         self.assertEqual(sent_request.full_url, 'https://deepseek.test/chat/completions')
         self.assertEqual(sent_payload['model'], 'deepseek-test-model')
+        self.assertEqual(sent_payload['thinking'], {'type': 'disabled'})
         self.assertEqual(sent_payload['response_format'], {'type': 'json_object'})
         self.assertEqual(sent_payload['messages'][1]['content'], 'privacy-minimized signals')
         self.assertIn('valid JSON object', sent_payload['messages'][0]['content'])
@@ -637,6 +660,7 @@ class GroqProviderTests(SimpleTestCase):
         self.assertEqual(sent_request.full_url, 'https://api.groq.com/openai/v1/chat/completions')
         self.assertEqual(sent_request.get_header('User-agent'), 'Mozilla/5.0')
         self.assertEqual(sent_payload['model'], 'groq-test-model')
+        self.assertNotIn('reasoning_effort', sent_payload)
         self.assertEqual(sent_payload['response_format'], {'type': 'json_object'})
         self.assertEqual(sent_payload['messages'][1]['content'], 'privacy-minimized signals')
         self.assertIn('valid JSON object', sent_payload['messages'][0]['content'])
@@ -695,6 +719,27 @@ class GroqProviderTests(SimpleTestCase):
                 user_prompt='signals',
                 response_schema={},
             )
+
+
+    def test_default_model_is_asked_to_reason_briefly(self):
+        _provider, opener = self.provider_for({
+            'choices': [{'finish_reason': 'stop', 'message': {'content': '{"status": "ok"}'}}],
+        })
+        GroqProvider(api_key='test-key', opener=opener).generate(system_prompt='Return JSON.', user_prompt='signals')
+
+        sent_payload = json.loads(opener.call_args.args[0].data)
+        self.assertEqual(sent_payload['model'], 'openai/gpt-oss-120b')
+        self.assertEqual(sent_payload['reasoning_effort'], 'low')
+
+    def test_rejection_carries_the_status_and_the_requested_wait(self):
+        for provider_class in (GroqProvider, DeepSeekProvider):
+            for headers, wait in (({'Retry-After': '7'}, 7), ({'Retry-After': 'soon'}, None), ({}, None), (None, None)):
+                with self.subTest(provider=provider_class.__name__, headers=headers):
+                    error = HTTPError('https://ai.test', 429, 'Too many requests', headers, None)
+                    provider = provider_class(api_key='test-key', opener=Mock(side_effect=error))
+                    with self.assertRaises(AIServiceUnavailable) as caught:
+                        provider.generate(system_prompt='Return JSON.', user_prompt='signals')
+                    self.assertEqual((caught.exception.status, caught.exception.retry_after), (429, wait))
 
 
 class FallbackProviderTests(SimpleTestCase):
@@ -764,3 +809,74 @@ class FallbackProviderTests(SimpleTestCase):
 
         self.assertEqual(result, VALID_DIAGNOSTIC)
         mock_generate.assert_called_once()
+
+
+class RestingProviderTests(SimpleTestCase):
+    """A provider that failed is left out for a while, so learners do not
+    wait for the same timeout on every request."""
+
+    class First:
+        generate = Mock()
+
+    class Second:
+        generate = Mock()
+
+    def setUp(self):
+        self.First.generate = Mock(return_value={'from': 'first'})
+        self.Second.generate = Mock(return_value={'from': 'second'})
+        self.now = 1000
+        for patcher in (
+            patch.dict(fallback._resting_until, clear=True),
+            patch.object(fallback, '_default_providers', lambda: [self.First(), self.Second()]),
+            patch.object(fallback.time, 'monotonic', lambda: self.now),
+        ):
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def ask(self):
+        return FallbackProvider().generate(system_prompt='system', user_prompt='learner')
+
+    def test_unreachable_provider_is_skipped_until_it_has_rested(self):
+        for error, rest in (
+            (AIServiceUnavailable('timeout'), 60),
+            (AIServiceUnavailable('busy', status=503), 60),
+            (AIServiceUnavailable('invalid JSON', status=400), 60),
+            (AIServiceUnavailable('limit', status=429, retry_after=5), 5),
+            (AIServiceUnavailable('limit', status=429, retry_after=90000), 600),
+            (AIServiceUnavailable('unknown model', status=404), 600),
+        ):
+            with self.subTest(error=str(error), rest=rest):
+                self.now += 10_000
+                self.First.generate = Mock(side_effect=error)
+                with self.assertLogs(fallback.logger, 'WARNING') as logs:
+                    self.assertEqual(self.ask(), {'from': 'second'})
+                self.assertIn('First failed', logs.output[0])
+                self.now += rest - 1
+                self.assertEqual(self.ask(), {'from': 'second'})
+                self.assertEqual(self.First.generate.call_count, 1)
+                self.now += 1
+                self.First.generate = Mock(return_value={'from': 'first'})
+                self.assertEqual(self.ask(), {'from': 'first'})
+
+    def test_fails_at_once_while_every_provider_rests(self):
+        self.First.generate.side_effect = self.Second.generate.side_effect = AIServiceUnavailable('down')
+        with self.assertLogs(fallback.logger, 'WARNING'), self.assertRaises(AIServiceUnavailable):
+            self.ask()
+        with self.assertRaises(AIServiceUnavailable):
+            self.ask()
+        self.assertEqual((self.First.generate.call_count, self.Second.generate.call_count), (1, 1))
+
+    def test_unusable_answer_does_not_make_a_provider_rest(self):
+        self.First.generate.side_effect = [InvalidAIResponse('cut off'), {'from': 'first'}]
+        self.assertEqual(self.ask(), {'from': 'second'})
+        self.assertEqual(self.ask(), {'from': 'first'})
+
+    def test_no_further_provider_after_a_very_slow_one(self):
+        def slow(**_kwargs):
+            self.now += 50
+            raise AIServiceUnavailable('timeout')
+
+        self.First.generate = Mock(side_effect=slow)
+        with self.assertLogs(fallback.logger, 'WARNING'), self.assertRaises(AIServiceUnavailable):
+            self.ask()
+        self.Second.generate.assert_not_called()

@@ -20,14 +20,14 @@ class DeepSeekProvider:
 
     def __init__(self, *, api_key=None, model=None, base_url=None, timeout=None, opener=None):
         self.api_key = api_key or os.environ.get('DEEPSEEK_API_KEY', '')
-        self.model = model or getattr(settings, 'DEEPSEEK_MODEL', 'deepseek-v4-flash')
+        self.model = model or getattr(settings, 'DEEPSEEK_MODEL', 'deepseek-flash')
         configured_base_url = base_url or getattr(
             settings,
             'DEEPSEEK_BASE_URL',
             'https://api.deepseek.com',
         )
         self.execute_url = f'{configured_base_url.rstrip("/")}/chat/completions'
-        self.timeout = timeout or getattr(settings, 'DEEPSEEK_TIMEOUT_SECONDS', 20)
+        self.timeout = timeout or getattr(settings, 'DEEPSEEK_TIMEOUT_SECONDS', 30)
         self._opener = opener or urlopen
 
     def generate(self, *, system_prompt, user_prompt, response_schema=None):
@@ -47,7 +47,9 @@ class DeepSeekProvider:
                 {'role': 'user', 'content': user_prompt},
             ],
             'response_format': {'type': 'json_object'},
-            'max_tokens': 2048,
+            # Thinking is on by default; it would use up the time and the tokens of the answer.
+            'thinking': {'type': 'disabled'},
+            'max_tokens': 4096,
             'stream': False,
         }).encode('utf-8')
         request = Request(
@@ -64,7 +66,14 @@ class DeepSeekProvider:
         try:
             with self._opener(request, timeout=self.timeout) as response:
                 raw_response = response.read(MAX_RESPONSE_BYTES + 1)
-        except (HTTPError, URLError, TimeoutError, OSError) as exc:
+        except HTTPError as exc:
+            wait = (exc.headers or {}).get('Retry-After', '')
+            raise AIServiceUnavailable(
+                'The DeepSeek service is unavailable.',
+                status=exc.code,
+                retry_after=int(wait) if wait.isdecimal() else None,
+            ) from exc
+        except (URLError, TimeoutError, OSError) as exc:
             raise AIServiceUnavailable('The DeepSeek service is unavailable.') from exc
 
         if len(raw_response) > MAX_RESPONSE_BYTES:

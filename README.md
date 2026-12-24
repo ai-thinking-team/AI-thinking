@@ -328,7 +328,7 @@ DeepSeek is the preferred fallback when Gemini quota is unavailable. Add a DeepS
 
 ```env
 DEEPSEEK_API_KEY=your-key-here
-DEEPSEEK_MODEL=deepseek-v4-flash
+DEEPSEEK_MODEL=deepseek-flash
 DEEPSEEK_BASE_URL=https://api.deepseek.com
 AI_PROVIDER_CLASS=apps.ai_engine.providers.deepseek.DeepSeekProvider
 ```
@@ -337,7 +337,7 @@ Gemini remains available by configuration:
 
 ```env
 GEMINI_API_KEY=your-key-here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-flash-latest
 AI_PROVIDER_CLASS=apps.ai_engine.providers.gemini.GeminiProvider
 ```
 
@@ -365,9 +365,10 @@ venv\Scripts\python.exe manage.py test apps.coding_quiz.test_workflow.LiveCoding
 Remove-Item Env:RUN_LIVE_CODING_INTEGRATION
 ```
 
-Do not commit or paste either key into source code. When `AI_PROVIDER_CLASS` is omitted, Django
-selects DeepSeek when `DEEPSEEK_API_KEY` is present, otherwise Gemini when `GEMINI_API_KEY` is
-present. The Coding coach sends only privacy-minimized
+Do not commit or paste any key into source code. When `AI_PROVIDER_CLASS` is omitted, Django tries
+every provider that has a key (`DEEPSEEK_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, in this order) and
+skips one that failed for a minute, or ten minutes when it rejected the key or the model. The log line
+`… failed (404); skipped for 600 seconds.` names the provider to repair. The Coding coach sends only privacy-minimized
 signals: the target concept, execution category, aggregate test counts, and boolean
 code-structure features. Raw learner source code and reasoning are not sent to the provider. Provider
 failure or invalid structured output falls back to the curated diagnostic question.

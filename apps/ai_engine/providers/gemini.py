@@ -1,5 +1,6 @@
 import json
 import os
+import re
 from copy import deepcopy
 
 from django.conf import settings
@@ -28,7 +29,7 @@ class GeminiProvider:
     def __init__(self, *, api_key=None, model=None, timeout=None, client=None):
         self.api_key = api_key or os.environ.get('GEMINI_API_KEY', '')
         self.model = model or getattr(settings, 'GEMINI_MODEL', 'gemini-flash-latest')
-        self.timeout = timeout or getattr(settings, 'GEMINI_TIMEOUT_SECONDS', 20)
+        self.timeout = timeout or getattr(settings, 'GEMINI_TIMEOUT_SECONDS', 30)
         self._client = client
 
     def _get_client(self):
@@ -48,7 +49,14 @@ class GeminiProvider:
 
     def generate(self, *, system_prompt, user_prompt, response_schema=None):
         client = self._get_client()
-        from google.genai import errors as genai_errors
+        import httpx
+        from google.genai import errors as genai_errors, types as genai_types
+
+        # Thinking counts towards the output tokens and the timeout. Models before Gemini 3
+        # reject the parameter.
+        thinking = {}
+        if not re.match(r'gemini-[12]\b', self.model):
+            thinking = {'thinking_config': genai_types.ThinkingConfig(thinking_level='low')}
 
         try:
             response = client.models.generate_content(
@@ -58,9 +66,10 @@ class GeminiProvider:
                     'system_instruction': system_prompt,
                     'response_mime_type': 'application/json',
                     'response_json_schema': _gemini_compatible_schema(response_schema),
-                    # Teach-Back evaluates five fields; 512 tokens can truncate otherwise-valid JSON.
-                    'max_output_tokens': 2048,
+                    # Study notes for one section are the longest answer; too few tokens cut the JSON off.
+                    'max_output_tokens': 8192,
                     'temperature': 0,
+                    **thinking,
                 },
             )
         except genai_errors.APIError as exc:
@@ -71,8 +80,8 @@ class GeminiProvider:
             # recognize "this provider failed, try the next one" instead
             # of a raw, provider-specific exception type escaping
             # unrecognized and skipping the rest of the chain.
-            raise AIServiceUnavailable(f'Gemini request failed: {exc}') from exc
-        except OSError as exc:
+            raise AIServiceUnavailable(f'Gemini request failed: {exc}', status=exc.code) from exc
+        except (httpx.HTTPError, OSError) as exc:  # httpx reports timeouts with its own exceptions
             raise AIServiceUnavailable('Could not reach Gemini.') from exc
         if isinstance(getattr(response, 'parsed', None), dict):
             return response.parsed
