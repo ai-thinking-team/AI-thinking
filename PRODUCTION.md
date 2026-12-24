@@ -80,14 +80,14 @@ pages warn learners about this for as long as it is true.
 To keep accounts and lessons, create a PostgreSQL database outside the web service and put its
 address in `DATABASE_URL`; the start script creates the tables. Render's own free PostgreSQL is
 deleted after 30 days. Neon's free plan has no time limit, but its compute hours only last the
-month when the database can sleep, so Home answers visitors without a session (health checks and
-the keep-alive job) without any query. Create it in the same region as the web service.
+month when the database can sleep, so Home answers visitors without a session, such as health
+checks, without any query. Create it in the same region as the web service.
 
 Render's build step runs `collectstatic`; the start script runs migrations before starting Waitress,
 and only collects static files itself if the build did not. Free services also spin down after about
-15 minutes without traffic, so `.github/workflows/keep-alive.yml` pings the site every 5 minutes.
-GitHub can delay scheduled runs and disables them after 60 days without repository activity. Render's
-`RENDER_EXTERNAL_HOSTNAME` is accepted automatically for `ALLOWED_HOSTS` and CSRF origins; add
+15 minutes without traffic, and the next visitor waits about a minute. Scheduled pings do not prevent
+it: they are answered with 429 and a browser check before they reach the service. Open the site in a
+browser a few minutes before a demo, or use a paid plan. Render's `RENDER_EXTERNAL_HOSTNAME` is accepted automatically for `ALLOWED_HOSTS` and CSRF origins; add
 your custom domain explicitly to `DJANGO_ALLOWED_HOSTS` and
 `DJANGO_CSRF_TRUSTED_ORIGINS` when you attach one.
 
