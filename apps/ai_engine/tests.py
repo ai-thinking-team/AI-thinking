@@ -20,7 +20,7 @@ from .orchestrator import (
 from .providers import fallback
 from .providers.deepseek import DeepSeekProvider
 from .providers.fallback import FallbackProvider
-from .providers.gemini import GeminiProvider
+from .providers.gemini import GeminiProvider, _gemini_compatible_schema
 from .providers.groq import GroqProvider
 from .schemas import (
     DiagnosticResponse,
@@ -430,6 +430,36 @@ class GeminiProviderTests(SimpleTestCase):
         encoded_schema = json.dumps(call['config']['response_json_schema'])
         self.assertNotIn('additionalProperties', encoded_schema)
         self.assertNotIn('const', encoded_schema)
+
+    def test_schema_leaves_out_the_limits_that_make_gemini_reject_it(self):
+        from apps.study_notes.generation import NOTES_SCHEMA
+
+        encoded = json.dumps(_gemini_compatible_schema(NOTES_SCHEMA))
+        self.assertNotRegex(encoded, 'minItems|maxItems|additionalProperties')
+        self.assertIn('"required": ["title", "points"', encoded)
+        self.assertIn('maxItems', json.dumps(NOTES_SCHEMA))
+
+    def test_a_rejected_schema_is_described_in_the_prompt_instead(self):
+        from google.genai import errors as genai_errors
+
+        rejected = genai_errors.ClientError(400, {'error': {'message': 'schema too complex'}})
+        models = Mock()
+        models.generate_content.side_effect = [rejected, SimpleNamespace(parsed=None, text='{"status": "ok"}')]
+        provider = GeminiProvider(api_key='test-key', client=SimpleNamespace(models=models))
+        schema = {'type': 'object', 'required': ['status'], 'properties': {'status': {'type': 'string'}}}
+
+        result = provider.generate(system_prompt='system', user_prompt='learner', response_schema=schema)
+
+        self.assertEqual(result, {'status': 'ok'})
+        first, second = (call.kwargs['config'] for call in models.generate_content.call_args_list)
+        self.assertIn('response_json_schema', first)
+        self.assertNotIn('response_json_schema', second)
+        self.assertIn(json.dumps(schema), second['system_instruction'])
+
+        models.generate_content.side_effect = rejected
+        with self.assertRaises(AIServiceUnavailable) as failure:
+            provider.generate(system_prompt='system', user_prompt='learner', response_schema=schema)
+        self.assertEqual(failure.exception.status, 400)
 
     def test_sdk_api_error_is_normalized_to_aiengineerror(self):
         # Regression: a failed request (e.g. a deprecated/unavailable
@@ -849,7 +879,6 @@ class RestingProviderTests(SimpleTestCase):
         for error, rest in (
             (AIServiceUnavailable('timeout'), 60),
             (AIServiceUnavailable('busy', status=503), 60),
-            (AIServiceUnavailable('invalid JSON', status=400), 60),
             (AIServiceUnavailable('limit', status=429, retry_after=5), 5),
             (AIServiceUnavailable('limit', status=429, retry_after=90000), 600),
             (AIServiceUnavailable('unknown model', status=404), 600),
@@ -866,6 +895,13 @@ class RestingProviderTests(SimpleTestCase):
                 self.now += 1
                 self.First.generate = Mock(return_value={'from': 'first'})
                 self.assertEqual(self.ask(), {'from': 'first'})
+
+    def test_a_rejected_request_does_not_make_a_provider_rest(self):
+        self.First.generate = Mock(side_effect=[AIServiceUnavailable('schema', status=400), {'from': 'first'}])
+        with self.assertLogs(fallback.logger, 'WARNING') as logs:
+            self.assertEqual(self.ask(), {'from': 'second'})
+        self.assertIn('First rejected a request (400)', logs.output[0])
+        self.assertEqual(self.ask(), {'from': 'first'})
 
     def test_failures_in_a_row_make_the_rest_longer_until_it_answers(self):
         self.First.generate = Mock(side_effect=AIServiceUnavailable('busy', status=503))

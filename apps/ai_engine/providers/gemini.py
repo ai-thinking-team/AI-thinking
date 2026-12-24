@@ -8,13 +8,18 @@ from django.conf import settings
 from ..exceptions import AIServiceUnavailable, InvalidAIResponse
 
 
+# Limits on lists and texts make the constraint so large that Gemini rejects the whole
+# request (400) for longer answers. The answer is validated against them afterwards anyway.
+_LEFT_OUT = ('additionalProperties', 'const', 'minItems', 'maxItems', 'minLength', 'maxLength')
+
+
 def _gemini_compatible_schema(schema):
     compatible = deepcopy(schema or {})
 
     def simplify(value):
         if isinstance(value, dict):
-            value.pop('additionalProperties', None)
-            value.pop('const', None)
+            for keyword in _LEFT_OUT:
+                value.pop(keyword, None)
             for nested in value.values():
                 simplify(nested)
         elif isinstance(value, list):
@@ -58,20 +63,32 @@ class GeminiProvider:
         if not re.match(r'gemini-[12]\b', self.model) and 'lite' not in self.model:
             thinking = {'thinking_config': genai_types.ThinkingConfig(thinking_level='low')}
 
-        try:
-            response = client.models.generate_content(
+        def ask(system_instruction, **schema):
+            return client.models.generate_content(
                 model=self.model,
                 contents=user_prompt,
                 config={
-                    'system_instruction': system_prompt,
+                    'system_instruction': system_instruction,
                     'response_mime_type': 'application/json',
-                    'response_json_schema': _gemini_compatible_schema(response_schema),
                     # Study notes for one section are the longest answer; too few tokens cut the JSON off.
                     'max_output_tokens': 8192,
                     'temperature': 0,
                     **thinking,
+                    **schema,
                 },
             )
+
+        try:
+            try:
+                response = ask(system_prompt, response_json_schema=_gemini_compatible_schema(response_schema))
+            except genai_errors.APIError as exc:
+                if exc.code != 400 or not response_schema:
+                    raise
+                # Perhaps the schema is still too complex: describe it instead of enforcing it.
+                response = ask(
+                    f'{system_prompt.rstrip()}\n\nReturn exactly one JSON object that follows this schema: '
+                    f'{json.dumps(response_schema, ensure_ascii=False)}'
+                )
         except genai_errors.APIError as exc:
             # Anything the SDK raises for a failed request (bad/expired
             # model name, rate limit, auth failure, ...) — normalized to

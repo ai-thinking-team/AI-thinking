@@ -30,7 +30,10 @@ def _name(provider):
 
 
 def _rest(name, error):
-    # Not 400: Groq also sends it when a single answer was not valid JSON.
+    if error.status == 400:
+        # About this one request, such as its answer format; the next may well work.
+        logger.warning('%s rejected a request (400).', name)
+        return
     if error.status in (401, 402, 403, 404):
         seconds = REST_AFTER_REJECTION
     elif error.retry_after:
