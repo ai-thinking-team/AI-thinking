@@ -53,9 +53,9 @@ class GeminiProvider:
         from google.genai import errors as genai_errors, types as genai_types
 
         # Thinking counts towards the output tokens and the timeout. Models before Gemini 3
-        # reject the parameter.
+        # reject the parameter; Flash-Lite hardly thinks by default.
         thinking = {}
-        if not re.match(r'gemini-[12]\b', self.model):
+        if not re.match(r'gemini-[12]\b', self.model) and 'lite' not in self.model:
             thinking = {'thinking_config': genai_types.ThinkingConfig(thinking_level='low')}
 
         try:

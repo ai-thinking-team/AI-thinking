@@ -2,6 +2,8 @@ import logging
 import os
 import time
 
+from django.conf import settings
+
 from ..exceptions import AIEngineError, AIServiceUnavailable
 
 
@@ -9,23 +11,31 @@ logger = logging.getLogger(__name__)
 
 # How long a provider that failed is left out, in seconds. Without this, every learner
 # would wait for the same timeout again. A rejected key or an unknown model does not
-# repair itself, so those rest longer.
+# repair itself, so those rest longer. Other failures in a row double the time.
 REST_AFTER_REJECTION = 600
 REST_AFTER_FAILURE = 60
 # No further provider is tried once a request has taken this long.
 TRY_NEXT_WITHIN_SECONDS = 45
 
-# Provider class name -> monotonic time until which it is left out, in this process.
-_resting_until = {}
+# Provider and model -> (monotonic time until which it is left out, seconds of that rest),
+# in this process. Removed when the provider answers again.
+_resting = {}
+
+
+def _name(provider):
+    return f"{type(provider).__name__} {getattr(provider, 'model', '')}".strip()
 
 
 def _rest(name, error):
     # Not 400: Groq also sends it when a single answer was not valid JSON.
     if error.status in (401, 402, 403, 404):
         seconds = REST_AFTER_REJECTION
+    elif error.retry_after:
+        seconds = min(error.retry_after, REST_AFTER_REJECTION)
     else:
-        seconds = min(error.retry_after or REST_AFTER_FAILURE, REST_AFTER_REJECTION)
-    _resting_until[name] = time.monotonic() + seconds
+        previous = _resting.get(name, (0, 0))[1]
+        seconds = min(max(REST_AFTER_FAILURE, previous * 2), REST_AFTER_REJECTION)
+    _resting[name] = (time.monotonic() + seconds, seconds)
     # The status says what to repair; provider messages are left out of the log.
     logger.warning('%s failed (%s); skipped for %s seconds.', name, error.status or 'no answer', seconds)
 
@@ -33,7 +43,8 @@ def _rest(name, error):
 def _default_providers():
     """The real provider chain, built from whichever API keys are set —
     same priority AI_PROVIDER_CLASS used when only one provider could be
-    picked: DeepSeek, then Gemini, then Groq."""
+    picked: DeepSeek, then Gemini, then Groq. Gemini's main model is often
+    overloaded (503), so its lighter one follows with the same key."""
     from .deepseek import DeepSeekProvider
     from .gemini import GeminiProvider
     from .groq import GroqProvider
@@ -41,9 +52,10 @@ def _default_providers():
     candidates = (
         ('DEEPSEEK_API_KEY', DeepSeekProvider),
         ('GEMINI_API_KEY', GeminiProvider),
+        ('GEMINI_API_KEY', lambda: GeminiProvider(model=settings.GEMINI_BACKUP_MODEL)),
         ('GROQ_API_KEY', GroqProvider),
     )
-    return [provider_cls() for env_var, provider_cls in candidates if os.environ.get(env_var)]
+    return [build() for env_var, build in candidates if os.environ.get(env_var)]
 
 
 class FallbackProvider:
@@ -73,15 +85,17 @@ class FallbackProvider:
         started = time.monotonic()
         last_error = AIServiceUnavailable('Every configured AI provider failed recently.')
         for provider in self._providers:
-            name = type(provider).__name__
-            if self._remember_failures and time.monotonic() < _resting_until.get(name, 0):
+            name = _name(provider)
+            if self._remember_failures and time.monotonic() < _resting.get(name, (0, 0))[0]:
                 continue
             try:
-                return provider.generate(
+                response = provider.generate(
                     system_prompt=system_prompt,
                     user_prompt=user_prompt,
                     response_schema=response_schema,
                 )
+                _resting.pop(name, None)
+                return response
             except AIEngineError as exc:
                 last_error = exc
                 if self._remember_failures and isinstance(exc, AIServiceUnavailable):

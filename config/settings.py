@@ -289,6 +289,8 @@ AI_CONTEXT_POLICY = 'privacy_minimized'
 # 'gemini-flash-latest' is Google's unpinned alias to the current default
 # flash model, so it doesn't go stale the same way a pinned version does.
 GEMINI_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-flash-latest')
+# Asked with the same key when the model above does not answer.
+GEMINI_BACKUP_MODEL = os.environ.get('GEMINI_BACKUP_MODEL', 'gemini-flash-lite-latest')
 GEMINI_TIMEOUT_SECONDS = int(os.environ.get('GEMINI_TIMEOUT_SECONDS', '30'))
 DEEPSEEK_MODEL = os.environ.get('DEEPSEEK_MODEL', 'deepseek-flash')
 DEEPSEEK_BASE_URL = os.environ.get('DEEPSEEK_BASE_URL', 'https://api.deepseek.com')

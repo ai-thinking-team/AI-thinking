@@ -470,7 +470,7 @@ class GeminiProviderTests(SimpleTestCase):
     def test_thinking_level_is_only_sent_to_models_that_accept_it(self):
         for model, sent in (
             ('gemini-flash-latest', True), ('gemini-3.8-flash', True), ('gemini-10-flash', True),
-            ('gemini-2.5-flash', False), ('gemini-2.0-flash', False),
+            ('gemini-2.5-flash', False), ('gemini-2.0-flash', False), ('gemini-flash-lite-latest', False),
         ):
             with self.subTest(model=model):
                 models = Mock()
@@ -794,8 +794,12 @@ class FallbackProviderTests(SimpleTestCase):
     def test_default_chain_is_built_from_configured_keys_in_priority_order(self):
         provider = FallbackProvider()
         self.assertEqual(
-            [type(p).__name__ for p in provider._providers],
-            ['GeminiProvider', 'GroqProvider'],
+            [fallback._name(p) for p in provider._providers],
+            [
+                'GeminiProvider gemini-flash-latest',
+                'GeminiProvider gemini-flash-lite-latest',
+                'GroqProvider openai/gpt-oss-120b',
+            ],
         )
 
     @override_settings(AI_PROVIDER_CLASS='apps.ai_engine.providers.fallback.FallbackProvider')
@@ -826,7 +830,7 @@ class RestingProviderTests(SimpleTestCase):
         self.Second.generate = Mock(return_value={'from': 'second'})
         self.now = 1000
         for patcher in (
-            patch.dict(fallback._resting_until, clear=True),
+            patch.dict(fallback._resting, clear=True),
             patch.object(fallback, '_default_providers', lambda: [self.First(), self.Second()]),
             patch.object(fallback.time, 'monotonic', lambda: self.now),
         ):
@@ -857,6 +861,31 @@ class RestingProviderTests(SimpleTestCase):
                 self.now += 1
                 self.First.generate = Mock(return_value={'from': 'first'})
                 self.assertEqual(self.ask(), {'from': 'first'})
+
+    def test_failures_in_a_row_make_the_rest_longer_until_it_answers(self):
+        self.First.generate = Mock(side_effect=AIServiceUnavailable('busy', status=503))
+        for rest in (60, 120, 240, 480, 600, 600):
+            with self.assertLogs(fallback.logger, 'WARNING') as logs:
+                self.assertEqual(self.ask(), {'from': 'second'})
+            self.assertIn(f'skipped for {rest} seconds', logs.output[0])
+            self.now += rest
+        self.First.generate = Mock(return_value={'from': 'first'})
+        self.assertEqual(self.ask(), {'from': 'first'})
+        self.First.generate = Mock(side_effect=AIServiceUnavailable('busy', status=503))
+        with self.assertLogs(fallback.logger, 'WARNING') as logs:
+            self.ask()
+        self.assertIn('skipped for 60 seconds', logs.output[0])
+
+    def test_one_model_resting_leaves_the_same_providers_other_model_available(self):
+        main, backup = self.First(), self.First()
+        main.model, backup.model = 'main', 'backup'
+        main.generate = Mock(side_effect=AIServiceUnavailable('busy', status=503))
+        backup.generate = Mock(return_value={'from': 'backup'})
+        with patch.object(fallback, '_default_providers', lambda: [main, backup]):
+            with self.assertLogs(fallback.logger, 'WARNING'):
+                self.assertEqual(self.ask(), {'from': 'backup'})
+            self.assertEqual(self.ask(), {'from': 'backup'})
+        main.generate.assert_called_once()
 
     def test_fails_at_once_while_every_provider_rests(self):
         self.First.generate.side_effect = self.Second.generate.side_effect = AIServiceUnavailable('down')
