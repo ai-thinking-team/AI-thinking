@@ -206,11 +206,11 @@ class QueryCountTests(TestCase):
     def test_dashboard_grid_query_count_does_not_scale_with_topic_count(self):
         """Guards against the N+1 query pattern in _is_review_item() coming back.
 
-        4 queries, none of them per-topic: all subjects, sessions, prefetched
-        misconceptions, then the documents of Study notes, which keeps its
+        5 queries, none of them per-topic: the browser session, all subjects,
+        learning sessions, prefetched misconceptions, then the documents of Study notes, which keeps its
         progress outside learning_core.
         """
-        with self.assertNumQueries(4):
+        with self.assertNumQueries(5):
             self.client.get(reverse('progress:dashboard'))
 
 

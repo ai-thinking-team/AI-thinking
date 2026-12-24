@@ -28,6 +28,28 @@
   box-shadow: 0 4px 14px var(--color-shadow);
 }
 .settings-open[hidden] { display: none; }
+.home-account {
+  position: absolute;
+  z-index: 2;
+  top: 1.25rem;
+  right: 4.75rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  max-width: min(16rem, calc(100% - 6rem));
+  height: 2.75rem;
+  padding: 0 1.1rem 0 .9rem;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  box-shadow: 0 4px 14px var(--color-shadow);
+  font-weight: 600;
+  text-decoration: none;
+}
+.home-account:hover, .home-account:focus-visible { background: var(--color-muted); text-decoration: none; }
+.home-account svg { flex: none; width: 1.25rem; height: 1.25rem; }
+.home-account span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-account:focus-visible { outline-color: #ffffff; }
 .settings-open:hover, .settings-open:focus-visible { background: var(--color-muted); }
 .settings-open:focus-visible { outline-color: #ffffff; }
 .settings-open svg { width: 1.4rem; height: 1.4rem; }
@@ -83,7 +105,7 @@
 .settings-switch input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--color-primary); cursor: pointer; }
 @media (max-width: 900px) {
   /* The green block is at the bottom here, so the button sits on the page background. */
-  .settings-open:focus-visible { outline-color: var(--color-accent); }
+  .settings-open:focus-visible, .home-account:focus-visible { outline-color: var(--color-accent); }
 }
 
 /* ---- Dark theme: tokens ---- */

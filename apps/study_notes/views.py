@@ -8,6 +8,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
+from apps.accounts.learners import learner_key
 from apps.ai_engine.client import is_ai_configured
 
 from .extraction import ExtractionError
@@ -35,13 +36,13 @@ MAX_JSON_BYTES = 50_000
 
 
 def _own_document(request, document_id):
-    """The document if it belongs to this browser; anyone else gets a 404."""
-    session_key = request.session.session_key
-    document = session_key and StudyDocument.objects.filter(
-        pk=document_id, browser_session_key=session_key,
+    """The document if it belongs to this learner; anyone else gets a 404."""
+    learner = learner_key(request)
+    document = learner and StudyDocument.objects.filter(
+        pk=document_id, browser_session_key=learner,
     ).first()
     if not document:
-        raise Http404(_('This document does not exist in this browser.'))
+        raise Http404(_('This document does not exist, or it belongs to another account or browser.'))
     return document
 
 
@@ -76,14 +77,12 @@ def _json_body(request):
 def home(request):
     form = UploadForm(request.POST, request.FILES) if request.method == 'POST' else UploadForm()
     if request.method == 'POST' and form.is_valid():
-        if request.session.session_key is None:
-            request.session.create()
-        session_key = request.session.session_key
+        learner = learner_key(request, create=True)
         try:
-            check_document_limit(session_key)
-            check_rate(session_key, 'upload')
+            check_document_limit(learner)
+            check_rate(learner, 'upload')
             document = create_document(
-                browser_session_key=session_key,
+                browser_session_key=learner,
                 uploads=form.cleaned_data['files'],
                 language=form.cleaned_data['language'],
                 title=form.cleaned_data['title'],
@@ -94,7 +93,7 @@ def home(request):
             return redirect('study_notes:document', document_id=document.pk)
     return render(request, 'study_notes/home.html', {
         'form': form,
-        'documents': list(documents_for_browser(request.session.session_key)),
+        'documents': list(documents_for_browser(learner_key(request))),
         'ai_configured': is_ai_configured(),
         'accepted': ACCEPTED,
     })
@@ -125,7 +124,7 @@ def document(request, document_id):
 @_json_errors
 def generate(request, document_id):
     study_document = _own_document(request, document_id)
-    check_rate(request.session.session_key, 'generate')
+    check_rate(learner_key(request), 'generate')
     section, remaining = generate_next_section(study_document)
     return {
         'section': section_data(section, study_document) if section else None,
@@ -165,7 +164,7 @@ def answer(request, document_id):
     question = type(question_id) is int and document_questions(study_document).filter(pk=question_id).first()
     if not question:
         raise Http404(_('This question does not exist.'))
-    check_rate(request.session.session_key, 'answer')
+    check_rate(learner_key(request), 'answer')
     if 'self_rating' in body:
         return rate_own_answer(question, body['self_rating'])
     given = body.get('answer')

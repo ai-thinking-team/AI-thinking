@@ -150,7 +150,9 @@ def _merge_adapted_topics(by_subject, slug, topics):
 def subject_progress_detail(browser_session_key):
     """Per-subject, per-topic breakdown for the Progress page. Subjects with
     no sessions yet are still included, as an empty 'not started' entry."""
-    rows = {subject.slug: subject for subject in Subject.objects.all()}
+    # Nothing is saved for a browser without a session, so it is answered without
+    # the database: a sleeping free database then stays asleep through health checks.
+    rows = {subject.slug: subject for subject in Subject.objects.all()} if browser_session_key else {}
     by_subject = {
         slug: {'subject': rows.get(slug) or _SubjectStandIn(slug=slug, name=name), 'topics': [], 'mastered': 0}
         for slug, name in KNOWN_SUBJECTS

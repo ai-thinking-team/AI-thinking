@@ -14,10 +14,11 @@ import os
 import sys
 from pathlib import Path
 
+import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
-from .environment import env_bool, env_csv, require_env
+from .environment import database_url, env_bool, env_csv, require_env
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -72,6 +73,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'apps.core.apps.CoreConfig',
+    'apps.accounts.apps.AccountsConfig',
     'apps.ai_engine.apps.AiEngineConfig',
     'apps.learning_core.apps.LearningCoreConfig',
     'apps.progress.apps.ProgressConfig',
@@ -121,8 +123,21 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
 DB_ENGINE = os.environ.get('DB_ENGINE', 'sqlite').strip().lower()
+DATABASE_URL = database_url()
 
-if DB_ENGINE == 'mysql':
+if DATABASE_URL:
+    # One address for everything, as hosted PostgreSQL services give it out. It wins over DB_ENGINE.
+    DATABASES = {
+        'default': dj_database_url.parse(
+            DATABASE_URL,
+            conn_max_age=int(os.environ.get('DB_CONN_MAX_AGE', '60')),
+            # Free databases sleep when idle, which drops open connections.
+            conn_health_checks=True,
+            # Those services put a connection pool in front, which cannot keep cursors open.
+            disable_server_side_cursors=True,
+        ),
+    }
+elif DB_ENGINE == 'mysql':
     if IS_PRODUCTION:
         for required_database_setting in ('DB_NAME', 'DB_USER', 'DB_PASSWORD', 'DB_HOST'):
             require_env(required_database_setting)
@@ -155,6 +170,22 @@ elif DB_ENGINE == 'sqlite':
 else:
     raise ImproperlyConfigured('DB_ENGINE must be sqlite or mysql.')
 
+# Render's disk is emptied on every restart, and the SQLite file with it. Learners are told
+# before they trust it with an account.
+DATA_IS_TEMPORARY = running_on_render and not DATABASE_URL and DB_ENGINE == 'sqlite'
+
+
+# Accounts
+
+LOGIN_URL = 'accounts:login'
+LOGIN_REDIRECT_URL = 'core:home'
+LOGOUT_REDIRECT_URL = 'core:home'
+
+# The first one hashes new passwords; the second still reads those made before.
+PASSWORD_HASHERS = [
+    'apps.accounts.hashers.SmallServerArgon2Hasher',
+    'django.contrib.auth.hashers.PBKDF2PasswordHasher',
+]
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
@@ -221,8 +252,8 @@ STORAGES = {
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = 'DENY'
 SECURE_REFERRER_POLICY = 'same-origin'
-# There are no accounts: the session is what a learner's progress and
-# documents belong to, so it must outlive Django's default two weeks.
+# Without an account, the session is what a learner's progress and documents
+# belong to, so it must outlive Django's default two weeks.
 SESSION_COOKIE_AGE = 365 * 24 * 60 * 60
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = 'Lax'

@@ -31,4 +31,7 @@
     <span><i style="background: var(--color-accent)"></i>{{ overall_progress.needs_review }} {% trans "Needs review" %}</span>
     <span><i style="background: var(--color-primary)"></i>{{ overall_progress.in_progress }} {% trans "In progress" %}</span>
   </div>
+  {% if not user.is_authenticated and overall_progress.mastered|add:overall_progress.needs_review|add:overall_progress.in_progress %}
+  <p class="summary-note">{% trans "Saved only in this browser." %} <a href="{% url 'accounts:login' %}">{% trans "Log in to keep it on every device" %}</a></p>
+  {% endif %}
 </div>

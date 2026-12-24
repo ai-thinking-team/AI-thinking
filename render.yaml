@@ -20,6 +20,12 @@ services:
         generateValue: true
       - key: DB_ENGINE
         value: sqlite
+      - key: DATABASE_URL
+        sync: false
+      - key: DJANGO_SUPERUSER_USERNAME
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
       - key: EMAIL_ENABLED
         value: "false"
       - key: CODE_RUNNER_REQUIRED

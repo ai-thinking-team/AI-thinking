@@ -40,6 +40,7 @@ AIに聞けば、考えなくてもすぐ答えが返ってくる。その結果
 </table>
 
 - **進捗ダッシュボード** — 全教科の習得済み・要復習・進行中を一覧表示
+- **アカウント** — ユーザー名とパスワードだけで登録。課題、結果、学習ノートがどの端末からでも開ける。登録前にブラウザーで学習した内容も引き継がれる
 - **多言語対応** — 日本語・英語・ベトナム語
 
 ### 技術的な工夫
@@ -59,7 +60,7 @@ python manage.py test
 ### 技術スタック
 
 - **バックエンド**：Python / Django
-- **データベース**：SQLite（開発）/ MySQL（本番）
+- **データベース**：SQLite（開発）/ PostgreSQL または MySQL（本番）
 - **AI**：Gemini / DeepSeek / Groq（フォールバック構成）
 - **コード実行**：Docker（隔離されたコード実行サービス、`runner_service`）/ Pyodide（ブラウザー）
 - **デプロイ**：waitress / whitenoise
@@ -152,6 +153,7 @@ Upload class slides or handouts (PDF / PowerPoint / Word) to get a short theory 
 </table>
 
 - **Progress dashboard** — Mastered / needs-review / in-progress status across every subject in one view
+- **Accounts** — Sign up with just a username and a password. Exercises, results and study notes open on every device, including what was done in the browser before signing up
 - **Multilingual** — Japanese, English, Vietnamese
 
 ### Technical Highlights
@@ -171,7 +173,7 @@ python manage.py test
 ### Tech Stack
 
 - **Backend**: Python / Django
-- **Database**: SQLite (development) / MySQL (production)
+- **Database**: SQLite (development) / PostgreSQL or MySQL (production)
 - **AI**: Gemini / DeepSeek / Groq (fallback chain)
 - **Code execution**: Docker (isolated runner service, `runner_service`) / Pyodide (browser)
 - **Deployment**: waitress / whitenoise
@@ -402,6 +404,7 @@ Tải lên slide hoặc tài liệu ở trường (PDF / PowerPoint / Word) đ�
 </table>
 
 - **Bảng tiến độ** — Xem trạng thái đã thành thạo / cần ôn lại / đang tiến hành của mọi môn học trong một màn hình
+- **Tài khoản** — Đăng ký chỉ cần tên đăng nhập và mật khẩu. Bài tập, kết quả và tài liệu ôn thi mở được trên mọi máy, kể cả những gì đã học trước khi đăng ký
 - **Đa ngôn ngữ** — Tiếng Nhật, tiếng Anh, tiếng Việt
 
 ### Điểm kỹ thuật nổi bật
@@ -421,7 +424,7 @@ python manage.py test
 ### Công nghệ sử dụng
 
 - **Backend**: Python / Django
-- **Cơ sở dữ liệu**: SQLite (phát triển) / MySQL (production)
+- **Cơ sở dữ liệu**: SQLite (phát triển) / PostgreSQL hoặc MySQL (production)
 - **AI**: Gemini / DeepSeek / Groq (cấu hình dự phòng)
 - **Thực thi code**: Docker (dịch vụ chạy code cách ly, `runner_service`) / Pyodide (trình duyệt)
 - **Triển khai**: waitress / whitenoise

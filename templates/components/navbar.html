@@ -13,6 +13,7 @@
             {% if subject_icon == "coding" %}{% include "components/icons/coding.html" %}
             {% elif subject_icon == "study" %}{% include "components/icons/study.html" %}
             {% elif subject_icon == "progress" %}{% include "components/icons/progress.html" %}
+            {% elif subject_icon == "account" %}{% include "components/icons/account.html" %}
             {% else %}{% include "components/icons/generic.html" %}
             {% endif %}
           </svg>
@@ -24,5 +25,7 @@
   <div class="navbar-links">
     <a href="{% url 'core:home' %}">{% trans "Home" %}</a>
     <a href="{% url 'progress:dashboard' %}">{% trans "Progress" %}</a>
+    {% if user.is_authenticated %}<a class="navbar-account" href="{% url 'accounts:account' %}" title="{% trans 'Account' %}: {{ user.get_username }}">{{ user.get_username }}</a>
+    {% elif subject_icon != "account" %}<a href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}">{% trans "Log in" %}</a>{% endif %}
   </div>
 </nav>

@@ -11,6 +11,7 @@ from django.templatetags.static import static
 from django.utils.translation import gettext as _t
 from django.utils.translation import gettext_lazy as _
 
+from apps.accounts.learners import learner_key
 from apps.ai_engine.client import ai_provider_status
 from apps.code_runner.browser import BrowserExecutionGateway, browser_cases
 from apps.code_runner.runner import isolated_runner_configured
@@ -63,7 +64,8 @@ def _exercise_list(request, group=None):
     if status not in exercise_list.STATUSES:
         status = ''
 
-    statuses = exercise_list.learner_statuses(request.session.session_key)
+    learner = learner_key(request)
+    statuses = exercise_list.learner_statuses(learner)
     exercises = [
         item for item in exercise_list.filtered_exercises(
             query=query, group=group_slug, concept=concept_slug,
@@ -74,7 +76,7 @@ def _exercise_list(request, group=None):
         return redirect('coding_quiz:exercise_detail', slug=random.choice(exercises).slug)
 
     stats = exercise_list.acceptance_stats()
-    scores = exercise_list.best_scores(request.session.session_key)
+    scores = exercise_list.best_scores(learner)
     page = Paginator(exercises, exercise_list.PAGE_SIZE).get_page(request.GET.get('page'))
     rows = [
         {
@@ -126,10 +128,8 @@ def _session_tracking_key(exercise):
 
 
 def _browser_learning_session(request, exercise):
-    if request.session.session_key is None:
-        request.session.create()
     learning_session, _ = get_demo_session(
-        browser_session_key=request.session.session_key,
+        browser_session_key=learner_key(request, create=True),
         exercise=exercise,
     )
     request.session[_session_tracking_key(exercise)] = learning_session.pk
@@ -184,7 +184,7 @@ def _handle_action(request, learning_session, exercise, forms):
             return redirect(f'{request.path}?challenge=1')
     elif action == 'reset':
         reset_demo_session(
-            browser_session_key=request.session.session_key,
+            browser_session_key=learner_key(request),
             exercise=exercise,
         )
         request.session.pop(_session_tracking_key(exercise), None)
@@ -282,7 +282,7 @@ def exercise(request, slug='double-numbers'):
     else:
         statement = problem_statement(selected_exercise.public_test_ids, selected_exercise.starter_code)
     submissions, submission_count = submission_history(
-        browser_session_key=request.session.session_key, exercise=selected_exercise,
+        browser_session_key=learner_key(request), exercise=selected_exercise,
     )
 
     return render(request, 'coding_quiz/exercise.html', {

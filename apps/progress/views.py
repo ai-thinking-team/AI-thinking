@@ -3,6 +3,8 @@ from django.http import Http404
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
 
+from apps.accounts.learners import learner_key
+
 from .coding import coding_session_detail as coding_session_evidence
 from .coding import coding_session_for_browser
 from .dev_seed import clear_demo_progress, seed_demo_progress
@@ -10,7 +12,7 @@ from .services import overall_progress_totals, subject_progress_detail, summary_
 
 
 def dashboard(request):
-    subjects = subject_progress_detail(request.session.session_key)
+    subjects = subject_progress_detail(learner_key(request))
     focused_subject = None
     subject_slug = request.GET.get('subject')
     if subject_slug:
@@ -37,7 +39,7 @@ def coding_session_detail(request, session_id):
     dashboard()'s ?subject=coding view. Coding is the only subject with a
     per-session view so far, hence the coding-specific name and module (see
     progress/coding.py)."""
-    learning_session = coding_session_for_browser(request.session.session_key, session_id)
+    learning_session = coding_session_for_browser(learner_key(request), session_id)
     if learning_session is None:
         raise Http404('Learning session not found.')
     return render(
@@ -60,9 +62,7 @@ def dev_tools(request):
 def dev_seed(request):
     if not settings.DEBUG:
         raise Http404
-    if request.session.session_key is None:
-        request.session.create()
-    seed_demo_progress(request.session.session_key)
+    seed_demo_progress(learner_key(request, create=True))
     return redirect('progress:dashboard')
 
 
@@ -70,6 +70,5 @@ def dev_seed(request):
 def dev_clear(request):
     if not settings.DEBUG:
         raise Http404
-    if request.session.session_key:
-        clear_demo_progress(request.session.session_key)
+    clear_demo_progress(learner_key(request))
     return redirect('progress:dashboard')

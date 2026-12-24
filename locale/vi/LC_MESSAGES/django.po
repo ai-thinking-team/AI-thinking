@@ -781,13 +781,6 @@ msgstr ""
 msgid "Yes, delete"
 msgstr "Xóa luôn"
 
-msgid ""
-"Nothing here yet. Your summaries appear here and only this browser can open "
-"them."
-msgstr ""
-"Chưa có tài liệu nào. Các bản tóm tắt của bạn sẽ hiện ở đây và chỉ mở được "
-"trên trình duyệt này."
-
 msgid "Uploading and reading your files…"
 msgstr "Đang tải lên và đọc tệp…"
 
@@ -1102,9 +1095,6 @@ msgstr "Đúng %(correct)s/%(total)s câu"
 msgid "The request could not be read. Reload the page and try again."
 msgstr "Không đọc được yêu cầu. Hãy tải lại trang rồi thử lại."
 
-msgid "This document does not exist in this browser."
-msgstr "Tài liệu này không có trong trình duyệt của bạn."
-
 msgid "This question does not exist."
 msgstr "Câu hỏi này không tồn tại."
 
@@ -1170,3 +1160,164 @@ msgstr "Chưa đúng"
 
 msgid "Best submission: tests passed"
 msgstr "Lần nộp tốt nhất: số test đúng"
+
+msgid "Log in"
+msgstr "Đăng nhập"
+
+msgid "Log out"
+msgstr "Đăng xuất"
+
+msgid "Account"
+msgstr "Tài khoản"
+
+msgid "Create an account"
+msgstr "Tạo tài khoản"
+
+msgid "Username"
+msgstr "Tên đăng nhập"
+
+msgid "Password"
+msgstr "Mật khẩu"
+
+msgid "At least 8 characters. Not only numbers, and nothing easy to guess."
+msgstr "Ít nhất 8 ký tự. Không chỉ gồm số và không quá dễ đoán."
+
+msgid "The username or the password is not right. Check both and try again."
+msgstr ""
+"Tên đăng nhập hoặc mật khẩu chưa đúng. Hãy kiểm tra lại rồi thử lần nữa."
+
+msgid ""
+"Too many wrong passwords for this username. Wait 15 minutes and try again."
+msgstr ""
+"Tên đăng nhập này đã bị nhập sai mật khẩu quá nhiều lần. Hãy đợi 15 phút rồi"
+" thử lại."
+
+msgid "Up to 30 characters: letters, numbers and @ . + - _ without spaces."
+msgstr "Tối đa 30 ký tự: chữ cái, số và @ . + - _, không có dấu cách."
+
+msgid "Use only letters, numbers and @ . + - _ without spaces."
+msgstr "Chỉ dùng chữ cái, số và @ . + - _, không có dấu cách."
+
+msgid "Type the password again"
+msgstr "Nhập lại mật khẩu"
+
+msgid "Current password"
+msgstr "Mật khẩu hiện tại"
+
+msgid "New password"
+msgstr "Mật khẩu mới"
+
+msgid "Type the new password again"
+msgstr "Nhập lại mật khẩu mới"
+
+msgid "Your password"
+msgstr "Mật khẩu của bạn"
+
+msgid "The password is not right."
+msgstr "Mật khẩu chưa đúng."
+
+msgid "Your account and everything in it have been deleted."
+msgstr "Đã xoá tài khoản của bạn cùng mọi dữ liệu trong đó."
+
+msgid "Your password has been changed."
+msgstr "Đã đổi mật khẩu."
+
+msgid "Show password"
+msgstr "Hiện mật khẩu"
+
+msgid ""
+"This site still runs on a trial database. Accounts and results can disappear"
+" when the site restarts or is updated, so do not rely on them yet."
+msgstr ""
+"Trang web đang dùng cơ sở dữ liệu tạm. Tài khoản và kết quả có thể mất khi "
+"trang khởi động lại hoặc được cập nhật, nên bạn chưa nên lưu gì quan trọng ở"
+" đây."
+
+msgid ""
+"Your exercises, results and study notes are kept in your account, so you can"
+" continue on any device."
+msgstr ""
+"Bài tập, kết quả và tài liệu ôn thi được lưu trong tài khoản, nên bạn có thể"
+" học tiếp trên bất kỳ máy nào."
+
+msgid ""
+"What you have already done in this browser will be added to the account you "
+"log in to."
+msgstr ""
+"Những gì bạn đã học trên trình duyệt này sẽ được chuyển vào tài khoản bạn "
+"đăng nhập."
+
+msgid ""
+"What you have already done in this browser will be saved in the new account."
+msgstr ""
+"Những gì bạn đã học trên trình duyệt này sẽ được lưu vào tài khoản mới."
+
+msgid "New here?"
+msgstr "Chưa có tài khoản?"
+
+msgid "Already have an account?"
+msgstr "Đã có tài khoản?"
+
+msgid ""
+"Forgot your password? Ask the person who runs this site to set a new one for"
+" you."
+msgstr ""
+"Quên mật khẩu? Hãy nhờ người quản lý trang web đặt mật khẩu mới cho bạn."
+
+msgid ""
+"No email address is needed. Keep the password somewhere safe: only the "
+"person who runs this site can set a new one."
+msgstr ""
+"Không cần email. Hãy nhớ kỹ mật khẩu, vì chỉ người quản lý trang web mới đặt"
+" lại được."
+
+#, python-format
+msgid "Account created on %(date)s"
+msgstr "Tài khoản tạo ngày %(date)s"
+
+msgid "Saved in this account"
+msgstr "Đã lưu trong tài khoản"
+
+msgid "Coding exercises tried"
+msgstr "Bài code đã làm"
+
+msgid "Code submissions"
+msgstr "Lần nộp code"
+
+msgid "Study documents"
+msgstr "Tài liệu ôn thi"
+
+msgid "Change password"
+msgstr "Đổi mật khẩu"
+
+msgid "Delete account"
+msgstr "Xoá tài khoản"
+
+msgid "Delete my account"
+msgstr "Xoá tài khoản của tôi"
+
+msgid ""
+"This deletes the account with every exercise, result and study document in "
+"it. It cannot be undone."
+msgstr ""
+"Tài khoản sẽ bị xoá cùng mọi bài tập, kết quả và tài liệu ôn thi trong đó. "
+"Bạn không thể khôi phục lại."
+
+msgid "Back to your account"
+msgstr "Về trang tài khoản"
+
+msgid "Saved only in this browser."
+msgstr "Mới chỉ lưu trên trình duyệt này."
+
+msgid "Log in to keep it on every device"
+msgstr "Đăng nhập để giữ lại và mở được trên mọi máy"
+
+msgid ""
+"Nothing here yet. Your summaries appear here and only you can open them."
+msgstr ""
+"Chưa có gì ở đây. Bản tóm tắt của bạn sẽ hiện ở đây và chỉ bạn mở được."
+
+msgid ""
+"This document does not exist, or it belongs to another account or browser."
+msgstr ""
+"Tài liệu này không tồn tại, hoặc thuộc về tài khoản hay trình duyệt khác."

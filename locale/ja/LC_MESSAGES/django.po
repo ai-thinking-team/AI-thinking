@@ -734,11 +734,6 @@ msgstr "この要約と回答を削除しますか？元に戻せません。"
 msgid "Yes, delete"
 msgstr "削除する"
 
-msgid ""
-"Nothing here yet. Your summaries appear here and only this browser can open "
-"them."
-msgstr "まだ資料はありません。作成した要約はここに表示され、このブラウザでだけ開けます。"
-
 msgid "Uploading and reading your files…"
 msgstr "アップロードして読み込んでいます…"
 
@@ -1023,9 +1018,6 @@ msgstr "%(total)s問中%(correct)s問正解"
 msgid "The request could not be read. Reload the page and try again."
 msgstr "リクエストを読み取れませんでした。ページを再読み込みしてもう一度お試しください。"
 
-msgid "This document does not exist in this browser."
-msgstr "この資料はこのブラウザーにはありません。"
-
 msgid "This question does not exist."
 msgstr "この質問は存在しません。"
 
@@ -1084,3 +1076,147 @@ msgstr "不合格"
 
 msgid "Best submission: tests passed"
 msgstr "最も良い提出：合格したテスト数"
+
+msgid "Log in"
+msgstr "ログイン"
+
+msgid "Log out"
+msgstr "ログアウト"
+
+msgid "Account"
+msgstr "アカウント"
+
+msgid "Create an account"
+msgstr "アカウントを作成"
+
+msgid "Username"
+msgstr "ユーザー名"
+
+msgid "Password"
+msgstr "パスワード"
+
+msgid "At least 8 characters. Not only numbers, and nothing easy to guess."
+msgstr "8文字以上。数字だけのものや、推測しやすいものは使えません。"
+
+msgid "The username or the password is not right. Check both and try again."
+msgstr "ユーザー名またはパスワードが正しくありません。確認してもう一度お試しください。"
+
+msgid ""
+"Too many wrong passwords for this username. Wait 15 minutes and try again."
+msgstr "このユーザー名でパスワードの間違いが続きました。15分待ってからもう一度お試しください。"
+
+msgid "Up to 30 characters: letters, numbers and @ . + - _ without spaces."
+msgstr "30文字以内。文字、数字、@ . + - _ が使えます。空白は使えません。"
+
+msgid "Use only letters, numbers and @ . + - _ without spaces."
+msgstr "文字、数字、@ . + - _ だけを使ってください。空白は使えません。"
+
+msgid "Type the password again"
+msgstr "パスワードをもう一度入力"
+
+msgid "Current password"
+msgstr "現在のパスワード"
+
+msgid "New password"
+msgstr "新しいパスワード"
+
+msgid "Type the new password again"
+msgstr "新しいパスワードをもう一度入力"
+
+msgid "Your password"
+msgstr "あなたのパスワード"
+
+msgid "The password is not right."
+msgstr "パスワードが正しくありません。"
+
+msgid "Your account and everything in it have been deleted."
+msgstr "アカウントとその中のデータをすべて削除しました。"
+
+msgid "Your password has been changed."
+msgstr "パスワードを変更しました。"
+
+msgid "Show password"
+msgstr "パスワードを表示"
+
+msgid ""
+"This site still runs on a trial database. Accounts and results can disappear"
+" when the site restarts or is updated, so do not rely on them yet."
+msgstr ""
+"このサイトはまだ仮のデータベースで動いています。再起動や更新のときにアカウントや結果が消えることがあるため、大切な記録にはまだ使わないでください。"
+
+msgid ""
+"Your exercises, results and study notes are kept in your account, so you can"
+" continue on any device."
+msgstr "課題、結果、学習ノートはアカウントに保存されるので、どの端末からでも続きができます。"
+
+msgid ""
+"What you have already done in this browser will be added to the account you "
+"log in to."
+msgstr "このブラウザーでこれまでに学習した内容は、ログインするアカウントに追加されます。"
+
+msgid ""
+"What you have already done in this browser will be saved in the new account."
+msgstr "このブラウザーでこれまでに学習した内容は、新しいアカウントに保存されます。"
+
+msgid "New here?"
+msgstr "はじめての方は"
+
+msgid "Already have an account?"
+msgstr "アカウントをお持ちの方は"
+
+msgid ""
+"Forgot your password? Ask the person who runs this site to set a new one for"
+" you."
+msgstr "パスワードを忘れた場合は、サイトの管理者に新しいパスワードの設定を頼んでください。"
+
+msgid ""
+"No email address is needed. Keep the password somewhere safe: only the "
+"person who runs this site can set a new one."
+msgstr "メールアドレスは不要です。パスワードを再設定できるのはサイトの管理者だけなので、大切に保管してください。"
+
+#, python-format
+msgid "Account created on %(date)s"
+msgstr "%(date)s にアカウントを作成"
+
+msgid "Saved in this account"
+msgstr "このアカウントに保存されているもの"
+
+msgid "Coding exercises tried"
+msgstr "取り組んだコーディング課題"
+
+msgid "Code submissions"
+msgstr "コードの提出回数"
+
+msgid "Study documents"
+msgstr "学習資料"
+
+msgid "Change password"
+msgstr "パスワードを変更"
+
+msgid "Delete account"
+msgstr "アカウントを削除"
+
+msgid "Delete my account"
+msgstr "自分のアカウントを削除する"
+
+msgid ""
+"This deletes the account with every exercise, result and study document in "
+"it. It cannot be undone."
+msgstr "アカウントと、その中の課題、結果、学習資料がすべて削除されます。元に戻すことはできません。"
+
+msgid "Back to your account"
+msgstr "アカウントに戻る"
+
+msgid "Saved only in this browser."
+msgstr "このブラウザーにだけ保存されています。"
+
+msgid "Log in to keep it on every device"
+msgstr "ログインすると、どの端末からでも使えます"
+
+msgid ""
+"Nothing here yet. Your summaries appear here and only you can open them."
+msgstr "まだ何もありません。作成したまとめはここに表示され、あなただけが開けます。"
+
+msgid ""
+"This document does not exist, or it belongs to another account or browser."
+msgstr "この資料は存在しないか、別のアカウントまたはブラウザーのものです。"

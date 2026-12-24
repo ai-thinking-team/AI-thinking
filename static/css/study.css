@@ -36,6 +36,7 @@
 .st-error { margin: .5rem 0 0; color: var(--st-bad); font-size: .92rem; font-weight: 600; }
 .st-error:empty { display: none; }
 .st-notice { padding: .85rem 1rem; border-left: .3rem solid var(--color-accent); background: var(--color-muted); }
+.st-keep { margin-top: 1rem; }
 .st-none { max-width: 60ch; margin: 0; color: var(--color-muted-fg); }
 
 .st-bar { height: .45rem; border-radius: 99px; background: var(--color-border); overflow: hidden; }

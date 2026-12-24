@@ -1,7 +1,7 @@
 # Production deployment checklist
 
 This project fails closed when `DJANGO_ENV=production`: it requires a strong secret key,
-explicit hosts, MySQL credentials, an SMTP host, and the isolated code-runner URL/token.
+explicit hosts, database credentials, an SMTP host, and the isolated code-runner URL/token.
 
 ## 1. Prepare environment variables
 
@@ -64,16 +64,24 @@ test account. Never run destructive test commands against the production databas
 - Rotate database, runner, Anthropic, Gemini, SMTP, and Django secrets.
 - Retain application and reverse-proxy logs without logging learner code or credentials.
 - Monitor runner timeouts/errors and AI fallback rates.
-- Review `/progress/` access rules before adding authenticated multi-user accounts.
+- Learners sign up with a username and a password only. When one forgets the password, set a new one
+  under Users in `/admin/`. `DJANGO_SUPERUSER_USERNAME` and `DJANGO_SUPERUSER_PASSWORD` create the
+  administrator on Render at the next start; change its password in `/admin/` afterwards, because the
+  variables do not update an existing account.
 
 ## 6. Deploy on Render
 
 The repository includes `render.yaml` and `scripts/render_start.sh` for the Django web service.
 The Blueprint uses the project's existing SQLite configuration so no separate database service
 is required for a demo deployment. Render's free web services have an ephemeral filesystem, so
-the local SQLite database is reset when the service redeploys, restarts, or spins down. Use a
-paid web service with a persistent disk, or migrate to a managed relational database, before
-using this deployment for durable learner data.
+the local SQLite database is reset when the service redeploys, restarts, or spins down. The log-in
+pages warn learners about this for as long as it is true.
+
+To keep accounts and lessons, create a PostgreSQL database outside the web service and put its
+address in `DATABASE_URL`; the start script creates the tables. Render's own free PostgreSQL is
+deleted after 30 days. Neon's free plan has no time limit, but its compute hours only last the
+month when the database can sleep, so Home answers visitors without a session (health checks and
+the keep-alive job) without any query. Create it in the same region as the web service.
 
 Render's build step runs `collectstatic`; the start script runs migrations before starting Waitress,
 and only collects static files itself if the build did not. Free services also spin down after about

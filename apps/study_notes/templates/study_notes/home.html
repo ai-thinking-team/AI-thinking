@@ -78,7 +78,10 @@
     {% endfor %}
   </ul>
   {% else %}
-  <p class="st-none">{% trans "Nothing here yet. Your summaries appear here and only this browser can open them." %}</p>
+  <p class="st-none">{% trans "Nothing here yet. Your summaries appear here and only you can open them." %}</p>
+  {% endif %}
+  {% if documents and not user.is_authenticated %}
+  <p class="st-help st-keep">{% trans "Saved only in this browser." %} <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">{% trans "Log in to keep it on every device" %}</a></p>
   {% endif %}
 </section>
 
