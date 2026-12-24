@@ -96,7 +96,8 @@ class FallbackProvider:
             if not self._remember_failures or time.monotonic() >= _resting.get(_name(provider), (0, 0))[0]
         ]
         last_error = AIServiceUnavailable('Every configured AI provider failed recently.')
-        deadline = time.monotonic() + GIVE_UP_AFTER_SECONDS
+        started = time.monotonic()
+        deadline = started + GIVE_UP_AFTER_SECONDS
         asked = {}
         executor = ThreadPoolExecutor(max_workers=len(self._providers))
         try:
@@ -126,6 +127,8 @@ class FallbackProvider:
                         continue
                     _resting.pop(name, None)
                     self._rest_the_slow(asked.values())
+                    # Shows whoever runs the site which model does the work.
+                    logger.info('%s answered after %.1f seconds.', name, time.monotonic() - started)
                     return response
                 if time.monotonic() >= deadline:
                     self._rest_the_slow(asked.values())

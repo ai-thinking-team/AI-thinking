@@ -908,9 +908,11 @@ class FallbackProviderTests(SimpleTestCase):
         second = StaticProvider(VALID_DIAGNOSTIC)
         provider = FallbackProvider(providers=[first, second])
 
-        result = provider.generate(system_prompt='system', user_prompt='learner')
+        with self.assertLogs('apps.ai_engine.providers.fallback', 'INFO') as logs:
+            result = provider.generate(system_prompt='system', user_prompt='learner')
 
         self.assertEqual(result, VALID_DIAGNOSTIC)
+        self.assertRegex(logs.output[0], r'StaticProvider answered after \d')
 
     def test_does_not_fall_through_on_an_unrecognized_provider_bug(self):
         # Only AIEngineError (a provider genuinely being unavailable/
