@@ -18,7 +18,7 @@ class InvalidResult(ValueError):
 def _number(value):
     if value is None:
         return None
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value < math.inf:
         raise InvalidResult('A measurement is not a number.')
     return min(round(value), MAX_NUMBER)
 

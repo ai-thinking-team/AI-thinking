@@ -29,7 +29,7 @@ int main() {
 
     return 0;
 }
-''', 27),
+''', 22),
     'c': Language('C17', 'text/x-csrc', 2, '''#include <stdio.h>
 
 int main(void) {
@@ -37,7 +37,7 @@ int main(void) {
 
     return 0;
 }
-''', 27),
+''', 22),
     'java': Language('Java', 'text/x-java', 4, '''import java.util.*;
 
 public class Main {

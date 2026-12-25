@@ -19,7 +19,8 @@ class ResultTests(SimpleTestCase):
         self.assertEqual(read_result({'cases': [{'status': 'skipped'}]}, 1)['cases'][0], {
             'status': 'skipped', 'time': None, 'memory': None, 'output': '', 'log': '', 'error': '',
         })
-        self.assertLess(read_result({'cases': [DONE | {'time': 1e30}]}, 1)['cases'][0]['time'], 2**31)
+        for huge in (1e30, 10**400):
+            self.assertLess(read_result({'cases': [DONE | {'time': huge}]}, 1)['cases'][0]['time'], 2**31)
 
     def test_compiler_messages_are_shortened(self):
         self.assertEqual(read_result({'errors': 'line 1'}, 3), {'errors': 'line 1'})
@@ -30,7 +31,8 @@ class ResultTests(SimpleTestCase):
             None, [], 'ok', {}, {'errors': ''}, {'errors': ['x']}, {'cases': None}, {'cases': []},
             {'cases': [DONE, DONE]}, {'cases': ['ok']}, {'cases': [DONE | {'status': 'AC'}]},
             {'cases': [DONE | {'time': -1}]}, {'cases': [DONE | {'time': True}]},
-            {'cases': [DONE | {'time': float('nan')}]}, {'cases': [DONE | {'memory': '1'}]},
+            {'cases': [DONE | {'time': float('nan')}]}, {'cases': [DONE | {'time': float('inf')}]},
+            {'cases': [DONE | {'memory': '1'}]},
             {'cases': [DONE | {'output': None}]},
         ):
             with self.subTest(data=data), self.assertRaises(InvalidResult):

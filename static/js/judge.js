@@ -12,10 +12,16 @@ class Helper {
 
   ask(message, milliseconds) {
     return new Promise((resolve, reject) => {
+      let timer;
+      const wait = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => { this.stop(); reject(new TimeUp()); }, milliseconds);
+      };
       const settle = (finish, value) => { clearTimeout(timer); finish(value); };
-      const timer = milliseconds && setTimeout(() => { this.stop(); reject(new TimeUp()); }, milliseconds);
+      wait();
       this.worker.onmessage = ({ data }) => {
-        if ('progress' in data) this.report?.(data.progress);
+        // A slow download may take as long as it needs, if only it moves.
+        if ('progress' in data) { wait(); this.report?.(data.progress); }
         else if (data.failure) settle(reject, new Error(data.failure));
         else settle(resolve, data);
       };
@@ -31,7 +37,7 @@ class Helper {
 }
 
 class Judge {
-  // How long a tool may take to download and start.
+  // How long a tool may take to download and start, counted anew whenever it reports progress.
   static START = 180000;
   // A program is stopped this long after its time is up. The time that counts is measured without
   // the start of the program, which takes a slow device a moment.

@@ -61,7 +61,6 @@ async function call(args, files) {
     const result = await clang(args, files, {
       stdout: null,
       stderr: (bytes) => { if (bytes) errors += decoder.decode(bytes, { stream: true }); },
-      fetchProgress: ({ doneLength, totalLength }) => postMessage({ progress: doneLength / totalLength }),
     });
     return { files: result };
   } catch (error) {
@@ -73,6 +72,16 @@ async function call(args, files) {
 
 async function load({ url, limits }) {
   ({ runClang: clang } = await import(`${url}gen/bundle.js`));
+  // Without arguments it only downloads its parts, and tells how far it is.
+  let percent = 0;
+  await clang(null, {}, {
+    fetchProgress({ doneLength, totalLength }) {
+      const now = Math.floor((100 * doneLength) / totalLength);
+      if (now === percent) return;
+      percent = now;
+      postMessage({ progress: now / 100 });
+    },
+  });
   link = [
     `-Wl,-z,stack-size=${limits.stack}`, `-Wl,--max-memory=${limits.memory}`, '-Wl,--stack-first',
     '-lwasi-emulated-process-clocks', '-lc-printscan-long-double', '-lm',
