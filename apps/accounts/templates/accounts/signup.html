@@ -19,6 +19,7 @@
     <button type="submit">{% trans "Create an account" %}</button>
   </form>
   <p class="ac-switch">{% trans "Already have an account?" %} <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% trans "Log in" %}</a></p>
+  <p class="ac-help">{% trans "The ranking shows your username to everyone, so do not use your real name if you want to stay private. You can hide it later in your account." %}</p>
   <p class="ac-help">{% trans "No email address is needed. Keep the password somewhere safe: only the person who runs this site can set a new one." %}</p>
 </section>
 {% endblock %}

@@ -12,6 +12,12 @@
     <div><dt>{% trans "Coding exercises tried" %}</dt><dd>{{ exercise_count }}</dd></div>
     <div><dt>{% trans "Code submissions" %}</dt><dd>{{ attempt_count }}</dd></div>
   </dl>
+  <h2 id="ranking">{% trans "Ranking" %}</h2>
+  <form class="ac-choice" method="post" action="{% url 'accounts:ranking' %}">
+    {% csrf_token %}
+    <p>{% if in_ranking %}{% trans "Everyone can see your username, points and number of solved exercises in the ranking." %}{% else %}{% trans "You are not in the ranking." %}{% endif %}</p>
+    <button class="ac-quiet" type="submit" name="show" value="{% if in_ranking %}0{% else %}1{% endif %}">{% if in_ranking %}{% trans "Hide my username" %}{% else %}{% trans "Show my username" %}{% endif %}</button>
+  </form>
   <div class="ac-actions">
     <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit">{% trans "Log out" %}</button></form>
     <a class="ac-quiet" href="{% url 'accounts:password' %}">{% trans "Change password" %}</a>

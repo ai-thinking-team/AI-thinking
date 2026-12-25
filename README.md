@@ -21,6 +21,8 @@ AIに聞けば、考えなくてもすぐ答えが返ってくる。その結果
 
 <img src="static/img/screenshots/coding.png" alt="問題一覧の画面" width="800">
 
+- **提出一覧** — すべての提出を、結果、合格したテストの数、得点、コードとともに保存（見られるのは本人だけ）
+- **ランキング** — 1問1点、テストごとに部分点。アカウントを得点順に表示し、名前はいつでも隠せる
 - **進捗ページ** — 合格したテストの割合で得点がつき、解決済み・進行中・見直したい問題をグループ別に表示
 - **アカウント** — ユーザー名とパスワードだけで登録。課題と結果がどの端末からでも開ける。登録前にブラウザーで学習した内容も引き継がれる
 - **多言語対応** — 日本語・英語・ベトナム語
@@ -116,6 +118,8 @@ Read the task with its input and output, then write code → submitting runs eve
 
 <img src="static/img/screenshots/coding.png" alt="Exercise list" width="800">
 
+- **Submissions** — Every submission is kept with its result, tests passed, points and code, visible only to its author
+- **Ranking** — One point per exercise, shared among its tests. Accounts are listed by points and can hide their name at any time
 - **Progress page** — Every passed test earns its share of a point; solved, unfinished and worth-another-look exercises, by group
 - **Accounts** — Sign up with just a username and a password. Exercises and results open on every device, including what was done in the browser before signing up
 - **Multilingual** — Japanese, English, Vietnamese
@@ -237,8 +241,9 @@ Example exercise slugs include `double-numbers`, `square-numbers`, `increment-nu
 `first-binary-search-index`, `insertion-sort`, `character-frequencies`,
 `shortest-graph-path`, and `min-cost-climbing-stairs`; prompts,
 rubrics, public/hidden runner IDs, and Transfer Check configuration are selected per exercise.
-Opening `/coding/` first lists topic categories, then shows the active exercises for the selected
-topic. Each browser can keep one active session per exercise,
+Opening `/coding/` lists every active exercise; the columns sort, and the sidebar narrows the list to a
+group, type or status. `/coding/submissions/` keeps the learner's own submissions and `/coding/ranking/`
+lists accounts by points. Each browser can keep one active session per exercise,
 while Reset closes the current session instead of deleting it. Previous code attempts, Teach-Back
 evidence, misconceptions, Transfer Checks, and mastery decisions remain available under
 `/progress/`.
@@ -349,6 +354,8 @@ Trong thời đại AI được sử dụng như một điều hiển nhiên, h�
 
 <img src="static/img/screenshots/coding.png" alt="Trang danh sách bài" width="800">
 
+- **Bài nộp** — Lưu mọi lần nộp cùng kết quả, số test đúng, điểm và code, chỉ người nộp xem được
+- **Xếp hạng** — Mỗi bài một điểm, chia đều cho các test. Tài khoản xếp theo điểm và có thể ẩn tên bất cứ lúc nào
 - **Trang tiến độ** — Mỗi test đúng được một phần điểm; xem bài đã giải, đang làm và nên xem lại theo từng nhóm
 - **Tài khoản** — Đăng ký chỉ cần tên đăng nhập và mật khẩu. Bài tập và kết quả mở được trên mọi máy, kể cả những gì đã học trước khi đăng ký
 - **Đa ngôn ngữ** — Tiếng Nhật, tiếng Anh, tiếng Việt

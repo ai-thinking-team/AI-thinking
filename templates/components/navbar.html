@@ -5,6 +5,8 @@
   </a>
   <div class="navbar-links">
     <a href="{% url 'coding_quiz:home' %}"{% if nav == "exercises" %} aria-current="page"{% endif %}>{% trans "Exercises" %}</a>
+    <a href="{% url 'coding_quiz:submissions' %}"{% if nav == "submissions" %} aria-current="page"{% endif %}>{% trans "Submissions" %}</a>
+    <a href="{% url 'coding_quiz:ranking' %}"{% if nav == "ranking" %} aria-current="page"{% endif %}>{% trans "Ranking" %}</a>
     <a href="{% url 'progress:dashboard' %}"{% if nav == "progress" %} aria-current="page"{% endif %}>{% trans "Progress" %}</a>
   </div>
   <div class="navbar-tools">

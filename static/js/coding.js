@@ -3,7 +3,6 @@
 
 // Python in a worker. Resolves to {testId: rawJson}, or rejects when Python cannot start.
 class PythonRunner {
-  static CASE_TIMEOUT = 5000;
   static LOAD_TIMEOUT = 60000;
 
   constructor(config) {
@@ -50,7 +49,7 @@ class PythonRunner {
           if (stuck) outcomes[stuck.id] = '{"kind": "timeout"}';
           this.stop();
           resolve(outcomes);
-        }, PythonRunner.CASE_TIMEOUT);
+        }, this.config.testSeconds * 1000);
       };
       this.worker.onmessage = ({ data }) => {
         if (data.run !== run) return;
@@ -169,14 +168,6 @@ function runAndSubmit(textarea, editor) {
   });
 }
 
-// The server only knows UTC.
-function localTimes() {
-  const format = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'short', timeStyle: 'medium' });
-  document.querySelectorAll('time[data-local]').forEach((item) => {
-    item.textContent = format.format(new Date(item.dateTime));
-  });
-}
-
 // Without this script the submissions simply follow the problem.
 function problemTabs() {
   const tabs = [...document.querySelectorAll('.ide-tabs [role="tab"]')];
@@ -248,7 +239,6 @@ function problemTabs() {
   }
 
   runAndSubmit(textarea, editor);
-  localTimes();
   problemTabs();
   document.querySelector('[data-error-summary]')?.focus();
 

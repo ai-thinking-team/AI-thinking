@@ -187,7 +187,7 @@ class ExerciseFlowTests(TestCase):
         self.assertEqual(self.submit(WRONG, MISMATCH).context['submissions'][0]['number'], 5)
 
         rows = self.client.get(reverse('coding_quiz:home')).context['rows']
-        self.assertEqual([row['score'] for row in rows if row['score']], [(3, 3)])
+        self.assertEqual([row['points'] for row in rows if row['points']], [1])
         self.client.cookies.clear()
         self.assertEqual(self.client.get(self.url).context['submissions'], [])
 

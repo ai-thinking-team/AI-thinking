@@ -17,4 +17,4 @@ def keep_work_done_before_login(sender, request, user, **kwargs):
 @receiver(post_delete, sender=get_user_model())
 def delete_work_with_account(sender, instance, **kwargs):
     # The records point to the account by text, so the database does not cascade.
-    forget_learner(account_key(instance))
+    forget_learner(account_key(instance.pk))

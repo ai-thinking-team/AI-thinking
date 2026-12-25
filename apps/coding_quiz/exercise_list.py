@@ -1,4 +1,4 @@
-"""Query, filters and statistics behind the Coding exercise table."""
+"""Query, filters, order and statistics behind the Coding exercise table."""
 from collections import defaultdict
 
 from django.db.models import Exists, OuterRef, Q
@@ -17,8 +17,21 @@ IN_PROGRESS = 'in_progress'
 COMPLETED = 'completed'
 STATUSES = (NOT_STARTED, IN_PROGRESS, COMPLETED)
 
+# What each table column sorts by.
+_SORT_KEYS = {
+    'id': lambda row: row['exercise'].slug,
+    'name': lambda row: row['exercise'].activity.title.casefold(),
+    'group': lambda row: row['exercise'].activity.concept.topic.name.casefold(),
+    'points': lambda row: row['points'],
+    # Exercises nobody has submitted come after those nobody has passed.
+    'rate': lambda row: row['stats']['rate'] if row['stats'] else -1,
+    'solvers': lambda row: row['stats']['solvers'] if row['stats'] else -1,
+    'status': lambda row: STATUSES.index(row['status']),
+}
+_TEXT_COLUMNS = {'id', 'name', 'group'}
+
 # Solved and explained; what follows TRANSFER_TASK is an optional challenge.
-_FINISHED_STATES = {
+FINISHED_STATES = {
     WorkflowState.TRANSFER_TASK, WorkflowState.MASTERED, WorkflowState.NEEDS_REVIEW,
 }
 # The learner's code never ran, so these say nothing about how hard an exercise is.
@@ -53,7 +66,7 @@ def learner_statuses(browser_session_key):
         submitted=Exists(LearnerAttempt.objects.filter(learning_session=OuterRef('pk'))),
     ).values_list('activity_id', 'current_state', 'submitted')
     for activity_id, state, submitted in sessions:
-        if state in _FINISHED_STATES:
+        if state in FINISHED_STATES:
             statuses[activity_id] = COMPLETED
         elif submitted:
             statuses.setdefault(activity_id, IN_PROGRESS)
@@ -80,14 +93,31 @@ def points(score):
     return score[0] / score[1] if score else 0
 
 
-def acceptance_stats():
+def sort_rows(rows, order):
+    """Sort in place by a column name, "-" in front for largest first. Returns the order used, or ''."""
+    column = order.removeprefix('-')
+    if column not in _SORT_KEYS:
+        return ''
+    # Python keeps the catalog order of equal rows in both directions.
+    rows.sort(key=_SORT_KEYS[column], reverse=order.startswith('-'))
+    return order
+
+
+def next_order(column, order):
+    """The order a click on this column's heading asks for."""
+    first = column if column in _TEXT_COLUMNS else f'-{column}'
+    other = f'-{column}' if first == column else column
+    return other if order == first else first
+
+
+def acceptance_stats(**filters):
     """{activity_id: {'attempts', 'solvers', 'rate'}} from submissions that really ran.
 
     `solvers` counts distinct browsers, so resubmitting does not inflate it.
     """
     judged, passed, solvers = defaultdict(int), defaultdict(int), defaultdict(set)
     rows = LearnerAttempt.objects.filter(
-        learning_session__activity__coding_exercise__isnull=False,
+        learning_session__activity__coding_exercise__isnull=False, **filters,
     ).values_list(
         'learning_session__activity_id', 'learning_session__browser_session_key', 'evaluation__status',
     )

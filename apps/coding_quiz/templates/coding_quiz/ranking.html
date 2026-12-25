@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Ranking" %} | Trellis{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/coding.css' %}">{% endblock %}
+{% block body_class %}coding-list-page{% endblock %}
+{% block navbar %}{% include "components/navbar.html" with nav="ranking" %}{% endblock %}
+
+{% block content %}
+<header class="oj-title"><h1>{% trans "Ranking" %}</h1></header>
+
+<div class="oj-layout">
+  <section aria-label="{% trans 'Ranking' %}">
+    {% include "coding_quiz/_pages.html" %}
+    <div class="oj-table-wrap">
+      <table class="oj-table">
+        <thead>
+          <tr>
+            <th scope="col" class="oj-num">{% trans "Rank" %}</th>
+            <th scope="col">{% trans "Username" %}</th>
+            <th scope="col" class="oj-num">{% trans "Points" %}</th>
+            <th scope="col" class="oj-num">{% trans "Solved" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in page %}
+          <tr{% if row.user_id == user.pk %} class="is-own"{% endif %}>
+            <td class="oj-num">{{ row.rank }}</td>
+            <td class="oj-name">{{ row.username }}{% if row.user_id == user.pk %} <span class="oj-type">{% trans "You" %}</span>{% endif %}</td>
+            <td class="oj-num">{{ row.points|floatformat:2 }}</td>
+            <td class="oj-num">{{ row.solved }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4" class="oj-empty">{% if has_accounts %}{% trans "No username matches." %}{% else %}{% trans "Nobody has earned points with an account yet." %}{% endif %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <aside class="oj-side">
+    <section class="oj-box">
+      <h2>{% trans "Your place" %}</h2>
+      <div class="oj-box-body oj-note">
+        {% if own %}<p class="oj-place"><strong>#{{ own.rank }}</strong> {% blocktrans with points=own.points|floatformat:2 %}{{ points }} points{% endblocktrans %}</p>
+        {% elif not user.is_authenticated %}<p>{% trans "Only accounts are ranked. What you have done in this browser counts as soon as you log in." %}</p><p><a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">{% trans "Log in" %}</a></p>
+        {% elif user.profile.in_ranking is False %}<p>{% trans "You chose not to appear here." %}</p>
+        {% else %}<p>{% trans "You appear here after your first points." %}</p>{% endif %}
+        {% if user.is_authenticated %}<p><a href="{% url 'accounts:account' %}#ranking">{% if user.profile.in_ranking is False %}{% trans "Show my username" %}{% else %}{% trans "Hide my username" %}{% endif %}</a></p>{% endif %}
+      </div>
+    </section>
+    <section class="oj-box">
+      <h2>{% trans "How points work" %}</h2>
+      <div class="oj-box-body oj-note">
+        <p>{% trans "Each exercise is worth one point, shared equally among its tests. Your best submission counts." %}</p>
+        <p>{% trans "Example: 4 of 10 tests passed is 0.40 points. Pass all 10 later and it becomes 1.00." %}</p>
+      </div>
+    </section>
+    {% if has_accounts %}
+    <form class="oj-box" method="get" role="search">
+      <h2>{% trans "Find a learner" %}</h2>
+      <div class="oj-box-body">
+        <input type="search" name="q" value="{{ name }}" placeholder="{% trans 'Username' %}" aria-label="{% trans 'Username' %}">
+        <div class="oj-actions"><button type="submit">{% trans "Search" %}</button></div>
+      </div>
+    </form>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

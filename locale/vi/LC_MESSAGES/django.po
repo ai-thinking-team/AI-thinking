@@ -213,7 +213,7 @@ msgid "Example"
 msgstr "Ví dụ"
 
 msgid "Your submissions"
-msgstr "Các lần nộp"
+msgstr "Bài nộp của bạn"
 
 msgid "Expected"
 msgstr "Kết quả đúng"
@@ -505,9 +505,6 @@ msgstr "chưa chạy"
 msgid "Not passed"
 msgstr "Chưa đúng"
 
-msgid "Best submission: tests passed"
-msgstr "Lần nộp tốt nhất: số test đúng"
-
 msgid "Log in"
 msgstr "Đăng nhập"
 
@@ -658,7 +655,7 @@ msgid "Worth another look"
 msgstr "Nên xem lại"
 
 msgid "Submissions"
-msgstr "Lần nộp"
+msgstr "Bài nộp"
 
 msgid "Exercises you have submitted"
 msgstr "Các bài đã nộp"
@@ -692,3 +689,118 @@ msgid ""
 msgstr ""
 "Thao tác này xoá tài khoản cùng toàn bộ mã và kết quả trong đó. Không thể "
 "hoàn tác."
+
+msgid "Ranking"
+msgstr "Xếp hạng"
+
+msgid "What your best submission earned. Each exercise is worth one point."
+msgstr "Điểm của lần nộp tốt nhất. Mỗi bài tính một điểm."
+
+msgid "Result"
+msgstr "Kết quả"
+
+msgid "Results"
+msgstr "Kết quả"
+
+msgid "Tests"
+msgstr "Số test"
+
+msgid "Submitted"
+msgstr "Thời gian nộp"
+
+msgid "Open submission"
+msgstr "Mở bài nộp"
+
+msgid "Submission"
+msgstr "Bài nộp"
+
+#, python-format
+msgid "%(points)s points"
+msgstr "%(points)s điểm"
+
+msgid "Code"
+msgstr "Mã đã nộp"
+
+msgid "Your idea"
+msgstr "Ý tưởng của bạn"
+
+msgid "Open the exercise"
+msgstr "Mở bài tập"
+
+msgid "Rank"
+msgstr "Hạng"
+
+msgid "You"
+msgstr "Bạn"
+
+msgid "No username matches."
+msgstr "Không có tên đăng nhập nào khớp."
+
+msgid "Nobody has earned points with an account yet."
+msgstr "Chưa có tài khoản nào có điểm."
+
+msgid "Your place"
+msgstr "Hạng của bạn"
+
+msgid ""
+"Only accounts are ranked. What you have done in this browser counts as soon "
+"as you log in."
+msgstr ""
+"Chỉ tài khoản mới được xếp hạng. Những bài bạn đã làm trên trình duyệt này "
+"sẽ được tính ngay khi bạn đăng nhập."
+
+msgid "You chose not to appear here."
+msgstr "Bạn đã chọn không hiện tên ở đây."
+
+msgid "You appear here after your first points."
+msgstr "Bạn sẽ có tên ở đây khi có điểm đầu tiên."
+
+msgid "Show my username"
+msgstr "Hiện tên của tôi"
+
+msgid "Hide my username"
+msgstr "Ẩn tên của tôi"
+
+msgid "How points work"
+msgstr "Cách tính điểm"
+
+msgid ""
+"Each exercise is worth one point, shared equally among its tests. Your best "
+"submission counts."
+msgstr ""
+"Mỗi bài tính một điểm, chia đều cho các test. Hệ thống lấy lần nộp tốt nhất "
+"của bạn."
+
+msgid ""
+"Example: 4 of 10 tests passed is 0.40 points. Pass all 10 later and it "
+"becomes 1.00."
+msgstr ""
+"Ví dụ: đúng 4 trên 10 test được 0,40 điểm. Sau đó nộp lại đúng cả 10 test "
+"thì thành 1,00 điểm."
+
+msgid "Find a learner"
+msgstr "Tìm người học"
+
+msgid ""
+"Everyone can see your username, points and number of solved exercises in the"
+" ranking."
+msgstr ""
+"Mọi người xem được tên đăng nhập, điểm và số bài đã giải của bạn trong bảng "
+"xếp hạng."
+
+msgid "You are not in the ranking."
+msgstr "Bạn không có trong bảng xếp hạng."
+
+msgid ""
+"The ranking shows your username to everyone, so do not use your real name if"
+" you want to stay private. You can hide it later in your account."
+msgstr ""
+"Bảng xếp hạng hiện tên đăng nhập cho mọi người xem, nên đừng dùng tên thật "
+"nếu bạn muốn giữ riêng tư. Bạn có thể ẩn tên sau trong trang tài khoản."
+
+msgid "Time limit"
+msgstr "Giới hạn thời gian"
+
+#, python-format
+msgid "%(seconds)s s per test"
+msgstr "%(seconds)s giây mỗi test"

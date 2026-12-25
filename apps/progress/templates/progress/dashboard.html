@@ -14,7 +14,7 @@
   <div><dt>{% trans "Points" %}</dt><dd>{{ progress.points|floatformat:"-2" }}<small>/{{ progress.exercise_count }}</small></dd></div>
   <div><dt>{% trans "Solved" %}</dt><dd>{{ progress.solved_count }}</dd></div>
   <div><dt>{% trans "Worth another look" %}</dt><dd>{{ progress.review_count }}</dd></div>
-  <div><dt>{% trans "Submissions" %}</dt><dd>{{ progress.submission_count }}</dd></div>
+  <div><dt>{% trans "Submissions" %}</dt><dd>{% if progress.submission_count %}<a href="{% url 'coding_quiz:submissions' %}">{{ progress.submission_count }}</a>{% else %}0{% endif %}</dd></div>
 </dl>
 
 <div class="oj-layout">

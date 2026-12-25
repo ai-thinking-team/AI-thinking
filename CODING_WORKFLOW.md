@@ -27,6 +27,8 @@ unassisted challenge. Where the sections below differ, this summary describes th
   An endless loop stops the run; the remaining tests count as not passed.
 - "Your submissions" lists every submission of this browser for the exercise with its score, including those
   from before "Start again".
+- Every exercise is worth one point, shared equally among its tests, and the best submission counts
+  (`exercise_list.points`). The ranking adds these up per account; an account can leave it.
 
 ## 2. Project context
 

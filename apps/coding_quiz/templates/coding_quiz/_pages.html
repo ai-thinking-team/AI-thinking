@@ -1,0 +1,11 @@
+{% load i18n %}{% if page.paginator.num_pages > 1 %}
+<nav class="oj-pages" aria-label="{% trans 'Pages' %}">
+  {% if page.has_previous %}<a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page.previous_page_number }}" aria-label="{% trans 'Previous page' %}">«</a>{% else %}<span aria-hidden="true">«</span>{% endif %}
+  {% for number in page_numbers %}
+    {% if number == page.number %}<span class="current" aria-current="page">{{ number }}</span>
+    {% elif number == page.paginator.ELLIPSIS %}<span>{{ number }}</span>
+    {% else %}<a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ number }}">{{ number }}</a>{% endif %}
+  {% endfor %}
+  {% if page.has_next %}<a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page.next_page_number }}" aria-label="{% trans 'Next page' %}">»</a>{% else %}<span aria-hidden="true">»</span>{% endif %}
+</nav>
+{% endif %}

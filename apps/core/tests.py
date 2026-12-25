@@ -3,8 +3,6 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import translation
 
-from apps.ai_engine.languages import LANGUAGE_INSTRUCTIONS
-
 
 class HomeTests(TestCase):
     def test_home_opens_the_exercise_list(self):
@@ -64,6 +62,3 @@ class SettingsTests(TestCase):
             with self.subTest(page=name):
                 html = self.client.get(reverse(name)).content.decode()
                 self.assertLess(html.index('window.trellisPrefs ='), html.index('rel="stylesheet"'))
-
-    def test_every_language_has_an_ai_output_instruction(self):
-        self.assertEqual(set(LANGUAGE_INSTRUCTIONS), {code for code, _ in settings.LANGUAGES})

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Your submissions" %} | Trellis{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/coding.css' %}">{% endblock %}
+{% block body_class %}coding-list-page{% endblock %}
+{% block navbar %}{% include "components/navbar.html" with nav="submissions" %}{% endblock %}
+
+{% block content %}
+<header class="oj-title"><h1>{% trans "Your submissions" %}</h1></header>
+{% include "coding_quiz/_save_note.html" with show=total %}
+
+<div class="oj-layout">
+  <section aria-label="{% trans 'Your submissions' %}">
+    {% if rows %}
+    {% include "coding_quiz/_pages.html" %}
+    <div class="oj-table-wrap">
+      <table class="oj-table">
+        <thead>
+          <tr>
+            <th scope="col" class="oj-num">#</th>
+            <th scope="col">{% trans "Exercise" %}</th>
+            <th scope="col">{% trans "Result" %}</th>
+            <th scope="col" class="oj-num oj-wide">{% trans "Tests" %}</th>
+            <th scope="col" class="oj-num">{% trans "Points" %}</th>
+            <th scope="col" class="oj-when">{% trans "Submitted" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            <td class="oj-num"><a href="{% url 'coding_quiz:submission_detail' row.attempt.pk %}" aria-label="{% trans 'Open submission' %} {{ row.attempt.pk }}: {{ row.exercise.activity.title }}">{{ row.attempt.pk|stringformat:"d" }}</a></td>
+            <td><a href="{% url 'coding_quiz:exercise_detail' row.exercise.slug %}">{{ row.exercise.activity.title }}</a></td>
+            <td><span class="oj-result{% if row.passed %} is-passed{% elif row.score %} is-failed{% endif %}">{{ row.label }}</span></td>
+            <td class="oj-num oj-wide">{% if row.score %}{{ row.score.0 }}/{{ row.score.1 }}{% else %}–{% endif %}</td>
+            <td class="oj-num">{% if row.score %}{{ row.points|floatformat:2 }}{% else %}–{% endif %}</td>
+            <td class="oj-when"><time datetime="{{ row.attempt.created_at|date:'c' }}" data-local>{{ row.attempt.created_at|date:"Y-m-d H:i" }} UTC</time></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="oj-table-wrap oj-nothing">
+      <p>{% trans "Nothing submitted yet. Every submission is kept here with the number of tests it passed." %}</p>
+      <p><a class="ide-button" href="{% url 'coding_quiz:home' %}">{% trans "Choose an exercise" %}</a></p>
+    </div>
+    {% endif %}
+  </section>
+
+  {% if total %}
+  <aside class="oj-side">
+    <nav class="oj-box" aria-labelledby="results">
+      <h2 id="results">{% trans "Results" %}</h2>
+      <ul class="oj-box-body oj-counts">
+        <li><a href="{% url 'coding_quiz:submissions' %}"{% if not result %} aria-current="true"{% endif %}>{% trans "All" %}</a><span>{{ total }}</span></li>
+        {% for item in result_counts %}
+        <li><a href="?result={{ item.status }}"{% if item.status == result %} aria-current="true"{% endif %}>{{ item.label }}</a><span>{{ item.count }}</span></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </aside>
+  {% endif %}
+</div>
+<script src="{% static 'js/local-times.js' %}"></script>
+{% endblock %}

@@ -59,6 +59,13 @@
 {% endif %}
 
 <section class="problem-panel">
+  <dl class="ide-facts">
+    <div><dt>{% trans "Points" %}</dt><dd>1</dd></div>
+    <div><dt>{% trans "Time limit" %}</dt><dd>{% if browser_test_seconds %}{% blocktrans with seconds=browser_test_seconds %}{{ seconds }} s per test{% endblocktrans %}{% else %}{{ runner_seconds }} s{% endif %}</dd></div>
+    <div><dt>{% trans "Exercise type" %}</dt><dd><a href="{% url 'coding_quiz:home' %}?type={{ exercise.activity.concept.slug }}">{{ exercise.activity.concept.name }}</a></dd></div>
+    <div><dt>{% trans "Language" %}</dt><dd>{{ exercise.language|capfirst }}</dd></div>
+    {% if stats %}<div><dt><abbr title="{% trans 'Share of judged submissions that passed' %}">% AC</abbr></dt><dd>{{ stats.rate|floatformat:1 }}%</dd></div>{% endif %}
+  </dl>
   <h3>{% if stage == 'challenge' %}{% trans "Challenge" %}{% else %}{% trans "Problem" %}{% endif %}</h3>
   <p>{% if stage == 'challenge' %}{{ exercise.transfer_prompt }}{% else %}{{ exercise.activity.prompt }}{% endif %}</p>
   <p>{% trans "Function to write" %}: <code>{{ statement.function }}</code></p>
@@ -105,27 +112,7 @@
 <div class="ide-pane-body">
 
 {% if stage == 'code' or stage == 'fix' %}
-  {% if evaluation %}
-  <div class="status">
-    {% if evaluation.total_tests %}
-    <p class="ide-score">{% blocktrans with passed=evaluation.passed_tests total=evaluation.total_tests %}{{ passed }}/{{ total }} tests passed{% endblocktrans %}</p>
-    <ul class="ide-test-list">
-      {% for test in test_outcomes %}
-      <li class="is-{{ test.state }}">{% if test.state == 'passed' %}<span role="img" aria-label="{% trans 'Passed' %}">✓</span>{% elif test.state == 'failed' %}<span role="img" aria-label="{% trans 'Not passed' %}">✗</span>{% else %}–{% endif %} {% trans "Test" %} {{ test.number }}{% if test.hidden %} ({% trans "hidden" %}){% endif %}{% if test.error %} · {{ test.error }}{% elif test.state == 'not_run' %} · {% trans "not run" %}{% endif %}</li>
-      {% endfor %}
-    </ul>
-    {% endif %}
-    {% if evaluation.status == 'LOGIC_ERROR' and evaluation.total_tests and not evaluation.tests %}
-    <p><strong>{% trans "Define this function first:" %}</strong> <code>{{ statement.function }}</code></p>
-    {% else %}
-    <p><strong>{{ execution_feedback.label }}.</strong> {{ execution_feedback.guidance }}</p>
-    {% endif %}
-    {% if evaluation.status == 'SYNTAX_ERROR' or evaluation.status == 'RUNTIME_ERROR' %}<p><code>{{ evaluation.message }}</code></p>{% endif %}
-    {% for test in failed_public_tests %}
-      <p>{% trans "Expected" %}: <code>{{ test.expected|stringformat:'r' }}</code> · {% trans "Your result" %}: <code>{{ test.actual|stringformat:'r' }}</code></p>
-    {% endfor %}
-  </div>
-  {% endif %}
+  {% include "coding_quiz/_result.html" %}
   {% include "coding_quiz/_code_form.html" with form=code_form action="submit" submit_label=_("Submit") %}
 {% elif stage == 'explain' %}
   <h3>{% trans "Why does your code work?" %}</h3>
@@ -185,5 +172,6 @@
 <script id="run-strings" type="application/json">{"loading": "{{ text_loading|escapejs }}", "running": "{{ text_running|escapejs }}", "unavailable": "{{ text_unavailable|escapejs }}", "exampleOk": "{{ text_example_ok|escapejs }}", "exampleWrong": "{{ text_example_wrong|escapejs }}", "input": "{{ text_input|escapejs }}", "expected": "{{ text_expected|escapejs }}", "result": "{{ text_result|escapejs }}", "printed": "{{ text_printed|escapejs }}", "timeout": "{{ text_timeout|escapejs }}", "missing": "{{ text_missing|escapejs }}", "submitting": "{{ text_submitting|escapejs }}"}</script>
 {{ run_config|json_script:"run-config" }}
 <script src="{% static 'vendor/codemirror/codemirror.min.js' %}"></script>
+<script src="{% static 'js/local-times.js' %}"></script>
 <script src="{% static 'js/coding.js' %}"></script>
 {% endblock %}

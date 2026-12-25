@@ -1,0 +1,21 @@
+{% load i18n %}{% if evaluation %}
+<div class="status">
+  {% if evaluation.total_tests %}
+  <p class="ide-score">{% blocktrans with passed=evaluation.passed_tests total=evaluation.total_tests %}{{ passed }}/{{ total }} tests passed{% endblocktrans %}</p>
+  <ul class="ide-test-list">
+    {% for test in test_outcomes %}
+    <li class="is-{{ test.state }}">{% if test.state == 'passed' %}<span role="img" aria-label="{% trans 'Passed' %}">✓</span>{% elif test.state == 'failed' %}<span role="img" aria-label="{% trans 'Not passed' %}">✗</span>{% else %}–{% endif %} {% trans "Test" %} {{ test.number }}{% if test.hidden %} ({% trans "hidden" %}){% endif %}{% if test.error %} · {{ test.error }}{% elif test.state == 'not_run' %} · {% trans "not run" %}{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if evaluation.status == 'LOGIC_ERROR' and evaluation.total_tests and not evaluation.tests %}
+  <p><strong>{% trans "Define this function first:" %}</strong> <code>{{ statement.function }}</code></p>
+  {% else %}
+  <p><strong>{{ execution_feedback.label }}.</strong> {{ execution_feedback.guidance }}</p>
+  {% endif %}
+  {% if evaluation.status == 'SYNTAX_ERROR' or evaluation.status == 'RUNTIME_ERROR' %}<p><code>{{ evaluation.message }}</code></p>{% endif %}
+  {% for test in failed_public_tests %}
+    <p>{% trans "Expected" %}: <code>{{ test.expected|stringformat:'r' }}</code> · {% trans "Your result" %}: <code>{{ test.actual|stringformat:'r' }}</code></p>
+  {% endfor %}
+</div>
+{% endif %}

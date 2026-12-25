@@ -17,9 +17,9 @@ from apps.code_runner.browser import BrowserExecutionGateway, browser_cases
 from apps.code_runner.runner import isolated_runner_configured
 from apps.learning_core.models import Concept, Topic
 from apps.learning_core.state_machine import WorkflowState
-from runner_service.harness import TEST_CATALOG
+from runner_service.harness import EXECUTION_SECONDS, TEST_CATALOG
 
-from . import exercise_list
+from . import exercise_list, ranking, submissions
 from .forms import CodeForm, ExplainForm
 from .models import CodingExercise
 from .services import (
@@ -51,7 +51,29 @@ STATE_TO_STAGE = {
     WorkflowState.NEEDS_REVIEW: 'done',
 }
 
+# How long the learner's browser may take for one test, when it runs the code.
+BROWSER_TEST_SECONDS = 5
+
+RANKING_PAGE_SIZE = 50
+TABLE_COLUMNS = (
+    ('id', 'ID', '', 'oj-id'),
+    ('name', _('Exercise'), '', ''),
+    ('group', _('Group'), '', 'oj-group'),
+    ('points', _('Points'), _('What your best submission earned. Each exercise is worth one point.'), 'oj-num'),
+    ('rate', '% AC', _('Share of judged submissions that passed'), 'oj-num'),
+    ('solvers', '# AC', _('Learners who passed'), 'oj-num oj-wide'),
+    ('status', _('Status'), '', 'oj-num'),
+)
+
 CODING_SESSION_TRACKING_KEY = 'coding_demo_learning_session_id'
+
+
+def _pages(page):
+    return page.paginator.get_elided_page_range(page.number, on_each_side=2, on_ends=1)
+
+
+def _query(**values):
+    return urlencode({key: value for key, value in values.items() if value})
 
 
 def _exercise_list(request, group=None):
@@ -77,16 +99,17 @@ def _exercise_list(request, group=None):
 
     stats = exercise_list.acceptance_stats()
     scores = exercise_list.best_scores(learner)
-    page = Paginator(exercises, exercise_list.PAGE_SIZE).get_page(request.GET.get('page'))
     rows = [
         {
             'exercise': item,
             'stats': stats.get(item.activity_id),
             'status': statuses.get(item.activity_id, exercise_list.NOT_STARTED),
-            'score': scores.get(item.activity_id),
+            'points': exercise_list.points(scores.get(item.activity_id)),
         }
-        for item in page
+        for item in exercises
     ]
+    order = exercise_list.sort_rows(rows, request.GET.get('order', ''))
+    page = Paginator(rows, exercise_list.PAGE_SIZE).get_page(request.GET.get('page'))
     filters = {
         'q': query, 'group': group_slug, 'type': concept_slug, 'status': status,
         'show_type': '1' if request.GET.get('show_type') else '',
@@ -102,11 +125,20 @@ def _exercise_list(request, group=None):
         'topics': topics,
         'concepts': concepts,
         'page': page,
-        'page_numbers': page.paginator.get_elided_page_range(page.number, on_each_side=2, on_ends=1),
-        'rows': rows,
+        'page_numbers': _pages(page),
+        'rows': page.object_list,
+        'columns': [
+            {
+                'label': label, 'title': title, 'css': css,
+                'query': _query(**filters, order=exercise_list.next_order(column, order)),
+                'sorted': {column: 'ascending', f'-{column}': 'descending'}.get(order, ''),
+            }
+            for column, label, title, css in TABLE_COLUMNS
+        ],
         'filters': filters,
+        'order': order,
         'has_work': bool(statuses),
-        'filter_query': urlencode({key: value for key, value in filters.items() if value}),
+        'filter_query': _query(**filters, order=order),
         'featured': exercise_list.featured_exercises(stats),
         'ai_status': ai_provider_status(),
     })
@@ -120,6 +152,65 @@ def topic_exercises(request, topic_slug):
     return _exercise_list(request, group=get_object_or_404(
         Topic.objects.filter(subject__slug='coding'), slug=topic_slug,
     ))
+
+
+def submission_list(request):
+    mine = submissions.learner_submissions(learner_key(request))
+    counts = submissions.result_counts(mine)
+    result = request.GET.get('result', '')
+    if result not in {item['status'] for item in counts}:
+        result = ''
+    page = Paginator(
+        mine.filter(evaluation__status=result) if result else mine, submissions.PAGE_SIZE,
+    ).get_page(request.GET.get('page'))
+    return render(request, 'coding_quiz/submissions.html', {
+        'page': page,
+        'page_numbers': _pages(page),
+        'filter_query': _query(result=result),
+        'rows': [submissions.submission_row(attempt) for attempt in page],
+        'result': result,
+        'result_counts': counts,
+        'total': sum(item['count'] for item in counts),
+    })
+
+
+def submission_detail(request, submission_id):
+    """One submission with its code. Only its author can open it."""
+    attempt = get_object_or_404(submissions.learner_submissions(learner_key(request)), pk=submission_id)
+    row = submissions.submission_row(attempt)
+    return render(request, 'coding_quiz/submission.html', {
+        'row': row, 'attempt': attempt, 'exercise': row['exercise'],
+        'statement': problem_statement(row['exercise'].public_test_ids, row['exercise'].starter_code),
+        **_judgement(attempt.evaluation, row['exercise']),
+    })
+
+
+def ranking_list(request):
+    everyone = ranking.standings()
+    name = request.GET.get('q', '').strip()
+    page = Paginator(
+        [row for row in everyone if name.casefold() in row['username'].casefold()], RANKING_PAGE_SIZE,
+    ).get_page(request.GET.get('page'))
+    return render(request, 'coding_quiz/ranking.html', {
+        'page': page,
+        'page_numbers': _pages(page),
+        'filter_query': _query(q=name),
+        'name': name,
+        'has_accounts': bool(everyone),
+        'own': next((row for row in everyone if row['user_id'] == request.user.pk), None),
+    })
+
+
+def _judgement(evaluation, exercise):
+    """What _result.html shows of a stored evaluation."""
+    return {
+        'evaluation': evaluation,
+        'test_outcomes': outcomes_by_test(evaluation, exercise) if evaluation else [],
+        'execution_feedback': execution_status_feedback(evaluation['status']) if evaluation else None,
+        'failed_public_tests': [
+            test for test in (evaluation or {}).get('tests', ()) if 'expected' in test
+        ],
+    }
 
 
 def _session_tracking_key(exercise):
@@ -204,6 +295,7 @@ def _run_config(exercise, statement, *, challenge):
         'workerUrl': static('js/python-worker.js'),
         'pythonUrl': settings.BROWSER_PYTHON_URL,
         'gradeInBrowser': in_browser,
+        'testSeconds': BROWSER_TEST_SECONDS,
         # What "Run" tries; the page shows this one with its output anyway.
         'example': browser_cases([sample['id']])[0] | {
             'expected': TEST_CATALOG[sample['id']]['expected'],
@@ -300,12 +392,12 @@ def exercise(request, slug='double-numbers'):
         'statement': statement,
         'submissions': submissions,
         'submission_count': submission_count,
-        'evaluation': evaluation,
-        'test_outcomes': outcomes_by_test(evaluation, selected_exercise) if evaluation else [],
-        'execution_feedback': execution_status_feedback(evaluation['status']) if evaluation else None,
-        'failed_public_tests': [
-            test for test in (evaluation or {}).get('tests', ()) if 'expected' in test
-        ],
+        **_judgement(evaluation, selected_exercise),
+        'stats': exercise_list.acceptance_stats(
+            learning_session__activity=selected_exercise.activity,
+        ).get(selected_exercise.activity_id),
+        'browser_test_seconds': None if isolated_runner_configured() else BROWSER_TEST_SECONDS,
+        'runner_seconds': EXECUTION_SECONDS,
         'coach_question': question.response.get('message') if question else '',
         'hints': [
             hint for attempt in learning_session.attempts.order_by('created_at').prefetch_related('hint_usage')

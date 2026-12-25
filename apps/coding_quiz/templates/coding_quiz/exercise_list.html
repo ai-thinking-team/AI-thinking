@@ -15,29 +15,14 @@
 
 <div class="oj-layout">
   <section aria-label="{% trans 'Exercise list' %}">
-    {% if page.paginator.num_pages > 1 %}
-    <nav class="oj-pages" aria-label="{% trans 'Pages' %}">
-      {% if page.has_previous %}<a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page.previous_page_number }}" aria-label="{% trans 'Previous page' %}">«</a>{% else %}<span aria-hidden="true">«</span>{% endif %}
-      {% for number in page_numbers %}
-        {% if number == page.number %}<span class="current" aria-current="page">{{ number }}</span>
-        {% elif number == page.paginator.ELLIPSIS %}<span>{{ number }}</span>
-        {% else %}<a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ number }}">{{ number }}</a>{% endif %}
-      {% endfor %}
-      {% if page.has_next %}<a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page.next_page_number }}" aria-label="{% trans 'Next page' %}">»</a>{% else %}<span aria-hidden="true">»</span>{% endif %}
-    </nav>
-    {% endif %}
-
+    {% include "coding_quiz/_pages.html" %}
     <div class="oj-table-wrap">
       <table class="oj-table">
         <thead>
           <tr>
-            <th scope="col" class="oj-id">ID</th>
-            <th scope="col">{% trans "Exercise" %}</th>
-            <th scope="col" class="oj-group">{% trans "Group" %}</th>
-            <th scope="col" class="oj-num oj-level">{% trans "Level" %}</th>
-            <th scope="col" class="oj-num"><abbr title="{% trans 'Share of judged submissions that passed' %}">% AC</abbr></th>
-            <th scope="col" class="oj-num"><abbr title="{% trans 'Learners who passed' %}"># AC</abbr></th>
-            <th scope="col" class="oj-num">{% trans "Status" %}</th>
+            {% for column in columns %}
+            <th scope="col"{% if column.css %} class="{{ column.css }}"{% endif %}{% if column.sorted %} aria-sort="{{ column.sorted }}"{% endif %}><a href="?{{ column.query }}"{% if column.title %} title="{{ column.title }}"{% endif %}>{{ column.label }}</a></th>
+            {% endfor %}
           </tr>
         </thead>
         <tbody>
@@ -46,14 +31,13 @@
             <td class="oj-id"><a href="{% url 'coding_quiz:exercise_detail' row.exercise.slug %}" tabindex="-1">{{ row.exercise.slug }}</a></td>
             <td><a href="{% url 'coding_quiz:exercise_detail' row.exercise.slug %}">{{ row.exercise.activity.title }}</a>{% if filters.show_type %} <span class="oj-type">{{ row.exercise.activity.concept.name }}</span>{% endif %}</td>
             <td class="oj-group">{{ row.exercise.activity.concept.topic.name }}</td>
-            <td class="oj-num oj-level">{% if row.exercise.difficulty == 'beginner' %}{% trans "Beginner" %}{% else %}{{ row.exercise.difficulty|capfirst }}{% endif %}</td>
+            <td class="oj-num">{% if row.status == 'not_started' %}–{% else %}{{ row.points|floatformat:2 }}{% endif %}</td>
             <td class="oj-num">{% if row.stats %}{{ row.stats.rate|floatformat:1 }}%{% else %}–{% endif %}</td>
-            <td class="oj-num">{% if row.stats %}{{ row.stats.solvers }}{% else %}–{% endif %}</td>
+            <td class="oj-num oj-wide">{% if row.stats %}{{ row.stats.solvers }}{% else %}–{% endif %}</td>
             <td class="oj-num">
               {% if row.status == 'completed' %}<span class="oj-status is-completed" role="img" aria-label="{% trans 'Completed' %}" title="{% trans 'Completed' %}">✓</span>
               {% elif row.status == 'in_progress' %}<span class="oj-status is-progress" role="img" aria-label="{% trans 'In progress' %}" title="{% trans 'In progress' %}">…</span>
               {% else %}<span class="oj-status" role="img" aria-label="{% trans 'Not started yet' %}" title="{% trans 'Not started yet' %}">–</span>{% endif %}
-              {% if row.score %}<span class="oj-score" title="{% trans 'Best submission: tests passed' %}">{{ row.score.0 }}/{{ row.score.1 }}</span>{% endif %}
             </td>
           </tr>
           {% empty %}
@@ -90,6 +74,7 @@
             <option value="completed"{% if filters.status == 'completed' %} selected{% endif %}>{% trans "Completed" %}</option>
           </select>
         </label>
+        {% if order %}<input type="hidden" name="order" value="{{ order }}">{% endif %}
         <div class="oj-actions">
           <button type="submit">{% trans "Search" %}</button>
           <button type="submit" name="random" value="1">{% trans "Random" %}</button>

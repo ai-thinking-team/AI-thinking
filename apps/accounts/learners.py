@@ -13,11 +13,12 @@ from django.utils import timezone
 from apps.learning_core.models import LearnerAttempt, LearningSession
 
 
+ACCOUNT_PREFIX = 'user:'
 _SESSION_KEY = re.compile(r'[a-z0-9]{32}')
 
 
-def account_key(user):
-    return f'user:{user.pk}'
+def account_key(user_id):
+    return f'{ACCOUNT_PREFIX}{user_id}'
 
 
 def learner_key(request, *, create=False):
@@ -28,7 +29,7 @@ def learner_key(request, *, create=False):
     # Asking for the user first also loads the session, which discards a cookie
     # that names no real session. Its raw value must never be used as a key.
     if request.user.is_authenticated:
-        return account_key(request.user)
+        return account_key(request.user.pk)
     if create and request.session.session_key is None:
         request.session.create()
     return request.session.session_key
@@ -54,7 +55,7 @@ def adopt_browser_work(session_key, user):
     """
     if not _SESSION_KEY.fullmatch(session_key or ''):
         return
-    key = account_key(user)
+    key = account_key(user.pk)
     in_account = {session.activity_id: session for session in _open_sessions(key)}
     for session in _open_sessions(session_key):
         other = in_account.get(session.activity_id)

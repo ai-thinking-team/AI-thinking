@@ -479,9 +479,6 @@ msgstr "未実行"
 msgid "Not passed"
 msgstr "不合格"
 
-msgid "Best submission: tests passed"
-msgstr "最も良い提出：合格したテスト数"
-
 msgid "Log in"
 msgstr "ログイン"
 
@@ -621,7 +618,7 @@ msgid "Worth another look"
 msgstr "見直したい問題"
 
 msgid "Submissions"
-msgstr "提出回数"
+msgstr "提出"
 
 msgid "Exercises you have submitted"
 msgstr "提出した問題"
@@ -651,3 +648,108 @@ msgid ""
 "This deletes the account with all code and results in it. It cannot be "
 "undone."
 msgstr "アカウントと、その中のコードと結果をすべて削除します。元に戻せません。"
+
+msgid "Ranking"
+msgstr "ランキング"
+
+msgid "What your best submission earned. Each exercise is worth one point."
+msgstr "最も良い提出の得点です。1問は1点です。"
+
+msgid "Result"
+msgstr "結果"
+
+msgid "Results"
+msgstr "結果"
+
+msgid "Tests"
+msgstr "テスト"
+
+msgid "Submitted"
+msgstr "提出日時"
+
+msgid "Open submission"
+msgstr "提出を開く"
+
+msgid "Submission"
+msgstr "提出"
+
+#, python-format
+msgid "%(points)s points"
+msgstr "%(points)s点"
+
+msgid "Code"
+msgstr "コード"
+
+msgid "Your idea"
+msgstr "あなたの考え"
+
+msgid "Open the exercise"
+msgstr "問題を開く"
+
+msgid "Rank"
+msgstr "順位"
+
+msgid "You"
+msgstr "あなた"
+
+msgid "No username matches."
+msgstr "一致するユーザー名はありません。"
+
+msgid "Nobody has earned points with an account yet."
+msgstr "得点のあるアカウントはまだありません。"
+
+msgid "Your place"
+msgstr "あなたの順位"
+
+msgid ""
+"Only accounts are ranked. What you have done in this browser counts as soon "
+"as you log in."
+msgstr "順位がつくのはアカウントだけです。このブラウザーで解いた分は、ログインするとすぐに加算されます。"
+
+msgid "You chose not to appear here."
+msgstr "ここに表示しない設定になっています。"
+
+msgid "You appear here after your first points."
+msgstr "最初の得点のあと、ここに表示されます。"
+
+msgid "Show my username"
+msgstr "ユーザー名を表示する"
+
+msgid "Hide my username"
+msgstr "ユーザー名を隠す"
+
+msgid "How points work"
+msgstr "得点のしくみ"
+
+msgid ""
+"Each exercise is worth one point, shared equally among its tests. Your best "
+"submission counts."
+msgstr "1問は1点で、テストに等しく分けられます。最も良い提出が数えられます。"
+
+msgid ""
+"Example: 4 of 10 tests passed is 0.40 points. Pass all 10 later and it "
+"becomes 1.00."
+msgstr "例：10個のテストのうち4個に合格すると0.40点。あとで10個すべてに合格すると1.00点になります。"
+
+msgid "Find a learner"
+msgstr "学習者を探す"
+
+msgid ""
+"Everyone can see your username, points and number of solved exercises in the"
+" ranking."
+msgstr "ランキングでは、ユーザー名、得点、解決した問題の数が全員に見えます。"
+
+msgid "You are not in the ranking."
+msgstr "ランキングには表示されていません。"
+
+msgid ""
+"The ranking shows your username to everyone, so do not use your real name if"
+" you want to stay private. You can hide it later in your account."
+msgstr "ランキングではユーザー名が全員に表示されます。知られたくない場合は本名を使わないでください。あとからアカウントのページで隠せます。"
+
+msgid "Time limit"
+msgstr "制限時間"
+
+#, python-format
+msgid "%(seconds)s s per test"
+msgstr "1テスト%(seconds)s秒"

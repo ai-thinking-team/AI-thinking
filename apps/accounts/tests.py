@@ -155,8 +155,8 @@ class KeepingWorkTests(AccountTestCase):
 
     def test_a_cookie_cannot_name_an_account(self):
         user = User.objects.create_user('victim', password=PASSWORD, id=1234567)
-        learning_session = self.session(account_key(user), self.exercises[0])
-        forged = {'sessionid': account_key(user)}
+        learning_session = self.session(account_key(user.pk), self.exercises[0])
+        forged = {'sessionid': account_key(user.pk)}
 
         self.client.cookies.load(forged)
         self.assert_sees(self.client, learning_session, visible=False)
@@ -164,14 +164,14 @@ class KeepingWorkTests(AccountTestCase):
         self.sign_up()
 
         learning_session.refresh_from_db()
-        self.assertEqual(learning_session.browser_session_key, account_key(user))
+        self.assertEqual(learning_session.browser_session_key, account_key(user.pk))
 
 
 class AdoptionTests(AccountTestCase):
     def setUp(self):
         super().setUp()
         self.user = User.objects.create_user('minh', password=PASSWORD)
-        self.key = account_key(self.user)
+        self.key = account_key(self.user.pk)
         self.browser = 'a' * 32
 
     def open_ids(self):
@@ -255,7 +255,7 @@ class AccountPageTests(AccountTestCase):
         super().setUp()
         self.sign_up()
         self.user = User.objects.get()
-        self.key = account_key(self.user)
+        self.key = account_key(self.user.pk)
 
     def test_it_is_only_for_the_logged_in(self):
         for name in ('account', 'password'):
