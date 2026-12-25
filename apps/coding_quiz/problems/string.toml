@@ -1,0 +1,365 @@
+[group]
+vi = "Xâu kí tự"
+en = "Texts"
+ja = "文字列"
+
+[[problem]]
+id = "str01"
+level = 1
+type = "counting"
+limits = "1 ≤ |s| ≤ 1000"
+samples = [["Hello World", "3"], ["rhythm", "0"]]
+tests = ["AEIOU aeiou", "x", "Education", "Quick brown fox jumps over the lazy dog", "a a a a", "YyYy"]
+generate = '''
+add(word(1000, "abcdefghijklmnopqrstuvwxyzAEIOUBCD"))
+'''
+solution = 'print(sum(c in "aeiouAEIOU" for c in input()))'
+vi.title = "Đếm nguyên âm"
+vi.text = "Bé An đang học đánh vần tiếng Anh. Hãy đếm số nguyên âm (a, e, i, o, u, cả chữ hoa lẫn chữ thường) trong một câu."
+vi.input = "Một dòng chứa câu s gồm chữ cái tiếng Anh và dấu cách."
+vi.output = "Số nguyên âm."
+vi.hint = "Chương trình của bạn đếm chữ `A` và chữ `a` như nhau chưa? Có đọc cả phần sau dấu cách không?"
+vi.idea = "Duyệt từng kí tự, đổi về chữ thường rồi kiểm tra xem nó có nằm trong `aeiou` không."
+en.title = "Counting vowels"
+en.text = "Little An is learning to spell. Count the vowels (a, e, i, o, u, both upper and lower case) in a sentence."
+en.input = "One line with the sentence s: English letters and spaces."
+en.output = "The number of vowels."
+en.hint = "Does your program count `A` as well as `a`? Does it read what follows a space?"
+en.idea = "Go through the characters, turn each into lower case and check whether it is one of `aeiou`."
+ja.title = "母音を数える"
+ja.text = "アンちゃんは英語のつづりを勉強しています。文の中の母音（a、e、i、o、u。大文字も小文字も）の数を数えてください。"
+ja.input = "英字と空白からなる文 s が1行で与えられます。"
+ja.output = "母音の数を出力してください。"
+ja.hint = "`A` も `a` と同じように数えていますか？空白のあとも読んでいますか？"
+ja.idea = "1文字ずつ見て小文字に直し、`aeiou` のどれかに当てはまるか調べます。"
+
+[[problem]]
+id = "str02"
+level = 1
+type = "search"
+limits = "1 ≤ |s| ≤ 1000"
+samples = [["Never odd or even", "YES"], ["Hello", "NO"]]
+tests = ["a", "Aa", "ab", "A man a plan a canal Panama", "Was it a car or a cat I saw", "abca", "x y"]
+generate = '''
+half = word(500)
+add(half + half[::-1])
+'''
+solution = '''
+s = input().replace(" ", "").lower()
+print("YES" if s == s[::-1] else "NO")
+'''
+vi.title = "Câu đọc xuôi đọc ngược"
+vi.text = "Một câu là câu đối xứng nếu đọc từ trái sang phải hay từ phải sang trái đều như nhau, không tính dấu cách và không phân biệt chữ hoa, chữ thường. Hãy kiểm tra một câu."
+vi.input = "Một dòng chứa câu s gồm chữ cái tiếng Anh và dấu cách, có ít nhất một chữ cái."
+vi.output = "In `YES` nếu câu đối xứng, ngược lại in `NO`."
+vi.hint = "Hai kí tự đầu tiên được so sánh trong câu `Never odd or even` là gì? Chúng có bằng nhau không nếu phân biệt hoa thường?"
+vi.idea = "Bỏ dấu cách và đổi về chữ thường. Sau đó so sánh kí tự đầu với kí tự cuối, kí tự thứ hai với kí tự áp cuối, và cứ thế đến giữa."
+en.title = "Forwards and backwards"
+en.text = "A sentence is a palindrome if it reads the same from left to right and from right to left, ignoring spaces and upper or lower case. Check a sentence."
+en.input = "One line with the sentence s: English letters and spaces, with at least one letter."
+en.output = "Print `YES` if it is a palindrome, otherwise `NO`."
+en.hint = "Which two characters of `Never odd or even` are compared first? Are they equal if upper and lower case differ?"
+en.idea = "Remove the spaces and turn everything into lower case. Then compare the first character with the last, the second with the second last, and so on to the middle."
+ja.title = "回文"
+ja.text = "空白を無視し、大文字と小文字を区別しないとき、左から読んでも右から読んでも同じ文を回文と呼びます。与えられた文が回文かどうかを調べてください。"
+ja.input = "英字と空白からなる文 s が1行で与えられます。英字を1つ以上含みます。"
+ja.output = "回文なら `YES`、そうでなければ `NO` を出力してください。"
+ja.hint = "`Never odd or even` で最初に比べる2文字は何ですか？大文字と小文字を区別すると等しいですか？"
+ja.idea = "空白を取り除き、すべて小文字にします。最初と最後、2番目と最後から2番目、というように中央まで比べます。"
+
+[[problem]]
+id = "str03"
+level = 2
+type = "format"
+limits = "1 ≤ |s| ≤ 200"
+samples = [["  nGUYEN   van a ", "Nguyen Van A"], ["TRAN THI BINH", "Tran Thi Binh"]]
+tests = ["a", "   x   ", "le", "pHAM mINH dUC", "hoang  thi   thu    ha", "O O O"]
+generate = '''
+add("  ".join(word(6, "abcdefgHIJKLMN") for _ in range(20)))
+'''
+solution = 'print(*[part[0].upper() + part[1:].lower() for part in input().split()])'
+vi.title = "Chuẩn hóa họ tên"
+vi.text = "Khi đăng kí, nhiều người gõ họ tên thừa dấu cách và viết hoa lung tung. Hãy chuẩn hóa: mỗi từ viết hoa chữ cái đầu, các chữ sau viết thường, giữa hai từ có đúng một dấu cách."
+vi.input = "Một dòng chứa họ tên s gồm chữ cái tiếng Anh và dấu cách, có ít nhất một chữ cái."
+vi.output = "Họ tên đã chuẩn hóa, không có dấu cách ở đầu và cuối."
+vi.hint = "Làm sao để biết một chữ cái là chữ đầu của một từ khi giữa các từ có thể có nhiều dấu cách?"
+vi.idea = "Tách dòng thành các từ, bỏ qua mọi dấu cách thừa. Với mỗi từ, viết hoa chữ đầu và viết thường phần còn lại, rồi nối các từ bằng một dấu cách."
+en.title = "Tidy names"
+en.text = "When signing up, many people type extra spaces and odd capitals. Tidy the name: every word starts with a capital letter, all other letters are lower case, and exactly one space separates two words."
+en.input = "One line with the name s: English letters and spaces, with at least one letter."
+en.output = "The tidy name without spaces at the start or end."
+en.hint = "How do you know that a letter starts a word when there can be several spaces between words?"
+en.idea = "Split the line into words, ignoring all extra spaces. For every word make the first letter upper case and the rest lower case, then join the words with one space."
+ja.title = "名前を整える"
+ja.text = "登録のとき、余分な空白や変な大文字で名前を入力する人がいます。各単語の最初の文字を大文字、残りを小文字にし、単語の間の空白をちょうど1つにして、名前を整えてください。"
+ja.input = "英字と空白からなる名前 s が1行で与えられます。英字を1つ以上含みます。"
+ja.output = "整えた名前を、前後に空白を付けずに出力してください。"
+ja.hint = "単語の間に空白がいくつもあるとき、ある文字が単語の先頭だとどうやって分かりますか？"
+ja.idea = "余分な空白を無視して行を単語に分けます。単語ごとに先頭を大文字、残りを小文字にし、空白1つでつなぎます。"
+
+[[problem]]
+id = "str04"
+level = 1
+type = "search"
+limits = "1 ≤ |s| ≤ 1000"
+samples = [["the quick brown fox", "4 quick"], ["  hello   world ", "2 hello"]]
+tests = ["a", "one two three four five six", "bb aa cc", "I am", "programming is fun"]
+generate = '''
+add(" ".join(word(random.randint(1, 12)) for _ in range(120)))
+add("   ".join(word(random.randint(1, 5)) for _ in range(100)))
+'''
+solution = '''
+words = input().split()
+longest = words[0]
+for word in words:
+    if len(word) > len(longest):
+        longest = word
+print(len(words), longest)
+'''
+vi.title = "Từ dài nhất"
+vi.text = "Cho một câu, hãy đếm số từ và tìm từ dài nhất. Các từ cách nhau bởi một hoặc nhiều dấu cách."
+vi.input = "Một dòng chứa câu s gồm chữ cái tiếng Anh và dấu cách, có ít nhất một từ."
+vi.output = "Số từ và từ dài nhất, cách nhau một dấu cách. Nếu nhiều từ cùng dài nhất, in từ xuất hiện trước."
+vi.hint = "Đếm số dấu cách rồi cộng 1 có luôn đúng không? Thử với câu có hai dấu cách liền nhau."
+vi.idea = "Tách câu thành các từ và bỏ qua dấu cách thừa. Duyệt các từ và chỉ thay từ dài nhất khi gặp từ dài hơn hẳn."
+en.title = "The longest word"
+en.text = "Given a sentence, count its words and find the longest one. One or more spaces separate the words."
+en.input = "One line with the sentence s: English letters and spaces, with at least one word."
+en.output = "The number of words and the longest word, separated by a space. Among equally long words print the first one."
+en.hint = "Is it always right to count the spaces and add 1? Try a sentence with two spaces in a row."
+en.idea = "Split the sentence into words, ignoring extra spaces. Go through them and replace the longest word only when a strictly longer one appears."
+ja.title = "いちばん長い単語"
+ja.text = "文が与えられます。単語の数を数え、最も長い単語を求めてください。単語は1つ以上の空白で区切られています。"
+ja.input = "英字と空白からなる文 s が1行で与えられます。単語を1つ以上含みます。"
+ja.output = "単語の数と最も長い単語を空白区切りで出力してください。同じ長さなら先に出てくるほうを出力します。"
+ja.hint = "空白の数に1を足せば、いつも正しい単語数になりますか？空白が2つ続く文で試しましょう。"
+ja.idea = "余分な空白を無視して文を単語に分けます。順に見て、より長い単語が出たときだけ置き換えます。"
+
+[[problem]]
+id = "str05"
+level = 2
+type = "simulation"
+limits = "0 ≤ k ≤ 10⁶; 1 ≤ |s| ≤ 1000"
+samples = [["3\nHello, World!", "Khoor, Zruog!"], ["27\nxyz", "yza"]]
+tests = ["0\nNothing changes", "26\nabcXYZ", "13\nUryyb", "1000000\nCaesar", "25\nBCD bcd 123", "1\nz Z z"]
+generate = '''
+add(17, word(1000, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ .,!?"))
+'''
+solution = '''
+k = int(input()) % 26
+result = ""
+for c in input():
+    if "a" <= c <= "z":
+        c = chr((ord(c) - ord("a") + k) % 26 + ord("a"))
+    elif "A" <= c <= "Z":
+        c = chr((ord(c) - ord("A") + k) % 26 + ord("A"))
+    result += c
+print(result)
+'''
+vi.title = "Mật mã Caesar"
+vi.text = "Julius Caesar giấu thư bằng cách dời mỗi chữ cái đi k vị trí trong bảng chữ cái; sau `z` lại đến `a`. Chữ hoa vẫn là chữ hoa, các kí tự khác giữ nguyên. Hãy mã hóa một bức thư."
+vi.input = "Dòng đầu chứa số nguyên k. Dòng thứ hai chứa bức thư s."
+vi.output = "Bức thư sau khi mã hóa."
+vi.hint = "Dời 27 vị trí thì giống dời bao nhiêu vị trí? Chữ `z` dời 1 vị trí thành chữ gì?"
+vi.idea = "Đổi chữ cái thành số từ 0 đến 25, cộng k, lấy phần dư cho 26 rồi đổi lại thành chữ. Xử lý chữ hoa và chữ thường riêng."
+en.title = "Caesar cipher"
+en.text = "Julius Caesar hid his letters by moving every letter k places on in the alphabet; after `z` comes `a` again. Capital letters stay capital and all other characters stay as they are. Encrypt a message."
+en.input = "The first line has the whole number k, the second line the message s."
+en.output = "The encrypted message."
+en.hint = "Moving by 27 places is the same as moving by how many? What does `z` become when moved by 1?"
+en.idea = "Turn a letter into a number from 0 to 25, add k, take the remainder by 26 and turn it back into a letter. Treat upper and lower case separately."
+ja.title = "シーザー暗号"
+ja.text = "ユリウス・カエサルは、手紙の文字をアルファベットで k 文字ずつずらして隠しました。`z` の次は `a` に戻ります。大文字は大文字のまま、英字以外の文字は変えません。文を暗号にしてください。"
+ja.input = "1行目に整数 k、2行目に文 s が与えられます。"
+ja.output = "暗号にした文を出力してください。"
+ja.hint = "27文字ずらすのは、何文字ずらすのと同じですか？`z` を1文字ずらすと何になりますか？"
+ja.idea = "英字を0から25の数に直し、k を足して26で割った余りを取り、文字に戻します。大文字と小文字は別々に扱います。"
+
+[[problem]]
+id = "str06"
+level = 2
+type = "format"
+limits = "1 ≤ |s| ≤ 1000"
+samples = [["aaabbc", "a3b2c1"], ["abc", "a1b1c1"]]
+tests = ["z", "aaaaaaaaaaaa", "aabbaa", "abababab", "wwwwwwwwwwwwbwwwwwwwwwwwwbbb"]
+generate = '''
+add("".join(random.choice("abcde") * random.randint(1, 15) for _ in range(100))[:1000])
+add(word(1000, "ab"))
+'''
+solution = '''
+s = input()
+result, count = "", 0
+for i, c in enumerate(s):
+    count += 1
+    if i + 1 == len(s) or s[i + 1] != c:
+        result += c + str(count)
+        count = 0
+print(result)
+'''
+vi.title = "Nén xâu"
+vi.text = "Để tiết kiệm bộ nhớ, máy fax thay mỗi đoạn kí tự giống nhau liên tiếp bằng kí tự đó và độ dài của đoạn. Ví dụ `aaabbc` thành `a3b2c1`. Hãy nén xâu s."
+vi.input = "Một dòng chứa xâu s gồm chữ cái thường."
+vi.output = "Xâu sau khi nén."
+vi.hint = "Đoạn cuối cùng của xâu có được ghi ra không? Và với `aabbaa`, hai đoạn chữ `a` có bị gộp làm một không?"
+vi.idea = "Đếm số kí tự giống nhau liên tiếp. Khi kí tự kế tiếp khác đi, hoặc khi hết xâu, ghi kí tự và số đếm rồi bắt đầu đếm lại."
+en.title = "Squeezing a text"
+en.text = "To save space, a fax machine replaces every run of equal characters by the character and the length of the run. For example `aaabbc` becomes `a3b2c1`. Compress the text s."
+en.input = "One line with the text s of lower-case letters."
+en.output = "The compressed text."
+en.hint = "Does your program write the last run? And does it keep the two runs of `a` in `aabbaa` apart?"
+en.idea = "Count equal characters in a row. When the next character differs, or the text ends, write the character and the count and start counting again."
+ja.title = "文字列の圧縮"
+ja.text = "ファックスは容量を減らすため、同じ文字が続く部分を、その文字と長さに置き換えます。例えば `aaabbc` は `a3b2c1` になります。文字列 s を圧縮してください。"
+ja.input = "小文字の英字からなる文字列 s が1行で与えられます。"
+ja.output = "圧縮した文字列を出力してください。"
+ja.hint = "最後の部分も出力されていますか？`aabbaa` の2か所の `a` を1つにまとめていませんか？"
+ja.idea = "同じ文字が続く数を数えます。次の文字が変わるか文字列が終わったら、文字と数を書き、数え直します。"
+
+[[problem]]
+id = "str07"
+level = 1
+type = "counting"
+limits = "1 ≤ |a|, |b| ≤ 1000"
+samples = [["listen\nsilent", "YES"], ["hello\nworld", "NO"]]
+tests = ["a\na", "a\nb", "aab\nabb", "abc\nabcd", "aabbcc\nabcabc", "zz\nz"]
+generate = '''
+letters = word(1000)
+shuffled = "".join(random.sample(letters, 1000))
+add(letters, shuffled)
+add(letters, shuffled[:-1] + ("a" if shuffled[-1] != "a" else "b"))
+'''
+solution = 'print("YES" if sorted(input()) == sorted(input()) else "NO")'
+vi.title = "Xếp lại chữ cái"
+vi.text = "Bạn có các thẻ chữ cái tạo thành từ a. Hỏi có thể xếp lại đúng tất cả các thẻ đó để được từ b không?"
+vi.input = "Dòng đầu chứa từ a, dòng thứ hai chứa từ b. Cả hai chỉ gồm chữ cái thường."
+vi.output = "In `YES` nếu xếp được, ngược lại in `NO`."
+vi.hint = "Hai từ `aab` và `abb` có cùng độ dài và dùng cùng các chữ cái. Điều gì khiến chúng không xếp được thành nhau?"
+vi.idea = "Đếm số lần xuất hiện của mỗi chữ cái trong hai từ và so sánh. Cách khác: sắp xếp các chữ cái của mỗi từ rồi so sánh hai kết quả."
+en.title = "Rearranged letters"
+en.text = "You have letter cards that spell the word a. Can you rearrange exactly these cards to spell the word b?"
+en.input = "The first line has the word a, the second line the word b, both in lower-case letters."
+en.output = "Print `YES` if it is possible, otherwise `NO`."
+en.hint = "The words `aab` and `abb` are equally long and use the same letters. Why can one not become the other?"
+en.idea = "Count how often every letter occurs in both words and compare. Or sort the letters of each word and compare the results."
+ja.title = "文字の並べ替え"
+ja.text = "単語 a をつくる文字カードがあります。そのカードをちょうど全部使い、並べ替えて単語 b をつくれますか？"
+ja.input = "1行目に単語 a、2行目に単語 b が与えられます。どちらも小文字の英字だけです。"
+ja.output = "つくれるなら `YES`、つくれないなら `NO` を出力してください。"
+ja.hint = "`aab` と `abb` は長さも使う文字の種類も同じです。なぜ並べ替えても同じになりませんか？"
+ja.idea = "2つの単語で各文字の出現回数を数えて比べます。または、それぞれの文字を並べ替えてから比べます。"
+
+[[problem]]
+id = "str08"
+level = 2
+type = "search"
+limits = "1 ≤ |s| ≤ 100"
+samples = [["Abc12345!", "STRONG"], ["abc12345", "WEAK"]]
+tests = ["Aa1!", "AAAAAAA1!", "aaaaaaa1!", "Aaaaaaaa!", "Aaaaaaa11", "Aa1!Aa1!", "P@ssw0rd2025", "12345678"]
+solution = '''
+s = input()
+rules = (
+    len(s) >= 8,
+    any("a" <= c <= "z" for c in s),
+    any("A" <= c <= "Z" for c in s),
+    any("0" <= c <= "9" for c in s),
+    any(not (c.isalpha() or c.isdigit()) for c in s),
+)
+print("STRONG" if all(rules) else "WEAK")
+'''
+vi.title = "Mật khẩu mạnh"
+vi.text = "Mật khẩu được coi là mạnh nếu có ít nhất 8 kí tự và chứa đủ bốn loại: chữ thường, chữ hoa, chữ số và kí tự đặc biệt (không phải chữ cái, không phải chữ số). Hãy kiểm tra một mật khẩu."
+vi.input = "Một dòng chứa mật khẩu s, không có dấu cách."
+vi.output = "In `STRONG` nếu mật khẩu mạnh, ngược lại in `WEAK`."
+vi.hint = "Bạn đang kiểm tra từng kí tự hay kiểm tra cả mật khẩu? Một kí tự không thể thỏa mãn mọi điều kiện cùng lúc."
+vi.idea = "Dùng bốn biến đúng/sai, mỗi biến cho một loại kí tự. Duyệt mật khẩu và bật biến tương ứng. Cuối cùng kiểm tra cả bốn biến và độ dài."
+en.title = "Strong password"
+en.text = "A password is strong if it has at least 8 characters and contains all four kinds: lower-case letters, upper-case letters, digits and special characters (neither letter nor digit). Check a password."
+en.input = "One line with the password s, without spaces."
+en.output = "Print `STRONG` if the password is strong, otherwise `WEAK`."
+en.hint = "Are you testing single characters or the whole password? One character cannot meet all conditions at once."
+en.idea = "Use four true/false variables, one for each kind. Go through the password and switch on the matching one. In the end check all four and the length."
+ja.title = "強いパスワード"
+ja.text = "8文字以上で、小文字、大文字、数字、記号（英字でも数字でもない文字）の4種類をすべて含むパスワードを「強い」とします。パスワードを調べてください。"
+ja.input = "空白を含まないパスワード s が1行で与えられます。"
+ja.output = "強ければ `STRONG`、そうでなければ `WEAK` を出力してください。"
+ja.hint = "1文字ずつの条件と、パスワード全体の条件を混同していませんか？1文字がすべての条件を満たすことはできません。"
+ja.idea = "種類ごとに真偽値の変数を4つ用意します。1文字ずつ見て、当てはまる変数を真にします。最後に4つの変数と長さを確かめます。"
+
+[[problem]]
+id = "str09"
+level = 2
+type = "counting"
+limits = "1 ≤ |p| ≤ |s| ≤ 1000"
+samples = [["abababa\naba", "3"], ["hello\nxy", "0"]]
+tests = ["a\na", "aaaaa\naa", "abcabc\nabc", "abc\nabc", "mississippi\nissi", "abab\nba"]
+generate = '''
+add(word(1000, "ab"), "abba")
+add("a" * 1000, "a" * 500)
+'''
+solution = '''
+s, p = input(), input()
+print(sum(s.startswith(p, i) for i in range(len(s) - len(p) + 1)))
+'''
+vi.title = "Tìm đoạn gen"
+vi.text = "Các nhà sinh học tìm một đoạn gen p trong chuỗi gen s. Các lần xuất hiện được phép chồng lên nhau. Hỏi p xuất hiện bao nhiêu lần trong s?"
+vi.input = "Dòng đầu chứa xâu s, dòng thứ hai chứa xâu p. Cả hai gồm chữ cái thường."
+vi.output = "Số lần p xuất hiện trong s."
+vi.note = "Ví dụ 1: `aba` xuất hiện tại các vị trí 1, 3 và 5."
+vi.hint = "Sau khi tìm thấy p ở vị trí 1, bạn tìm tiếp từ vị trí 2 hay từ sau đoạn vừa tìm được?"
+vi.idea = "Thử mọi vị trí bắt đầu từ 0 đến |s| − |p| và so sánh đoạn dài |p| tại đó với p. Nhiều hàm đếm có sẵn bỏ qua các lần chồng nhau, nên không dùng được ở đây."
+en.title = "Searching a gene"
+en.text = "Biologists search for a gene p in a chain s. Occurrences may overlap. How often does p occur in s?"
+en.input = "The first line has the text s, the second line the text p, both in lower-case letters."
+en.output = "The number of occurrences of p in s."
+en.note = "Example 1: `aba` occurs at the positions 1, 3 and 5."
+en.hint = "After finding p at position 1, do you go on at position 2 or behind the part you found?"
+en.idea = "Try every start from 0 to |s| − |p| and compare the part of length |p| there with p. Many built-in counting functions skip overlapping occurrences, so they do not fit here."
+ja.title = "遺伝子を探す"
+ja.text = "生物学者が、文字列 s の中から遺伝子 p を探しています。重なって現れるものも数えます。p は s の中に何回現れますか？"
+ja.input = "1行目に文字列 s、2行目に文字列 p が与えられます。どちらも小文字の英字です。"
+ja.output = "p が現れる回数を出力してください。"
+ja.note = "例1: `aba` は1、3、5文字目から現れます。"
+ja.hint = "1文字目で p を見つけたあと、次は2文字目から探しますか、それとも見つけた部分の後ろからですか？"
+ja.idea = "0から |s| − |p| までのすべての開始位置で、長さ |p| の部分を p と比べます。標準の数える関数は重なりを飛ばすことが多いので、ここでは使えません。"
+
+[[problem]]
+id = "str10"
+level = 2
+type = "math"
+limits = "1 ≤ |a|, |b| ≤ 1000"
+samples = [["99999999999999999999\n1", "100000000000000000000"], ["123\n4567", "4690"]]
+tests = ["0\n0", "5\n5", "999\n1", "1\n999", "18446744073709551615\n18446744073709551615", "1000000000000000000000000000000\n999999999999999999999999999999"]
+generate = '''
+add("9" + word(999, "0123456789"), "8" + word(999, "0123456789"))
+add("7" + word(700, "0123456789"), "9" * 1000)
+'''
+solution = '''
+a, b = input(), input()
+digits, carry = [], 0
+for i in range(1, max(len(a), len(b)) + 1):
+    carry += int(a[-i]) if i <= len(a) else 0
+    carry += int(b[-i]) if i <= len(b) else 0
+    digits.append(str(carry % 10))
+    carry //= 10
+if carry:
+    digits.append("1")
+print("".join(reversed(digits)))
+'''
+vi.title = "Cộng hai số rất lớn"
+vi.text = "Các nhà thiên văn cần cộng những con số có tới một nghìn chữ số, lớn hơn mọi kiểu số nguyên thông thường. Hãy tính a + b."
+vi.input = "Dòng đầu chứa số a, dòng thứ hai chứa số b. Cả hai không âm và không có số 0 thừa ở đầu."
+vi.output = "Tổng a + b."
+vi.hint = "Khi cộng tay trên giấy, bạn bắt đầu từ chữ số nào và nhớ điều gì khi sang cột tiếp theo?"
+vi.idea = "Đọc hai số như hai xâu và cộng từ phải sang trái kèm theo số nhớ, giống như cộng trên giấy. Cuối cùng đừng quên số nhớ còn lại. Python có số nguyên lớn sẵn, nhưng hãy thử tự làm."
+en.title = "Adding huge numbers"
+en.text = "Astronomers need to add numbers of up to a thousand digits, larger than any usual integer type. Compute a + b."
+en.input = "The first line has the number a, the second line the number b. Neither is negative or has extra zeros in front."
+en.output = "The sum a + b."
+en.hint = "When you add on paper, with which digit do you start and what do you carry to the next column?"
+en.idea = "Read both numbers as texts and add from right to left with a carry, as on paper. Do not forget the last carry. Python has big integers built in, but try to do it yourself."
+ja.title = "とても大きな数の足し算"
+ja.text = "天文学者は、普通の整数型に収まらない、最大1000桁の数を足す必要があります。a + b を求めてください。"
+ja.input = "1行目に数 a、2行目に数 b が与えられます。どちらも0以上で、先頭に余分な0はありません。"
+ja.output = "和 a + b を出力してください。"
+ja.hint = "筆算では、どの桁から始め、次の桁へ何を繰り上げますか？"
+ja.idea = "2つの数を文字列として読み、筆算のように右から左へ、繰り上がりを含めて足します。最後の繰り上がりを忘れないようにします。Python には大きな整数がありますが、自分で書いてみましょう。"

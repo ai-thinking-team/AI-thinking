@@ -1,0 +1,316 @@
+[group]
+vi = "Câu lệnh rẽ nhánh"
+en = "Decisions"
+ja = "条件分岐"
+
+[[problem]]
+id = "if01"
+level = 1
+type = "math"
+limits = "−10⁹ ≤ n ≤ 10⁹"
+samples = [["7", "ODD"], ["-4", "EVEN"]]
+tests = ["0", "-7", "1000000000", "999999999", "-1000000000", "-999999999", "2"]
+solution = 'print("EVEN" if int(input()) % 2 == 0 else "ODD")'
+vi.title = "Chẵn hay lẻ"
+vi.text = "Cho số nguyên n. Hãy cho biết n là số chẵn hay số lẻ."
+vi.input = "Một số nguyên n, có thể âm."
+vi.output = "In `EVEN` nếu n chẵn, `ODD` nếu n lẻ."
+vi.hint = "Với n = −7, `n % 2` cho kết quả gì trong ngôn ngữ bạn dùng?"
+vi.idea = "Kiểm tra `n % 2 == 0` để biết số chẵn, mọi trường hợp khác là số lẻ. Đừng kiểm tra `n % 2 == 1`, vì trong C, C++, Java và JavaScript phần dư của số âm là −1."
+en.title = "Even or odd"
+en.text = "Given a whole number n, tell whether it is even or odd."
+en.input = "One whole number n, possibly negative."
+en.output = "Print `EVEN` if n is even and `ODD` if it is odd."
+en.hint = "For n = −7, what does `n % 2` give in your language?"
+en.idea = "Test `n % 2 == 0` for even numbers; everything else is odd. Do not test `n % 2 == 1`, because in C, C++, Java and JavaScript the remainder of a negative number is −1."
+ja.title = "偶数か奇数か"
+ja.text = "整数 n が与えられます。偶数か奇数かを判定してください。"
+ja.input = "整数 n が与えられます。負の数のこともあります。"
+ja.output = "偶数なら `EVEN`、奇数なら `ODD` を出力してください。"
+ja.hint = "n = −7 のとき、使っている言語では `n % 2` はいくつになりますか？"
+ja.idea = "`n % 2 == 0` なら偶数、それ以外は奇数です。C、C++、Java、JavaScript では負の数の余りが −1 になるので、`n % 2 == 1` で調べてはいけません。"
+
+[[problem]]
+id = "if02"
+level = 1
+type = "search"
+limits = "−10⁹ ≤ a, b, c ≤ 10⁹"
+samples = [["3 9 5", "9"], ["-2 -8 -2", "-2"]]
+tests = ["1 2 3", "3 2 1", "5 5 5", "-1000000000 -999999999 -1000000000", "0 -1 0", "7 7 8"]
+solution = '''
+a, b, c = map(int, input().split())
+largest = a
+if b > largest:
+    largest = b
+if c > largest:
+    largest = c
+print(largest)
+'''
+vi.title = "Quả dưa nặng nhất"
+vi.text = "Ba quả dưa được cân trên một chiếc cân bị lệch nên số đo có thể âm. Cho ba số đo a, b và c, hãy tìm số lớn nhất."
+vi.input = "Một dòng chứa ba số nguyên a, b và c."
+vi.output = "Số lớn nhất trong ba số."
+vi.hint = "Nếu cả ba số đều âm thì sao? Biến giữ số lớn nhất của bạn bắt đầu từ đâu?"
+vi.idea = "Coi a là số lớn nhất. Nếu b lớn hơn thì thay bằng b, rồi làm tương tự với c. Đừng bắt đầu từ 0 vì cả ba số có thể âm."
+en.title = "The heaviest melon"
+en.text = "Three melons are weighed on scales that are off, so a reading can be negative. Given the readings a, b and c, find the largest."
+en.input = "One line with three whole numbers a, b and c."
+en.output = "The largest of the three numbers."
+en.hint = "What if all three numbers are negative? What does your variable for the largest start with?"
+en.idea = "Take a as the largest. Replace it by b if b is larger, then do the same with c. Do not start from 0, since all three can be negative."
+ja.title = "いちばん重いメロン"
+ja.text = "3つのメロンをずれたはかりで量るので、値が負になることもあります。3つの値 a、b、c のうち最大のものを求めてください。"
+ja.input = "整数 a、b、c が1行に与えられます。"
+ja.output = "3つのうち最大の値を出力してください。"
+ja.hint = "3つとも負の数ならどうなりますか？最大値の変数は何から始めていますか？"
+ja.idea = "まず a を最大とします。b のほうが大きければ b に替え、c でも同じことをします。すべて負かもしれないので 0 から始めてはいけません。"
+
+[[problem]]
+id = "if03"
+level = 2
+type = "math"
+limits = "1 ≤ a, b, c ≤ 10⁹"
+samples = [["3 4 5", "SCALENE"], ["5 5 8", "ISOSCELES"], ["1 2 3", "NO"]]
+tests = ["7 7 7", "1 1 2", "10 3 10", "3 10 10", "1000000000 1000000000 1000000000", "1 1000000000 1000000000", "2 9 4", "9 2 4", "1000000000 500000000 500000000"]
+solution = '''
+a, b, c = sorted(map(int, input().split()))
+if a + b <= c:
+    print("NO")
+elif a == c:
+    print("EQUILATERAL")
+elif a == b or b == c:
+    print("ISOSCELES")
+else:
+    print("SCALENE")
+'''
+vi.title = "Ba que ghép tam giác"
+vi.text = "Bạn có ba que dài a, b và c. Hãy cho biết có ghép được thành tam giác không, và nếu được thì đó là tam giác gì. Ba que nằm thẳng hàng không được coi là tam giác."
+vi.input = "Một dòng chứa ba số nguyên a, b và c."
+vi.output = "In `NO` nếu không ghép được. Ngược lại in `EQUILATERAL` (đều), `ISOSCELES` (cân nhưng không đều) hoặc `SCALENE` (ba cạnh khác nhau)."
+vi.hint = "Ba que 1, 2, 3 có tạo thành tam giác không? Bạn đã kiểm tra điều kiện này với cả ba cạnh chưa?"
+vi.idea = "Ghép được khi tổng hai cạnh bất kì lớn hơn cạnh còn lại. Kiểm tra điều này trước, sau đó mới xét ba cạnh bằng nhau, rồi hai cạnh bằng nhau. Tổng có thể tới 2×10⁹."
+en.title = "Three sticks"
+en.text = "You have three sticks of lengths a, b and c. Tell whether they form a triangle and, if so, which kind. Three sticks lying on one line are not a triangle."
+en.input = "One line with three whole numbers a, b and c."
+en.output = "Print `NO` if there is no triangle. Otherwise print `EQUILATERAL` (all sides equal), `ISOSCELES` (exactly two equal) or `SCALENE` (all different)."
+en.hint = "Do the sticks 1, 2, 3 form a triangle? Have you checked that rule for all three sides?"
+en.idea = "A triangle needs every two sides together to be longer than the third. Check that first, then whether all three sides are equal, then whether two are. A sum can reach 2×10⁹."
+ja.title = "3本の棒"
+ja.text = "長さ a、b、c の3本の棒があります。三角形を作れるか、作れるならどんな三角形かを答えてください。3本が一直線に並ぶ場合は三角形とはみなしません。"
+ja.input = "整数 a、b、c が1行に与えられます。"
+ja.output = "作れなければ `NO` を出力してください。作れる場合は `EQUILATERAL`（正三角形）、`ISOSCELES`（2辺だけ等しい）、`SCALENE`（すべて異なる）のどれかを出力してください。"
+ja.hint = "1、2、3 の棒で三角形はできますか？その条件を3辺すべてについて調べましたか？"
+ja.idea = "どの2辺の和も残りの1辺より長いことが必要です。まずそれを調べ、次に3辺が等しいか、最後に2辺が等しいかを調べます。和は 2×10⁹ になることがあります。"
+
+[[problem]]
+id = "if04"
+level = 1
+type = "math"
+limits = "1 ≤ y ≤ 9999"
+samples = [["2024", "YES"], ["1900", "NO"]]
+tests = ["2000", "2023", "2100", "4", "1", "9999", "2400", "2026"]
+solution = '''
+y = int(input())
+print("YES" if y % 400 == 0 or (y % 4 == 0 and y % 100 != 0) else "NO")
+'''
+vi.title = "Năm nhuận"
+vi.text = "Năm nhuận có 366 ngày. Một năm là năm nhuận nếu chia hết cho 4, trừ những năm chia hết cho 100 mà không chia hết cho 400. Cho năm y, hãy cho biết y có phải năm nhuận không."
+vi.input = "Một số nguyên y."
+vi.output = "In `YES` nếu y là năm nhuận, ngược lại in `NO`."
+vi.hint = "Hãy thử tính tay với các năm 1900, 2000 và 2024. Điều kiện của bạn cho kết quả gì với từng năm?"
+vi.idea = "y là năm nhuận khi y chia hết cho 400, hoặc y chia hết cho 4 nhưng không chia hết cho 100."
+en.title = "Leap year"
+en.text = "A leap year has 366 days. A year is a leap year if it is divisible by 4, except years divisible by 100 that are not divisible by 400. Given a year y, tell whether it is a leap year."
+en.input = "One whole number y."
+en.output = "Print `YES` if y is a leap year, otherwise `NO`."
+en.hint = "Work out 1900, 2000 and 2024 by hand. What does your condition say for each of them?"
+en.idea = "y is a leap year if it is divisible by 400, or if it is divisible by 4 but not by 100."
+ja.title = "うるう年"
+ja.text = "うるう年は1年が366日あります。4で割り切れる年はうるう年ですが、100で割り切れて400で割り切れない年は除きます。年 y がうるう年かどうかを答えてください。"
+ja.input = "整数 y が与えられます。"
+ja.output = "うるう年なら `YES`、そうでなければ `NO` を出力してください。"
+ja.hint = "1900年、2000年、2024年を手で確かめましょう。あなたの条件はそれぞれどう判定しますか？"
+ja.idea = "400で割り切れるか、4で割り切れて100では割り切れない年がうるう年です。"
+
+[[problem]]
+id = "if05"
+level = 1
+type = "search"
+limits = "0 ≤ s ≤ 100"
+samples = [["85", "A"], ["69", "C"]]
+tests = ["84", "100", "0", "70", "55", "54", "40", "39"]
+solution = '''
+s = int(input())
+if s >= 85:
+    print("A")
+elif s >= 70:
+    print("B")
+elif s >= 55:
+    print("C")
+elif s >= 40:
+    print("D")
+else:
+    print("F")
+'''
+vi.title = "Xếp loại điểm chữ"
+vi.text = "Trường đổi điểm số s sang điểm chữ như sau: từ 85 trở lên là A, từ 70 là B, từ 55 là C, từ 40 là D, còn lại là F. Hãy đổi điểm của một sinh viên."
+vi.input = "Một số nguyên s."
+vi.output = "Một chữ cái: A, B, C, D hoặc F."
+vi.hint = "Điểm đúng bằng 85, 70, 55 và 40 rơi vào loại nào? Thứ tự các điều kiện của bạn có làm điểm 90 bị xếp nhầm không?"
+vi.idea = "Kiểm tra từ mức cao xuống mức thấp bằng chuỗi `if`, `else if`. Khi đến điều kiện thứ hai, ta đã biết điểm nhỏ hơn 85 nên không cần kiểm tra lại."
+en.title = "Letter grades"
+en.text = "A school turns a score s into a letter: A from 85, B from 70, C from 55, D from 40, and F below that. Convert a student's score."
+en.input = "One whole number s."
+en.output = "One letter: A, B, C, D or F."
+en.hint = "Which letter do exactly 85, 70, 55 and 40 get? Could the order of your conditions put a 90 in the wrong place?"
+en.idea = "Test from the highest limit down with a chain of `if` and `else if`. At the second test the score is already known to be below 85."
+ja.title = "成績の評価"
+ja.text = "ある学校では点数 s を評価に直します。85点以上は A、70点以上は B、55点以上は C、40点以上は D、それ未満は F です。ある学生の点数を評価に直してください。"
+ja.input = "整数 s が与えられます。"
+ja.output = "A、B、C、D、F のどれか1文字を出力してください。"
+ja.hint = "ちょうど85点、70点、55点、40点はどの評価ですか？条件の順番のせいで90点が別の評価になっていませんか？"
+ja.idea = "高いほうから順に `if`、`else if` で調べます。2つ目の条件に来た時点で、85点未満だと分かっています。"
+
+[[problem]]
+id = "if06"
+level = 1
+type = "simulation"
+limits = "0 ≤ a ≤ 120; 2 ≤ d ≤ 8"
+samples = [["20 3", "90"], ["10 7", "70"], ["4 8", "0"]]
+tests = ["5 7", "6 2", "17 6", "18 7", "59 8", "60 8", "60 2", "120 5"]
+solution = '''
+age, day = map(int, input().split())
+if age < 6:
+    price = 0
+elif age < 18:
+    price = 50
+elif age < 60:
+    price = 90
+else:
+    price = 60
+if price and day >= 7:
+    price += 20
+print(price)
+'''
+vi.title = "Giá vé xem phim"
+vi.text = "Giá vé (nghìn đồng) phụ thuộc vào tuổi: dưới 6 tuổi miễn phí, từ 6 đến 17 tuổi là 50, từ 18 đến 59 tuổi là 90, từ 60 tuổi là 60. Vào thứ Bảy và Chủ nhật, mỗi vé phải trả tiền đắt thêm 20. Hãy tính giá vé."
+vi.input = "Một dòng chứa tuổi a và ngày trong tuần d: 2 là thứ Hai, …, 7 là thứ Bảy, 8 là Chủ nhật."
+vi.output = "Giá vé tính bằng nghìn đồng."
+vi.hint = "Một em bé 4 tuổi đi xem phim vào Chủ nhật phải trả bao nhiêu?"
+vi.idea = "Tính giá theo tuổi trước. Sau đó, nếu giá khác 0 và là cuối tuần thì cộng thêm 20."
+en.title = "Cinema tickets"
+en.text = "The price (in thousand dong) depends on age: free under 6, 50 from 6 to 17, 90 from 18 to 59 and 60 from 60 on. On Saturday and Sunday every ticket that is not free costs 20 more. Compute the price."
+en.input = "One line with the age a and the day of the week d: 2 is Monday, …, 7 is Saturday, 8 is Sunday."
+en.output = "The price in thousand dong."
+en.hint = "What does a four-year-old pay on a Sunday?"
+en.idea = "Find the price for the age first. Then add 20 if the price is not 0 and it is the weekend."
+ja.title = "映画のチケット"
+ja.text = "料金（千ドン）は年齢で決まります。6歳未満は無料、6〜17歳は50、18〜59歳は90、60歳以上は60です。土曜と日曜は、無料でないチケットが20高くなります。料金を求めてください。"
+ja.input = "年齢 a と曜日 d が1行に与えられます。2が月曜、…、7が土曜、8が日曜です。"
+ja.output = "料金を千ドン単位で出力してください。"
+ja.hint = "4歳の子どもが日曜に見るとき、料金はいくらですか？"
+ja.idea = "まず年齢で料金を決めます。そのあと、料金が0でなく週末なら20を足します。"
+
+[[problem]]
+id = "if07"
+level = 2
+type = "math"
+limits = "1 ≤ m ≤ 12; 1 ≤ y ≤ 9999"
+samples = [["2 2024", "29"], ["9 2025", "30"]]
+tests = ["2 1900", "2 2000", "2 2023", "1 2025", "12 1", "4 2020", "8 9999", "11 2100"]
+solution = '''
+month, year = map(int, input().split())
+if month == 2:
+    leap = year % 400 == 0 or (year % 4 == 0 and year % 100 != 0)
+    print(29 if leap else 28)
+elif month in (4, 6, 9, 11):
+    print(30)
+else:
+    print(31)
+'''
+vi.title = "Số ngày trong tháng"
+vi.text = "Cho tháng m và năm y, hãy cho biết tháng đó có bao nhiêu ngày. Năm nhuận là năm chia hết cho 400, hoặc chia hết cho 4 nhưng không chia hết cho 100."
+vi.input = "Một dòng chứa hai số nguyên m và y."
+vi.output = "Số ngày của tháng."
+vi.hint = "Tháng nào phụ thuộc vào năm? Những tháng nào có 30 ngày?"
+vi.idea = "Xử lý riêng tháng 2: 29 ngày nếu năm nhuận, ngược lại 28. Các tháng 4, 6, 9, 11 có 30 ngày, các tháng còn lại có 31."
+en.title = "Days in a month"
+en.text = "Given a month m and a year y, tell how many days that month has. A leap year is divisible by 400, or divisible by 4 but not by 100."
+en.input = "One line with two whole numbers m and y."
+en.output = "The number of days."
+en.hint = "Which month depends on the year? Which months have 30 days?"
+en.idea = "Treat February on its own: 29 days in a leap year, otherwise 28. April, June, September and November have 30 days, all others 31."
+ja.title = "月の日数"
+ja.text = "月 m と年 y が与えられます。その月が何日あるかを答えてください。うるう年は、400で割り切れる年、または4で割り切れて100で割り切れない年です。"
+ja.input = "整数 m と y が1行に与えられます。"
+ja.output = "その月の日数を出力してください。"
+ja.hint = "年によって変わるのはどの月ですか？30日の月はどれですか？"
+ja.idea = "2月だけ別に扱い、うるう年なら29日、そうでなければ28日とします。4、6、9、11月は30日、残りは31日です。"
+
+[[problem]]
+id = "if08"
+level = 2
+type = "simulation"
+limits = "0 ≤ n ≤ 10⁶"
+samples = [["40", "80"], ["120", "350"]]
+tests = ["0", "50", "51", "100", "101", "200", "1000000"]
+solution = '''
+n = int(input())
+total = min(n, 50) * 2
+if n > 50:
+    total += (min(n, 100) - 50) * 3
+if n > 100:
+    total += (n - 100) * 5
+print(total)
+'''
+vi.title = "Tiền điện"
+vi.text = "Tiền điện được tính theo bậc: 50 số đầu giá 2 nghìn đồng một số, 50 số tiếp theo giá 3 nghìn đồng, từ số thứ 101 trở đi giá 5 nghìn đồng. Một gia đình dùng n số điện. Họ phải trả bao nhiêu nghìn đồng?"
+vi.input = "Một số nguyên n."
+vi.output = "Số tiền phải trả, tính bằng nghìn đồng."
+vi.note = "Ví dụ 2: 50 × 2 + 50 × 3 + 20 × 5 = 350."
+vi.hint = "Khi dùng 120 số, có phải cả 120 số đều tính giá 5 nghìn không?"
+vi.idea = "Tính tiền từng bậc rồi cộng lại. Bậc hai chỉ tính những số vượt quá 50, bậc ba chỉ tính những số vượt quá 100."
+en.title = "Electricity bill"
+en.text = "Electricity is billed in steps: the first 50 units cost 2 thousand dong each, the next 50 cost 3 thousand, and from unit 101 on each costs 5 thousand. A family uses n units. How many thousand dong do they pay?"
+en.input = "One whole number n."
+en.output = "The bill in thousand dong."
+en.note = "Example 2: 50 × 2 + 50 × 3 + 20 × 5 = 350."
+en.hint = "When a family uses 120 units, do all 120 cost 5 thousand?"
+en.idea = "Compute each step on its own and add them up. The second step only counts the units above 50, the third only those above 100."
+ja.title = "電気料金"
+ja.text = "電気料金は段階制です。最初の50単位は1単位2千ドン、次の50単位は3千ドン、101単位目からは5千ドンです。ある家庭は n 単位使いました。料金は何千ドンですか？"
+ja.input = "整数 n が与えられます。"
+ja.output = "料金を千ドン単位で出力してください。"
+ja.note = "例2: 50 × 2 + 50 × 3 + 20 × 5 = 350。"
+ja.hint = "120単位使ったとき、120単位すべてが5千ドンになりますか？"
+ja.idea = "段階ごとに料金を計算して足します。2段目は50を超えた分だけ、3段目は100を超えた分だけを数えます。"
+
+[[problem]]
+id = "if09"
+level = 2
+type = "math"
+limits = "0 ≤ a < b ≤ 10⁹; 0 ≤ c < d ≤ 10⁹"
+samples = [["10 40 30 60", "10"], ["0 5 5 9", "0"]]
+tests = ["1 100 20 30", "20 30 1 100", "30 60 10 40", "0 1000000000 0 1000000000", "1 2 8 9", "8 9 1 2", "0 10 0 3"]
+solution = '''
+a, b, c, d = map(int, input().split())
+print(max(0, min(b, d) - max(a, c)))
+'''
+vi.title = "Hai lịch học trùng nhau"
+vi.text = "Lớp Toán học từ phút a đến phút b, lớp Tiếng Nhật học từ phút c đến phút d. Hãy tính số phút hai lớp trùng nhau."
+vi.input = "Một dòng chứa bốn số nguyên a, b, c và d."
+vi.output = "Số phút trùng nhau, bằng 0 nếu hai lớp không trùng."
+vi.hint = "Khoảng trùng nhau bắt đầu lúc lớp nào vào muộn hơn, và kết thúc lúc nào?"
+vi.idea = "Phần chung bắt đầu ở max(a, c) và kết thúc ở min(b, d). Nếu hiệu của chúng âm thì hai lớp không trùng nhau, in 0."
+en.title = "Overlapping lessons"
+en.text = "The maths lesson lasts from minute a to minute b and the Japanese lesson from minute c to minute d. For how many minutes do they overlap?"
+en.input = "One line with four whole numbers a, b, c and d."
+en.output = "The minutes of overlap, 0 if there is none."
+en.hint = "The overlap starts when the later lesson starts. When does it end?"
+en.idea = "The common part runs from max(a, c) to min(b, d). If the difference is negative the lessons do not overlap, so print 0."
+ja.title = "授業の重なり"
+ja.text = "数学の授業は a 分から b 分まで、日本語の授業は c 分から d 分までです。2つの授業は何分重なっていますか？"
+ja.input = "整数 a、b、c、d が1行に与えられます。"
+ja.output = "重なっている分数を出力してください。重ならなければ 0 です。"
+ja.hint = "重なりは遅く始まるほうの開始時刻から始まります。では、いつ終わりますか？"
+ja.idea = "共通部分は max(a, c) から min(b, d) までです。差が負なら重なりはないので 0 を出力します。"

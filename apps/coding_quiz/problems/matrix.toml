@@ -1,0 +1,366 @@
+[group]
+vi = "Mảng hai chiều"
+en = "Grids and matrices"
+ja = "二次元配列"
+
+[[problem]]
+id = "mat01"
+level = 1
+type = "structure"
+limits = "1 ≤ n, m ≤ 50; −10⁶ ≤ aᵢⱼ ≤ 10⁶"
+samples = [["2 3\n1 2 3\n4 5 6", "6 15\n5 7 9"]]
+tests = ["1 1\n-5", "3 1\n1\n2\n3", "1 4\n1 0 0 1", "2 2\n-1 1\n1 -1", "2 2\n1000000 1000000\n1000000 1000000"]
+generate = '''
+for n, m in ((10, 7), (50, 50)):
+    add([n, m], *[numbers(m, -1000, 1000) for _ in range(n)])
+'''
+solution = '''
+n, m = map(int, input().split())
+grid = [list(map(int, input().split())) for _ in range(n)]
+print(*[sum(row) for row in grid])
+print(*[sum(column) for column in zip(*grid)])
+'''
+vi.title = "Tổng hàng và tổng cột"
+vi.text = "Bảng điểm có n học sinh (hàng) và m môn học (cột). Hãy tính tổng điểm của từng học sinh và tổng điểm của từng môn. Điểm trừ được ghi là số âm."
+vi.input = "Dòng đầu chứa hai số nguyên n và m. Mỗi dòng trong n dòng tiếp theo chứa m số nguyên."
+vi.output = "Dòng đầu in n tổng của các hàng, dòng thứ hai in m tổng của các cột."
+vi.hint = "Để cộng một cột, chỉ số nào đứng yên và chỉ số nào chạy?"
+vi.idea = "Giữ hai mảng tổng: hàng và cột. Duyệt từng ô (i, j) một lần, cộng giá trị vào tổng hàng i và tổng cột j."
+en.title = "Row and column sums"
+en.text = "A table has n pupils (rows) and m subjects (columns). Compute the total of every pupil and the total of every subject. Penalty points are negative."
+en.input = "The first line has two whole numbers n and m. Each of the next n lines has m whole numbers."
+en.output = "The n row sums on the first line, the m column sums on the second."
+en.hint = "When you add up a column, which index stays the same and which one runs?"
+en.idea = "Keep two arrays of sums, one for rows and one for columns. Visit every cell (i, j) once and add its value to row sum i and column sum j."
+ja.title = "行の和と列の和"
+ja.text = "成績表に n 人の生徒（行）と m 科目（列）があります。生徒ごとの合計と科目ごとの合計を求めてください。減点は負の数で書かれています。"
+ja.input = "1行目に整数 n と m、続く n 行にそれぞれ m 個の整数が与えられます。"
+ja.output = "1行目に n 個の行の和、2行目に m 個の列の和を出力してください。"
+ja.hint = "1つの列を足すとき、どちらの添字が固定され、どちらが動きますか？"
+ja.idea = "行の和と列の和の2つの配列を用意します。各マス (i, j) を1回ずつ見て、値を行 i の和と列 j の和に足します。"
+
+[[problem]]
+id = "mat02"
+level = 1
+type = "math"
+limits = "1 ≤ n ≤ 50; −10⁶ ≤ aᵢⱼ ≤ 10⁶"
+samples = [["3\n1 2 3\n4 5 6\n7 8 9", "25"], ["2\n1 2\n3 4", "10"]]
+tests = ["1\n7", "2\n-1 -1\n-1 -1", "3\n0 0 0\n0 5 0\n0 0 0", "4\n1 0 0 1\n0 1 1 0\n0 1 1 0\n1 0 0 1"]
+generate = '''
+for n in (9, 50):
+    add(n, *[numbers(n, -10**6, 10**6) for _ in range(n)])
+'''
+solution = '''
+n = int(input())
+total = 0
+for i in range(n):
+    row = list(map(int, input().split()))
+    total += row[i]
+    if i != n - 1 - i:
+        total += row[n - 1 - i]
+print(total)
+'''
+vi.title = "Hai đường chéo"
+vi.text = "Cho bảng vuông n × n. Hãy tính tổng các số nằm trên đường chéo chính hoặc đường chéo phụ. Mỗi ô chỉ được tính một lần."
+vi.input = "Dòng đầu chứa số nguyên n. Mỗi dòng trong n dòng tiếp theo chứa n số nguyên."
+vi.output = "Tổng các số trên hai đường chéo."
+vi.note = "Ví dụ 1: 1 + 5 + 9 + 3 + 7 = 25."
+vi.hint = "Khi n lẻ, ô chính giữa thuộc mấy đường chéo?"
+vi.idea = "Ở hàng i (tính từ 0), đường chéo chính đi qua cột i, đường chéo phụ đi qua cột n − 1 − i. Nếu hai cột trùng nhau thì chỉ cộng một lần."
+en.title = "Two diagonals"
+en.text = "Given a square table of n × n numbers, add up all numbers on the main diagonal or on the other diagonal. Every cell counts only once."
+en.input = "The first line has the whole number n. Each of the next n lines has n whole numbers."
+en.output = "The sum of the numbers on the two diagonals."
+en.note = "Example 1: 1 + 5 + 9 + 3 + 7 = 25."
+en.hint = "When n is odd, on how many diagonals does the middle cell lie?"
+en.idea = "In row i (counted from 0) the main diagonal passes column i and the other one column n − 1 − i. If both columns are the same, add the number only once."
+ja.title = "2本の対角線"
+ja.text = "n × n の正方形の表が与えられます。左上から右下への対角線、または右上から左下への対角線の上にある数の合計を求めてください。同じマスは1回だけ数えます。"
+ja.input = "1行目に整数 n、続く n 行にそれぞれ n 個の整数が与えられます。"
+ja.output = "2本の対角線の上の数の合計を出力してください。"
+ja.note = "例1: 1 + 5 + 9 + 3 + 7 = 25。"
+ja.hint = "n が奇数のとき、中央のマスは何本の対角線の上にありますか？"
+ja.idea = "行 i（0から数える）では、1本目は列 i、もう1本は列 n − 1 − i を通ります。2つの列が同じなら1回だけ足します。"
+
+[[problem]]
+id = "mat03"
+level = 1
+type = "structure"
+limits = "1 ≤ n, m ≤ 50; −10⁶ ≤ aᵢⱼ ≤ 10⁶"
+samples = [["2 3\n1 2 3\n4 5 6", "1 4\n2 5\n3 6"]]
+tests = ["1 1\n9", "1 4\n1 2 3 4", "3 1\n1\n2\n3", "2 2\n1 2\n3 4", "3 2\n0 -1\n5 5\n7 8"]
+generate = '''
+for n, m in ((12, 30), (50, 50)):
+    add([n, m], *[numbers(m, -1000, 1000) for _ in range(n)])
+'''
+solution = '''
+n, m = map(int, input().split())
+grid = [input().split() for _ in range(n)]
+for column in zip(*grid):
+    print(*column)
+'''
+vi.title = "Đổi hàng thành cột"
+vi.text = "Bạn muốn in một bảng n hàng, m cột theo chiều dọc của tờ giấy, nên phải đổi hàng thành cột. Hãy in bảng chuyển vị."
+vi.input = "Dòng đầu chứa hai số nguyên n và m. Mỗi dòng trong n dòng tiếp theo chứa m số nguyên."
+vi.output = "m dòng, mỗi dòng n số: hàng thứ j của kết quả là cột thứ j của bảng ban đầu."
+vi.hint = "Kết quả có bao nhiêu hàng và bao nhiêu cột? Ô (0, 2) của bảng ban đầu nằm ở đâu trong kết quả?"
+vi.idea = "Vòng ngoài duyệt cột j từ 0 đến m − 1, vòng trong duyệt hàng i từ 0 đến n − 1 và in a[i][j]."
+en.title = "Rows into columns"
+en.text = "You want to print a table of n rows and m columns the other way round on the paper, so its rows must become columns. Print the transposed table."
+en.input = "The first line has two whole numbers n and m. Each of the next n lines has m whole numbers."
+en.output = "m lines with n numbers each: row j of the result is column j of the original."
+en.hint = "How many rows and columns does the result have? Where does cell (0, 2) of the original end up?"
+en.idea = "Let the outer loop go through the columns j from 0 to m − 1 and the inner loop through the rows i from 0 to n − 1, and print a[i][j]."
+ja.title = "行と列の入れ替え"
+ja.text = "n 行 m 列の表を紙の向きを変えて印刷したいので、行を列に入れ替えます。転置した表を出力してください。"
+ja.input = "1行目に整数 n と m、続く n 行にそれぞれ m 個の整数が与えられます。"
+ja.output = "n 個の数からなる行を m 行出力してください。結果の j 行目は元の表の j 列目です。"
+ja.hint = "結果は何行何列ですか？元のマス (0, 2) は結果のどこに来ますか？"
+ja.idea = "外側のループで列 j を0から m − 1 まで、内側のループで行 i を0から n − 1 まで動かし、a[i][j] を出力します。"
+
+[[problem]]
+id = "mat04"
+level = 2
+type = "simulation"
+limits = "1 ≤ n, m ≤ 50; 0 ≤ aᵢⱼ ≤ 255"
+samples = [["2 3\n1 2 3\n4 5 6", "4 1\n5 2\n6 3"]]
+tests = ["1 1\n0", "1 3\n1 2 3", "3 1\n1\n2\n3", "2 2\n1 2\n3 4", "3 3\n1 2 3\n4 5 6\n7 8 9"]
+generate = '''
+for n, m in ((20, 35), (50, 50)):
+    add([n, m], *[numbers(m, 0, 255) for _ in range(n)])
+'''
+solution = '''
+n, m = map(int, input().split())
+grid = [input().split() for _ in range(n)]
+for column in zip(*grid[::-1]):
+    print(*column)
+'''
+vi.title = "Xoay ảnh"
+vi.text = "Một bức ảnh xám gồm n hàng, m cột điểm ảnh. Điện thoại bị cầm ngang nên cần xoay ảnh 90 độ theo chiều kim đồng hồ. Hãy in bức ảnh sau khi xoay."
+vi.input = "Dòng đầu chứa hai số nguyên n và m. Mỗi dòng trong n dòng tiếp theo chứa m số nguyên."
+vi.output = "m dòng, mỗi dòng n số: bức ảnh đã xoay."
+vi.hint = "Sau khi xoay, hàng đầu tiên của ảnh mới gồm các điểm nào của ảnh cũ, theo thứ tự nào?"
+vi.idea = "Hàng j của ảnh mới là cột j của ảnh cũ đọc từ dưới lên: mới[j][i] = cũ[n − 1 − i][j]."
+en.title = "Rotate a picture"
+en.text = "A grey picture has n rows and m columns of pixels. The phone was held sideways, so the picture must be turned by 90 degrees clockwise. Print the turned picture."
+en.input = "The first line has two whole numbers n and m. Each of the next n lines has m whole numbers."
+en.output = "m lines with n numbers each: the turned picture."
+en.hint = "Which pixels of the old picture form the first row of the new one, and in which order?"
+en.idea = "Row j of the new picture is column j of the old one read from bottom to top: new[j][i] = old[n − 1 − i][j]."
+ja.title = "画像の回転"
+ja.text = "白黒の画像が n 行 m 列の点でできています。スマートフォンを横向きに持って撮ったので、時計回りに90度回転させます。回転後の画像を出力してください。"
+ja.input = "1行目に整数 n と m、続く n 行にそれぞれ m 個の整数が与えられます。"
+ja.output = "n 個の数からなる行を m 行、回転後の画像として出力してください。"
+ja.hint = "新しい画像の最初の行は、元の画像のどの点を、どの順番で並べたものですか？"
+ja.idea = "新しい画像の行 j は、元の画像の列 j を下から上へ読んだものです。new[j][i] = old[n − 1 − i][j] となります。"
+
+[[problem]]
+id = "mat05"
+level = 2
+type = "math"
+limits = "1 ≤ n, m, k ≤ 30; −1000 ≤ aᵢⱼ, bᵢⱼ ≤ 1000"
+samples = [["2 3 2\n1 2 3\n4 5 6\n1 0\n0 1\n2 2", "7 8\n16 17"]]
+tests = ["1 1 1\n3\n-4", "2 2 2\n1 0\n0 1\n5 6\n7 8", "1 3 1\n1 2 3\n4\n5\n6", "3 1 3\n1\n2\n3\n4 5 6", "2 2 2\n0 1\n1 0\n1 2\n3 4"]
+generate = '''
+for n, m, k in ((5, 10, 7), (30, 30, 30)):
+    add([n, m, k], *[numbers(m, -100, 100) for _ in range(n)], *[numbers(k, -100, 100) for _ in range(m)])
+'''
+solution = '''
+n, m, k = map(int, input().split())
+a = [list(map(int, input().split())) for _ in range(n)]
+b = [list(map(int, input().split())) for _ in range(m)]
+columns = list(zip(*b))
+for row in a:
+    print(*[sum(x * y for x, y in zip(row, column)) for column in columns])
+'''
+vi.title = "Nhân hai ma trận"
+vi.text = "Cho ma trận A có n hàng, m cột và ma trận B có m hàng, k cột. Ô (i, j) của tích C = A × B bằng tổng các tích aᵢₜ × bₜⱼ với t từ 1 đến m. Hãy tính C."
+vi.input = "Dòng đầu chứa ba số nguyên n, m và k. Tiếp theo là n dòng của A, rồi m dòng của B."
+vi.output = "n dòng, mỗi dòng k số: ma trận C."
+vi.note = "Ví dụ 1: ô đầu tiên là 1 × 1 + 2 × 0 + 3 × 2 = 7."
+vi.hint = "Để tính một ô của C, bạn dùng một hàng của ma trận nào và một cột của ma trận nào?"
+vi.idea = "Ba vòng lặp lồng nhau: hàng i của A, cột j của B, và t chạy dọc theo hàng và cột đó để cộng dồn."
+en.title = "Matrix product"
+en.text = "Matrix A has n rows and m columns, matrix B has m rows and k columns. Cell (i, j) of the product C = A × B is the sum of the products aᵢₜ × bₜⱼ for t from 1 to m. Compute C."
+en.input = "The first line has three whole numbers n, m and k. Then come the n lines of A and the m lines of B."
+en.output = "n lines with k numbers each: the matrix C."
+en.note = "Example 1: the first cell is 1 × 1 + 2 × 0 + 3 × 2 = 7."
+en.hint = "For one cell of C, from which matrix do you need a row and from which a column?"
+en.idea = "Three nested loops: row i of A, column j of B, and t that runs along that row and column to add up the products."
+ja.title = "行列の積"
+ja.text = "行列 A は n 行 m 列、行列 B は m 行 k 列です。積 C = A × B のマス (i, j) は、t を1から m まで動かしたときの aᵢₜ × bₜⱼ の和です。C を求めてください。"
+ja.input = "1行目に整数 n、m、k が与えられます。続いて A の n 行、B の m 行が与えられます。"
+ja.output = "k 個の数からなる行を n 行、行列 C として出力してください。"
+ja.note = "例1: 最初のマスは 1 × 1 + 2 × 0 + 3 × 2 = 7 です。"
+ja.hint = "C の1マスを求めるとき、どちらの行列の行と、どちらの行列の列を使いますか？"
+ja.idea = "三重ループを使います。A の行 i、B の列 j、そしてその行と列に沿って動く t で積を足していきます。"
+
+[[problem]]
+id = "mat06"
+level = 3
+type = "simulation"
+limits = "1 ≤ n, m ≤ 50; 0 ≤ aᵢⱼ ≤ 10⁶"
+samples = [["3 4\n1 2 3 4\n5 6 7 8\n9 10 11 12", "1 2 3 4 8 12 11 10 9 5 6 7"]]
+tests = ["1 1\n5", "1 4\n1 2 3 4", "4 1\n1\n2\n3\n4", "2 2\n1 2\n3 4", "3 3\n1 2 3\n4 5 6\n7 8 9", "5 2\n1 2\n3 4\n5 6\n7 8\n9 10"]
+generate = '''
+for n, m in ((9, 14), (50, 49)):
+    add([n, m], *[numbers(m, 0, 999) for _ in range(n)])
+'''
+solution = '''
+n, m = map(int, input().split())
+grid = [input().split() for _ in range(n)]
+path = []
+while grid:
+    path += grid.pop(0)
+    grid = [list(column) for column in zip(*grid)][::-1]
+print(*path)
+'''
+vi.title = "Đi theo đường xoắn ốc"
+vi.text = "Một chú ốc sên bắt đầu ở ô góc trên bên trái của bảng n × m và bò theo hình xoắn ốc: sang phải, xuống dưới, sang trái, lên trên, rồi tiếp tục vào trong cho đến khi đi hết mọi ô. Hãy in các số theo thứ tự ốc sên đi qua."
+vi.input = "Dòng đầu chứa hai số nguyên n và m. Mỗi dòng trong n dòng tiếp theo chứa m số nguyên."
+vi.output = "n × m số trên một dòng, cách nhau một dấu cách."
+vi.hint = "Khi chỉ còn lại một hàng hoặc một cột, chương trình của bạn có đi qua ô nào hai lần không?"
+vi.idea = "Giữ bốn biên: trên, dưới, trái, phải. Đi hết một cạnh thì thu biên đó vào một đơn vị. Trước khi đi sang trái và lên trên, kiểm tra xem còn hàng hoặc cột không."
+en.title = "Along the spiral"
+en.text = "A snail starts at the top left corner of an n × m table and crawls in a spiral: right, down, left, up, and then further inwards until it has visited every cell. Print the numbers in the order in which the snail passes them."
+en.input = "The first line has two whole numbers n and m. Each of the next n lines has m whole numbers."
+en.output = "The n × m numbers on one line, separated by spaces."
+en.hint = "When only one row or one column is left, does your program visit a cell twice?"
+en.idea = "Keep four borders: top, bottom, left, right. After walking along one side, move that border inwards by one. Before going left or up, check that there is still a row or a column left."
+ja.title = "うずまきの道"
+ja.text = "かたつむりが n × m の表の左上から出発し、右、下、左、上と進み、すべてのマスを通るまで内側へうずまき状に進みます。通る順番に数を出力してください。"
+ja.input = "1行目に整数 n と m、続く n 行にそれぞれ m 個の整数が与えられます。"
+ja.output = "n × m 個の数を空白区切りで1行に出力してください。"
+ja.hint = "行または列が1つだけ残ったとき、同じマスを2回通っていませんか？"
+ja.idea = "上下左右の4つの境界を持ちます。1辺を進み終えたら、その境界を1つ内側へ動かします。左や上へ進む前に、まだ行や列が残っているか確かめます。"
+
+[[problem]]
+id = "mat07"
+level = 2
+type = "search"
+limits = "1 ≤ n, m ≤ 50"
+samples = [["3 6\n101001\n000110\n110000", "3 4"], ["2 3\n111\n111", "-1"]]
+tests = ["1 1\n0", "1 1\n1", "2 4\n0000\n0000", "3 5\n10101\n01010\n00100", "4 3\n111\n110\n100\n001"]
+generate = '''
+for n, m in ((12, 40), (50, 50)):
+    add([n, m], *[word(m, "0001") for _ in range(n)])
+'''
+solution = '''
+n, m = map(int, input().split())
+best = best_row = 0
+for row in range(1, n + 1):
+    length = max(map(len, input().split("1")))
+    if length > best:
+        best, best_row = length, row
+print(best_row, best) if best else print(-1)
+'''
+vi.title = "Ghế liền nhau trong rạp"
+vi.text = "Rạp chiếu phim có n hàng ghế, mỗi hàng m ghế. Kí tự `0` là ghế trống, `1` là ghế đã đặt. Nhóm bạn muốn ngồi liền nhau trên cùng một hàng. Hãy tìm hàng có dãy ghế trống liên tiếp dài nhất."
+vi.input = "Dòng đầu chứa hai số nguyên n và m. Mỗi dòng trong n dòng tiếp theo là một xâu m kí tự `0` hoặc `1`."
+vi.output = "Số thứ tự của hàng (tính từ 1) và số ghế trống liên tiếp nhiều nhất ở hàng đó. Nếu nhiều hàng bằng nhau, chọn hàng nhỏ nhất. In `-1` nếu không còn ghế trống."
+vi.hint = "Biến đếm ghế trống liên tiếp của bạn được đặt lại về 0 khi nào? Có đặt lại khi sang hàng mới không?"
+vi.idea = "Với mỗi hàng, đếm số `0` liên tiếp và đặt lại về 0 khi gặp `1` hoặc khi bắt đầu hàng mới. Chỉ cập nhật kết quả khi dài hơn hẳn để giữ hàng nhỏ nhất."
+en.title = "Seats side by side"
+en.text = "A cinema has n rows of m seats. The character `0` is a free seat and `1` a taken one. Your group wants to sit side by side in one row. Find the row with the longest run of free seats."
+en.input = "The first line has two whole numbers n and m. Each of the next n lines is a text of m characters `0` or `1`."
+en.output = "The number of the row (counted from 1) and the length of its longest run of free seats. Among equal rows choose the smallest number. Print `-1` if no seat is free."
+en.hint = "When is your counter for free seats set back to 0? Also at the start of a new row?"
+en.idea = "In every row count consecutive `0`s, going back to 0 at every `1` and at the start of a new row. Update the result only when a run is strictly longer, which keeps the smallest row."
+ja.title = "並んで座れる席"
+ja.text = "映画館には n 列あり、各列に m 席あります。文字 `0` は空席、`1` は予約済みの席です。グループで同じ列に並んで座りたいです。連続する空席が最も長い列を求めてください。"
+ja.input = "1行目に整数 n と m、続く n 行にそれぞれ `0` と `1` からなる m 文字の文字列が与えられます。"
+ja.output = "列の番号（1から数える）と、その列で連続する空席の最大の数を出力してください。同じ長さなら番号の小さい列を選びます。空席がなければ `-1` を出力してください。"
+ja.hint = "空席を数える変数はいつ0に戻りますか？新しい列に移るときも戻していますか？"
+ja.idea = "列ごとに連続する `0` を数え、`1` が出たときと新しい列に入ったときに0に戻します。より長いときだけ更新すれば、番号の小さい列が残ります。"
+
+[[problem]]
+id = "mat08"
+level = 2
+type = "counting"
+limits = "1 ≤ n, m ≤ 50"
+samples = [["3 4\n*...\n..*.\n....", "*211\n12*1\n0111"]]
+tests = ["1 1\n*", "1 1\n.", "2 2\n**\n**", "1 5\n.*.*.", "3 3\n***\n*.*\n***", "3 3\n...\n.*.\n..."]
+generate = '''
+for n, m in ((15, 20), (50, 50)):
+    add([n, m], *[word(m, "....*") for _ in range(n)])
+'''
+solution = '''
+n, m = map(int, input().split())
+grid = [input() for _ in range(n)]
+for i in range(n):
+    line = ""
+    for j in range(m):
+        if grid[i][j] == "*":
+            line += "*"
+        else:
+            line += str(sum(
+                grid[x][y] == "*"
+                for x in range(max(0, i - 1), min(n, i + 2))
+                for y in range(max(0, j - 1), min(m, j + 2))
+            ))
+    print(line)
+'''
+vi.title = "Dò mìn"
+vi.text = "Trên bản đồ n × m, `*` là ô có mìn và `.` là ô trống. Hãy thay mỗi ô trống bằng số mìn ở tám ô xung quanh nó, giống như trong trò chơi Dò mìn."
+vi.input = "Dòng đầu chứa hai số nguyên n và m. Mỗi dòng trong n dòng tiếp theo là một xâu m kí tự."
+vi.output = "Bản đồ n dòng sau khi thay, các ô có mìn giữ nguyên `*`."
+vi.hint = "Một ô ở góc bản đồ có mấy ô xung quanh? Chương trình của bạn có đọc ra ngoài bảng không?"
+vi.idea = "Với mỗi ô trống, duyệt độ lệch hàng và cột từ −1 đến 1. Bỏ qua các ô nằm ngoài bảng rồi đếm số `*`."
+en.title = "Minesweeper"
+en.text = "On an n × m map `*` marks a mine and `.` an empty cell. Replace every empty cell by the number of mines in the eight cells around it, as in the game Minesweeper."
+en.input = "The first line has two whole numbers n and m. Each of the next n lines is a text of m characters."
+en.output = "The n lines of the map after replacing; mines stay `*`."
+en.hint = "How many neighbours does a corner cell have? Does your program read outside the map?"
+en.idea = "For every empty cell go through the row and column offsets from −1 to 1. Skip cells outside the map and count the `*`."
+ja.title = "マインスイーパー"
+ja.text = "n × m の地図で、`*` は地雷、`.` は空きマスです。ゲームのマインスイーパーのように、空きマスをまわり8マスにある地雷の数に置き換えてください。"
+ja.input = "1行目に整数 n と m、続く n 行にそれぞれ m 文字の文字列が与えられます。"
+ja.output = "置き換えたあとの地図を n 行で出力してください。地雷は `*` のままです。"
+ja.hint = "すみのマスのまわりには何マスありますか？地図の外を読んでいませんか？"
+ja.idea = "空きマスごとに、行と列のずれを −1 から 1 まで動かします。地図の外のマスは飛ばし、`*` を数えます。"
+
+[[problem]]
+id = "mat09"
+level = 3
+type = "simulation"
+limits = "1 ≤ n, m ≤ 30; 0 ≤ k ≤ 50"
+samples = [["5 5 1\n.....\n..#..\n..#..\n..#..\n.....", ".....\n.....\n.###.\n.....\n....."]]
+tests = ["1 1 1\n#", "3 3 0\n#.#\n.#.\n#.#", "4 4 50\n....\n.##.\n.##.\n....", "3 3 1\n###\n###\n###", "6 6 4\n.#....\n..#...\n###...\n......\n......\n......", "2 5 3\n#####\n....."]
+generate = '''
+for n, m, k in ((12, 12, 10), (30, 30, 50)):
+    add([n, m, k], *[word(m, "..#") for _ in range(n)])
+'''
+solution = '''
+n, m, k = map(int, input().split())
+grid = [input() for _ in range(n)]
+for _ in range(k):
+    following = []
+    for i in range(n):
+        line = ""
+        for j in range(m):
+            around = -(grid[i][j] == "#")
+            for x in range(max(0, i - 1), min(n, i + 2)):
+                around += grid[x][max(0, j - 1):j + 2].count("#")
+            line += "#" if around == 3 or (around == 2 and grid[i][j] == "#") else "."
+        following.append(line)
+    grid = following
+print(*grid, sep="\n")
+'''
+vi.title = "Trò chơi sự sống"
+vi.text = "Một khay nuôi vi khuẩn có n × m ô, `#` là ô sống và `.` là ô chết. Sau mỗi giờ, mọi ô thay đổi cùng lúc: ô sống tiếp tục sống nếu có 2 hoặc 3 ô sống trong tám ô xung quanh, ô chết trở thành ô sống nếu có đúng 3 ô sống xung quanh, còn lại đều chết. Hãy vẽ khay sau k giờ."
+vi.input = "Dòng đầu chứa ba số nguyên n, m và k. Mỗi dòng trong n dòng tiếp theo là một xâu m kí tự."
+vi.output = "n dòng mô tả khay sau k giờ."
+vi.hint = "Khi bạn đổi một ô ngay trong bảng đang xét, các ô kế bên sẽ đếm theo trạng thái cũ hay mới?"
+vi.idea = "Mọi ô thay đổi cùng lúc, nên phải tính trạng thái mới trong một bảng khác rồi mới thay bảng cũ. Lặp lại k lần."
+en.title = "Game of life"
+en.text = "A dish of bacteria has n × m cells; `#` is alive and `.` is dead. Every hour all cells change at the same time: a living cell stays alive with 2 or 3 living cells among its eight neighbours, a dead cell comes alive with exactly 3, and all others are dead. Draw the dish after k hours."
+en.input = "The first line has three whole numbers n, m and k. Each of the next n lines is a text of m characters."
+en.output = "n lines showing the dish after k hours."
+en.hint = "If you change a cell directly in the grid, do its neighbours count the old or the new state?"
+en.idea = "All cells change at the same time, so compute the new state in a second grid and only then replace the old one. Repeat this k times."
+ja.title = "ライフゲーム"
+ja.text = "細菌の入った皿が n × m マスあり、`#` は生きているマス、`.` は死んでいるマスです。1時間ごとにすべてのマスが同時に変わります。生きているマスは、まわり8マスに生きているマスが2つか3つあれば生き続けます。死んでいるマスは、ちょうど3つあれば生き返ります。それ以外は死にます。k 時間後の皿を描いてください。"
+ja.input = "1行目に整数 n、m、k、続く n 行にそれぞれ m 文字の文字列が与えられます。"
+ja.output = "k 時間後の皿を n 行で出力してください。"
+ja.hint = "表のマスを直接書き換えると、となりのマスは前の状態と新しい状態のどちらを数えますか？"
+ja.idea = "すべてのマスが同時に変わるので、新しい状態を別の表に計算し、そのあとで元の表と入れ替えます。これを k 回繰り返します。"

@@ -1,0 +1,562 @@
+[group]
+vi = "Đồ thị và cây"
+en = "Graphs and trees"
+ja = "グラフと木"
+
+[[problem]]
+id = "gra01"
+level = 1
+type = "counting"
+limits = "1 ≤ n ≤ 1000; 0 ≤ m ≤ 2000"
+samples = [["5 4\n1 2\n1 3\n1 4\n3 4", "3 1 2 2 0\n1"], ["2 1\n1 2", "1 1\n1"]]
+tests = ["1 0", "3 0", "3 3\n1 2\n2 3\n3 1", "4 3\n4 1\n4 2\n4 3", "5 5\n1 5\n2 5\n3 5\n4 5\n1 2"]
+generate = '''
+def friends(n, m):
+    pairs = set()
+    while len(pairs) < m:
+        a, b = random.sample(range(1, n + 1), 2)
+        if (b, a) not in pairs:
+            pairs.add((a, b))
+    add([n, m], *map(list, sorted(pairs, key=lambda pair: random.random())))
+
+friends(50, 200)
+friends(1000, 2000)
+'''
+solution = '''
+n, m = map(int, input().split())
+friends = [0] * (n + 1)
+for _ in range(m):
+    a, b = map(int, input().split())
+    friends[a] += 1
+    friends[b] += 1
+print(*friends[1:])
+print(friends.index(max(friends[1:]), 1))
+'''
+vi.title = "Ai có nhiều bạn nhất?"
+vi.text = "Một mạng xã hội có n người, đánh số từ 1 đến n, và m quan hệ bạn bè hai chiều. Hãy đếm số bạn của mỗi người và tìm người có nhiều bạn nhất."
+vi.input = "Dòng đầu chứa hai số nguyên n và m. Mỗi dòng trong m dòng tiếp theo chứa hai số a và b: a và b là bạn. Không có cặp nào lặp lại."
+vi.output = "Dòng đầu in số bạn của người 1, 2, …, n. Dòng thứ hai in số của người có nhiều bạn nhất; nếu bằng nhau thì chọn người có số nhỏ nhất."
+vi.hint = "Mỗi dòng `a b` làm thay đổi số bạn của mấy người?"
+vi.idea = "Dùng mảng đếm n phần tử. Với mỗi quan hệ, tăng bộ đếm của cả a và b. Sau đó tìm vị trí đầu tiên có giá trị lớn nhất."
+en.title = "Who has the most friends?"
+en.text = "A social network has n people, numbered from 1 to n, and m friendships that hold in both directions. Count the friends of everybody and find the person with the most friends."
+en.input = "The first line has two whole numbers n and m. Each of the next m lines has two numbers a and b, who are friends. No pair is repeated."
+en.output = "On the first line print the number of friends of person 1, 2, …, n. On the second line print the person with the most friends, the smallest number if there is a tie."
+en.hint = "For how many people does one line `a b` change the number of friends?"
+en.idea = "Use an array of n counters. For every friendship add 1 to the counters of both a and b. Then find the first position with the largest value."
+ja.title = "友だちがいちばん多いのは誰？"
+ja.text = "SNS に1から n までの番号の付いた n 人がいて、互いに友だちである関係が m 組あります。全員の友だちの数を数え、友だちが最も多い人を求めてください。"
+ja.input = "1行目に整数 n と m、続く m 行に友だちどうしの番号 a と b が与えられます。同じ組は繰り返されません。"
+ja.output = "1行目に1番、2番、…、n 番の人の友だちの数を、2行目に友だちが最も多い人の番号を出力してください。同じ数なら番号の小さい人です。"
+ja.hint = "1行の `a b` で、友だちの数が変わるのは何人ですか？"
+ja.idea = "n 個のカウンターの配列を使います。関係ごとに a と b の両方のカウンターを1増やし、最大値が最初に現れる位置を探します。"
+
+[[problem]]
+id = "gra02"
+level = 2
+type = "counting"
+limits = "1 ≤ n ≤ 1000; 0 ≤ m ≤ 2000"
+samples = [["6 4\n1 2\n2 3\n4 5\n1 3", "3 3"], ["1 0", "1 1"]]
+tests = ["4 0", "4 3\n1 2\n2 3\n3 4", "5 3\n5 4\n4 3\n1 2", "6 3\n1 6\n2 5\n3 4", "7 6\n1 2\n1 3\n2 3\n4 5\n5 6\n6 4"]
+generate = '''
+def roads(n, m):
+    add([n, m], *[random.sample(range(1, n + 1), 2) for _ in range(m)])
+
+roads(60, 40)
+roads(1000, 700)
+add([500, 499], *[[i, i + 1] for i in range(1, 500)])
+'''
+solution = '''
+n, m = map(int, input().split())
+near = [[] for _ in range(n + 1)]
+for _ in range(m):
+    a, b = map(int, input().split())
+    near[a].append(b)
+    near[b].append(a)
+seen, sizes = [False] * (n + 1), []
+for start in range(1, n + 1):
+    if seen[start]:
+        continue
+    seen[start] = True
+    waiting, size = [start], 0
+    while waiting:
+        place = waiting.pop()
+        size += 1
+        for other in near[place]:
+            if not seen[other]:
+                seen[other] = True
+                waiting.append(other)
+    sizes.append(size)
+print(len(sizes), max(sizes))
+'''
+vi.title = "Các cụm đảo"
+vi.text = "Có n hòn đảo và m cây cầu hai chiều. Hai đảo thuộc cùng một cụm nếu đi được từ đảo này sang đảo kia qua các cây cầu. Hỏi có bao nhiêu cụm và cụm lớn nhất có bao nhiêu đảo?"
+vi.input = "Dòng đầu chứa hai số nguyên n và m. Mỗi dòng trong m dòng tiếp theo chứa hai đảo khác nhau a và b được nối bằng một cây cầu. Có thể có nhiều cầu giữa hai đảo."
+vi.output = "Số cụm và số đảo của cụm lớn nhất, cách nhau một dấu cách."
+vi.note = "Ví dụ 1: các cụm là {1, 2, 3}, {4, 5} và {6}."
+vi.hint = "Bắt đầu từ đảo 1 và đi hết mọi cây cầu có thể, bạn đến được những đảo nào? Các đảo còn lại nói lên điều gì?"
+vi.idea = "Duyệt mọi đảo. Gặp đảo chưa thăm thì đó là một cụm mới: dùng DFS hoặc BFS để thăm và đếm mọi đảo trong cụm. Cấu trúc hợp nhất các tập hợp (union-find) cũng giải được bài này."
+en.title = "Groups of islands"
+en.text = "There are n islands and m bridges that can be crossed in both directions. Two islands belong to the same group if you can get from one to the other over bridges. How many groups are there, and how many islands has the largest?"
+en.input = "The first line has two whole numbers n and m. Each of the next m lines has two different islands a and b joined by a bridge. There can be several bridges between two islands."
+en.output = "The number of groups and the size of the largest, separated by a space."
+en.note = "Example 1: the groups are {1, 2, 3}, {4, 5} and {6}."
+en.hint = "If you start on island 1 and cross every bridge you can, which islands do you reach? What do the others tell you?"
+en.idea = "Go through all islands. One that has not been visited starts a new group: visit and count all its islands with DFS or BFS. The union-find structure solves the task as well."
+ja.title = "島のグループ"
+ja.text = "n 個の島と、両方向に渡れる m 本の橋があります。橋を渡って行き来できる2つの島は同じグループです。グループはいくつあり、最も大きいグループには島がいくつありますか？"
+ja.input = "1行目に整数 n と m、続く m 行に橋で結ばれた異なる2つの島 a と b が与えられます。同じ2つの島の間に橋が何本もあることがあります。"
+ja.output = "グループの数と、最大のグループの島の数を空白区切りで出力してください。"
+ja.note = "例1: グループは {1, 2, 3}、{4, 5}、{6} です。"
+ja.hint = "島1から渡れる橋をすべて渡ると、どの島に行けますか？残った島は何を意味しますか？"
+ja.idea = "すべての島を順に見ます。まだ訪れていない島は新しいグループの始まりなので、DFS か BFS でそのグループの島をすべて訪れて数えます。Union-Find でも解けます。"
+
+[[problem]]
+id = "gra03"
+level = 2
+type = "search"
+limits = "1 ≤ n, m ≤ 50"
+samples = [["4 5\nS.#..\n.##.#\n....#\n.#..E", "7"], ["1 3\nS#E", "-1"]]
+tests = ["1 2\nSE", "2 2\nS.\n.E", "3 3\nE..\n##.\nS..", "3 3\nS#.\n##.\n..E", "2 6\nS.....\n#####E"]
+generate = '''
+def maze(n, m, wall):
+    grid = [["#" if random.random() < wall else "." for _ in range(m)] for _ in range(n)]
+    grid[0][0], grid[-1][-1] = "S", "E"
+    add([n, m], *map("".join, grid))
+
+maze(20, 30, 0.2)
+maze(50, 50, 0.1)
+maze(50, 50, 0.25)
+rows = ["." * 50 if i % 2 == 0 else ("#" * 49 + "." if i % 4 == 1 else "." + "#" * 49) for i in range(49)]
+rows[0] = "S" + rows[0][1:]
+rows[-1] = rows[-1][:-1] + "E"
+add([49, 50], *rows)
+'''
+solution = '''
+from collections import deque
+n, m = map(int, input().split())
+grid = [input() for _ in range(n)]
+start = next((i, row.index("S")) for i, row in enumerate(grid) if "S" in row)
+steps, queue, answer = {start: 0}, deque([start]), -1
+while queue:
+    i, j = queue.popleft()
+    if grid[i][j] == "E":
+        answer = steps[i, j]
+        break
+    for x, y in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
+        if 0 <= x < n and 0 <= y < m and grid[x][y] != "#" and (x, y) not in steps:
+            steps[x, y] = steps[i, j] + 1
+            queue.append((x, y))
+print(answer)
+'''
+vi.title = "Thoát khỏi mê cung"
+vi.text = "Mê cung là bảng n × m ô: `S` là chỗ bạn đứng, `E` là lối ra, `.` là ô đi được và `#` là tường. Mỗi bước bạn sang một ô chung cạnh. Hãy tìm số bước ít nhất để đến lối ra."
+vi.input = "Dòng đầu chứa hai số nguyên n và m. Mỗi dòng trong n dòng tiếp theo là một xâu m kí tự. Có đúng một ô `S` và một ô `E`."
+vi.output = "Số bước ít nhất, hoặc `-1` nếu không thoát được."
+vi.hint = "Nếu bạn thăm tất cả các ô cách `S` 1 bước, rồi 2 bước, rồi 3 bước…, lần đầu tiên gặp `E` cho biết điều gì?"
+vi.idea = "Dùng BFS với hàng đợi: bắt đầu từ `S` với khoảng cách 0, lấy một ô ra và thêm các ô kề chưa thăm với khoảng cách lớn hơn 1. DFS tìm được một đường đi nhưng chưa chắc là ngắn nhất."
+en.title = "Out of the maze"
+en.text = "A maze is a table of n × m cells: `S` is where you stand, `E` the exit, `.` a free cell and `#` a wall. Each step takes you to a cell that shares a side. Find the smallest number of steps to the exit."
+en.input = "The first line has two whole numbers n and m. Each of the next n lines is a text of m characters. There is exactly one `S` and one `E`."
+en.output = "The smallest number of steps, or `-1` if there is no way out."
+en.hint = "If you visit all cells 1 step away from `S`, then 2 steps, then 3 steps and so on, what does the first meeting with `E` tell you?"
+en.idea = "Use BFS with a queue: start at `S` with distance 0, take a cell out and add its unvisited neighbours with a distance larger by 1. DFS finds some way, but not always the shortest."
+ja.title = "迷路から出る"
+ja.text = "迷路は n × m マスの表で、`S` は今いる場所、`E` は出口、`.` は通れるマス、`#` は壁です。1歩で、辺が接しているマスへ移れます。出口までの最小の歩数を求めてください。"
+ja.input = "1行目に整数 n と m、続く n 行にそれぞれ m 文字の文字列が与えられます。`S` と `E` はちょうど1つずつあります。"
+ja.output = "最小の歩数を出力してください。出られないときは `-1` です。"
+ja.hint = "`S` から1歩のマス、2歩のマス、3歩のマス…と順に全部訪れるとき、初めて `E` に着いたことは何を意味しますか？"
+ja.idea = "キューを使った BFS です。`S` を距離0として始め、マスを取り出しては、まだ訪れていない隣のマスを距離+1で加えます。DFS は道を1つ見つけますが、最短とは限りません。"
+
+[[problem]]
+id = "gra04"
+level = 2
+type = "search"
+limits = "2 ≤ n ≤ 1000; 0 ≤ m ≤ 2000"
+samples = [["6 6\n1 2\n2 3\n3 6\n1 4\n4 5\n5 6", "3\n1 2 3 6"], ["3 1\n1 2", "-1"]]
+tests = ["2 1\n2 1", "4 4\n1 3\n1 2\n2 4\n3 4", "5 5\n1 2\n2 3\n3 4\n4 5\n1 5", "4 0", "7 7\n1 7\n7 2\n1 3\n3 4\n4 5\n5 6\n6 7"]
+generate = '''
+def lines(n, m):
+    add([n, m], *[random.sample(range(1, n + 1), 2) for _ in range(m)])
+
+lines(40, 60)
+lines(1000, 2000)
+order = [1] + random.sample(range(2, 300), 298) + [300]
+add([300, 299], *random.sample([[order[i], order[i + 1]] for i in range(299)], 299))
+'''
+solution = '''
+from collections import deque
+n, m = map(int, input().split())
+near = [[] for _ in range(n + 1)]
+for _ in range(m):
+    a, b = map(int, input().split())
+    near[a].append(b)
+    near[b].append(a)
+# Distances to stop n. Then the smallest next stop on the way gives the first path in order.
+distance, queue = {n: 0}, deque([n])
+while queue:
+    stop = queue.popleft()
+    for other in near[stop]:
+        if other not in distance:
+            distance[other] = distance[stop] + 1
+            queue.append(other)
+if 1 not in distance:
+    print(-1)
+else:
+    path = [1]
+    while path[-1] != n:
+        path.append(min(stop for stop in near[path[-1]] if distance.get(stop) == distance[path[-1]] - 1))
+    print(distance[1])
+    print(*path)
+'''
+vi.title = "Đi xe buýt ít trạm nhất"
+vi.text = "Thành phố có n trạm xe buýt và m đoạn đường hai chiều nối hai trạm. Hãy tìm đường đi từ trạm 1 đến trạm n qua ít đoạn đường nhất. Nếu có nhiều đường như vậy, chọn đường có thứ tự từ điển nhỏ nhất: ở trạm đầu tiên khác nhau, chọn trạm có số nhỏ hơn."
+vi.input = "Dòng đầu chứa hai số nguyên n và m. Mỗi dòng trong m dòng tiếp theo chứa hai trạm khác nhau a và b."
+vi.output = "Dòng đầu in số đoạn đường, dòng thứ hai in các trạm đi qua. In `-1` nếu không đi được."
+vi.hint = "BFS từ trạm 1 cho biết khoảng cách từ trạm 1. Nếu chạy BFS từ trạm n, bạn biết thêm điều gì ở mỗi trạm?"
+vi.idea = "Chạy BFS từ trạm n để có khoảng cách đến đích của mọi trạm. Bắt đầu ở trạm 1, mỗi lần bước sang trạm kề có số nhỏ nhất trong các trạm gần đích hơn đúng một đoạn."
+en.title = "Fewest bus stops"
+en.text = "A city has n bus stops and m roads that join two stops in both directions. Find a way from stop 1 to stop n over as few roads as possible. If there are several, choose the smallest in dictionary order: at the first stop that differs, take the smaller number."
+en.input = "The first line has two whole numbers n and m. Each of the next m lines has two different stops a and b."
+en.output = "Print the number of roads on the first line and the stops on the way on the second. Print `-1` if there is no way."
+en.hint = "BFS from stop 1 gives the distances from stop 1. If you run BFS from stop n, what do you know at every stop?"
+en.idea = "Run BFS from stop n to get the distance of every stop to the goal. Start at stop 1 and always step to the smallest neighbour that is exactly one road closer to the goal."
+ja.title = "いちばん少ない停留所で"
+ja.text = "町に n か所のバス停と、2つのバス停を両方向に結ぶ m 本の道があります。バス停1からバス停 n まで、通る道の本数が最も少ない行き方を求めてください。いくつもあるときは辞書順で最小のもの、つまり最初に異なるバス停の番号が小さいほうを選びます。"
+ja.input = "1行目に整数 n と m、続く m 行に異なる2つのバス停 a と b が与えられます。"
+ja.output = "1行目に道の本数、2行目に通るバス停を順に出力してください。行けないときは `-1` だけを出力します。"
+ja.hint = "バス停1からの BFS では、バス停1からの距離が分かります。バス停 n から BFS をすると、各バス停で何が分かりますか？"
+ja.idea = "バス停 n から BFS をして、すべてのバス停からゴールまでの距離を求めます。バス停1から始め、ゴールにちょうど1本分近い隣のうち、番号が最小のバス停へ進みます。"
+
+[[problem]]
+id = "gra05"
+level = 2
+type = "sorting"
+limits = "1 ≤ n ≤ 1000; 0 ≤ m ≤ 2000"
+samples = [["5 4\n1 3\n2 3\n3 5\n4 5", "1 2 3 4 5"], ["3 3\n1 2\n2 3\n3 1", "IMPOSSIBLE"]]
+tests = ["1 0", "4 0", "4 3\n4 3\n3 2\n2 1", "5 4\n5 1\n4 1\n3 2\n1 2", "4 4\n1 2\n2 3\n3 2\n3 4", "2 2\n1 2\n1 2"]
+generate = '''
+def courses(n, m):
+    order = random.sample(range(1, n + 1), n)
+    lines = []
+    for _ in range(m):
+        i, j = sorted(random.sample(range(n), 2))
+        lines.append([order[i], order[j]])
+    add([n, m], *lines)
+
+courses(40, 50)
+courses(1000, 2000)
+'''
+solution = '''
+import heapq
+n, m = map(int, input().split())
+after, missing = [[] for _ in range(n + 1)], [0] * (n + 1)
+for _ in range(m):
+    a, b = map(int, input().split())
+    after[a].append(b)
+    missing[b] += 1
+ready = [course for course in range(1, n + 1) if not missing[course]]
+order = []
+while ready:
+    course = heapq.heappop(ready)
+    order.append(course)
+    for other in after[course]:
+        missing[other] -= 1
+        if not missing[other]:
+            heapq.heappush(ready, other)
+print(*order if len(order) == n else ["IMPOSSIBLE"])
+'''
+vi.title = "Thứ tự học các môn"
+vi.text = "Một ngành học có n môn, đánh số từ 1 đến n, và m điều kiện: phải học môn a trước môn b. Hãy xếp thứ tự học tất cả các môn. Mỗi lần, trong những môn đã đủ điều kiện, chọn môn có số nhỏ nhất."
+vi.input = "Dòng đầu chứa hai số nguyên n và m. Mỗi dòng trong m dòng tiếp theo chứa hai môn khác nhau a và b."
+vi.output = "Thứ tự học n môn, cách nhau một dấu cách, hoặc `IMPOSSIBLE` nếu các điều kiện tạo thành vòng."
+vi.hint = "Môn nào có thể học ngay lúc đầu? Khi học xong một môn, điều gì thay đổi với các môn cần nó?"
+vi.idea = "Đếm số môn còn phải học trước của mỗi môn. Giữ các môn có số đếm 0 trong hàng đợi ưu tiên, lấy môn nhỏ nhất ra và giảm số đếm của các môn phụ thuộc. Nếu cuối cùng chưa đủ n môn thì có vòng."
+en.title = "The order of courses"
+en.text = "A degree has n courses, numbered from 1 to n, and m rules: course a must be taken before course b. Put all courses in order. Each time, among the courses whose rules are met, take the one with the smallest number."
+en.input = "The first line has two whole numbers n and m. Each of the next m lines has two different courses a and b."
+en.output = "The order of the n courses, separated by spaces, or `IMPOSSIBLE` if the rules form a circle."
+en.hint = "Which courses can be taken right at the start? When a course is finished, what changes for the ones that need it?"
+en.idea = "For every course count the courses still missing before it. Keep those with count 0 in a priority queue, take out the smallest and lower the counts of the courses that depend on it. If fewer than n courses come out, there is a circle."
+ja.title = "科目を受ける順番"
+ja.text = "学科に1から n までの番号の付いた n 科目があり、「科目 a を科目 b より先に受ける」という決まりが m 個あります。すべての科目の順番を決めてください。毎回、決まりを満たしている科目のうち、番号が最も小さいものを選びます。"
+ja.input = "1行目に整数 n と m、続く m 行に異なる2つの科目 a と b が与えられます。"
+ja.output = "n 科目の順番を空白区切りで出力してください。決まりが輪になっていて不可能なら `IMPOSSIBLE` です。"
+ja.hint = "最初から受けられる科目はどれですか？1科目を終えると、それを必要とする科目はどう変わりますか？"
+ja.idea = "科目ごとに、先に受けるべき残りの科目数を数えます。0の科目を優先度付きキューに入れ、最小のものを取り出し、それに依存する科目の数を減らします。最後に n 科目に足りなければ輪があります。"
+
+[[problem]]
+id = "gra06"
+level = 3
+type = "search"
+limits = "1 ≤ n ≤ 500; 0 ≤ m ≤ 2000; 1 ≤ t ≤ 10⁶"
+samples = [["5 6\n1 2 4\n1 3 1\n3 2 2\n2 4 5\n3 4 8\n4 5 3", "0 3 1 8 11"], ["3 1\n1 2 5", "0 5 -1"]]
+tests = ["1 0", "2 2\n1 2 9\n2 1 4", "3 0", "4 4\n1 2 300000\n2 3 300000\n3 4 300000\n1 4 899999", "5 5\n5 4 1\n4 3 1\n3 2 1\n2 1 1\n1 5 100"]
+generate = '''
+def city(n, m, longest):
+    add([n, m], *[[*random.sample(range(1, n + 1), 2), random.randint(1, longest)] for _ in range(m)])
+
+city(30, 60, 20)
+city(500, 2000, 10**6)
+city(500, 600, 1000)
+'''
+solution = '''
+import heapq
+n, m = map(int, input().split())
+near = [[] for _ in range(n + 1)]
+for _ in range(m):
+    a, b, t = map(int, input().split())
+    near[a].append((b, t))
+    near[b].append((a, t))
+time = [-1] * (n + 1)
+queue = [(0, 1)]
+while queue:
+    now, place = heapq.heappop(queue)
+    if time[place] >= 0:
+        continue
+    time[place] = now
+    for other, t in near[place]:
+        if time[other] < 0:
+            heapq.heappush(queue, (now + t, other))
+print(*time[1:])
+'''
+vi.title = "Giao hàng nhanh nhất"
+vi.text = "Bản đồ có n địa điểm và m con đường hai chiều, đi hết con đường giữa a và b mất t phút. Người giao hàng xuất phát từ địa điểm 1. Hãy tính thời gian ít nhất để đến mỗi địa điểm."
+vi.input = "Dòng đầu chứa hai số nguyên n và m. Mỗi dòng trong m dòng tiếp theo chứa ba số nguyên a, b và t với a ≠ b. Có thể có nhiều đường giữa hai địa điểm."
+vi.output = "n số cách nhau một dấu cách: thời gian ít nhất đến địa điểm 1, 2, …, n, hoặc `-1` nếu không đến được."
+vi.note = "Ví dụ 1: đến địa điểm 2 qua 3 mất 1 + 2 = 3 phút, nhanh hơn đường thẳng mất 4 phút."
+vi.hint = "Trong những địa điểm chưa chốt thời gian, địa điểm nào chắc chắn không thể đến nhanh hơn được nữa?"
+vi.idea = "Thuật toán Dijkstra: luôn chốt địa điểm có thời gian nhỏ nhất, rồi thử cải thiện các địa điểm kề. Dùng hàng đợi ưu tiên, hoặc với n ≤ 500 thì tìm địa điểm nhỏ nhất bằng một vòng lặp cũng đủ nhanh."
+en.title = "Fastest delivery"
+en.text = "A map has n places and m roads that can be used in both directions; the road between a and b takes t minutes. A courier starts at place 1. Compute the shortest time to every place."
+en.input = "The first line has two whole numbers n and m. Each of the next m lines has three whole numbers a, b and t with a ≠ b. There can be several roads between two places."
+en.output = "n numbers separated by spaces: the shortest time to place 1, 2, …, n, or `-1` if it cannot be reached."
+en.note = "Example 1: place 2 is reached through 3 in 1 + 2 = 3 minutes, faster than the direct road of 4."
+en.hint = "Among the places whose time is not final yet, for which one can no faster way exist?"
+en.idea = "Dijkstra's algorithm: always settle the place with the smallest time, then try to improve its neighbours. Use a priority queue, or for n ≤ 500 simply find the smallest with a loop."
+ja.title = "いちばん速い配達"
+ja.text = "地図に n か所の地点と、両方向に通れる m 本の道があり、a と b の間の道は t 分かかります。配達員は地点1から出発します。それぞれの地点までの最短の時間を求めてください。"
+ja.input = "1行目に整数 n と m、続く m 行に整数 a、b、t(a ≠ b)が与えられます。2つの地点の間に道が何本もあることがあります。"
+ja.output = "地点 1、2、…、n までの最短の時間を空白区切りで出力してください。行けない地点は `-1` です。"
+ja.note = "例1: 地点2へは3を通ると 1 + 2 = 3 分で、直接の道の4分より速いです。"
+ja.hint = "まだ時間が確定していない地点のうち、これ以上速く行けないと言い切れるのはどれですか？"
+ja.idea = "ダイクストラ法です。時間が最小の地点を確定し、その隣の地点を改善できないか試します。優先度付きキューを使います。n ≤ 500 なら、ループで最小を探しても十分速いです。"
+
+[[problem]]
+id = "gra07"
+level = 2
+type = "structure"
+limits = "1 ≤ n ≤ 1000"
+samples = [["7\n1 1 2 2 3 6", "3"], ["1", "0"]]
+tests = ["2\n1", "4\n1 1 1", "5\n1 2 3 4", "5\n5 1 1 1", "6\n3 1 3 6 1"]
+generate = '''
+add(100, [random.randint(1, i) for i in range(1, 100)])
+add(1000, [random.randint(max(1, i - 5), i) for i in range(1, 1000)])
+add(400, [i for i in range(1, 400)])
+'''
+solution = '''
+n = int(input())
+parents = [0, 0] + (list(map(int, input().split())) if n > 1 else [])
+children = [[] for _ in range(n + 1)]
+for person in range(2, n + 1):
+    children[parents[person]].append(person)
+level, height = [1], 0
+while True:
+    level = [child for person in level for child in children[person]]
+    if not level:
+        break
+    height += 1
+print(height)
+'''
+vi.title = "Cây gia phả"
+vi.text = "Gia phả của một dòng họ có n người, người 1 là cụ tổ. Mỗi người còn lại là con của đúng một người trong gia phả, và ai cũng là con cháu của cụ tổ. Hỏi có bao nhiêu đời sau cụ tổ?"
+vi.input = "Dòng đầu chứa số nguyên n. Nếu n > 1, dòng thứ hai chứa n − 1 số: cha (hoặc mẹ) của người 2, 3, …, n."
+vi.output = "Số đời sau cụ tổ (0 nếu chỉ có cụ tổ)."
+vi.note = "Ví dụ 1: 1 → 3 → 6 → 7 là chuỗi dài nhất."
+vi.hint = "Số của cha mẹ có luôn nhỏ hơn số của con không? Nếu không, bạn nên xét mọi người theo thứ tự nào?"
+vi.idea = "Lưu danh sách con của mỗi người, bắt đầu từ cụ tổ và đi xuống từng đời (BFS), đếm số đời. Cách khác: hàm đệ quy trả về 1 + chiều cao lớn nhất của các con."
+en.title = "Family tree"
+en.text = "A family tree has n people, and person 1 is the ancestor of all. Everybody else is the child of exactly one person in the tree and descends from person 1. How many generations are there after the ancestor?"
+en.input = "The first line has the whole number n. If n > 1, the second line has n − 1 numbers: the parent of person 2, 3, …, n."
+en.output = "The number of generations after the ancestor (0 if there is only the ancestor)."
+en.note = "Example 1: 1 → 3 → 6 → 7 is the longest chain."
+en.hint = "Does a parent always have a smaller number than the child? If not, in which order should you go through the people?"
+en.idea = "Store the list of children of everybody, start with the ancestor and go down generation by generation (BFS), counting them. Or write a recursive function that returns 1 + the greatest height among the children."
+ja.title = "家系図"
+ja.text = "ある一族の家系図に n 人がいて、1番の人が全員の先祖です。ほかの人はみな、家系図の中のちょうど1人の子で、1番の人の子孫です。先祖のあとに何世代ありますか？"
+ja.input = "1行目に整数 n、n > 1 のとき2行目に2番、3番、…、n 番の人の親の番号が n − 1 個与えられます。"
+ja.output = "先祖のあとの世代の数を出力してください（先祖だけなら0）。"
+ja.note = "例1: 1 → 3 → 6 → 7 が最も長いつながりです。"
+ja.hint = "親の番号はいつも子の番号より小さいですか？そうでないなら、どの順番で見ていけばよいですか？"
+ja.idea = "1人ずつ子の一覧を作り、先祖から始めて1世代ずつ下へ進み（BFS）、世代を数えます。子の高さの最大値に1を足して返す再帰関数でもかまいません。"
+
+[[problem]]
+id = "gra08"
+level = 3
+type = "optimum"
+limits = "1 ≤ n ≤ 500; 0 ≤ m ≤ 2000; 1 ≤ c ≤ 10⁶"
+samples = [["4 5\n1 2 3\n2 3 1\n3 4 4\n4 1 2\n1 3 5", "6"], ["3 1\n1 2 7", "-1"]]
+tests = ["1 0", "2 2\n1 2 9\n1 2 4", "4 3\n1 2 1\n1 3 1\n1 4 1", "4 6\n1 2 1\n1 3 1\n1 4 1\n2 3 1\n2 4 1\n3 4 1", "5 4\n1 2 1\n2 3 1\n3 1 1\n4 5 1"]
+generate = '''
+def cables(n, extra, highest):
+    lines = [[i, random.randint(1, i - 1), random.randint(1, highest)] for i in range(2, n + 1)]
+    lines += [[*random.sample(range(1, n + 1), 2), random.randint(1, highest)] for _ in range(extra)]
+    random.shuffle(lines)
+    add([n, len(lines)], *lines)
+
+cables(40, 80, 100)
+cables(500, 1500, 10**6)
+cables(300, 0, 1000)
+'''
+solution = '''
+n, m = map(int, input().split())
+cables = sorted(tuple(map(int, input().split()))[::-1] for _ in range(m))
+group = list(range(n + 1))
+
+def leader(house):
+    while group[house] != house:
+        group[house] = group[group[house]]
+        house = group[house]
+    return house
+
+cost, used = 0, 0
+for c, b, a in cables:
+    a, b = leader(a), leader(b)
+    if a != b:
+        group[a] = b
+        cost += c
+        used += 1
+print(cost if used == n - 1 else -1)
+'''
+vi.title = "Kéo điện về làng"
+vi.text = "Làng có n ngôi nhà. Có m đoạn dây có thể kéo, đoạn nối nhà a và nhà b tốn c nghìn đồng. Hãy chọn các đoạn dây sao cho mọi nhà được nối với nhau (trực tiếp hoặc qua nhà khác) với tổng chi phí ít nhất."
+vi.input = "Dòng đầu chứa hai số nguyên n và m. Mỗi dòng trong m dòng tiếp theo chứa ba số nguyên a, b và c với a ≠ b."
+vi.output = "Tổng chi phí ít nhất, hoặc `-1` nếu không thể nối hết các nhà."
+vi.note = "Ví dụ 1: chọn các đoạn có chi phí 1, 2 và 3."
+vi.hint = "Khi nào thì kéo thêm một đoạn dây là lãng phí, dù nó rất rẻ?"
+vi.idea = "Thuật toán Kruskal: xét các đoạn dây từ rẻ đến đắt và chỉ kéo khi nó nối hai cụm nhà còn tách rời. Dùng cấu trúc union-find để biết hai nhà đã cùng cụm chưa. Cần đúng n − 1 đoạn dây."
+en.title = "Power for the village"
+en.text = "A village has n houses. There are m cables that could be laid; the one between house a and house b costs c thousand dong. Choose cables so that all houses are connected (directly or through other houses) for the lowest total cost."
+en.input = "The first line has two whole numbers n and m. Each of the next m lines has three whole numbers a, b and c with a ≠ b."
+en.output = "The lowest total cost, or `-1` if the houses cannot all be connected."
+en.note = "Example 1: take the cables for 1, 2 and 3."
+en.hint = "When is another cable a waste of money, however cheap it is?"
+en.idea = "Kruskal's algorithm: go through the cables from cheap to expensive and lay one only if it joins two separate groups of houses. A union-find structure tells whether two houses are already in the same group. Exactly n − 1 cables are needed."
+ja.title = "村に電気を"
+ja.text = "村に n 軒の家があります。引くことのできる電線が m 本あり、家 a と家 b を結ぶ電線には c 千ドンかかります。すべての家が（直接、またはほかの家を通して）つながるように、費用の合計が最小になる電線を選んでください。"
+ja.input = "1行目に整数 n と m、続く m 行に整数 a、b、c(a ≠ b)が与えられます。"
+ja.output = "費用の合計の最小値を出力してください。すべてをつなげないときは `-1` です。"
+ja.note = "例1: 費用が1、2、3の電線を選びます。"
+ja.hint = "どんなに安くても、もう1本引くのがむだになるのはどんなときですか？"
+ja.idea = "クラスカル法です。安い電線から順に見て、離れている2つのグループを結ぶときだけ引きます。2軒が同じグループかどうかは Union-Find で調べます。必要な電線はちょうど n − 1 本です。"
+
+[[problem]]
+id = "gra09"
+level = 2
+type = "search"
+limits = "1 ≤ n ≤ 1000; 0 ≤ m ≤ 2000"
+samples = [["4 3\n1 2\n2 3\n3 4", "YES"], ["3 3\n1 2\n2 3\n3 1", "NO"]]
+tests = ["1 0", "4 4\n1 2\n2 3\n3 4\n4 1", "5 5\n1 2\n2 3\n3 4\n4 5\n5 1", "6 4\n1 2\n4 5\n5 6\n6 4", "7 3\n1 2\n3 4\n5 6", "4 4\n1 3\n1 4\n2 3\n2 4"]
+generate = '''
+def rivals(n, m, odd):
+    side = [random.random() < 0.5 for _ in range(n + 1)]
+    lines = []
+    while len(lines) < m:
+        a, b = random.sample(range(1, n + 1), 2)
+        if side[a] != side[b]:
+            lines.append([a, b])
+    if odd:
+        same = [i for i in range(1, n + 1) if side[i]]
+        lines[-1] = random.sample(same, 2)
+    add([n, m], *lines)
+
+rivals(50, 90, False)
+rivals(1000, 2000, False)
+rivals(1000, 2000, True)
+'''
+solution = '''
+n, m = map(int, input().split())
+near = [[] for _ in range(n + 1)]
+for _ in range(m):
+    a, b = map(int, input().split())
+    near[a].append(b)
+    near[b].append(a)
+team, possible = [None] * (n + 1), True
+for start in range(1, n + 1):
+    if team[start] is not None:
+        continue
+    team[start] = 0
+    waiting = [start]
+    while waiting:
+        person = waiting.pop()
+        for other in near[person]:
+            if team[other] is None:
+                team[other] = 1 - team[person]
+                waiting.append(other)
+            elif team[other] == team[person]:
+                possible = False
+print("YES" if possible else "NO")
+'''
+vi.title = "Chia lớp thành hai đội"
+vi.text = "Lớp có n học sinh và m cặp đang giận nhau. Có thể chia lớp thành hai đội sao cho không cặp nào giận nhau ở cùng một đội không? Hai đội không cần đông bằng nhau."
+vi.input = "Dòng đầu chứa hai số nguyên n và m. Mỗi dòng trong m dòng tiếp theo chứa hai học sinh khác nhau a và b đang giận nhau."
+vi.output = "In `YES` nếu chia được, ngược lại in `NO`."
+vi.hint = "Nếu xếp học sinh 1 vào đội A thì những ai bắt buộc phải ở đội B? Rồi sau đó thì sao?"
+vi.idea = "Tô hai màu cho đồ thị: chọn đội cho một người, rồi dùng BFS hoặc DFS xếp mọi người giận người đó vào đội còn lại. Nếu gặp hai người giận nhau cùng đội thì không chia được. Nhớ làm lại với từng nhóm chưa xét."
+en.title = "Two teams"
+en.text = "A class has n pupils and m pairs who are angry with each other. Can the class be split into two teams so that no such pair is in the same team? The teams need not be equally large."
+en.input = "The first line has two whole numbers n and m. Each of the next m lines has two different pupils a and b who are angry with each other."
+en.output = "Print `YES` if it is possible, otherwise `NO`."
+en.hint = "If pupil 1 goes to team A, who must go to team B? And what follows from that?"
+en.idea = "Colour the graph with two colours: choose a team for one person, then use BFS or DFS to put everyone angry with them into the other team. If two angry people end up in the same team, it is impossible. Repeat this for every part not visited yet."
+ja.title = "2つのチーム"
+ja.text = "クラスに n 人の生徒がいて、けんか中の組が m 組あります。けんか中の2人が同じチームにならないように、クラスを2つのチームに分けられますか？チームの人数は同じでなくてもかまいません。"
+ja.input = "1行目に整数 n と m、続く m 行にけんか中の異なる2人 a と b が与えられます。"
+ja.output = "分けられるなら `YES`、分けられないなら `NO` を出力してください。"
+ja.hint = "生徒1をチーム A に入れると、誰がチーム B に決まりますか？そのあとはどうなりますか？"
+ja.idea = "グラフを2色で塗り分けます。1人のチームを決め、BFS か DFS で、その人とけんか中の人をもう一方のチームに入れていきます。けんか中の2人が同じチームになったら不可能です。まだ見ていないかたまりごとに繰り返します。"
+
+[[problem]]
+id = "gra10"
+level = 2
+type = "counting"
+limits = "1 ≤ n ≤ 1000"
+samples = [["5\n1 1 2 3", "4 1 1 0 0"], ["1", "0"]]
+tests = ["2\n1", "4\n1 1 1", "5\n1 2 3 4", "5\n5 1 1 1", "7\n1 2 2 1 5 5"]
+generate = '''
+add(60, [random.randint(1, i) for i in range(1, 60)])
+add(1000, [random.randint(max(1, i // 2), i) for i in range(1, 1000)])
+add(400, [i for i in range(1, 400)])
+'''
+solution = '''
+n = int(input())
+bosses = [0, 0] + (list(map(int, input().split())) if n > 1 else [])
+team = [[] for _ in range(n + 1)]
+for person in range(2, n + 1):
+    team[bosses[person]].append(person)
+order = [1]
+for person in order:
+    order += team[person]
+below = [0] * (n + 1)
+for person in reversed(order[1:]):
+    below[bosses[person]] += below[person] + 1
+print(*below[1:])
+'''
+vi.title = "Mỗi sếp có bao nhiêu nhân viên?"
+vi.text = "Công ty có n người, người 1 là giám đốc. Mỗi người khác có đúng một sếp trực tiếp. Với mỗi người, hãy đếm số nhân viên cấp dưới, cả trực tiếp lẫn gián tiếp."
+vi.input = "Dòng đầu chứa số nguyên n. Nếu n > 1, dòng thứ hai chứa n − 1 số: sếp trực tiếp của người 2, 3, …, n."
+vi.output = "n số cách nhau một dấu cách: số cấp dưới của người 1, 2, …, n."
+vi.hint = "Nếu đã biết số cấp dưới của từng nhân viên trực tiếp, bạn tính cho sếp của họ thế nào?"
+vi.idea = "Số cấp dưới của một người bằng tổng của (số cấp dưới + 1) trên mọi nhân viên trực tiếp. Tính từ dưới lên: dùng đệ quy, hoặc duyệt BFS từ giám đốc rồi xét theo thứ tự ngược lại."
+en.title = "How many people work for each boss?"
+en.text = "A company has n people, and person 1 is the director. Everybody else has exactly one direct boss. For every person count all people below them, direct and indirect."
+en.input = "The first line has the whole number n. If n > 1, the second line has n − 1 numbers: the direct boss of person 2, 3, …, n."
+en.output = "n numbers separated by spaces: the number of people below person 1, 2, …, n."
+en.hint = "If you know the number for every direct employee, how do you get the number for their boss?"
+en.idea = "The number for a person is the sum of (number + 1) over all direct employees. Compute from the bottom up: with recursion, or by going through a BFS order from the director in reverse."
+ja.title = "上司ごとの部下の数"
+ja.text = "会社に n 人がいて、1番の人が社長です。ほかの人にはちょうど1人の直属の上司がいます。それぞれの人について、直接と間接の部下をすべて数えてください。"
+ja.input = "1行目に整数 n、n > 1 のとき2行目に2番、3番、…、n 番の人の直属の上司の番号が n − 1 個与えられます。"
+ja.output = "1番、2番、…、n 番の人の部下の数を空白区切りで出力してください。"
+ja.hint = "直属の部下それぞれの部下の数が分かっているとき、その上司の数はどう求めますか？"
+ja.idea = "ある人の部下の数は、直属の部下全員についての（部下の数 + 1）の合計です。下から順に計算します。再帰を使うか、社長からの BFS の順番を逆にたどります。"

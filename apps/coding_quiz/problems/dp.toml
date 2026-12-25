@@ -1,0 +1,510 @@
+[group]
+vi = "Quy hoạch động"
+en = "Dynamic programming"
+ja = "動的計画法"
+
+[[problem]]
+id = "dp01"
+level = 1
+type = "counting"
+limits = "1 ≤ n ≤ 50"
+samples = [["4", "5"], ["1", "1"]]
+tests = ["2", "3", "5", "10", "30", "49", "50"]
+solution = '''
+ways, previous = 1, 1
+for _ in range(int(input()) - 1):
+    ways, previous = ways + previous, ways
+print(ways)
+'''
+vi.title = "Leo cầu thang"
+vi.text = "Cầu thang có n bậc. Mỗi bước bạn leo 1 hoặc 2 bậc. Hỏi có bao nhiêu cách leo lên đến bậc cuối cùng?"
+vi.input = "Một số nguyên n."
+vi.output = "Số cách leo."
+vi.note = "Ví dụ 1: 1+1+1+1, 1+1+2, 1+2+1, 2+1+1 và 2+2."
+vi.hint = "Ngay trước khi đến bậc n, bạn có thể đang đứng ở những bậc nào?"
+vi.idea = "Bước cuối cùng đi từ bậc n − 1 hoặc n − 2, nên số cách f(n) = f(n − 1) + f(n − 2). Tính từ nhỏ đến lớn và lưu kết quả; gọi đệ quy không lưu sẽ quá chậm khi n = 50. Đáp án vượt 32 bit."
+en.title = "Climbing stairs"
+en.text = "A staircase has n steps. With every move you climb 1 or 2 steps. In how many ways can you reach the last step?"
+en.input = "One whole number n."
+en.output = "The number of ways."
+en.note = "Example 1: 1+1+1+1, 1+1+2, 1+2+1, 2+1+1 and 2+2."
+en.hint = "Just before you reach step n, on which steps can you be standing?"
+en.idea = "The last move comes from step n − 1 or n − 2, so f(n) = f(n − 1) + f(n − 2). Compute from small to large and store the results; recursion without storing is far too slow for n = 50. The answer needs more than 32 bits."
+ja.title = "階段の上り方"
+ja.text = "階段が n 段あります。1回に1段または2段上れます。最後の段に着く上り方は何通りありますか？"
+ja.input = "整数 n が与えられます。"
+ja.output = "上り方の数を出力してください。"
+ja.note = "例1: 1+1+1+1、1+1+2、1+2+1、2+1+1、2+2 です。"
+ja.hint = "n 段目に着く直前、あなたは何段目にいる可能性がありますか？"
+ja.idea = "最後の1回は n − 1 段目か n − 2 段目からなので、f(n) = f(n − 1) + f(n − 2) です。小さいほうから計算して結果を保存します。保存しない再帰は n = 50 では遅すぎます。答えは32ビットを超えます。"
+
+[[problem]]
+id = "dp02"
+level = 2
+type = "optimum"
+limits = "1 ≤ n ≤ 1000; −10⁶ ≤ aᵢ ≤ 10⁶"
+samples = [["8\n-2 3 -1 4 -6 5 1 -3", "6"], ["3\n-5 -2 -9", "-2"]]
+tests = ["1\n-7", "1\n4", "4\n1 2 3 4", "5\n5 -10 6 -1 2", "6\n0 0 -1 0 0 0", "4\n-1 0 -1 -1"]
+generate = '''
+add(200, numbers(200, -100, 100))
+add(1000, numbers(1000, -10**6, 10**6))
+'''
+solution = '''
+input()
+best = current = None
+for x in map(int, input().split()):
+    current = x if current is None else max(x, current + x)
+    best = current if best is None else max(best, current)
+print(best)
+'''
+vi.title = "Giai đoạn lãi nhất"
+vi.text = "Một quán trà sữa ghi lại số tiền lãi (số âm là lỗ) của n ngày. Hãy tìm một khoảng gồm ít nhất một ngày liên tiếp có tổng tiền lãi lớn nhất."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa n số nguyên."
+vi.output = "Tổng lãi lớn nhất."
+vi.note = "Ví dụ 1: 3 − 1 + 4 = 6, hoặc 5 + 1 = 6."
+vi.hint = "Khi tổng của các ngày trước đó là số âm, có nên giữ chúng lại cho ngày hôm nay không?"
+vi.idea = "Gọi f(i) là tổng lớn nhất của khoảng kết thúc ở ngày i: f(i) = max(aᵢ, f(i − 1) + aᵢ). Đáp án là giá trị lớn nhất của mọi f(i). Khi mọi số đều âm, đáp án cũng âm, nên đừng khởi tạo bằng 0."
+en.title = "The most profitable period"
+en.text = "A tea shop noted its profit (negative for a loss) on n days. Find a period of at least one day in a row with the largest total profit."
+en.input = "The first line has the whole number n, the second line n whole numbers."
+en.output = "The largest total profit."
+en.note = "Example 1: 3 − 1 + 4 = 6, or 5 + 1 = 6."
+en.hint = "If the days before add up to a negative number, is it worth keeping them for today?"
+en.idea = "Let f(i) be the largest sum of a period that ends on day i: f(i) = max(aᵢ, f(i − 1) + aᵢ). The answer is the largest f(i). If all numbers are negative, so is the answer, so do not start with 0."
+ja.title = "いちばんもうかった期間"
+ja.text = "ミルクティーの店が n 日間の利益（損失は負の数）を記録しました。1日以上の連続した期間のうち、利益の合計が最大になるものを求めてください。"
+ja.input = "1行目に整数 n、2行目に n 個の整数が与えられます。"
+ja.output = "利益の合計の最大値を出力してください。"
+ja.note = "例1: 3 − 1 + 4 = 6、または 5 + 1 = 6 です。"
+ja.hint = "それまでの日の合計が負のとき、それを今日につなげる意味はありますか？"
+ja.idea = "f(i) を i 日目で終わる期間の最大の合計とすると、f(i) = max(aᵢ, f(i − 1) + aᵢ) です。すべての f(i) の最大値が答えです。すべて負なら答えも負なので、0から始めないようにします。"
+
+[[problem]]
+id = "dp03"
+level = 1
+type = "optimum"
+limits = "1 ≤ n ≤ 1000; 0 ≤ aᵢ ≤ 10⁶"
+samples = [["5\n10 30 40 20 50", "40"], ["1\n7", "0"]]
+tests = ["2\n5 9", "3\n10 100 10", "4\n1 1 1 1", "6\n30 10 60 10 60 50", "5\n0 1000000 0 1000000 0"]
+generate = '''
+add(100, numbers(100, 0, 100))
+add(1000, numbers(1000, 0, 10**6))
+'''
+solution = '''
+n = int(input())
+a = list(map(int, input().split()))
+cost = [0] * n
+for i in range(1, n):
+    cost[i] = cost[i - 1] + abs(a[i] - a[i - 1])
+    if i > 1:
+        cost[i] = min(cost[i], cost[i - 2] + abs(a[i] - a[i - 2]))
+print(cost[-1])
+'''
+vi.title = "Chú ếch tiết kiệm sức"
+vi.text = "Chú ếch muốn đi từ mỏm đá thứ nhất đến mỏm đá thứ n. Mỗi lần nhảy, ếch sang mỏm kế tiếp hoặc bỏ qua một mỏm. Nhảy từ mỏm cao x sang mỏm cao y tốn |x − y| sức. Hãy tìm tổng sức ít nhất."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa độ cao của n mỏm đá."
+vi.output = "Tổng sức ít nhất."
+vi.note = "Ví dụ 1: 10 → 30 → 20 → 50 tốn 20 + 10 + 30 = 60, còn 10 → 30 → 40 → 50 chỉ tốn 40."
+vi.hint = "Nếu đã biết chi phí ít nhất để đến mỏm i − 1 và i − 2, bạn tính cho mỏm i thế nào?"
+vi.idea = "f(i) = min(f(i − 1) + |aᵢ − aᵢ₋₁|, f(i − 2) + |aᵢ − aᵢ₋₂|), với f(1) = 0. Mỏm thứ hai chỉ đến được từ mỏm thứ nhất."
+en.title = "The lazy frog"
+en.text = "A frog wants to get from the first rock to rock n. With each jump it reaches the next rock or skips one. A jump from a rock of height x to one of height y costs |x − y| units of energy. Find the smallest total."
+en.input = "The first line has the whole number n, the second line the heights of the n rocks."
+en.output = "The smallest total energy."
+en.note = "Example 1: 10 → 30 → 20 → 50 costs 20 + 10 + 30 = 60, but 10 → 30 → 40 → 50 only 40."
+en.hint = "If you know the lowest cost for the rocks i − 1 and i − 2, how do you compute it for rock i?"
+en.idea = "f(i) = min(f(i − 1) + |aᵢ − aᵢ₋₁|, f(i − 2) + |aᵢ − aᵢ₋₂|) with f(1) = 0. The second rock can be reached only from the first."
+ja.title = "省エネのカエル"
+ja.text = "カエルが1番目の岩から n 番目の岩まで行きます。1回のジャンプで、次の岩か、1つ飛ばした岩へ移れます。高さ x の岩から高さ y の岩へ跳ぶと |x − y| の体力を使います。使う体力の合計の最小値を求めてください。"
+ja.input = "1行目に整数 n、2行目に n 個の岩の高さが与えられます。"
+ja.output = "体力の合計の最小値を出力してください。"
+ja.note = "例1: 10 → 30 → 20 → 50 は 20 + 10 + 30 = 60 ですが、10 → 30 → 40 → 50 なら40で済みます。"
+ja.hint = "岩 i − 1 と i − 2 までの最小の体力が分かっているとき、岩 i ではどう計算しますか？"
+ja.idea = "f(1) = 0 として、f(i) = min(f(i − 1) + |aᵢ − aᵢ₋₁|, f(i − 2) + |aᵢ − aᵢ₋₂|) です。2番目の岩には1番目からしか行けません。"
+
+[[problem]]
+id = "dp04"
+level = 2
+type = "optimum"
+limits = "1 ≤ n ≤ 1000; 0 ≤ aᵢ ≤ 10⁶"
+samples = [["5\n6 2 5 9 3", "15"], ["1\n8", "8"]]
+tests = ["2\n3 10", "3\n1 5 1", "4\n9 1 1 9", "4\n0 0 0 0", "7\n2 7 9 3 1 8 8"]
+generate = '''
+add(100, numbers(100, 0, 100))
+add(1000, numbers(1000, 0, 10**6))
+'''
+solution = '''
+input()
+work = rest = 0
+for x in map(int, input().split()):
+    work, rest = rest + x, max(work, rest)
+print(max(work, rest))
+'''
+vi.title = "Không làm hai ngày liền"
+vi.text = "Bạn nhận việc làm thêm trong n ngày, ngày thứ i được trả aᵢ nghìn đồng. Để giữ sức khỏe, bạn không làm hai ngày liên tiếp. Hỏi kiếm được nhiều nhất bao nhiêu?"
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa tiền công của n ngày."
+vi.output = "Số tiền nhiều nhất (nghìn đồng)."
+vi.note = "Ví dụ 1: làm ngày 1 và ngày 4, được 6 + 9 = 15."
+vi.hint = "Với dãy 9 1 1 9, cách chọn xen kẽ các ngày lẻ hoặc các ngày chẵn có cho kết quả tốt nhất không?"
+vi.idea = "Với mỗi ngày giữ hai giá trị: tiền nhiều nhất nếu làm ngày đó và nếu nghỉ ngày đó. Làm hôm nay = nghỉ hôm qua + aᵢ; nghỉ hôm nay = giá trị lớn hơn của làm hoặc nghỉ hôm qua."
+en.title = "No two days in a row"
+en.text = "You are offered work on n days, day i paying aᵢ thousand dong. To stay healthy you never work on two days in a row. What is the most you can earn?"
+en.input = "The first line has the whole number n, the second line the pay for the n days."
+en.output = "The greatest amount (in thousand dong)."
+en.note = "Example 1: work on days 1 and 4 for 6 + 9 = 15."
+en.hint = "For 9 1 1 9, does working on all odd days or on all even days give the best result?"
+en.idea = "For every day keep two values: the most money if you work that day and if you rest. Working today = resting yesterday + aᵢ; resting today = the larger of working or resting yesterday."
+ja.title = "2日続けては働かない"
+ja.text = "n 日間のアルバイトがあり、i 日目の給料は aᵢ 千ドンです。健康のため、2日続けては働きません。最大でいくらかせげますか？"
+ja.input = "1行目に整数 n、2行目に n 日間の給料が与えられます。"
+ja.output = "最大の金額（千ドン）を出力してください。"
+ja.note = "例1: 1日目と4日目に働き、6 + 9 = 15 です。"
+ja.hint = "9 1 1 9 のとき、奇数日だけ、または偶数日だけ働くのが最も良い方法ですか？"
+ja.idea = "日ごとに、働いた場合の最大額と休んだ場合の最大額の2つを持ちます。今日働く = 昨日休んだ額 + aᵢ、今日休む = 昨日働いた額と休んだ額の大きいほうです。"
+
+[[problem]]
+id = "dp05"
+level = 2
+type = "counting"
+limits = "1 ≤ n, m ≤ 50"
+samples = [["3 3\n...\n.#.\n...", "2"], ["2 2\n.#\n#.", "0"]]
+tests = ["1 1\n.", "1 1\n#", "1 5\n.....", "2 2\n..\n..", "3 3\n...\n...\n..#", "4 5\n.....\n..#..\n#....\n.....", "2 3\n#..\n..."]
+generate = '''
+add([50, 50], *["." * 50 for _ in range(50)])
+rows = [word(50, "." * 14 + "#") for _ in range(50)]
+rows[0] = "...." + rows[0][4:]
+rows[-1] = rows[-1][:-4] + "...."
+add([50, 50], *rows)
+'''
+solution = '''
+n, m = map(int, input().split())
+ways = [1] + [0] * (m - 1)
+for _ in range(n):
+    for j, cell in enumerate(input()):
+        if cell == "#":
+            ways[j] = 0
+        elif j:
+            ways[j] = (ways[j] + ways[j - 1]) % (10**9 + 7)
+print(ways[-1])
+'''
+vi.title = "Robot đi trong kho"
+vi.text = "Robot đứng ở góc trên bên trái của nhà kho n × m ô và cần đến góc dưới bên phải. Robot chỉ đi sang phải hoặc xuống dưới một ô. `.` là ô trống, `#` là kệ hàng không đi qua được. Hỏi có bao nhiêu đường đi khác nhau?"
+vi.input = "Dòng đầu chứa hai số nguyên n và m. Mỗi dòng trong n dòng tiếp theo là một xâu m kí tự."
+vi.output = "Số đường đi, lấy phần dư khi chia cho 10⁹ + 7."
+vi.hint = "Robot có thể đến một ô từ những ô nào? Có kệ hàng nào nằm ngay ở ô xuất phát hoặc ô đích không?"
+vi.idea = "Số đường đến một ô trống bằng số đường đến ô phía trên cộng số đường đến ô bên trái; ô có kệ hàng có 0 đường. Sau mỗi phép cộng, lấy phần dư cho 10⁹ + 7."
+en.title = "A robot in the warehouse"
+en.text = "A robot stands in the top left corner of a warehouse with n × m cells and must reach the bottom right corner. It moves only one cell to the right or down. `.` is free, `#` is a shelf that blocks the way. How many different paths are there?"
+en.input = "The first line has two whole numbers n and m. Each of the next n lines is a text of m characters."
+en.output = "The number of paths, as the remainder when divided by 10⁹ + 7."
+en.hint = "From which cells can the robot enter a cell? Could there be a shelf on the start or on the goal?"
+en.idea = "The number of paths to a free cell is the number for the cell above plus the number for the cell on the left; a shelf has 0. Take the remainder by 10⁹ + 7 after every addition."
+ja.title = "倉庫のロボット"
+ja.text = "n × m マスの倉庫の左上のすみにロボットがいて、右下のすみまで行きます。右か下へ1マスずつしか動けません。`.` は空きマス、`#` は通れない棚です。道順は何通りありますか？"
+ja.input = "1行目に整数 n と m、続く n 行にそれぞれ m 文字の文字列が与えられます。"
+ja.output = "道順の数を 10⁹ + 7 で割った余りを出力してください。"
+ja.hint = "ロボットはどのマスからあるマスに入れますか？出発点やゴールに棚があることはありませんか？"
+ja.idea = "空きマスへの道順の数は、上のマスの数と左のマスの数の和です。棚のマスは0通りです。足すたびに 10⁹ + 7 で割った余りを取ります。"
+
+[[problem]]
+id = "dp06"
+level = 2
+type = "optimum"
+limits = "1 ≤ n, m ≤ 50; 0 ≤ aᵢⱼ ≤ 10⁶"
+samples = [["3 3\n1 3 1\n1 5 1\n4 2 1", "7"], ["1 3\n4 5 6", "15"]]
+tests = ["1 1\n9", "3 1\n1\n2\n3", "2 2\n1 100\n1 1", "3 4\n1 1 9 9\n9 1 9 9\n9 1 1 1", "2 5\n0 0 0 0 0\n5 5 5 5 0"]
+generate = '''
+for n, m, high in ((15, 20, 100), (50, 50, 1000), (50, 40, 10**6)):
+    add([n, m], *[numbers(m, 0, high) for _ in range(n)])
+'''
+solution = '''
+n, m = map(int, input().split())
+best = None
+for _ in range(n):
+    row = list(map(int, input().split()))
+    for j in range(m):
+        before = [value for value in (best[j] if best else None, row[j - 1] if j else None) if value is not None]
+        row[j] += min(before, default=0)
+    best = row
+print(best[-1])
+'''
+vi.title = "Đường đi ít phí nhất"
+vi.text = "Khu phố được chia thành n × m ô, đi qua ô (i, j) phải trả phí aᵢⱼ. Bạn đi từ ô góc trên bên trái đến ô góc dưới bên phải, mỗi bước sang phải hoặc xuống dưới. Hãy tìm tổng phí ít nhất, tính cả ô đầu và ô cuối."
+vi.input = "Dòng đầu chứa hai số nguyên n và m. Mỗi dòng trong n dòng tiếp theo chứa m số nguyên."
+vi.output = "Tổng phí ít nhất."
+vi.note = "Ví dụ 1: 1 + 3 + 1 + 1 + 1 = 7."
+vi.hint = "Luôn bước sang ô kề có phí nhỏ hơn có phải lúc nào cũng tốt nhất không? Hãy thử tìm một bảng 2 × 3 làm cách đó sai."
+vi.idea = "f(i, j) = aᵢⱼ + min(f(i − 1, j), f(i, j − 1)). Hàng đầu chỉ đến được từ bên trái, cột đầu chỉ đến được từ bên trên."
+en.title = "The cheapest way"
+en.text = "A district is divided into n × m blocks, and passing block (i, j) costs aᵢⱼ. You go from the top left block to the bottom right one, each step to the right or down. Find the lowest total, including the first and the last block."
+en.input = "The first line has two whole numbers n and m. Each of the next n lines has m whole numbers."
+en.output = "The lowest total cost."
+en.note = "Example 1: 1 + 3 + 1 + 1 + 1 = 7."
+en.hint = "Is it always best to step to the cheaper neighbour? Try to find a 2 × 3 table where this goes wrong."
+en.idea = "f(i, j) = aᵢⱼ + min(f(i − 1, j), f(i, j − 1)). The first row can be reached only from the left, the first column only from above."
+ja.title = "いちばん安い道"
+ja.text = "町が n × m の区画に分かれていて、区画 (i, j) を通ると aᵢⱼ の料金がかかります。左上の区画から右下の区画まで、右か下へ1つずつ進みます。最初と最後の区画も含めた料金の合計の最小値を求めてください。"
+ja.input = "1行目に整数 n と m、続く n 行にそれぞれ m 個の整数が与えられます。"
+ja.output = "料金の合計の最小値を出力してください。"
+ja.note = "例1: 1 + 3 + 1 + 1 + 1 = 7。"
+ja.hint = "いつも安いほうの隣へ進むのが最も良いですか？それでは失敗する 2 × 3 の表を探してみましょう。"
+ja.idea = "f(i, j) = aᵢⱼ + min(f(i − 1, j), f(i, j − 1)) です。最初の行には左からしか、最初の列には上からしか行けません。"
+
+[[problem]]
+id = "dp07"
+level = 2
+type = "optimum"
+limits = "1 ≤ n ≤ 50; 1 ≤ w ≤ 1000; 1 ≤ wᵢ ≤ 1000; 1 ≤ vᵢ ≤ 10⁶"
+samples = [["4 7\n6 13\n4 8\n3 6\n5 12", "14"], ["1 3\n4 100", "0"]]
+tests = ["1 4\n4 9", "3 6\n1 1\n2 2\n3 3", "3 5\n3 4\n3 4\n2 3", "2 10\n10 5\n1 4", "5 10\n5 10\n4 40\n6 30\n3 50\n2 5"]
+generate = '''
+add([20, 100], *[[random.randint(1, 40), random.randint(1, 100)] for _ in range(20)])
+add([50, 1000], *[[random.randint(1, 200), random.randint(1, 10**6)] for _ in range(50)])
+add([50, 999], *[[random.randint(20, 1000), random.randint(1, 1000)] for _ in range(50)])
+'''
+solution = '''
+n, w = map(int, input().split())
+best = [0] * (w + 1)
+for _ in range(n):
+    weight, value = map(int, input().split())
+    for load in range(w, weight - 1, -1):
+        best[load] = max(best[load], best[load - weight] + value)
+print(best[w])
+'''
+vi.title = "Xếp ba lô"
+vi.text = "Bạn chuẩn bị đi cắm trại với ba lô chịu được w kg. Có n món đồ, món thứ i nặng wᵢ kg và có giá trị vᵢ. Mỗi món chỉ có một cái, mang cả món hoặc không mang. Hãy tìm tổng giá trị lớn nhất mang theo được."
+vi.input = "Dòng đầu chứa hai số nguyên n và w. Mỗi dòng trong n dòng tiếp theo chứa hai số nguyên wᵢ và vᵢ."
+vi.output = "Tổng giá trị lớn nhất."
+vi.note = "Ví dụ 1: chọn món 2 và 3, nặng 4 + 3 = 7 kg, giá trị 8 + 6 = 14."
+vi.hint = "Trong ví dụ 1, món có giá trị lớn nhất nặng 6 kg. Vì sao chọn nó trước lại không tốt?"
+vi.idea = "Gọi f(c) là giá trị lớn nhất với sức chứa c. Xét từng món: f(c) = max(f(c), f(c − wᵢ) + vᵢ), duyệt c từ w giảm xuống wᵢ để mỗi món chỉ được dùng một lần."
+en.title = "Packing a rucksack"
+en.text = "You are going camping with a rucksack that holds w kg. There are n things, thing i weighing wᵢ kg with the value vᵢ. There is one piece of each, to be taken whole or left behind. Find the greatest total value you can carry."
+en.input = "The first line has two whole numbers n and w. Each of the next n lines has two whole numbers wᵢ and vᵢ."
+en.output = "The greatest total value."
+en.note = "Example 1: take things 2 and 3 with 4 + 3 = 7 kg and the value 8 + 6 = 14."
+en.hint = "In example 1 the most valuable thing weighs 6 kg. Why is it a bad idea to take it first?"
+en.idea = "Let f(c) be the greatest value for the capacity c. For every thing set f(c) = max(f(c), f(c − wᵢ) + vᵢ), going with c from w down to wᵢ so that each thing is used only once."
+ja.title = "リュックに詰める"
+ja.text = "w kg まで入るリュックでキャンプに行きます。品物が n 個あり、i 番目は重さ wᵢ kg、価値 vᵢ です。どれも1つずつで、丸ごと持っていくか置いていくかです。持っていける価値の合計の最大値を求めてください。"
+ja.input = "1行目に整数 n と w、続く n 行にそれぞれ整数 wᵢ と vᵢ が与えられます。"
+ja.output = "価値の合計の最大値を出力してください。"
+ja.note = "例1: 2番目と3番目を選ぶと、重さ 4 + 3 = 7 kg、価値 8 + 6 = 14 です。"
+ja.hint = "例1で最も価値の高い品物は6 kg です。なぜそれを先に選ぶと良くないのでしょうか？"
+ja.idea = "f(c) を容量 c での最大の価値とします。品物ごとに f(c) = max(f(c), f(c − wᵢ) + vᵢ) とし、同じ品物を2回使わないように c を w から wᵢ まで減らしながら計算します。"
+
+[[problem]]
+id = "dp08"
+level = 2
+type = "optimum"
+limits = "1 ≤ n ≤ 1000; 1 ≤ aᵢ ≤ 10⁹"
+samples = [["8\n10 9 2 5 3 7 101 18", "4"], ["3\n5 5 5", "1"]]
+tests = ["1\n1", "5\n1 2 3 4 5", "5\n5 4 3 2 1", "6\n1 3 2 4 3 5", "7\n4 10 4 3 8 9 11"]
+generate = '''
+add(100, numbers(100, 1, 1000))
+add(1000, numbers(1000, 1, 10**9))
+add(1000, [i * 1000 + random.randint(1, 50000) for i in range(1000)])
+'''
+solution = '''
+from bisect import bisect_left
+input()
+tails = []
+for x in map(int, input().split()):
+    i = bisect_left(tails, x)
+    tails[i:i + 1] = [x]
+print(len(tails))
+'''
+vi.title = "Dãy con tăng dài nhất"
+vi.text = "n người xếp thành hàng ngang. Hãy mời một số người bước ra, giữ nguyên vị trí những người còn lại, sao cho chiều cao của họ tăng dần nghiêm ngặt từ trái sang phải. Hỏi giữ lại được nhiều nhất bao nhiêu người?"
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa chiều cao của n người từ trái sang phải."
+vi.output = "Số người nhiều nhất."
+vi.note = "Ví dụ 1: 2, 5, 7, 101 (hoặc 2, 3, 7, 18)."
+vi.hint = "Nếu biết độ dài tốt nhất kết thúc ở mỗi người đứng trước, bạn tính cho người thứ i thế nào?"
+vi.idea = "Gọi f(i) là độ dài lớn nhất của dãy tăng kết thúc ở người i: f(i) = 1 + max f(j) với j < i và aⱼ < aᵢ. Đáp án là giá trị lớn nhất của f. Với n = 1000, hai vòng lặp là đủ nhanh."
+en.title = "Longest increasing subsequence"
+en.text = "n people stand in a row. Ask some of them to step out, leaving the others in place, so that the heights of those who stay strictly increase from left to right. How many people can stay at most?"
+en.input = "The first line has the whole number n, the second line the heights of the n people from left to right."
+en.output = "The greatest number of people."
+en.note = "Example 1: 2, 5, 7, 101 (or 2, 3, 7, 18)."
+en.hint = "If you know the best length that ends at each person before, how do you compute it for person i?"
+en.idea = "Let f(i) be the greatest length of an increasing sequence that ends at person i: f(i) = 1 + max f(j) over j < i with aⱼ < aᵢ. The answer is the largest f. For n = 1000 two nested loops are fast enough."
+ja.title = "最長増加部分列"
+ja.text = "n 人が横に並んでいます。何人かに抜けてもらい、残った人の順番は変えずに、左から右へ身長が必ず高くなるようにします。最大で何人残せますか？"
+ja.input = "1行目に整数 n、2行目に n 人の身長が左から順に与えられます。"
+ja.output = "残せる最大の人数を出力してください。"
+ja.note = "例1: 2、5、7、101（または 2、3、7、18）です。"
+ja.hint = "前にいる各人で終わる最も良い長さが分かっているとき、i 番目の人ではどう計算しますか？"
+ja.idea = "f(i) を i 番目の人で終わる増加列の最大の長さとすると、f(i) = 1 + max f(j)（j < i かつ aⱼ < aᵢ）です。f の最大値が答えです。n = 1000 なら二重ループで十分速いです。"
+
+[[problem]]
+id = "dp09"
+level = 2
+type = "optimum"
+limits = "1 ≤ |a|, |b| ≤ 500"
+samples = [["abcbdab\nbdcaba", "4"], ["abc\nxyz", "0"]]
+tests = ["a\na", "a\nb", "abc\nabc", "aaaa\naa", "axbycz\nabc", "abcdef\nfedcba"]
+generate = '''
+add(word(80, "abcd"), word(100, "abcd"))
+add(word(500), word(500))
+add(word(500, "abc"), word(450, "abc"))
+'''
+solution = '''
+a, b = input(), input()
+previous = [0] * (len(b) + 1)
+for x in a:
+    row = [0]
+    for j, y in enumerate(b):
+        row.append(previous[j] + 1 if x == y else max(previous[j + 1], row[j]))
+    previous = row
+print(previous[-1])
+'''
+vi.title = "Dãy con chung dài nhất"
+vi.text = "Để đo độ giống nhau của hai đoạn văn, chương trình tìm dãy kí tự dài nhất xuất hiện trong cả hai theo đúng thứ tự, không nhất thiết liền nhau. Hãy tính độ dài của dãy đó cho hai xâu a và b."
+vi.input = "Dòng đầu chứa xâu a, dòng thứ hai chứa xâu b. Cả hai gồm chữ cái thường."
+vi.output = "Độ dài lớn nhất."
+vi.note = "Ví dụ 1: một dãy như vậy là `bcba`."
+vi.hint = "So sánh kí tự cuối của hai xâu: nếu giống nhau thì bài toán còn lại là gì? Nếu khác nhau thì có những khả năng nào?"
+vi.idea = "Gọi f(i, j) là đáp án cho i kí tự đầu của a và j kí tự đầu của b. Nếu kí tự thứ i và thứ j bằng nhau thì f(i, j) = f(i − 1, j − 1) + 1, ngược lại f(i, j) = max(f(i − 1, j), f(i, j − 1))."
+en.title = "Longest common subsequence"
+en.text = "To measure how similar two texts are, a program looks for the longest sequence of characters that appears in both in the same order, not necessarily side by side. Compute its length for the texts a and b."
+en.input = "The first line has the text a, the second line the text b, both in lower-case letters."
+en.output = "The greatest length."
+en.note = "Example 1: one such sequence is `bcba`."
+en.hint = "Compare the last characters of both texts. If they are equal, what is left to solve? If not, which possibilities are there?"
+en.idea = "Let f(i, j) be the answer for the first i characters of a and the first j of b. If characters i and j are equal, f(i, j) = f(i − 1, j − 1) + 1, otherwise f(i, j) = max(f(i − 1, j), f(i, j − 1))."
+ja.title = "最長共通部分列"
+ja.text = "2つの文章がどれくらい似ているかを測るため、両方に同じ順番で現れる最も長い文字の列を探します。文字は続いていなくてもかまいません。文字列 a と b について、その長さを求めてください。"
+ja.input = "1行目に文字列 a、2行目に文字列 b が与えられます。どちらも小文字の英字です。"
+ja.output = "最大の長さを出力してください。"
+ja.note = "例1: たとえば `bcba` です。"
+ja.hint = "2つの文字列の最後の文字を比べます。同じなら残りの問題は何ですか？違うならどんな可能性がありますか？"
+ja.idea = "f(i, j) を、a の先頭 i 文字と b の先頭 j 文字についての答えとします。i 文字目と j 文字目が等しければ f(i, j) = f(i − 1, j − 1) + 1、違えば f(i, j) = max(f(i − 1, j), f(i, j − 1)) です。"
+
+[[problem]]
+id = "dp10"
+level = 2
+type = "optimum"
+limits = "1 ≤ n ≤ 20; 1 ≤ s ≤ 5000; 1 ≤ cᵢ ≤ 5000"
+samples = [["3 6\n1 3 4", "2"], ["2 3\n2 4", "-1"]]
+tests = ["1 1\n1", "1 5\n2", "3 11\n1 2 5", "4 30\n1 10 15 25", "3 5000\n2 3 7", "2 4999\n2 4"]
+generate = '''
+add([8, 987], sorted(random.sample(range(5, 200), 8)))
+add([20, 5000], sorted(random.sample(range(50, 3000), 20)))
+'''
+solution = '''
+n, s = map(int, input().split())
+coins = list(map(int, input().split()))
+best = [0]
+for amount in range(1, s + 1):
+    best.append(min((best[amount - coin] for coin in coins if coin <= amount), default=s) + 1)
+print(best[s] if best[s] <= s else -1)
+'''
+vi.title = "Trả bằng ít xu nhất"
+vi.text = "Một nước có n loại xu với mệnh giá c₁, …, cₙ khác nhau, mỗi loại có vô số đồng. Hãy trả đúng số tiền s bằng ít đồng xu nhất."
+vi.input = "Dòng đầu chứa hai số nguyên n và s. Dòng thứ hai chứa n mệnh giá tăng dần."
+vi.output = "Số đồng xu ít nhất, hoặc `-1` nếu không trả đúng được."
+vi.note = "Ví dụ 1: 3 + 3 = 6. Nếu lấy đồng 4 trước thì phải dùng ba đồng."
+vi.hint = "Vì sao cách luôn chọn đồng lớn nhất cho kết quả sai ở ví dụ 1?"
+vi.idea = "Gọi f(x) là số xu ít nhất để trả x, f(0) = 0. Khi đó f(x) = 1 + min f(x − c) với mọi mệnh giá c ≤ x trả được. Tính lần lượt từ 1 đến s."
+en.title = "As few coins as possible"
+en.text = "A country has n kinds of coins with different values c₁, …, cₙ and an unlimited number of each. Pay exactly the amount s with as few coins as possible."
+en.input = "The first line has two whole numbers n and s, the second line the n values in increasing order."
+en.output = "The smallest number of coins, or `-1` if the exact amount is impossible."
+en.note = "Example 1: 3 + 3 = 6. Taking the 4 first would need three coins."
+en.hint = "Why does always taking the largest coin give a wrong result in example 1?"
+en.idea = "Let f(x) be the smallest number of coins for x, with f(0) = 0. Then f(x) = 1 + min f(x − c) over all values c ≤ x that can be paid. Compute from 1 to s."
+ja.title = "最少の硬貨で払う"
+ja.text = "ある国には、額面が c₁、…、cₙ の n 種類の硬貨があり、どれも何枚でも使えます。ちょうど s を、できるだけ少ない枚数で払ってください。"
+ja.input = "1行目に整数 n と s、2行目に n 個の額面が小さい順に与えられます。"
+ja.output = "最小の枚数を出力してください。ちょうど払えないときは `-1` です。"
+ja.note = "例1: 3 + 3 = 6 です。先に4を使うと3枚必要です。"
+ja.hint = "例1で、いつも最も大きい硬貨を選ぶ方法はなぜ間違った答えになりますか？"
+ja.idea = "f(x) を x を払う最小の枚数とし、f(0) = 0 とします。払える額面 c ≤ x のすべてについて f(x) = 1 + min f(x − c) です。1から s まで順に計算します。"
+
+[[problem]]
+id = "dp11"
+level = 3
+type = "counting"
+limits = "1 ≤ n ≤ 20; 1 ≤ s ≤ 5000; 1 ≤ cᵢ ≤ 5000"
+samples = [["3 5\n1 2 5", "4"], ["1 3\n2", "0"]]
+tests = ["1 1\n1", "2 4\n2 4", "3 10\n2 3 5", "4 100\n5 10 25 50", "1 5000\n1", "9 5000\n1 2 5 10 20 50 100 200 500"]
+generate = '''
+add([20, 5000], sorted(random.sample(range(1, 60), 20)))
+add([12, 777], sorted(random.sample(range(1, 100), 12)))
+'''
+solution = '''
+n, s = map(int, input().split())
+ways = [1] + [0] * s
+for coin in map(int, input().split()):
+    for amount in range(coin, s + 1):
+        ways[amount] = (ways[amount] + ways[amount - coin]) % (10**9 + 7)
+print(ways[s])
+'''
+vi.title = "Bao nhiêu cách trả tiền?"
+vi.text = "Có n loại xu với mệnh giá c₁, …, cₙ khác nhau, mỗi loại có vô số đồng. Hỏi có bao nhiêu cách trả đúng số tiền s? Hai cách chỉ khác nhau ở thứ tự đưa xu được coi là một."
+vi.input = "Dòng đầu chứa hai số nguyên n và s. Dòng thứ hai chứa n mệnh giá tăng dần."
+vi.output = "Số cách, lấy phần dư khi chia cho 10⁹ + 7."
+vi.note = "Ví dụ 1: 5, 2+2+1, 2+1+1+1 và 1+1+1+1+1."
+vi.hint = "Chương trình của bạn đếm 2 + 1 và 1 + 2 là một cách hay hai cách?"
+vi.idea = "Cho vòng lặp ngoài chạy theo từng loại xu, vòng trong chạy theo số tiền x: f(x) += f(x − c). Xét hết một loại xu rồi mới sang loại khác nên thứ tự không được tính. Khởi đầu f(0) = 1."
+en.title = "How many ways to pay?"
+en.text = "There are n kinds of coins with different values c₁, …, cₙ and an unlimited number of each. In how many ways can you pay exactly the amount s? Ways that differ only in the order of the coins count as one."
+en.input = "The first line has two whole numbers n and s, the second line the n values in increasing order."
+en.output = "The number of ways, as the remainder when divided by 10⁹ + 7."
+en.note = "Example 1: 5, 2+2+1, 2+1+1+1 and 1+1+1+1+1."
+en.hint = "Does your program count 2 + 1 and 1 + 2 as one way or as two?"
+en.idea = "Let the outer loop go over the kinds of coins and the inner loop over the amounts x: f(x) += f(x − c). One kind is finished before the next begins, so the order does not count. Start with f(0) = 1."
+ja.title = "支払い方は何通り？"
+ja.text = "額面が c₁、…、cₙ の n 種類の硬貨があり、どれも何枚でも使えます。ちょうど s を払う方法は何通りありますか？硬貨を出す順番だけが違うものは同じ方法とします。"
+ja.input = "1行目に整数 n と s、2行目に n 個の額面が小さい順に与えられます。"
+ja.output = "方法の数を 10⁹ + 7 で割った余りを出力してください。"
+ja.note = "例1: 5、2+2+1、2+1+1+1、1+1+1+1+1 です。"
+ja.hint = "あなたのプログラムは、2 + 1 と 1 + 2 を1通りと数えますか、2通りと数えますか？"
+ja.idea = "外側のループで硬貨の種類を、内側のループで金額 x を動かし、f(x) += f(x − c) とします。1種類を終えてから次の種類に進むので、順番の違いは数えられません。f(0) = 1 から始めます。"
+
+[[problem]]
+id = "dp12"
+level = 3
+type = "optimum"
+limits = "1 ≤ |a|, |b| ≤ 500"
+samples = [["kitten\nsitting", "3"], ["abc\nabc", "0"]]
+tests = ["a\nb", "a\nabc", "abc\na", "sunday\nsaturday", "intention\nexecution", "aaaa\nbbbb", "ab\nba"]
+generate = '''
+add(word(70, "abc"), word(90, "abc"))
+base = word(500)
+changed = [c for c in base if random.random() > 0.1]
+for _ in range(40):
+    changed[random.randrange(len(changed))] = random.choice("xyz")
+add(base, "".join(changed))
+'''
+solution = '''
+a, b = input(), input()
+previous = list(range(len(b) + 1))
+for i, x in enumerate(a, 1):
+    row = [i]
+    for j, y in enumerate(b, 1):
+        row.append(min(previous[j] + 1, row[j - 1] + 1, previous[j - 1] + (x != y)))
+    previous = row
+print(previous[-1])
+'''
+vi.title = "Sửa lỗi chính tả"
+vi.text = "Bộ kiểm tra chính tả đo khoảng cách giữa hai từ bằng số thao tác ít nhất để biến từ a thành từ b. Mỗi thao tác thêm một chữ, xóa một chữ hoặc đổi một chữ thành chữ khác. Hãy tính khoảng cách đó."
+vi.input = "Dòng đầu chứa từ a, dòng thứ hai chứa từ b. Cả hai gồm chữ cái thường."
+vi.output = "Số thao tác ít nhất."
+vi.note = "Ví dụ 1: `kitten` → `sitten` → `sittin` → `sitting`."
+vi.hint = "Xét chữ cái cuối của hai từ. Ba thao tác thêm, xóa, đổi lần lượt đưa về những bài toán nhỏ hơn nào?"
+vi.idea = "Gọi f(i, j) là đáp án cho i chữ đầu của a và j chữ đầu của b, với f(i, 0) = i và f(0, j) = j. f(i, j) là số nhỏ nhất trong f(i − 1, j) + 1, f(i, j − 1) + 1 và f(i − 1, j − 1), cộng thêm 1 ở số cuối nếu hai chữ khác nhau."
+en.title = "Correcting typos"
+en.text = "A spelling checker measures the distance between two words by the smallest number of edits that turn word a into word b. An edit inserts a letter, deletes a letter or replaces a letter by another one. Compute this distance."
+en.input = "The first line has the word a, the second line the word b, both in lower-case letters."
+en.output = "The smallest number of edits."
+en.note = "Example 1: `kitten` → `sitten` → `sittin` → `sitting`."
+en.hint = "Look at the last letters of both words. To which smaller tasks do inserting, deleting and replacing lead?"
+en.idea = "Let f(i, j) be the answer for the first i letters of a and the first j of b, with f(i, 0) = i and f(0, j) = j. f(i, j) is the smallest of f(i − 1, j) + 1, f(i, j − 1) + 1 and f(i − 1, j − 1), adding 1 to the last if the two letters differ."
+ja.title = "つづりの修正"
+ja.text = "スペルチェッカーは、単語 a を単語 b に変えるために必要な最小の操作回数で、2つの単語の距離を測ります。1回の操作で、1文字の追加、削除、または別の文字への置き換えができます。この距離を求めてください。"
+ja.input = "1行目に単語 a、2行目に単語 b が与えられます。どちらも小文字の英字です。"
+ja.output = "最小の操作回数を出力してください。"
+ja.note = "例1: `kitten` → `sitten` → `sittin` → `sitting`。"
+ja.hint = "2つの単語の最後の文字に注目します。追加、削除、置き換えは、それぞれどんな小さい問題につながりますか？"
+ja.idea = "f(i, j) を、a の先頭 i 文字と b の先頭 j 文字についての答えとし、f(i, 0) = i、f(0, j) = j とします。f(i, j) は f(i − 1, j) + 1、f(i, j − 1) + 1、f(i − 1, j − 1)（2文字が違えば1を足す）の最小値です。"

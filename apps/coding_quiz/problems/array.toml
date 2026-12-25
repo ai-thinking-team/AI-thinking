@@ -1,0 +1,377 @@
+[group]
+vi = "Mảng một chiều"
+en = "Lists of numbers"
+ja = "一次元配列"
+
+[[problem]]
+id = "arr01"
+level = 1
+type = "search"
+limits = "1 ≤ n ≤ 1000; −10⁹ ≤ aᵢ ≤ 10⁹"
+samples = [["7\n31 28 35 30 33 29 34", "35 28"], ["1\n-5", "-5 -5"]]
+tests = ["3\n-3 -1 -2", "4\n7 7 7 7", "2\n1000000000 -1000000000", "5\n1 2 3 4 5", "5\n5 4 3 2 1"]
+generate = '''
+for n in (100, 1000):
+    add(n, numbers(n, -10**9, 10**9))
+'''
+solution = '''
+n = int(input())
+a = list(map(int, input().split()))
+print(max(a), min(a))
+'''
+vi.title = "Ngày nóng nhất và lạnh nhất"
+vi.text = "Trạm khí tượng ghi lại nhiệt độ của n ngày. Hãy tìm nhiệt độ cao nhất và thấp nhất."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa n số nguyên a₁, a₂, …, aₙ."
+vi.output = "Hai số cách nhau một dấu cách: nhiệt độ cao nhất và thấp nhất."
+vi.hint = "Nếu mọi nhiệt độ đều âm, giá trị lớn nhất bắt đầu từ 0 có đúng không?"
+vi.idea = "Bắt đầu cả hai giá trị bằng phần tử đầu tiên, rồi duyệt các phần tử còn lại và cập nhật khi gặp số lớn hơn hoặc nhỏ hơn."
+en.title = "Hottest and coldest day"
+en.text = "A weather station recorded the temperatures of n days. Find the highest and the lowest."
+en.input = "The first line has the whole number n, the second line n whole numbers a₁, a₂, …, aₙ."
+en.output = "Two numbers separated by a space: the highest and the lowest temperature."
+en.hint = "If all temperatures are negative, is a maximum that starts at 0 right?"
+en.idea = "Start both values with the first element, then go through the others and update whenever a larger or smaller number appears."
+ja.title = "最高気温と最低気温"
+ja.text = "気象台が n 日間の気温を記録しました。最高の気温と最低の気温を求めてください。"
+ja.input = "1行目に整数 n、2行目に n 個の整数 a₁、a₂、…、aₙ が与えられます。"
+ja.output = "最高気温と最低気温を空白区切りで出力してください。"
+ja.hint = "すべての気温が負のとき、最大値を0から始めて正しいですか？"
+ja.idea = "最大値と最小値の両方を最初の要素で始め、残りを順に見て、より大きい数や小さい数が出たら更新します。"
+
+[[problem]]
+id = "arr02"
+level = 1
+type = "counting"
+limits = "1 ≤ n ≤ 1000; 0 ≤ aᵢ ≤ 100"
+samples = [["5\n6 7 8 9 10", "2"], ["3\n5 5 5", "0"]]
+tests = ["1\n100", "2\n0 1", "4\n0 0 0 100", "6\n1 2 2 2 2 3", "3\n1 1 2"]
+generate = '''
+for n in (50, 1000):
+    add(n, numbers(n, 0, 100))
+'''
+solution = '''
+n = int(input())
+a = list(map(int, input().split()))
+total = sum(a)
+print(sum(1 for x in a if x * n > total))
+'''
+vi.title = "Trên điểm trung bình"
+vi.text = "Lớp có n học sinh làm bài kiểm tra. Hỏi có bao nhiêu bạn đạt điểm cao hơn hẳn điểm trung bình của lớp?"
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa n điểm số a₁, a₂, …, aₙ."
+vi.output = "Số học sinh có điểm lớn hơn điểm trung bình."
+vi.hint = "Có thể đếm ngay khi đang đọc điểm không? Phép chia tính trung bình của bạn có bị mất phần thập phân không?"
+vi.idea = "Phải duyệt hai lần: lần đầu tính tổng, lần sau đếm. So sánh aᵢ × n với tổng thì không cần dùng số thập phân."
+en.title = "Above the average"
+en.text = "A class of n pupils took a test. How many of them scored strictly more than the average of the class?"
+en.input = "The first line has the whole number n, the second line the n scores a₁, a₂, …, aₙ."
+en.output = "The number of pupils above the average."
+en.hint = "Can you count while you are still reading the scores? Does your division for the average lose its decimals?"
+en.idea = "Go through the list twice: first for the sum, then to count. Comparing aᵢ × n with the sum avoids decimals altogether."
+ja.title = "平均点より上"
+ja.text = "n 人のクラスでテストをしました。クラスの平均点より高い点を取った人は何人いますか？"
+ja.input = "1行目に整数 n、2行目に n 人の点数 a₁、a₂、…、aₙ が与えられます。"
+ja.output = "平均点より高い人の数を出力してください。"
+ja.hint = "点数を読みながら数えられますか？平均を求める割り算で小数部分が消えていませんか？"
+ja.idea = "配列を2回見ます。1回目で合計を求め、2回目で数えます。aᵢ × n と合計を比べれば小数は必要ありません。"
+
+[[problem]]
+id = "arr03"
+level = 1
+type = "structure"
+limits = "1 ≤ n ≤ 1000; 0 ≤ aᵢ ≤ 10⁹"
+samples = [["5\n1 2 3 4 5", "5 4 3 2 1"], ["2\n8 1", "1 8"]]
+tests = ["1\n42", "3\n1 2 1", "4\n0 0 0 1", "6\n9 8 7 6 5 4"]
+generate = '''
+for n in (99, 1000):
+    add(n, numbers(n, 0, 10**9))
+'''
+solution = '''
+n = int(input())
+print(*input().split()[::-1])
+'''
+vi.title = "Đoàn tàu quay đầu"
+vi.text = "Đoàn tàu có n toa đánh số a₁, a₂, …, aₙ. Khi tàu chạy ngược lại, toa cuối trở thành toa đầu. Hãy in thứ tự các toa khi tàu chạy ngược lại."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa n số nguyên."
+vi.output = "Các số theo thứ tự ngược lại, cách nhau một dấu cách."
+vi.hint = "Phần tử cuối cùng của mảng n phần tử nằm ở chỉ số nào, nếu chỉ số bắt đầu từ 0?"
+vi.idea = "Lưu các số vào mảng rồi duyệt chỉ số từ n − 1 về 0. Cũng có thể đổi chỗ từng cặp từ hai đầu vào giữa."
+en.title = "The train turns round"
+en.text = "A train has n cars numbered a₁, a₂, …, aₙ. When it drives back, the last car becomes the first. Print the order of the cars on the way back."
+en.input = "The first line has the whole number n, the second line n whole numbers."
+en.output = "The numbers in reverse order, separated by spaces."
+en.hint = "At which index is the last of n elements if indexes start at 0?"
+en.idea = "Store the numbers in an array and go through the indexes from n − 1 down to 0. You can also swap pairs from both ends towards the middle."
+ja.title = "折り返す電車"
+ja.text = "電車には番号 a₁、a₂、…、aₙ の n 両の車両があります。折り返すと最後の車両が先頭になります。折り返したあとの車両の順番を出力してください。"
+ja.input = "1行目に整数 n、2行目に n 個の整数が与えられます。"
+ja.output = "逆順にした数を空白区切りで出力してください。"
+ja.hint = "添字が0から始まるとき、n 個の要素の最後は何番目ですか？"
+ja.idea = "数を配列に入れ、添字を n − 1 から 0 まで順に見ます。両端から中央へ向かって1組ずつ入れ替える方法もあります。"
+
+[[problem]]
+id = "arr04"
+level = 1
+type = "structure"
+limits = "1 ≤ n ≤ 1000; 0 ≤ aᵢ ≤ 10⁹"
+samples = [["6\n0 3 0 1 2 0", "3 1 2 0 0 0"]]
+tests = ["1\n0", "3\n0 0 0", "3\n4 5 6", "5\n0 0 0 0 9", "5\n9 0 0 0 0", "4\n10 0 100 1"]
+generate = '''
+for n in (60, 1000):
+    add(n, [value % 7 * value for value in numbers(n, 0, 10**8)])
+'''
+solution = '''
+n = int(input())
+a = list(map(int, input().split()))
+kept = [x for x in a if x != 0]
+print(*kept, *[0] * (n - len(kept)))
+'''
+vi.title = "Dồn hộp rỗng về cuối"
+vi.text = "Trên kệ có n chiếc hộp, hộp thứ i chứa aᵢ món đồ. Hãy dồn các hộp rỗng về cuối kệ và giữ nguyên thứ tự của những hộp còn lại."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa n số nguyên."
+vi.output = "Dãy số sau khi dồn, cách nhau một dấu cách."
+vi.hint = "Nếu bạn sắp xếp dãy số thì thứ tự của các hộp có đồ còn được giữ nguyên không?"
+vi.idea = "Duyệt từ trái sang phải và ghi mỗi số khác 0 vào vị trí trống tiếp theo. Cuối cùng điền 0 vào những vị trí còn lại."
+en.title = "Empty boxes to the end"
+en.text = "A shelf has n boxes, and box i holds aᵢ things. Move the empty boxes to the end of the shelf and keep the order of all others."
+en.input = "The first line has the whole number n, the second line n whole numbers."
+en.output = "The list after moving, separated by spaces."
+en.hint = "If you sort the list, do the boxes with things keep their order?"
+en.idea = "Go from left to right and write every number other than 0 into the next free place. Fill the places that remain with 0."
+ja.title = "空の箱を後ろへ"
+ja.text = "棚に n 個の箱があり、i 番目の箱には aᵢ 個の物が入っています。空の箱を棚の後ろへ寄せ、それ以外の箱の順番はそのままにしてください。"
+ja.input = "1行目に整数 n、2行目に n 個の整数が与えられます。"
+ja.output = "移動後の数を空白区切りで出力してください。"
+ja.hint = "並べ替え（ソート）をすると、物の入った箱の順番は保たれますか？"
+ja.idea = "左から順に見て、0でない数を次の空いている位置に書きます。最後に残った位置を0で埋めます。"
+
+[[problem]]
+id = "arr05"
+level = 2
+type = "search"
+limits = "1 ≤ n ≤ 1000; −10⁹ ≤ aᵢ ≤ 10⁹"
+samples = [["5\n9 7 9 8 3", "8"], ["3\n4 4 4", "NO"]]
+tests = ["1\n5", "2\n1 2", "2\n2 1", "4\n-5 -5 -7 -9", "3\n-1000000000 1000000000 1000000000", "6\n1 1 1 1 1 0"]
+generate = '''
+for n in (100, 1000):
+    add(n, numbers(n, -10**9, 10**9))
+'''
+solution = '''
+n = int(input())
+values = sorted(set(map(int, input().split())))
+print(values[-2] if len(values) > 1 else "NO")
+'''
+vi.title = "Huy chương bạc"
+vi.text = "Trong cuộc thi nhảy xa có n vận động viên. Mọi người đạt thành tích cao nhất đều nhận huy chương vàng, huy chương bạc dành cho thành tích cao thứ hai. Hãy tìm thành tích được huy chương bạc."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa n thành tích, có thể bằng nhau."
+vi.output = "Giá trị lớn thứ hai trong các giá trị khác nhau, hoặc `NO` nếu mọi thành tích đều bằng nhau."
+vi.hint = "Với dãy 9 7 9 8 3, phần tử thứ hai sau khi sắp xếp giảm dần là 9. Đó có phải thành tích thứ hai không?"
+vi.idea = "Duyệt một lần và giữ hai giá trị khác nhau: lớn nhất và lớn thứ hai. Khi gặp số lớn hơn số lớn nhất, số lớn nhất cũ trở thành số thứ hai. Bỏ qua số bằng số lớn nhất."
+en.title = "Silver medal"
+en.text = "n athletes take part in the long jump. Everyone with the best result gets gold, and silver goes to the second best result. Find the result that wins silver."
+en.input = "The first line has the whole number n, the second line n results, which may be equal."
+en.output = "The second largest of the different values, or `NO` if all results are equal."
+en.hint = "In 9 7 9 8 3 the second element after sorting downwards is 9. Is that the second best result?"
+en.idea = "Go through the list once and keep two different values, the largest and the second largest. When a number exceeds the largest, the old largest becomes the second. Skip numbers equal to the largest."
+ja.title = "銀メダル"
+ja.text = "走り幅跳びに n 人の選手が出場しました。最高記録の人は全員が金メダル、2番目に高い記録が銀メダルです。銀メダルの記録を求めてください。"
+ja.input = "1行目に整数 n、2行目に n 個の記録が与えられます。同じ記録があることもあります。"
+ja.output = "異なる値のうち2番目に大きい値を出力してください。すべて同じ記録なら `NO` を出力してください。"
+ja.hint = "9 7 9 8 3 を大きい順に並べると2番目は9です。それは2番目の記録ですか？"
+ja.idea = "1回だけ順に見て、最大と2番目という異なる2つの値を持ちます。最大より大きい数が出たら、前の最大が2番目になります。最大と等しい数は飛ばします。"
+
+[[problem]]
+id = "arr06"
+level = 2
+type = "simulation"
+limits = "1 ≤ n ≤ 1000; 0 ≤ k ≤ 10⁹; 0 ≤ aᵢ ≤ 10⁹"
+samples = [["5 2\n1 2 3 4 5", "4 5 1 2 3"], ["3 4\n7 8 9", "9 7 8"]]
+tests = ["1 1000000000\n5", "4 0\n1 2 3 4", "4 4\n1 2 3 4", "6 1000000000\n1 2 3 4 5 6", "2 3\n10 20"]
+generate = '''
+for n, k in ((100, 37), (1000, 999999999)):
+    add([n, k], numbers(n, 0, 10**9))
+'''
+solution = '''
+n, k = map(int, input().split())
+a = input().split()
+k %= n
+print(*a[n - k:], *a[:n - k])
+'''
+vi.title = "Băng chuyền sushi"
+vi.text = "Băng chuyền hình tròn có n đĩa sushi. Mỗi bước, băng chuyền dịch sang phải một vị trí và đĩa cuối cùng quay về đầu. Hãy cho biết thứ tự các đĩa sau k bước."
+vi.input = "Dòng đầu chứa hai số nguyên n và k. Dòng thứ hai chứa n số nguyên, là giá của các đĩa."
+vi.output = "Dãy số sau k bước, cách nhau một dấu cách."
+vi.hint = "Sau đúng n bước thì dãy số trông như thế nào? Vậy một tỉ bước tương đương với bao nhiêu bước?"
+vi.idea = "Sau n bước mọi thứ trở về như cũ, nên chỉ cần dịch k % n bước. Kết quả là k % n phần tử cuối, rồi đến các phần tử còn lại."
+en.title = "Sushi belt"
+en.text = "A round belt carries n plates of sushi. In every step it moves one place to the right and the last plate comes back to the front. Give the order of the plates after k steps."
+en.input = "The first line has two whole numbers n and k, the second line n whole numbers, the prices of the plates."
+en.output = "The list after k steps, separated by spaces."
+en.hint = "What does the list look like after exactly n steps? So how many steps are a billion steps worth?"
+en.idea = "After n steps everything is back in place, so k % n steps are enough. The result is the last k % n elements followed by all others."
+ja.title = "回転ずし"
+ja.text = "丸いレーンに n 枚のすしの皿が並んでいます。1回動くたびに皿は右へ1つずれ、最後の皿は先頭に戻ります。k 回動いたあとの皿の順番を求めてください。"
+ja.input = "1行目に整数 n と k、2行目に皿の値段を表す n 個の整数が与えられます。"
+ja.output = "k 回動いたあとの列を空白区切りで出力してください。"
+ja.hint = "ちょうど n 回動くと列はどうなりますか？では、10億回は何回分と同じですか？"
+ja.idea = "n 回で元に戻るので、k % n 回だけ動かせば十分です。答えは最後の k % n 個の要素に、残りの要素を続けたものです。"
+
+[[problem]]
+id = "arr07"
+level = 2
+type = "counting"
+limits = "1 ≤ n ≤ 1000; 1 ≤ aᵢ ≤ 100"
+samples = [["7\n3 1 3 2 1 3 2", "3 3"], ["4\n5 2 2 5", "2 2"]]
+tests = ["1\n100", "3\n3 2 1", "5\n9 9 9 9 9", "6\n4 4 8 8 6 6"]
+generate = '''
+add(100, numbers(100, 1, 10))
+add(1000, numbers(1000, 1, 100))
+'''
+solution = '''
+n = int(input())
+votes = [0] * 101
+for x in map(int, input().split()):
+    votes[x] += 1
+best = votes.index(max(votes))
+print(best, votes[best])
+'''
+vi.title = "Bầu lớp trưởng"
+vi.text = "Có n phiếu bầu lớp trưởng, mỗi phiếu ghi số thứ tự của một ứng cử viên (từ 1 đến 100). Ai được nhiều phiếu nhất sẽ thắng. Nếu nhiều người bằng phiếu thì người có số thứ tự nhỏ nhất thắng."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa n số, mỗi số là một phiếu bầu."
+vi.output = "Hai số cách nhau một dấu cách: số thứ tự của người thắng và số phiếu của người đó."
+vi.hint = "Có cách nào đếm phiếu của cả 100 ứng cử viên mà chỉ duyệt danh sách phiếu một lần không?"
+vi.idea = "Dùng mảng đếm 101 phần tử: với mỗi phiếu x, tăng đếm[x] thêm 1. Sau đó duyệt ứng cử viên từ 1 đến 100 và chỉ cập nhật khi số phiếu lớn hơn hẳn."
+en.title = "Class election"
+en.text = "There are n votes for class president, each with the number of a candidate (from 1 to 100). The candidate with the most votes wins. In a tie the smallest number wins."
+en.input = "The first line has the whole number n, the second line n numbers, one per vote."
+en.output = "Two numbers separated by a space: the winner and the winner's votes."
+en.hint = "Can you count the votes of all 100 candidates in a single pass over the votes?"
+en.idea = "Keep an array of 101 counters: for every vote x, add 1 to count[x]. Then go through the candidates from 1 to 100 and update only when the count is strictly larger."
+ja.title = "学級委員の選挙"
+ja.text = "学級委員の選挙で n 票が入りました。各票には候補者の番号（1〜100）が書かれています。最も票の多い人が当選し、同じ票数なら番号の小さい人が当選します。"
+ja.input = "1行目に整数 n、2行目に n 個の番号が与えられます。1つが1票です。"
+ja.output = "当選者の番号と得票数を空白区切りで出力してください。"
+ja.hint = "票を1回見るだけで、100人全員の票数を数えられますか？"
+ja.idea = "101個のカウンタの配列を用意し、票 x ごとに count[x] を1増やします。そのあと1番から100番まで見て、より多いときだけ更新します。"
+
+[[problem]]
+id = "arr08"
+level = 2
+type = "optimum"
+limits = "1 ≤ n ≤ 1000; 1 ≤ aᵢ ≤ 10⁹"
+samples = [["6\n7 1 5 3 6 4", "5"], ["4\n9 7 4 2", "0"]]
+tests = ["1\n100", "2\n1 1000000000", "2\n1000000000 1", "5\n3 3 3 3 3", "6\n5 9 1 2 3 4"]
+generate = '''
+for n in (200, 1000):
+    add(n, numbers(n, 1, 10**9))
+'''
+solution = '''
+n = int(input())
+a = list(map(int, input().split()))
+lowest, best = a[0], 0
+for price in a:
+    lowest = min(lowest, price)
+    best = max(best, price - lowest)
+print(best)
+'''
+vi.title = "Mua rẻ, bán đắt"
+vi.text = "Bạn biết giá vàng trong n ngày tới. Bạn được mua một lần và bán một lần vào ngày sau đó. Hãy tính số tiền lãi lớn nhất. Nếu không thể có lãi thì không mua, và tiền lãi là 0."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa giá của n ngày."
+vi.output = "Số tiền lãi lớn nhất."
+vi.hint = "Lấy giá cao nhất trừ giá thấp nhất có luôn đúng không? Thử với dãy 5 9 1 2 3 4."
+vi.idea = "Duyệt từng ngày như ngày bán và nhớ giá thấp nhất từ trước đến giờ. Tiền lãi nếu bán hôm nay là giá hôm nay trừ giá thấp nhất đó."
+en.title = "Buy low, sell high"
+en.text = "You know the gold price of the next n days. You may buy once and sell once on a later day. Compute the largest profit. If no profit is possible you do not buy, and the profit is 0."
+en.input = "The first line has the whole number n, the second line the prices of the n days."
+en.output = "The largest profit."
+en.hint = "Is the highest price minus the lowest price always right? Try 5 9 1 2 3 4."
+en.idea = "Treat every day as the day of selling and remember the lowest price so far. The profit of selling today is today's price minus that lowest price."
+ja.title = "安く買って高く売る"
+ja.text = "これから n 日間の金の価格が分かっています。1回買って、それより後の日に1回売ることができます。最大の利益を求めてください。利益が出ない場合は買わず、利益は0です。"
+ja.input = "1行目に整数 n、2行目に n 日分の価格が与えられます。"
+ja.output = "最大の利益を出力してください。"
+ja.hint = "最高値から最安値を引けばいつも正しいですか？5 9 1 2 3 4 で試しましょう。"
+ja.idea = "各日を売る日と考え、それまでの最安値を覚えておきます。今日売ったときの利益は、今日の価格からその最安値を引いた値です。"
+
+[[problem]]
+id = "arr09"
+level = 2
+type = "counting"
+limits = "1 ≤ n ≤ 1000; −10⁹ ≤ aᵢ ≤ 10⁹"
+samples = [["8\n5 6 7 2 3 4 5 1", "4"], ["3\n3 3 3", "1"]]
+tests = ["1\n0", "4\n1 2 3 4", "4\n4 3 2 1", "6\n1 2 1 2 3 3", "5\n-5 -4 -4 -3 -2"]
+generate = '''
+add(300, numbers(300, 1, 5))
+add(1000, numbers(1000, -10**9, 10**9))
+'''
+solution = '''
+n = int(input())
+a = list(map(int, input().split()))
+best = length = 1
+for before, now in zip(a, a[1:]):
+    length = length + 1 if now > before else 1
+    best = max(best, length)
+print(best)
+'''
+vi.title = "Chuỗi ngày tiến bộ"
+vi.text = "Mai ghi lại số từ vựng học được trong n ngày. Một chuỗi tiến bộ là các ngày liên tiếp mà ngày sau học được nhiều hơn hẳn ngày trước. Hãy tìm độ dài chuỗi tiến bộ dài nhất."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa n số nguyên."
+vi.output = "Số ngày của chuỗi dài nhất."
+vi.hint = "Nếu chuỗi dài nhất nằm ở cuối dãy thì chương trình của bạn có ghi nhận nó không?"
+vi.idea = "Giữ độ dài chuỗi đang xét. Nếu phần tử hiện tại lớn hơn phần tử trước thì tăng độ dài, ngược lại bắt đầu lại từ 1. Sau mỗi bước, cập nhật kết quả tốt nhất."
+en.title = "Getting better every day"
+en.text = "Mai notes how many new words were learned on each of n days. A streak is a run of consecutive days in which every day beats the day before. Find the length of the longest streak."
+en.input = "The first line has the whole number n, the second line n whole numbers."
+en.output = "The number of days in the longest streak."
+en.hint = "If the longest streak is at the very end, does your program still record it?"
+en.idea = "Keep the length of the current streak. If the current element is larger than the one before, add 1, otherwise start again at 1. Update the best result after every step."
+ja.title = "毎日伸びる記録"
+ja.text = "マイさんは n 日間、覚えた単語の数を記録しました。前の日より多く覚えた日が続く区間を「連続記録」と呼びます。最も長い連続記録の日数を求めてください。"
+ja.input = "1行目に整数 n、2行目に n 個の整数が与えられます。"
+ja.output = "最も長い連続記録の日数を出力してください。"
+ja.hint = "最も長い区間が列の最後にあるとき、きちんと記録されますか？"
+ja.idea = "今の区間の長さを持ちます。前の要素より大きければ1増やし、そうでなければ1に戻します。毎回、最大の長さを更新します。"
+
+[[problem]]
+id = "arr10"
+level = 3
+type = "simulation"
+limits = "1 ≤ n ≤ 1000; 0 ≤ aᵢ ≤ 10⁶"
+samples = [["6\n3 0 2 0 4 1", "7"], ["3\n1 2 3", "0"]]
+tests = ["1\n5", "3\n5 0 5", "5\n5 4 3 2 1", "7\n2 0 2 0 2 0 2", "9\n4 2 0 3 2 5 1 0 3", "3\n1000000 0 1000000"]
+generate = '''
+for n in (100, 1000):
+    add(n, numbers(n, 0, 10**6))
+'''
+solution = '''
+n = int(input())
+a = list(map(int, input().split()))
+right = a[:]
+for i in range(n - 2, -1, -1):
+    right[i] = max(right[i], right[i + 1])
+total = left = 0
+for i in range(n):
+    left = max(left, a[i])
+    total += min(left, right[i]) - a[i]
+print(total)
+'''
+vi.title = "Nước đọng sau mưa"
+vi.text = "Một bức tường gồm n cột, cột thứ i rộng 1 và cao aᵢ. Sau cơn mưa lớn, nước đọng lại ở những chỗ trũng giữa các cột. Hỏi có bao nhiêu đơn vị nước đọng lại?"
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa chiều cao của n cột."
+vi.output = "Tổng lượng nước đọng lại."
+vi.note = "Ví dụ 1: cột 2 giữ 3, cột 3 giữ 1 và cột 4 giữ 3 đơn vị nước."
+vi.hint = "Mực nước phía trên cột i phụ thuộc vào cột nào ở bên trái và cột nào ở bên phải?"
+vi.idea = "Mực nước ở cột i bằng số nhỏ hơn giữa cột cao nhất bên trái và cột cao nhất bên phải (tính cả cột i). Tính trước hai mảng cao nhất này rồi cộng phần chênh lệch với aᵢ."
+en.title = "Puddles after the rain"
+en.text = "A wall is made of n columns, column i being 1 wide and aᵢ high. After heavy rain, water stays in the dips between the columns. How many units of water stay?"
+en.input = "The first line has the whole number n, the second line the heights of the n columns."
+en.output = "The total amount of water."
+en.note = "Example 1: column 2 holds 3, column 3 holds 1 and column 4 holds 3 units."
+en.hint = "The water level above column i depends on one column to its left and one to its right. Which ones?"
+en.idea = "The level at column i is the smaller of the highest column to the left and the highest to the right, both including i. Compute these two arrays first, then add up the differences to aᵢ."
+ja.title = "雨のあとの水たまり"
+ja.text = "壁は n 本の柱でできていて、i 番目の柱は幅1、高さ aᵢ です。大雨のあと、柱の間のくぼみに水がたまります。たまる水は全部で何単位ですか？"
+ja.input = "1行目に整数 n、2行目に n 本の柱の高さが与えられます。"
+ja.output = "たまる水の合計を出力してください。"
+ja.note = "例1: 2番目の柱に3、3番目に1、4番目に3単位の水がたまります。"
+ja.hint = "柱 i の上の水面の高さは、左側と右側のどの柱で決まりますか？"
+ja.idea = "柱 i の水面は、i を含む左側の最高の柱と右側の最高の柱のうち低いほうの高さです。この2つの配列を先に求め、aᵢ との差を足します。"

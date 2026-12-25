@@ -1,0 +1,362 @@
+[group]
+vi = "Sắp xếp và tìm kiếm"
+en = "Sorting and searching"
+ja = "並べ替えと探索"
+
+[[problem]]
+id = "srt01"
+level = 1
+type = "sorting"
+limits = "1 ≤ n ≤ 1000; −10⁹ ≤ aᵢ ≤ 10⁹"
+samples = [["5\n4 1 5 2 3", "1 2 3 4 5"], ["4\n10 9 10 -1", "-1 9 10 10"]]
+tests = ["1\n0", "3\n3 3 3", "5\n5 4 3 2 1", "4\n100 20 3 1000"]
+generate = '''
+for n in (100, 1000):
+    add(n, numbers(n, -10**9, 10**9))
+'''
+solution = '''
+n = int(input())
+print(*sorted(map(int, input().split())))
+'''
+vi.title = "Sắp xếp tăng dần"
+vi.text = "Cô thủ thư muốn xếp n cuốn sách theo mã số từ nhỏ đến lớn. Hãy in các mã số theo thứ tự tăng dần."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa n mã số."
+vi.output = "Các mã số theo thứ tự tăng dần, cách nhau một dấu cách."
+vi.hint = "Kết quả của bạn với 100 20 3 1000 là gì? Nếu 100 đứng trước 3 thì chương trình đang so sánh chữ hay so sánh số?"
+vi.idea = "Dùng hàm sắp xếp có sẵn, hoặc tự viết: tìm số nhỏ nhất, đổi về đầu, rồi lặp lại với phần còn lại. Trong JavaScript phải viết `sort((a, b) => a - b)`, vì mặc định nó so sánh theo chữ."
+en.title = "Sorting in increasing order"
+en.text = "A librarian wants to arrange n books by their numbers from small to large. Print the numbers in increasing order."
+en.input = "The first line has the whole number n, the second line the n numbers."
+en.output = "The numbers in increasing order, separated by spaces."
+en.hint = "What do you get for 100 20 3 1000? If 100 comes before 3, is your program comparing texts or numbers?"
+en.idea = "Use the built-in sort, or write one: find the smallest number, swap it to the front, and repeat with the rest. JavaScript needs `sort((a, b) => a - b)`, because by default it compares texts."
+ja.title = "小さい順に並べる"
+ja.text = "図書館員が n 冊の本を番号の小さい順に並べます。番号を小さい順に出力してください。"
+ja.input = "1行目に整数 n、2行目に n 個の番号が与えられます。"
+ja.output = "番号を小さい順に空白区切りで出力してください。"
+ja.hint = "100 20 3 1000 の結果はどうなりますか？100 が 3 より前に来るなら、文字として比べていませんか？"
+ja.idea = "標準の並べ替え関数を使うか、自分で書きます。最小の数を見つけて先頭と入れ替え、残りで繰り返します。JavaScript は標準では文字として比べるので `sort((a, b) => a - b)` と書きます。"
+
+[[problem]]
+id = "srt02"
+level = 1
+type = "sorting"
+limits = "1 ≤ n ≤ 1000; 0 ≤ aᵢ ≤ 10⁹"
+samples = [["6\n5 2 9 4 7 6", "2 4 6 9 7 5"]]
+tests = ["1\n3", "3\n1 3 5", "3\n6 4 2", "4\n0 1 0 1", "5\n10 9 8 7 6"]
+generate = '''
+for n in (50, 1000):
+    add(n, numbers(n, 0, 10**9))
+'''
+solution = '''
+n = int(input())
+a = list(map(int, input().split()))
+print(*sorted(x for x in a if x % 2 == 0), *sorted((x for x in a if x % 2), reverse=True))
+'''
+vi.title = "Chẵn tăng, lẻ giảm"
+vi.text = "Trong một trò chơi, các bạn cầm số chẵn đứng trước theo thứ tự tăng dần, sau đó đến các bạn cầm số lẻ theo thứ tự giảm dần. Hãy in thứ tự của hàng."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa n số nguyên."
+vi.output = "Các số theo thứ tự yêu cầu, cách nhau một dấu cách."
+vi.hint = "Có thể tách bài toán thành hai phần sắp xếp riêng không?"
+vi.idea = "Tách các số chẵn và số lẻ vào hai mảng, sắp xếp mảng chẵn tăng dần và mảng lẻ giảm dần rồi in lần lượt. Cách khác: viết một hàm so sánh xét chẵn lẻ trước, giá trị sau."
+en.title = "Even up, odd down"
+en.text = "In a game, players with even numbers stand in front in increasing order, followed by players with odd numbers in decreasing order. Print the order of the line."
+en.input = "The first line has the whole number n, the second line n whole numbers."
+en.output = "The numbers in the required order, separated by spaces."
+en.hint = "Can you split the task into two separate sorts?"
+en.idea = "Put even and odd numbers into two arrays, sort the first upwards and the second downwards, and print one after the other. Or write one comparison that looks at even or odd first and at the value second."
+ja.title = "偶数は小さい順、奇数は大きい順"
+ja.text = "あるゲームでは、偶数を持つ人が前に小さい順で並び、その後ろに奇数を持つ人が大きい順で並びます。並んだ順番を出力してください。"
+ja.input = "1行目に整数 n、2行目に n 個の整数が与えられます。"
+ja.output = "指定された順番で、数を空白区切りで出力してください。"
+ja.hint = "2つの別々の並べ替えに分けられませんか？"
+ja.idea = "偶数と奇数を2つの配列に分け、偶数を小さい順、奇数を大きい順に並べて続けて出力します。偶奇を先に、値を次に見る比較関数を1つ書く方法もあります。"
+
+[[problem]]
+id = "srt03"
+level = 2
+type = "sorting"
+limits = "1 ≤ n ≤ 500; 0 ≤ p ≤ 10⁶; 1 ≤ |s| ≤ 10"
+samples = [["4\nlan 80\nan 95\nbinh 80\nchi 70", "an 95\nbinh 80\nlan 80\nchi 70"]]
+tests = ["1\na 0", "3\nb 1\na 1\nc 1", "3\nx 9\ny 10\nz 100", "2\nab 5\na 5", "5\ne 1\nd 2\nc 3\nb 4\na 5"]
+generate = '''
+for n in (40, 500):
+    names = sorted({word(random.randint(2, 10)) for _ in range(n * 2)})
+    random.shuffle(names)
+    add(n, *[[name, random.randint(0, 50)] for name in names[:n]])
+'''
+solution = '''
+players = []
+for _ in range(int(input())):
+    name, score = input().split()
+    players.append((-int(score), name))
+for score, name in sorted(players):
+    print(name, -score)
+'''
+vi.title = "Bảng xếp hạng"
+vi.text = "Một trò chơi có n người chơi, mỗi người có tên và điểm. Hãy in bảng xếp hạng: điểm cao đứng trước, nếu bằng điểm thì xếp theo tên trong thứ tự từ điển. Không có hai tên giống nhau."
+vi.input = "Dòng đầu chứa số nguyên n. Mỗi dòng tiếp theo chứa tên s (chữ cái thường) và điểm p, cách nhau một dấu cách."
+vi.output = "n dòng `tên điểm` theo thứ tự xếp hạng."
+vi.hint = "Khi sắp xếp, bạn đang so sánh theo một tiêu chí hay hai? Điểm giảm dần nhưng tên lại tăng dần."
+vi.idea = "Lưu mỗi người thành một cặp (điểm, tên) và viết hàm so sánh: điểm khác nhau thì điểm cao trước, bằng nhau thì so tên. Trong Python có thể sắp xếp theo khóa `(-điểm, tên)`."
+en.title = "Leaderboard"
+en.text = "A game has n players with a name and a score each. Print the leaderboard: higher scores first, and equal scores in dictionary order of the names. No two names are the same."
+en.input = "The first line has the whole number n. Each following line has a name s (lower-case letters) and a score p, separated by a space."
+en.output = "n lines `name score` in the order of the ranking."
+en.hint = "Does your sort compare by one criterion or two? The scores go down but the names go up."
+en.idea = "Store every player as a pair (score, name) and write a comparison: different scores put the higher one first, equal scores compare the names. In Python you can sort by the key `(-score, name)`."
+ja.title = "ランキング"
+ja.text = "ゲームに n 人のプレイヤーがいて、それぞれ名前と得点があります。得点の高い順に、同じ得点なら名前の辞書順にランキングを出力してください。同じ名前の人はいません。"
+ja.input = "1行目に整数 n、続く各行に名前 s（小文字の英字）と得点 p が空白区切りで与えられます。"
+ja.output = "順位の順に `名前 得点` を n 行出力してください。"
+ja.hint = "比べる基準は1つですか、2つですか？得点は大きい順、名前は小さい順です。"
+ja.idea = "1人を (得点, 名前) の組で持ち、比較のしかたを書きます。得点が違えば高いほうが先、同じなら名前を比べます。Python ではキー `(-得点, 名前)` で並べ替えられます。"
+
+[[problem]]
+id = "srt04"
+level = 1
+type = "search"
+limits = "1 ≤ n, q ≤ 1000; −10⁹ ≤ aᵢ, x ≤ 10⁹; a₁ < a₂ < … < aₙ"
+samples = [["5 3\n2 5 8 12 20\n8\n3\n20", "3\n-1\n5"]]
+tests = ["1 2\n7\n7\n8", "2 3\n-5 5\n-5\n0\n5", "4 2\n1 2 3 4\n1\n4", "3 2\n10 20 30\n5\n35"]
+generate = '''
+for n, q in ((100, 60), (1000, 500), (999, 900)):
+    values = sorted(random.sample(range(-5000, 5000), n))
+    add([n, q], values, *[random.choice(values) if random.random() < 0.6 else random.randint(-5000, 5000) for _ in range(q)])
+'''
+solution = '''
+from bisect import bisect_left
+n, q = map(int, input().split())
+a = list(map(int, input().split()))
+for _ in range(q):
+    x = int(input())
+    i = bisect_left(a, x)
+    print(i + 1 if i < n and a[i] == x else -1)
+'''
+vi.title = "Tìm kiếm nhị phân"
+vi.text = "Kho hàng xếp n thùng theo mã số tăng dần. Có q yêu cầu, mỗi yêu cầu hỏi thùng mã x nằm ở vị trí nào. Hãy tìm nhanh bằng cách mỗi lần loại đi một nửa số thùng."
+vi.input = "Dòng đầu chứa hai số nguyên n và q. Dòng thứ hai chứa n mã số tăng dần. Mỗi dòng trong q dòng tiếp theo chứa một số x."
+vi.output = "q dòng: vị trí của x (tính từ 1), hoặc `-1` nếu không có."
+vi.hint = "Khi thùng ở giữa có mã nhỏ hơn x, nửa nào chắc chắn không chứa x? Thùng ở giữa có còn cần xét lại không?"
+vi.idea = "Giữ hai biên trái và phải. So sánh phần tử ở giữa với x: nhỏ hơn thì trái = giữa + 1, lớn hơn thì phải = giữa − 1. Dừng khi tìm thấy hoặc khi trái > phải."
+en.title = "Binary search"
+en.text = "A warehouse keeps n boxes in increasing order of their codes. There are q requests, each asking for the position of the box with code x. Find it quickly by ruling out half of the boxes each time."
+en.input = "The first line has two whole numbers n and q, the second line n increasing codes. Each of the next q lines has one number x."
+en.output = "q lines: the position of x (counted from 1), or `-1` if it is missing."
+en.hint = "If the middle box has a code below x, which half cannot contain x? Do you have to look at the middle box again?"
+en.idea = "Keep a left and a right border. Compare the middle element with x: if it is smaller, left = middle + 1; if it is larger, right = middle − 1. Stop when you find x or when left > right."
+ja.title = "二分探索"
+ja.text = "倉庫には n 個の箱が番号の小さい順に並んでいます。q 回の問い合わせがあり、毎回、番号 x の箱の位置を聞かれます。1回ごとに候補を半分に減らして素早く見つけてください。"
+ja.input = "1行目に整数 n と q、2行目に n 個の番号が小さい順に与えられます。続く q 行にそれぞれ数 x が与えられます。"
+ja.output = "x の位置（1から数える）を q 行で出力してください。なければ `-1` です。"
+ja.hint = "真ん中の箱の番号が x より小さいとき、どちらの半分に x はありませんか？真ん中の箱をもう一度調べる必要はありますか？"
+ja.idea = "左端と右端を持ち、真ん中の要素を x と比べます。小さければ 左 = 真ん中 + 1、大きければ 右 = 真ん中 − 1 とします。見つかるか、左 > 右 になったら終わりです。"
+
+[[problem]]
+id = "srt05"
+level = 2
+type = "search"
+limits = "1 ≤ n, q ≤ 1000; 0 ≤ aᵢ ≤ 10⁹; 0 ≤ l ≤ r ≤ 10⁹"
+samples = [["6 3\n150 162 150 170 158 181\n150 160\n171 180\n100 200", "3\n0\n6"]]
+tests = ["1 2\n5\n5 5\n6 7", "4 2\n3 3 3 3\n3 3\n0 2", "3 3\n1 5 9\n1 9\n2 8\n5 5", "2 1\n1000000000 0\n0 1000000000"]
+generate = '''
+for n, q in ((80, 40), (1000, 700), (500, 1000)):
+    add([n, q], numbers(n, 0, 5000), *[sorted(numbers(2, 0, 5000)) for _ in range(q)])
+'''
+solution = '''
+from bisect import bisect_left, bisect_right
+n, q = map(int, input().split())
+a = sorted(map(int, input().split()))
+for _ in range(q):
+    l, r = map(int, input().split())
+    print(bisect_right(a, r) - bisect_left(a, l))
+'''
+vi.title = "Bao nhiêu bạn cao từ l đến r?"
+vi.text = "Trường có n học sinh với chiều cao đã biết. Câu lạc bộ thể thao hỏi q lần: có bao nhiêu học sinh cao từ l đến r?"
+vi.input = "Dòng đầu chứa hai số nguyên n và q. Dòng thứ hai chứa n chiều cao, không theo thứ tự. Mỗi dòng trong q dòng tiếp theo chứa hai số l và r."
+vi.output = "q dòng, mỗi dòng là số học sinh có chiều cao trong đoạn [l, r]."
+vi.hint = "Nếu các chiều cao đã được sắp xếp, những học sinh cần đếm nằm ở đâu trong dãy?"
+vi.idea = "Sắp xếp một lần. Với mỗi câu hỏi, tìm nhị phân vị trí đầu tiên có giá trị ≥ l và vị trí đầu tiên có giá trị > r, đáp án là hiệu hai vị trí. C++ có `lower_bound` và `upper_bound`, Python có `bisect`."
+en.title = "How many are between l and r?"
+en.text = "A school knows the heights of its n pupils. The sports club asks q times: how many pupils are between l and r tall?"
+en.input = "The first line has two whole numbers n and q, the second line n heights in no special order. Each of the next q lines has two numbers l and r."
+en.output = "q lines, each with the number of heights within [l, r]."
+en.hint = "If the heights were sorted, where in the list would the pupils to count be?"
+en.idea = "Sort once. For every question use binary search for the first value ≥ l and the first value > r; the answer is the difference of the two positions. C++ has `lower_bound` and `upper_bound`, Python has `bisect`."
+ja.title = "身長が l から r の人は何人？"
+ja.text = "学校では n 人の生徒の身長が分かっています。スポーツ部が q 回質問します。身長が l 以上 r 以下の生徒は何人いますか？"
+ja.input = "1行目に整数 n と q、2行目に n 人の身長が順不同で与えられます。続く q 行にそれぞれ l と r が与えられます。"
+ja.output = "質問ごとに、身長が [l, r] に入る人数を q 行で出力してください。"
+ja.hint = "身長が並べ替えてあれば、数えたい生徒は列のどこにいますか？"
+ja.idea = "最初に1回だけ並べ替えます。質問ごとに、l 以上の最初の位置と r より大きい最初の位置を二分探索で求め、その差が答えです。C++ には `lower_bound` と `upper_bound`、Python には `bisect` があります。"
+
+[[problem]]
+id = "srt06"
+level = 2
+type = "optimum"
+limits = "2 ≤ n ≤ 1000; −10⁹ ≤ aᵢ ≤ 10⁹"
+samples = [["5\n10 3 17 8 25", "2"], ["3\n4 9 4", "0"]]
+tests = ["2\n-1000000000 1000000000", "2\n1 1", "4\n-3 -1 -7 -12", "5\n1 100 200 300 400", "6\n6 5 4 3 2 1"]
+generate = '''
+for n in (30, 1000):
+    add(n, numbers(n, -10**9, 10**9))
+'''
+solution = '''
+n = int(input())
+a = sorted(map(int, input().split()))
+print(min(y - x for x, y in zip(a, a[1:])))
+'''
+vi.title = "Hai món quà gần giá nhất"
+vi.text = "Bạn muốn mua hai món quà cho hai em sinh đôi, và giá của chúng nên gần nhau nhất có thể. Cho giá của n món, hãy tìm chênh lệch nhỏ nhất giữa hai món khác nhau. Giá âm là món được trả thêm tiền."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa n giá."
+vi.output = "Chênh lệch nhỏ nhất."
+vi.hint = "Sau khi sắp xếp, hai món có giá gần nhau nhất có thể nằm cách xa nhau trong dãy không?"
+vi.idea = "Sắp xếp tăng dần, khi đó hai giá gần nhau nhất phải đứng cạnh nhau. Chỉ cần xét hiệu của các cặp liền kề."
+en.title = "Two gifts of similar price"
+en.text = "You want to buy two gifts for twins, and their prices should be as close as possible. Given the prices of n gifts, find the smallest difference between two different gifts. A negative price means you are paid to take the gift."
+en.input = "The first line has the whole number n, the second line the n prices."
+en.output = "The smallest difference."
+en.hint = "After sorting, can the two closest prices be far apart in the list?"
+en.idea = "Sort in increasing order. The two closest prices must then stand next to each other, so it is enough to look at the differences of neighbours."
+ja.title = "値段の近い2つの贈り物"
+ja.text = "双子に贈り物を2つ買います。値段ができるだけ近いものを選びたいです。n 個の贈り物の値段から、異なる2つの値段の差の最小値を求めてください。負の値段は、受け取るとお金がもらえる品です。"
+ja.input = "1行目に整数 n、2行目に n 個の値段が与えられます。"
+ja.output = "差の最小値を出力してください。"
+ja.hint = "並べ替えたあと、最も近い2つの値段が離れた場所にあることはありますか？"
+ja.idea = "小さい順に並べると、最も近い2つの値段は必ず隣り合います。隣どうしの差だけを調べれば十分です。"
+
+[[problem]]
+id = "srt07"
+level = 2
+type = "sorting"
+limits = "1 ≤ n ≤ 1000; 1 ≤ aᵢ ≤ 1000"
+samples = [["8\n5 1 5 3 1 5 7 3", "5 5 5 1 1 3 3 7"]]
+tests = ["1\n9", "4\n4 3 2 1", "4\n2 2 1 1", "5\n1000 1000 1 1 1", "6\n3 3 3 2 2 1"]
+generate = '''
+add(100, numbers(100, 1, 12))
+add(1000, numbers(1000, 1, 60))
+'''
+solution = '''
+n = int(input())
+a = list(map(int, input().split()))
+count = {}
+for x in a:
+    count[x] = count.get(x, 0) + 1
+print(*sorted(a, key=lambda x: (-count[x], x)))
+'''
+vi.title = "Sắp xếp theo độ phổ biến"
+vi.text = "Cửa hàng ghi lại mã của n món đã bán. Hãy xếp lại danh sách sao cho món bán được nhiều lần đứng trước. Hai món bán được số lần bằng nhau thì món có mã nhỏ đứng trước."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa n mã."
+vi.output = "Cả n mã theo thứ tự mới, cách nhau một dấu cách."
+vi.hint = "Trước khi sắp xếp, bạn cần biết thêm thông tin gì về mỗi mã?"
+vi.idea = "Đếm số lần xuất hiện của mỗi mã trước. Sau đó sắp xếp với hai tiêu chí: số lần giảm dần, rồi mã tăng dần."
+en.title = "Sorting by popularity"
+en.text = "A shop notes the codes of the n articles it has sold. Rearrange the list so that articles sold more often come first. If two were sold equally often, the smaller code comes first."
+en.input = "The first line has the whole number n, the second line the n codes."
+en.output = "All n codes in the new order, separated by spaces."
+en.hint = "What else do you need to know about every code before you can sort?"
+en.idea = "Count how often every code occurs first. Then sort by two criteria: the count downwards and the code upwards."
+ja.title = "人気順に並べる"
+ja.text = "店が、売れた n 個の商品の番号を記録しました。多く売れた商品が前に来るように並べ直してください。売れた数が同じなら、番号の小さいほうが前です。"
+ja.input = "1行目に整数 n、2行目に n 個の番号が与えられます。"
+ja.output = "n 個の番号すべてを新しい順番で、空白区切りで出力してください。"
+ja.hint = "並べ替える前に、番号ごとに何を知っておく必要がありますか？"
+ja.idea = "先に番号ごとの出現回数を数えます。次に、回数の大きい順、番号の小さい順という2つの基準で並べ替えます。"
+
+[[problem]]
+id = "srt08"
+level = 3
+type = "search"
+limits = "1 ≤ n ≤ 1000; 1 ≤ k ≤ 10⁶; 1 ≤ aᵢ ≤ 10⁹"
+samples = [["4 11\n802 743 457 539", "200"], ["2 5\n1 2", "0"]]
+tests = ["1 1\n1", "1 1\n1000000000", "3 3\n5 5 5", "3 4\n5 5 5", "2 1000000\n1000000000 1000000000", "5 7\n10 20 30 40 50"]
+generate = '''
+add([200, 5000], numbers(200, 1, 10**6))
+add([1000, 10**6], numbers(1000, 1, 10**9))
+'''
+solution = '''
+n, k = map(int, input().split())
+a = list(map(int, input().split()))
+low, high = 0, max(a)
+while low < high:
+    middle = (low + high + 1) // 2
+    if sum(x // middle for x in a) >= k:
+        low = middle
+    else:
+        high = middle - 1
+print(low)
+'''
+vi.title = "Cắt dây trang trí"
+vi.text = "Có n sợi dây dài a₁, …, aₙ (cm). Cần cắt ra ít nhất k đoạn dài bằng nhau để trang trí, độ dài mỗi đoạn là số nguyên. Không được nối dây. Hãy tìm độ dài lớn nhất của mỗi đoạn."
+vi.input = "Dòng đầu chứa hai số nguyên n và k. Dòng thứ hai chứa độ dài của n sợi dây."
+vi.output = "Độ dài lớn nhất, hoặc 0 nếu không cắt được k đoạn dài ít nhất 1 cm."
+vi.note = "Ví dụ 1: với độ dài 200, các sợi dây cho 4 + 3 + 2 + 2 = 11 đoạn."
+vi.hint = "Nếu cắt được k đoạn dài 200 thì có cắt được k đoạn dài 150 không? Điều đó giúp gì cho việc tìm kiếm?"
+vi.idea = "Tìm nhị phân trên đáp án: với độ dài L, số đoạn cắt được là tổng các phần nguyên aᵢ / L. L càng lớn thì số đoạn càng ít, nên có thể loại một nửa sau mỗi lần thử."
+en.title = "Cutting ribbons"
+en.text = "There are n ribbons of lengths a₁, …, aₙ (cm). You need at least k pieces of equal length, a whole number of centimetres, and ribbons cannot be joined. Find the greatest possible length of a piece."
+en.input = "The first line has two whole numbers n and k, the second line the lengths of the n ribbons."
+en.output = "The greatest length, or 0 if k pieces of at least 1 cm are impossible."
+en.note = "Example 1: with length 200 the ribbons give 4 + 3 + 2 + 2 = 11 pieces."
+en.hint = "If you can cut k pieces of 200, can you also cut k pieces of 150? How does that help the search?"
+en.idea = "Use binary search on the answer: for a length L the number of pieces is the sum of the whole parts of aᵢ / L. A larger L gives fewer pieces, so every test rules out half of the range."
+ja.title = "リボンを切る"
+ja.text = "長さ a₁、…、aₙ（cm）の n 本のリボンがあります。同じ長さ（整数）のリボンを k 本以上切り出します。つなぐことはできません。1本の長さの最大値を求めてください。"
+ja.input = "1行目に整数 n と k、2行目に n 本のリボンの長さが与えられます。"
+ja.output = "最大の長さを出力してください。1 cm 以上で k 本切り出せないときは 0 です。"
+ja.note = "例1: 長さ200なら 4 + 3 + 2 + 2 = 11 本切り出せます。"
+ja.hint = "長さ200で k 本切り出せるなら、長さ150でも切り出せますか？それは探すときにどう役立ちますか？"
+ja.idea = "答えを二分探索します。長さ L のとき切り出せる本数は aᵢ / L の商の合計です。L が大きいほど本数は減るので、1回試すごとに範囲を半分にできます。"
+
+[[problem]]
+id = "srt09"
+level = 3
+type = "optimum"
+limits = "2 ≤ k ≤ n ≤ 1000; 0 ≤ aᵢ ≤ 10⁹"
+samples = [["5 3\n1 2 8 4 9", "3"], ["2 2\n0 1000000000", "1000000000"]]
+tests = ["2 2\n7 7", "4 4\n1 3 6 10", "6 2\n5 4 3 2 1 0", "5 4\n10 10 10 10 50", "7 3\n0 10 20 30 40 50 60"]
+generate = '''
+add([100, 12], numbers(100, 0, 10**6))
+add([1000, 300], numbers(1000, 0, 10**9))
+'''
+solution = '''
+n, k = map(int, input().split())
+a = sorted(map(int, input().split()))
+
+def fits(distance):
+    count, last = 1, a[0]
+    for x in a:
+        if x - last >= distance:
+            count, last = count + 1, x
+    return count >= k
+
+low, high = 0, a[-1] - a[0]
+while low < high:
+    middle = (low + high + 1) // 2
+    if fits(middle):
+        low = middle
+    else:
+        high = middle - 1
+print(low)
+'''
+vi.title = "Đặt bộ phát wifi"
+vi.text = "Dọc hành lang có n ổ điện ở các vị trí a₁, …, aₙ. Cần cắm k bộ phát wifi vào k ổ điện khác nhau. Để ít nhiễu sóng, khoảng cách giữa hai bộ phát gần nhau nhất phải lớn nhất có thể. Hãy tìm khoảng cách đó."
+vi.input = "Dòng đầu chứa hai số nguyên n và k. Dòng thứ hai chứa vị trí của n ổ điện, không theo thứ tự và có thể trùng nhau."
+vi.output = "Khoảng cách nhỏ nhất giữa hai bộ phát trong cách đặt tốt nhất."
+vi.note = "Ví dụ 1: đặt tại 1, 4 và 8 (hoặc 9)."
+vi.hint = "Nếu cho trước khoảng cách d, bạn kiểm tra thế nào để biết có đặt được k bộ phát cách nhau ít nhất d không?"
+vi.idea = "Sắp xếp các vị trí rồi tìm nhị phân trên d. Để kiểm tra d, đặt bộ đầu tiên ở ổ đầu tiên, sau đó luôn chọn ổ gần nhất cách bộ trước ít nhất d, và đếm số bộ đặt được."
+en.title = "Placing wifi routers"
+en.text = "Along a corridor there are n sockets at the positions a₁, …, aₙ. You plug k routers into k different sockets. To reduce interference, the distance between the two closest routers must be as large as possible. Find that distance."
+en.input = "The first line has two whole numbers n and k, the second line the positions of the n sockets, in no special order and possibly equal."
+en.output = "The smallest distance between two routers in the best placement."
+en.note = "Example 1: place them at 1, 4 and 8 (or 9)."
+en.hint = "If someone gives you a distance d, how do you check whether k routers fit with at least d between them?"
+en.idea = "Sort the positions and use binary search on d. To check d, put the first router at the first socket, then always take the next socket at least d away from the last router, and count the routers."
+ja.title = "Wi-Fi ルーターの配置"
+ja.text = "廊下に沿って n 個のコンセントが位置 a₁、…、aₙ にあります。k 台のルーターを別々のコンセントに差します。電波の干渉を減らすため、最も近い2台の距離をできるだけ大きくします。その距離を求めてください。"
+ja.input = "1行目に整数 n と k、2行目に n 個のコンセントの位置が順不同で与えられます。同じ位置のこともあります。"
+ja.output = "最も良い置き方での、2台の間の最小の距離を出力してください。"
+ja.note = "例1: 1、4、8（または9）に置きます。"
+ja.hint = "距離 d が与えられたとき、k 台を d 以上離して置けるかどうかをどうやって確かめますか？"
+ja.idea = "位置を並べ替え、d を二分探索します。d を確かめるには、最初のコンセントに1台目を置き、前の台から d 以上離れた最も近いコンセントを順に選び、置けた台数を数えます。"

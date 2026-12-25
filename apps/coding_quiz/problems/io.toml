@@ -1,0 +1,274 @@
+[group]
+vi = "Nhập xuất và phép tính"
+en = "Input, output and arithmetic"
+ja = "入出力と計算"
+
+[[problem]]
+id = "io01"
+level = 1
+type = "format"
+limits = "1 ≤ |s| ≤ 50"
+samples = [["Lan", "Hello, Lan!"], ["Nguyen Van An", "Hello, Nguyen Van An!"]]
+tests = ["A", "Yuki Tanaka", "Bob", "Tran Thi Thu Ha", "Maria del Carmen", "Zoe"]
+solution = 'print(f"Hello, {input()}!")'
+vi.title = "Lời chào"
+vi.text = "Một ứng dụng chào người dùng ngay khi họ mở máy. Hãy đọc tên người dùng và in ra lời chào theo mẫu `Hello, <tên>!`."
+vi.input = "Một dòng chứa tên s, gồm chữ cái tiếng Anh và có thể có dấu cách."
+vi.output = "Một dòng chứa lời chào."
+vi.hint = "Tên có thể gồm nhiều từ. Cách đọc của bạn lấy cả dòng hay chỉ lấy từ đầu tiên?"
+vi.idea = "Đọc nguyên cả dòng rồi ghép ba phần: `Hello, `, tên và dấu `!`. Trong C++ dùng `getline`, trong Java dùng `nextLine`."
+en.title = "Greeting"
+en.text = "An app greets people as soon as they open it. Read the user's name and print a greeting of the form `Hello, <name>!`."
+en.input = "One line with the name s: English letters, possibly with spaces."
+en.output = "One line with the greeting."
+en.hint = "A name can have several words. Does your way of reading take the whole line or only the first word?"
+en.idea = "Read the whole line, then join three parts: `Hello, `, the name and `!`. In C++ use `getline`, in Java `nextLine`."
+ja.title = "あいさつ"
+ja.text = "あるアプリは、開くとすぐに利用者へあいさつします。利用者の名前を読み込み、`Hello, <名前>!` の形で出力してください。"
+ja.input = "名前 s が1行で与えられます。英字からなり、空白を含むことがあります。"
+ja.output = "あいさつを1行で出力してください。"
+ja.hint = "名前は複数の単語かもしれません。1行全体を読んでいますか、それとも最初の単語だけですか？"
+ja.idea = "1行をまるごと読み、`Hello, `、名前、`!` の3つをつなげます。C++ では `getline`、Java では `nextLine` を使います。"
+
+[[problem]]
+id = "io02"
+level = 1
+type = "math"
+limits = "−10⁹ ≤ a, b ≤ 10⁹"
+samples = [["3 5", "8"], ["-4 1", "-3"]]
+tests = ["0 0", "1000000000 1000000000", "-1000000000 -1000000000", "-1000000000 1000000000", "123456 654321", "-7 -8"]
+solution = '''
+a, b = map(int, input().split())
+print(a + b)
+'''
+vi.title = "Tổng hai số"
+vi.text = "Cho hai số nguyên a và b. Hãy tính tổng của chúng."
+vi.input = "Một dòng chứa hai số nguyên a và b, cách nhau một dấu cách."
+vi.output = "In ra a + b."
+vi.hint = "Khi đọc vào, a và b đang là chữ hay là số? Cộng hai chuỗi `3` và `5` sẽ được `35`."
+vi.idea = "Tách dòng thành hai phần theo dấu cách, đổi mỗi phần thành số nguyên rồi cộng lại."
+en.title = "Sum of two numbers"
+en.text = "Given two whole numbers a and b, compute their sum."
+en.input = "One line with two whole numbers a and b, separated by a space."
+en.output = "Print a + b."
+en.hint = "Right after reading, are a and b text or numbers? Adding the texts `3` and `5` gives `35`."
+en.idea = "Split the line at the space, turn both parts into whole numbers and add them."
+ja.title = "2つの数の和"
+ja.text = "2つの整数 a と b が与えられます。その和を求めてください。"
+ja.input = "整数 a と b が空白区切りで1行に与えられます。"
+ja.output = "a + b を出力してください。"
+ja.hint = "読み込んだ直後の a と b は文字列ですか、数値ですか？文字列の `3` と `5` を足すと `35` になります。"
+ja.idea = "行を空白で2つに分け、それぞれを整数に変換してから足します。"
+
+[[problem]]
+id = "io03"
+level = 1
+type = "math"
+limits = "1 ≤ p, q ≤ 10⁴; p × q ≤ c ≤ 10⁹"
+samples = [["25 3 100", "75\n25"], ["40 2 80", "80\n0"]]
+tests = ["1 1 1", "10000 10000 1000000000", "10000 10000 100000000", "15 4 200", "999 7 7000", "33 3 100"]
+solution = '''
+price, count, cash = map(int, input().split())
+total = price * count
+print(total)
+print(cash - total)
+'''
+vi.title = "Tính tiền ở quán cà phê"
+vi.text = "Một cốc cà phê giá p nghìn đồng. Khách mua q cốc và đưa c nghìn đồng. Hãy tính số tiền phải trả và số tiền thừa trả lại khách."
+vi.input = "Một dòng chứa ba số nguyên p, q và c. Khách luôn đưa đủ tiền."
+vi.output = "Dòng đầu in số tiền phải trả, dòng thứ hai in số tiền thừa."
+vi.hint = "Hai kết quả phải nằm trên hai dòng. Chương trình của bạn có xuống dòng giữa chúng không?"
+vi.idea = "Tiền phải trả là p × q. Tiền thừa là c trừ đi số đó. Lưu tích vào một biến để không phải tính hai lần."
+en.title = "Bill at the café"
+en.text = "A cup of coffee costs p thousand dong. A customer buys q cups and hands over c thousand dong. Compute the bill and the change."
+en.input = "One line with three whole numbers p, q and c. The customer always hands over enough."
+en.output = "Print the bill on the first line and the change on the second."
+en.hint = "The two results belong on two lines. Does your program start a new line between them?"
+en.idea = "The bill is p × q, the change is c minus the bill. Keep the product in a variable so that it is computed once."
+ja.title = "カフェのお会計"
+ja.text = "コーヒー1杯の値段は p 千ドンです。客は q 杯買い、c 千ドンを渡しました。代金とおつりを求めてください。"
+ja.input = "整数 p、q、c が1行に与えられます。渡した金額が足りないことはありません。"
+ja.output = "1行目に代金、2行目におつりを出力してください。"
+ja.hint = "2つの答えは別々の行に出力します。間で改行していますか？"
+ja.idea = "代金は p × q、おつりは c から代金を引いた値です。積を変数に入れておけば計算は1回で済みます。"
+
+[[problem]]
+id = "io04"
+level = 1
+type = "math"
+limits = "0 ≤ t ≤ 10⁶"
+samples = [["3725", "1 2 5"], ["59", "0 0 59"]]
+tests = ["0", "60", "3600", "3599", "86399", "1000000", "7322"]
+solution = '''
+t = int(input())
+print(t // 3600, t % 3600 // 60, t % 60)
+'''
+vi.title = "Đổi giây ra giờ, phút, giây"
+vi.text = "Một bộ phim dài t giây. Hãy cho biết bộ phim dài bao nhiêu giờ, bao nhiêu phút và bao nhiêu giây."
+vi.input = "Một số nguyên t."
+vi.output = "Ba số nguyên: số giờ, số phút (nhỏ hơn 60) và số giây (nhỏ hơn 60), cách nhau một dấu cách."
+vi.hint = "Sau khi đã lấy hết số giờ tròn, còn lại bao nhiêu giây để đổi tiếp ra phút?"
+vi.idea = "Chia lấy phần nguyên cho 3600 được số giờ. Phần dư chia cho 60 được số phút, và phần dư cuối cùng là số giây."
+en.title = "Seconds to hours, minutes, seconds"
+en.text = "A film lasts t seconds. Tell how many hours, minutes and seconds that is."
+en.input = "One whole number t."
+en.output = "Three whole numbers separated by spaces: the hours, the minutes (below 60) and the seconds (below 60)."
+en.hint = "Once all full hours are taken out, how many seconds are left to turn into minutes?"
+en.idea = "Whole division by 3600 gives the hours. Divide the remainder by 60 for the minutes; what remains then is the seconds."
+ja.title = "秒を時・分・秒に直す"
+ja.text = "ある映画の長さは t 秒です。何時間何分何秒かを求めてください。"
+ja.input = "整数 t が与えられます。"
+ja.output = "時間、分（60未満）、秒（60未満）を空白区切りで出力してください。"
+ja.hint = "ちょうどの時間を取り除いたあと、分に直す秒は何秒残っていますか？"
+ja.idea = "3600 で割った商が時間です。余りを 60 で割った商が分、最後の余りが秒になります。"
+
+[[problem]]
+id = "io05"
+level = 1
+type = "math"
+limits = "0 ≤ n ≤ 10⁹; 1 ≤ k ≤ 10⁹"
+samples = [["17 5", "3 2"], ["4 6", "0 4"]]
+tests = ["0 3", "10 10", "1000000000 1", "1000000000 7", "999999999 1000000000", "100 9"]
+solution = '''
+n, k = map(int, input().split())
+print(n // k, n % k)
+'''
+vi.title = "Chia kẹo"
+vi.text = "Cô giáo có n viên kẹo, chia đều cho k bạn, mỗi bạn được nhiều nhất có thể. Hỏi mỗi bạn được mấy viên và cô còn lại mấy viên?"
+vi.input = "Một dòng chứa hai số nguyên n và k."
+vi.output = "Hai số nguyên cách nhau một dấu cách: số kẹo mỗi bạn nhận và số kẹo còn lại."
+vi.hint = "Phép chia của bạn cho ra số nguyên hay số thập phân? 17 viên chia 5 bạn thì mỗi bạn không thể được 3,4 viên."
+vi.idea = "Số kẹo mỗi bạn nhận là phần nguyên của n chia k, số kẹo còn lại là phần dư. JavaScript không có phép chia lấy phần nguyên, hãy dùng `Math.floor`."
+en.title = "Sharing sweets"
+en.text = "A teacher shares n sweets equally among k children, giving each as many as possible. How many does each child get, and how many are left?"
+en.input = "One line with two whole numbers n and k."
+en.output = "Two whole numbers separated by a space: the sweets per child and the sweets left over."
+en.hint = "Does your division give a whole number or a decimal? With 17 sweets for 5 children nobody gets 3.4 sweets."
+en.idea = "Each child gets the whole part of n divided by k, and the remainder is left over. JavaScript has no whole division, so use `Math.floor`."
+ja.title = "あめを分ける"
+ja.text = "先生が n 個のあめを k 人の子どもに同じ数ずつ、できるだけ多く配ります。1人何個もらえて、何個余りますか？"
+ja.input = "整数 n と k が1行に与えられます。"
+ja.output = "1人分の個数と余りの個数を空白区切りで出力してください。"
+ja.hint = "割り算の結果は整数ですか、小数ですか？17個を5人で分けても 3.4 個にはできません。"
+ja.idea = "1人分は n を k で割った商、残りは余りです。JavaScript には整数の割り算がないので `Math.floor` を使います。"
+
+[[problem]]
+id = "io06"
+level = 1
+type = "format"
+limits = "−100 ≤ c ≤ 1000"
+samples = [["37", "98.6"], ["0", "32.0"]]
+tests = ["100", "-40", "-100", "1000", "25", "1", "-18"]
+solution = '''
+c = int(input())
+print(f"{c * 9 / 5 + 32:.1f}")
+'''
+vi.title = "Đổi độ C sang độ F"
+vi.text = "Bạn của bạn ở Mỹ chỉ quen dùng độ Fahrenheit. Hãy đổi nhiệt độ c độ C sang độ F theo công thức F = c × 9 / 5 + 32."
+vi.input = "Một số nguyên c."
+vi.output = "Nhiệt độ theo độ F với đúng một chữ số sau dấu chấm thập phân."
+vi.hint = "Trong C, C++ và Java, `9 / 5` bằng mấy? Đề còn yêu cầu bao nhiêu chữ số sau dấu chấm?"
+vi.idea = "Tính bằng số thực, ví dụ `c * 9 / 5.0 + 32`, rồi in với định dạng một chữ số thập phân như `%.1f`."
+en.title = "Celsius to Fahrenheit"
+en.text = "Your friend in the USA only knows Fahrenheit. Convert a temperature of c degrees Celsius with the formula F = c × 9 / 5 + 32."
+en.input = "One whole number c."
+en.output = "The temperature in Fahrenheit with exactly one digit after the decimal point."
+en.hint = "What is `9 / 5` in C, C++ and Java? And how many digits should follow the point?"
+en.idea = "Compute with decimals, for example `c * 9 / 5.0 + 32`, then print with one decimal digit, such as `%.1f`."
+ja.title = "摂氏から華氏へ"
+ja.text = "アメリカの友だちは華氏しか使いません。摂氏 c 度を、公式 F = c × 9 / 5 + 32 で華氏に直してください。"
+ja.input = "整数 c が与えられます。"
+ja.output = "華氏の温度を、小数点以下ちょうど1桁で出力してください。"
+ja.hint = "C、C++、Java で `9 / 5` はいくつになりますか？小数点以下は何桁必要ですか？"
+ja.idea = "`c * 9 / 5.0 + 32` のように小数で計算し、`%.1f` などで小数点以下1桁にして出力します。"
+
+[[problem]]
+id = "io07"
+level = 1
+type = "format"
+limits = "0 ≤ a, b, c ≤ 100"
+samples = [["80 70 90", "81.67"], ["100 100 100", "100.00"]]
+tests = ["0 0 0", "50 60 70", "1 0 0", "99 98 97", "65 40 73", "0 100 50"]
+solution = '''
+a, b, c = map(int, input().split())
+print(f"{(a + 2 * b + 3 * c) / 6:.2f}")
+'''
+vi.title = "Điểm tổng kết môn học"
+vi.text = "Điểm tổng kết được tính từ ba cột điểm: bài tập a (hệ số 1), giữa kì b (hệ số 2) và cuối kì c (hệ số 3). Hãy tính điểm trung bình có hệ số."
+vi.input = "Một dòng chứa ba số nguyên a, b và c."
+vi.output = "Điểm tổng kết với đúng hai chữ số sau dấu chấm thập phân."
+vi.hint = "Tổng các hệ số bằng bao nhiêu? Phép chia của bạn có giữ lại phần thập phân không?"
+vi.idea = "Tính (a + 2b + 3c) chia cho 6 bằng phép chia số thực, rồi in với hai chữ số thập phân."
+en.title = "Final grade"
+en.text = "The final grade comes from three marks: homework a (weight 1), midterm b (weight 2) and final exam c (weight 3). Compute the weighted average."
+en.input = "One line with three whole numbers a, b and c."
+en.output = "The grade with exactly two digits after the decimal point."
+en.hint = "What do the weights add up to? Does your division keep the decimals?"
+en.idea = "Compute (a + 2b + 3c) divided by 6 with decimals, then print two digits after the point."
+ja.title = "最終成績"
+ja.text = "最終成績は3つの点数から決まります。課題 a（重み1）、中間試験 b（重み2）、期末試験 c（重み3）です。重み付き平均を求めてください。"
+ja.input = "整数 a、b、c が1行に与えられます。"
+ja.output = "成績を、小数点以下ちょうど2桁で出力してください。"
+ja.hint = "重みの合計はいくつですか？割り算で小数部分が残っていますか？"
+ja.idea = "(a + 2b + 3c) を 6 で割る計算を小数で行い、小数点以下2桁で出力します。"
+
+[[problem]]
+id = "io08"
+level = 1
+type = "math"
+limits = "1 ≤ n, k ≤ 10⁹"
+samples = [["100 45", "3"], ["90 45", "2"]]
+tests = ["1 45", "1 1", "1000000000 1", "1000000000 999999999", "46 45", "7 2", "1000000000 1000000000"]
+solution = '''
+n, k = map(int, input().split())
+print((n + k - 1) // k)
+'''
+vi.title = "Thuê xe đi tham quan"
+vi.text = "Trường tổ chức cho n học sinh đi tham quan, mỗi xe chở được nhiều nhất k học sinh. Hỏi cần thuê ít nhất bao nhiêu xe để mọi học sinh đều có chỗ?"
+vi.input = "Một dòng chứa hai số nguyên n và k."
+vi.output = "Số xe ít nhất."
+vi.hint = "Nếu sau khi xếp đầy các xe vẫn còn vài học sinh thì phải làm gì? Còn nếu vừa khít thì sao?"
+vi.idea = "Đây là phép chia làm tròn lên: lấy phần nguyên của (n + k − 1) chia k, hoặc cộng thêm một xe khi n chia k còn dư."
+en.title = "Buses for a school trip"
+en.text = "A school takes n pupils on a trip and each bus seats at most k of them. How many buses are needed at least so that everyone has a seat?"
+en.input = "One line with two whole numbers n and k."
+en.output = "The smallest number of buses."
+en.hint = "What happens when a few pupils remain after filling the buses? And when everyone fits exactly?"
+en.idea = "This is a division rounded up: the whole part of (n + k − 1) divided by k, or one more bus whenever n divided by k leaves a remainder."
+ja.title = "遠足のバス"
+ja.text = "学校の遠足に n 人の生徒が参加します。バス1台には最大 k 人が座れます。全員が座るには最低何台必要ですか？"
+ja.input = "整数 n と k が1行に与えられます。"
+ja.output = "必要な最小の台数を出力してください。"
+ja.hint = "満席のバスのあとに数人残ったらどうしますか？ちょうど割り切れるときはどうですか？"
+ja.idea = "切り上げの割り算です。(n + k − 1) を k で割った商を求めるか、n を k で割って余りがあれば1台増やします。"
+
+[[problem]]
+id = "io09"
+level = 2
+type = "format"
+limits = "0 ≤ h ≤ 23; 0 ≤ m ≤ 59; 0 ≤ k ≤ 10⁶"
+samples = [["22 45 90", "00:15"], ["7 5 0", "07:05"]]
+tests = ["23 59 1", "0 0 1440", "12 30 45", "9 8 7", "0 0 1000000", "6 0 1439", "23 0 60"]
+solution = '''
+h, m, k = map(int, input().split())
+total = (h * 60 + m + k) % 1440
+print(f"{total // 60:02}:{total % 60:02}")
+'''
+vi.title = "Mấy giờ xe đến nơi?"
+vi.text = "Xe khởi hành lúc h giờ m phút và chạy trong k phút. Hãy in giờ xe đến nơi theo đồng hồ 24 giờ. Xe có thể đến vào ngày hôm sau hoặc muộn hơn."
+vi.input = "Một dòng chứa ba số nguyên h, m và k."
+vi.output = "Giờ đến theo dạng `HH:MM`, mỗi phần luôn có đúng hai chữ số."
+vi.hint = "Đồng hồ chỉ gì sau 23:59? Và làm thế nào để 7 giờ 5 phút được in thành `07:05`?"
+vi.idea = "Đổi mọi thứ ra phút tính từ 0 giờ, lấy phần dư khi chia cho 1440 (số phút trong một ngày), rồi đổi lại ra giờ và phút, in kèm số 0 ở đầu."
+en.title = "When does the coach arrive?"
+en.text = "A coach leaves at h hours and m minutes and drives for k minutes. Print its arrival time on a 24-hour clock. It may arrive on the next day or later."
+en.input = "One line with three whole numbers h, m and k."
+en.output = "The arrival time as `HH:MM`, always with two digits in both parts."
+en.hint = "What does a clock show after 23:59? And how do you turn 7 hours 5 minutes into `07:05`?"
+en.idea = "Turn everything into minutes since midnight, take the remainder of a division by 1440 (the minutes of a day), then turn it back into hours and minutes and print leading zeros."
+ja.title = "バスの到着時刻"
+ja.text = "バスは h 時 m 分に出発し、k 分間走ります。到着時刻を24時間表示で出力してください。到着は翌日以降になることもあります。"
+ja.input = "整数 h、m、k が1行に与えられます。"
+ja.output = "到着時刻を `HH:MM` の形で、時も分も必ず2桁で出力してください。"
+ja.hint = "23:59 の次、時計は何を示しますか？7時5分を `07:05` と出力するにはどうしますか？"
+ja.idea = "すべてを0時からの分に直し、1日の分数 1440 で割った余りを取ります。それを時と分に戻し、先頭に0を付けて出力します。"

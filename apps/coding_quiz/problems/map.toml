@@ -1,0 +1,327 @@
+[group]
+vi = "Set và map"
+en = "Sets and maps"
+ja = "集合と連想配列"
+
+[[problem]]
+id = "map01"
+level = 1
+type = "counting"
+limits = "1 ≤ n ≤ 1000; −10⁹ ≤ aᵢ ≤ 10⁹"
+samples = [["7\n3 1 3 2 1 3 5", "4"], ["1\n8", "1"]]
+tests = ["3\n0 0 0", "4\n1 2 3 4", "5\n-1 1 -1 1 0", "2\n1000000000 -1000000000"]
+generate = '''
+add(200, numbers(200, 1, 50))
+add(1000, numbers(1000, -10**9, 10**9))
+add(1000, numbers(1000, 1, 1000))
+'''
+solution = '''
+input()
+print(len(set(input().split())))
+'''
+vi.title = "Bao nhiêu loại tem?"
+vi.text = "Bộ sưu tập có n con tem, con thứ i thuộc loại aᵢ. Hỏi có bao nhiêu loại tem khác nhau?"
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa n số nguyên."
+vi.output = "Số loại tem khác nhau."
+vi.hint = "Làm sao để biết ngay một loại tem đã gặp hay chưa mà không cần duyệt lại từ đầu?"
+vi.idea = "Cho mọi số vào một tập hợp (set). Tập hợp tự bỏ các giá trị trùng, nên kích thước của nó là đáp án."
+en.title = "How many kinds of stamps?"
+en.text = "A collection has n stamps, stamp i being of kind aᵢ. How many different kinds are there?"
+en.input = "The first line has the whole number n, the second line n whole numbers."
+en.output = "The number of different kinds."
+en.hint = "How can you tell at once whether a kind has been seen, without going through the list again?"
+en.idea = "Put all numbers into a set. A set keeps equal values only once, so its size is the answer."
+ja.title = "切手は何種類？"
+ja.text = "コレクションに n 枚の切手があり、i 番目の切手の種類は aᵢ です。全部で何種類ありますか？"
+ja.input = "1行目に整数 n、2行目に n 個の整数が与えられます。"
+ja.output = "種類の数を出力してください。"
+ja.hint = "最初から見直さずに、ある種類がもう出てきたかどうかをすぐに知るにはどうしますか？"
+ja.idea = "すべての数を集合（set）に入れます。集合は同じ値を1つしか持たないので、その大きさが答えです。"
+
+[[problem]]
+id = "map02"
+level = 2
+type = "counting"
+limits = "1 ≤ n ≤ 1000; 1 ≤ |w| ≤ 20"
+samples = [["6\npho bun pho com bun pho", "bun 2\ncom 1\npho 3"]]
+tests = ["1\na", "3\nb a c", "4\nab a ab abc", "5\nz z z z z"]
+generate = '''
+for n, kinds in ((60, 12), (400, 100), (1000, 300)):
+    menu = [word(random.randint(1, 6)) for _ in range(kinds)]
+    add(n, [random.choice(menu) for _ in range(n)])
+'''
+solution = '''
+input()
+count = {}
+for word in input().split():
+    count[word] = count.get(word, 0) + 1
+for word in sorted(count):
+    print(word, count[word])
+'''
+vi.title = "Đếm món đã gọi"
+vi.text = "Trong một buổi trưa, quán ăn nhận n lượt gọi món. Hãy cho biết mỗi món được gọi bao nhiêu lần."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa n tên món, mỗi tên w gồm chữ cái thường, cách nhau một dấu cách."
+vi.output = "Mỗi dòng gồm tên món và số lần gọi, các món theo thứ tự từ điển."
+vi.hint = "Nếu dùng tên món làm chỉ số, bạn cần kiểu dữ liệu nào thay cho mảng?"
+vi.idea = "Dùng map (từ điển) từ tên món sang số lần: mỗi lượt gọi tăng số đếm lên 1. Sau đó in theo thứ tự tên. `map` của C++ và `TreeMap` của Java tự sắp xếp khóa."
+en.title = "Counting orders"
+en.text = "During lunch a restaurant takes n orders. Tell how often every dish was ordered."
+en.input = "The first line has the whole number n, the second line n names of dishes, each name w in lower-case letters, separated by spaces."
+en.output = "One line per dish with its name and the number of orders, in dictionary order."
+en.hint = "If the name of a dish is to be the index, which data type do you need instead of an array?"
+en.idea = "Use a map (dictionary) from the name to a counter and add 1 for every order. Then print in the order of the names. `map` in C++ and `TreeMap` in Java keep their keys sorted."
+ja.title = "注文を数える"
+ja.text = "昼の間にレストランは n 件の注文を受けました。それぞれの料理が何回注文されたかを答えてください。"
+ja.input = "1行目に整数 n、2行目に n 個の料理名 w（小文字の英字）が空白区切りで与えられます。"
+ja.output = "1行に1つずつ、料理名と回数を辞書順に出力してください。"
+ja.hint = "料理名を添字にしたいとき、配列の代わりにどのデータ型が必要ですか？"
+ja.idea = "料理名から回数への連想配列（辞書）を使い、注文ごとに1増やします。そのあと名前の順に出力します。C++ の `map` と Java の `TreeMap` はキーを順番に並べて持ちます。"
+
+[[problem]]
+id = "map03"
+level = 1
+type = "search"
+limits = "1 ≤ n, m ≤ 1000; 1 ≤ aᵢ, bᵢ ≤ 10⁹"
+samples = [["5 4\n1 7 3 9 7\n7 8 1 7", "1 7"], ["2 2\n1 2\n3 4", "NONE"]]
+tests = ["1 1\n5\n5", "1 1\n5\n6", "3 3\n3 2 1\n1 2 3", "4 2\n10 9 100 9\n9 100"]
+generate = '''
+add([300, 200], numbers(300, 1, 400), numbers(200, 1, 400))
+add([1000, 1000], numbers(1000, 1, 3000), numbers(1000, 1, 3000))
+'''
+solution = '''
+input()
+common = set(map(int, input().split())) & set(map(int, input().split()))
+print(*sorted(common) if common else ["NONE"])
+'''
+vi.title = "Sở thích chung"
+vi.text = "An và Bình cùng ghi lại mã các bộ phim đã thích. Hãy tìm những bộ phim cả hai bạn đều thích."
+vi.input = "Dòng đầu chứa hai số nguyên n và m. Dòng thứ hai chứa n mã phim của An, dòng thứ ba chứa m mã phim của Bình. Một mã có thể được ghi nhiều lần."
+vi.output = "Các mã chung theo thứ tự tăng dần, mỗi mã một lần, cách nhau một dấu cách. In `NONE` nếu không có."
+vi.hint = "Nếu An ghi phim 7 hai lần và Bình cũng ghi hai lần, chương trình của bạn in số 7 mấy lần?"
+vi.idea = "Cho mã của An vào một tập hợp. Duyệt mã của Bình, mã nào có trong tập hợp đó thì cho vào tập kết quả. Sắp xếp tập kết quả rồi in."
+en.title = "Films you both like"
+en.text = "An and Binh each wrote down the codes of the films they like. Find the films that both of them like."
+en.input = "The first line has two whole numbers n and m, the second line An's n codes, the third line Binh's m codes. A code may appear more than once."
+en.output = "The common codes in increasing order, each once, separated by spaces. Print `NONE` if there are none."
+en.hint = "If An wrote film 7 twice and Binh did too, how often does your program print 7?"
+en.idea = "Put An's codes into a set. Go through Binh's codes and put those found in that set into a result set. Sort the result and print it."
+ja.title = "2人とも好きな映画"
+ja.text = "アンさんとビンさんが、それぞれ好きな映画の番号を書きました。2人とも好きな映画を求めてください。"
+ja.input = "1行目に整数 n と m、2行目にアンさんの n 個の番号、3行目にビンさんの m 個の番号が与えられます。同じ番号が複数回書かれていることもあります。"
+ja.output = "共通の番号を小さい順に、1回ずつ、空白区切りで出力してください。なければ `NONE` です。"
+ja.hint = "2人とも番号7を2回書いていたら、プログラムは7を何回出力しますか？"
+ja.idea = "アンさんの番号を集合に入れます。ビンさんの番号を順に見て、その集合にあるものを結果の集合に入れます。最後に並べ替えて出力します。"
+
+[[problem]]
+id = "map04"
+level = 1
+type = "structure"
+limits = "1 ≤ q ≤ 1000; 1 ≤ |s| ≤ 20; 1 ≤ p ≤ 10⁹"
+samples = [["5\nADD lan 912345\nFIND lan\nFIND an\nADD lan 988888\nFIND lan", "912345\nNOT FOUND\n988888"]]
+tests = ["1\nFIND x", "2\nADD a 1\nFIND a", "4\nADD a 1\nADD b 2\nFIND b\nFIND a", "3\nADD ab 5\nFIND a\nFIND b"]
+generate = '''
+for q, kinds in ((60, 8), (500, 100), (1000, 400)):
+    people = [word(random.randint(1, 8)) for _ in range(kinds)]
+    add(q, *[f"ADD {random.choice(people)} {random.randint(1, 10**9)}" if random.random() < 0.5 else f"FIND {random.choice(people)}" for _ in range(q - 1)], "FIND " + people[0])
+'''
+solution = '''
+book = {}
+for _ in range(int(input())):
+    command = input().split()
+    if command[0] == "ADD":
+        book[command[1]] = command[2]
+    else:
+        print(book.get(command[1], "NOT FOUND"))
+'''
+vi.title = "Danh bạ điện thoại"
+vi.text = "Hãy viết một danh bạ. Lệnh `ADD s p` lưu số p cho người tên s, nếu s đã có thì thay số cũ. Lệnh `FIND s` hỏi số của người tên s."
+vi.input = "Dòng đầu chứa số lệnh q. Mỗi dòng trong q dòng tiếp theo chứa một lệnh, có ít nhất một lệnh `FIND`. Tên gồm chữ cái thường."
+vi.output = "Với mỗi lệnh `FIND`, in số điện thoại hoặc `NOT FOUND`."
+vi.hint = "Khi thêm một tên đã có, danh bạ của bạn có hai dòng cho người đó hay thay số cũ?"
+vi.idea = "Dùng map từ tên sang số. Gán `map[tên] = số` sẽ tự thêm mới hoặc thay thế. Trước khi in, kiểm tra xem tên có trong map không."
+en.title = "Phone book"
+en.text = "Write a phone book. `ADD s p` stores the number p for the person named s and replaces an older number. `FIND s` asks for the number of s."
+en.input = "The first line has the number of commands q. Each of the next q lines has one command, with at least one `FIND`. Names are lower-case letters."
+en.output = "For every `FIND` print the number or `NOT FOUND`."
+en.hint = "When you add a name that is already there, does your book keep two entries or replace the old number?"
+en.idea = "Use a map from names to numbers. Setting `map[name] = number` adds or replaces on its own. Before printing, check whether the name is in the map."
+ja.title = "電話帳"
+ja.text = "電話帳をつくってください。`ADD s p` は名前 s の人の番号 p を登録し、すでにあれば古い番号を置き換えます。`FIND s` は s の番号を尋ねます。"
+ja.input = "1行目に命令の数 q、続く q 行に命令が1つずつ与えられます。`FIND` は1回以上あります。名前は小文字の英字です。"
+ja.output = "`FIND` ごとに番号を出力してください。なければ `NOT FOUND` です。"
+ja.hint = "すでにある名前を加えると、同じ人が2件になりますか、それとも古い番号が置き換わりますか？"
+ja.idea = "名前から番号への連想配列を使います。`map[名前] = 番号` と書けば、追加も置き換えも自動で行われます。出力する前に、名前があるかどうかを調べます。"
+
+[[problem]]
+id = "map05"
+level = 1
+type = "search"
+limits = "1 ≤ n ≤ 1000; −10⁹ ≤ aᵢ ≤ 10⁹"
+samples = [["6\n5 3 8 3 5 1", "3"], ["3\n1 2 3", "NO"]]
+tests = ["1\n1", "2\n4 4", "5\n1 2 3 4 1", "6\n1 2 2 1 1 1", "4\n0 -1 1 -1"]
+generate = '''
+add(1000, random.sample(range(10**6), 1000))
+values = random.sample(range(10**6), 999)
+add(1000, values + [values[500]])
+'''
+solution = '''
+input()
+seen, answer = set(), "NO"
+for x in input().split():
+    if x in seen:
+        answer = x
+        break
+    seen.add(x)
+print(answer)
+'''
+vi.title = "Vé bị quét hai lần"
+vi.text = "Cổng soát vé ghi lại mã của n lượt quét theo thứ tự thời gian. Hãy tìm mã đầu tiên bị quét lại lần thứ hai."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa n mã theo thứ tự quét."
+vi.output = "Mã có lần quét lặp lại sớm nhất, hoặc `NO` nếu không có mã nào lặp lại."
+vi.note = "Ví dụ 1: số 3 lặp lại ở lượt 4, sớm hơn số 5 ở lượt 5."
+vi.hint = "Trong ví dụ 1, số 5 đứng đầu dãy và cũng bị lặp. Vì sao đáp án lại là 3?"
+vi.idea = "Duyệt theo thứ tự và giữ một tập hợp các mã đã gặp. Mã đầu tiên đã có sẵn trong tập hợp chính là đáp án."
+en.title = "A ticket scanned twice"
+en.text = "A gate notes the codes of n scans in the order of time. Find the first code that is scanned for a second time."
+en.input = "The first line has the whole number n, the second line n codes in the order of scanning."
+en.output = "The code whose repetition comes earliest, or `NO` if no code is repeated."
+en.note = "Example 1: 3 is repeated at scan 4, earlier than 5 at scan 5."
+en.hint = "In example 1 the number 5 comes first and is repeated too. Why is the answer 3?"
+en.idea = "Go through the codes in order and keep a set of those seen. The first code that is already in the set is the answer."
+ja.title = "2回読み取られたチケット"
+ja.text = "改札が n 回の読み取りの番号を時間の順に記録しました。2回目の読み取りが最も早く起きた番号を求めてください。"
+ja.input = "1行目に整数 n、2行目に n 個の番号が読み取った順に与えられます。"
+ja.output = "最も早く繰り返された番号を出力してください。繰り返しがなければ `NO` です。"
+ja.note = "例1: 3は4回目の読み取りで繰り返され、5回目で繰り返される5より先です。"
+ja.hint = "例1では5が先頭にあり、5も繰り返されます。なぜ答えは3なのでしょうか？"
+ja.idea = "順番に見て、出てきた番号を集合に入れていきます。すでに集合にある最初の番号が答えです。"
+
+[[problem]]
+id = "map06"
+level = 2
+type = "counting"
+limits = "1 ≤ n ≤ 500; 1 ≤ |w| ≤ 10"
+samples = [["6\ntea eat tan ate nat bat", "3 3"]]
+tests = ["1\na", "3\nab ba ab", "4\na b c d", "5\nabc bca cab xyz zyx", "3\naab abb aba"]
+generate = '''
+for n, size, letters in ((60, 3, "abc"), (500, 4, "abcd"), (500, 10, "ab")):
+    add(n, [word(random.randint(1, size), letters) for _ in range(n)])
+'''
+solution = '''
+input()
+groups = {}
+for word in input().split():
+    key = "".join(sorted(word))
+    groups[key] = groups.get(key, 0) + 1
+print(len(groups), max(groups.values()))
+'''
+vi.title = "Nhóm các từ đảo chữ"
+vi.text = "Hai từ thuộc cùng một nhóm nếu có thể xếp lại chữ cái của từ này thành từ kia, ví dụ `tea` và `eat`. Cho n từ, hãy cho biết có bao nhiêu nhóm và nhóm lớn nhất có bao nhiêu từ."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa n từ w gồm chữ cái thường, cách nhau một dấu cách. Các từ có thể lặp lại."
+vi.output = "Hai số cách nhau một dấu cách: số nhóm và số từ của nhóm lớn nhất, tính cả các từ lặp lại."
+vi.note = "Ví dụ 1: các nhóm là `tea eat ate`, `tan nat` và `bat`."
+vi.hint = "Hai từ `tea` và `eat` trở nên giống hệt nhau khi bạn làm gì với các chữ cái của chúng?"
+vi.idea = "Sắp xếp các chữ cái của mỗi từ để được một khóa chung cho cả nhóm. Dùng map đếm số từ của mỗi khóa."
+en.title = "Groups of anagrams"
+en.text = "Two words belong to the same group if the letters of one can be rearranged into the other, such as `tea` and `eat`. Given n words, tell how many groups there are and how many words the largest group has."
+en.input = "The first line has the whole number n, the second line n words w in lower-case letters, separated by spaces. Words may repeat."
+en.output = "Two numbers separated by a space: the number of groups and the size of the largest, counting repeated words."
+en.note = "Example 1: the groups are `tea eat ate`, `tan nat` and `bat`."
+en.hint = "What can you do to the letters of `tea` and `eat` so that both words look the same?"
+en.idea = "Sort the letters of every word to get one key for the whole group. Count the words per key in a map."
+ja.title = "アナグラムのグループ"
+ja.text = "`tea` と `eat` のように、文字を並べ替えて互いにつくれる2つの単語は同じグループです。n 個の単語について、グループの数と、最も大きいグループの単語数を求めてください。"
+ja.input = "1行目に整数 n、2行目に n 個の単語 w（小文字の英字）が空白区切りで与えられます。同じ単語が繰り返されることもあります。"
+ja.output = "グループの数と、最大のグループの単語数（繰り返しも数える）を空白区切りで出力してください。"
+ja.note = "例1: グループは `tea eat ate`、`tan nat`、`bat` です。"
+ja.hint = "`tea` と `eat` の文字に何をすれば、2つの単語はまったく同じになりますか？"
+ja.idea = "単語の文字を並べ替えると、グループに共通のキーになります。連想配列でキーごとの単語数を数えます。"
+
+[[problem]]
+id = "map07"
+level = 2
+type = "search"
+limits = "2 ≤ n ≤ 1000; −10⁹ ≤ aᵢ, s ≤ 10⁹"
+samples = [["5 50\n20 45 12 30 7", "YES"], ["3 40\n20 10 5", "NO"]]
+tests = ["2 0\n0 0", "2 1\n0 0", "3 6\n3 1 4", "4 6\n3 1 4 3", "3 -5\n-2 -3 9", "2 10\n5 7"]
+generate = '''
+values = [2 * x for x in numbers(1000, -10**8, 10**8)]
+add([1000, 77777], values)
+add([1000, values[3] + values[990]], values)
+'''
+solution = '''
+n, s = map(int, input().split())
+seen, found = set(), False
+for x in map(int, input().split()):
+    if s - x in seen:
+        found = True
+        break
+    seen.add(x)
+print("YES" if found else "NO")
+'''
+vi.title = "Tiêu hết phiếu mua hàng"
+vi.text = "Bạn có phiếu mua hàng trị giá đúng s và phải mua hai món khác nhau cho hết phiếu. Cho giá của n món, hỏi có làm được không? Món có giá âm là món được hoàn tiền."
+vi.input = "Dòng đầu chứa hai số nguyên n và s. Dòng thứ hai chứa n giá, không theo thứ tự."
+vi.output = "In `YES` nếu có hai món ở hai vị trí khác nhau có tổng giá bằng s, ngược lại in `NO`."
+vi.hint = "Khi đang xem món giá 20 và s = 50, bạn cần tìm món giá bao nhiêu? Trong ví dụ 2, món 20 có ghép được với chính nó không?"
+vi.idea = "Duyệt từng món và giữ tập hợp giá của những món đã xem. Nếu s − aᵢ đã có trong tập hợp thì trả lời `YES`. Chỉ thêm aᵢ vào tập hợp sau khi kiểm tra, để không ghép một món với chính nó."
+en.title = "Spend the whole voucher"
+en.text = "You have a voucher worth exactly s and must buy two different articles that use it up. Given the prices of n articles, is that possible? A negative price means money back."
+en.input = "The first line has two whole numbers n and s, the second line n prices in no special order."
+en.output = "Print `YES` if two articles at different positions cost s together, otherwise `NO`."
+en.hint = "Looking at an article for 20 with s = 50, which price are you searching for? In example 2, may the 20 be paired with itself?"
+en.idea = "Go through the articles and keep a set of the prices seen. If s − aᵢ is in the set, the answer is `YES`. Add aᵢ only after the check, so that no article is paired with itself."
+ja.title = "商品券を使い切る"
+ja.text = "ちょうど s の商品券があり、異なる2つの商品を買って使い切らなければなりません。n 個の商品の値段が与えられます。可能ですか？負の値段は返金される商品です。"
+ja.input = "1行目に整数 n と s、2行目に n 個の値段が順不同で与えられます。"
+ja.output = "異なる位置の2つの商品で合計が s になるなら `YES`、ならないなら `NO` を出力してください。"
+ja.hint = "s = 50 で値段20の商品を見ているとき、いくらの商品を探しますか？例2で、20をそれ自身と組にしてよいですか？"
+ja.idea = "順に見て、見た商品の値段を集合に入れます。s − aᵢ が集合にあれば答えは `YES` です。自分自身と組にしないよう、aᵢ は調べたあとで集合に加えます。"
+
+[[problem]]
+id = "map08"
+level = 3
+type = "structure"
+limits = "1 ≤ n ≤ 1000; −10⁹ ≤ aᵢ ≤ 10⁹"
+samples = [["7\n100 4 200 1 3 2 2", "4"], ["3\n10 30 20", "1"]]
+tests = ["1\n0", "5\n5 4 3 2 1", "4\n7 7 7 7", "6\n-2 -1 0 1 3 4", "4\n1000000000 999999999 -1000000000 -999999999"]
+generate = '''
+add(500, numbers(500, 1, 700))
+add(1000, numbers(1000, 1, 1500))
+values = list(range(-500, 500))
+random.shuffle(values)
+add(1000, values)
+'''
+solution = '''
+input()
+values = set(map(int, input().split()))
+best = 0
+for x in values:
+    if x - 1 not in values:
+        end = x
+        while end + 1 in values:
+            end += 1
+        best = max(best, end - x + 1)
+print(best)
+'''
+vi.title = "Chuỗi số liên tiếp"
+vi.text = "Bạn thu thập được n tấm thẻ có đánh số, không theo thứ tự. Hãy tìm độ dài lớn nhất của một chuỗi số nguyên liên tiếp x, x + 1, x + 2, … mà bạn có đủ thẻ."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa số của n tấm thẻ, có thể trùng nhau."
+vi.output = "Độ dài lớn nhất."
+vi.note = "Ví dụ 1: bạn có đủ 1, 2, 3 và 4."
+vi.hint = "Số nào có thể là số bắt đầu của một chuỗi? Điều gì đúng với số x − 1?"
+vi.idea = "Cho mọi số vào tập hợp. Chỉ bắt đầu đếm từ x khi x − 1 không có trong tập hợp, rồi đi tiếp x + 1, x + 2, … Nhờ vậy mỗi số chỉ được đi qua một lần, không cần sắp xếp."
+en.title = "Consecutive numbers"
+en.text = "You have collected n numbered cards in no special order. Find the greatest length of a run of consecutive whole numbers x, x + 1, x + 2, … for which you have all cards."
+en.input = "The first line has the whole number n, the second line the numbers of the n cards, possibly repeated."
+en.output = "The greatest length."
+en.note = "Example 1: you have 1, 2, 3 and 4."
+en.hint = "Which numbers can be the start of a run? What must be true of x − 1?"
+en.idea = "Put all numbers into a set. Start counting at x only if x − 1 is not in the set, then go on with x + 1, x + 2, … That way every number is passed only once and no sorting is needed."
+ja.title = "連続する数"
+ja.text = "番号の付いたカードを n 枚、順不同で集めました。連続する整数 x、x + 1、x + 2、… のカードがすべてそろっている列の、最大の長さを求めてください。"
+ja.input = "1行目に整数 n、2行目に n 枚のカードの番号が与えられます。同じ番号のこともあります。"
+ja.output = "最大の長さを出力してください。"
+ja.note = "例1: 1、2、3、4 がそろっています。"
+ja.hint = "列の先頭になれるのはどんな数ですか？x − 1 について何が言えますか？"
+ja.idea = "すべての数を集合に入れます。x − 1 が集合にないときだけ x から数え始め、x + 1、x + 2、… と進みます。こうすればどの数も1回しか通らず、並べ替えも要りません。"

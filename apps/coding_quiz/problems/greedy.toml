@@ -1,0 +1,352 @@
+[group]
+vi = "Tham lam"
+en = "Greedy choices"
+ja = "貪欲法"
+
+[[problem]]
+id = "grd01"
+level = 1
+type = "optimum"
+limits = "1000 ≤ n ≤ 10⁹; n ⋮ 1000"
+samples = [["286000", "6"], ["500000", "1"]]
+tests = ["1000", "4000", "9000", "888000", "1000000000", "999999000", "2000"]
+solution = '''
+n = int(input())
+count = 0
+for note in (500000, 200000, 100000, 50000, 20000, 10000, 5000, 2000, 1000):
+    count += n // note
+    n %= note
+print(count)
+'''
+vi.title = "Máy rút tiền"
+vi.text = "Máy rút tiền có các tờ 500 000, 200 000, 100 000, 50 000, 20 000, 10 000, 5000, 2000 và 1000 đồng, số lượng không giới hạn. Khách muốn rút n đồng và nhận ít tờ nhất. Hỏi máy phải trả bao nhiêu tờ?"
+vi.input = "Một số nguyên n chia hết cho 1000."
+vi.output = "Số tờ tiền ít nhất."
+vi.note = "Ví dụ 1: 200 000 + 50 000 + 20 000 + 10 000 + 5000 + 1000."
+vi.hint = "Nếu còn phải trả 286 000 đồng, bạn chọn tờ nào trước? Sau đó còn lại bao nhiêu?"
+vi.idea = "Luôn trả tờ lớn nhất có thể. Với mỗi mệnh giá từ lớn đến nhỏ, số tờ là thương của phép chia, phần còn lại là số dư. Cách này đúng với các mệnh giá ở đây, nhưng không đúng với mọi bộ mệnh giá."
+en.title = "Cash machine"
+en.text = "A cash machine holds notes of 500 000, 200 000, 100 000, 50 000, 20 000, 10 000, 5000, 2000 and 1000 dong without limit. A customer withdraws n dong and wants as few notes as possible. How many notes does the machine pay out?"
+en.input = "One whole number n, divisible by 1000."
+en.output = "The smallest number of notes."
+en.note = "Example 1: 200 000 + 50 000 + 20 000 + 10 000 + 5000 + 1000."
+en.hint = "With 286 000 dong still to pay, which note do you take first? How much is left then?"
+en.idea = "Always pay the largest note that fits. For every value from large to small, the number of notes is the quotient of a division and the rest is the remainder. This works for these notes, but not for every set of values."
+ja.title = "ATM"
+ja.text = "ATM には 500 000、200 000、100 000、50 000、20 000、10 000、5000、2000、1000 ドンの紙幣が十分にあります。客は n ドンを、できるだけ少ない枚数で引き出したいです。ATM は何枚払い出しますか？"
+ja.input = "1000 で割り切れる整数 n が与えられます。"
+ja.output = "最小の枚数を出力してください。"
+ja.note = "例1: 200 000 + 50 000 + 20 000 + 10 000 + 5000 + 1000。"
+ja.hint = "あと 286 000 ドン払うとき、最初にどの紙幣を選びますか？そのあといくら残りますか？"
+ja.idea = "いつも、払える中で最も大きい紙幣を使います。大きい額面から順に、枚数は割り算の商、残りは余りです。この紙幣の組では正しい方法ですが、どんな額面の組でも正しいわけではありません。"
+
+[[problem]]
+id = "grd02"
+level = 1
+type = "optimum"
+limits = "1 ≤ n ≤ 1000; 0 ≤ s ≤ 10⁹; 1 ≤ aᵢ ≤ 10⁶"
+samples = [["5 100\n60 20 45 10 30", "3"], ["2 5\n10 20", "0"]]
+tests = ["1 0\n1", "1 7\n7", "4 1000\n1 2 3 4", "4 10\n4 3 2 1", "3 5\n5 5 5"]
+generate = '''
+add([200, 5000], numbers(200, 1, 1000))
+add([1000, 10**8], numbers(1000, 1, 10**6))
+'''
+solution = '''
+n, s = map(int, input().split())
+count = 0
+for price in sorted(map(int, input().split())):
+    if price > s:
+        break
+    s -= price
+    count += 1
+print(count)
+'''
+vi.title = "Mua được nhiều quà nhất"
+vi.text = "Bạn có s nghìn đồng và muốn mua càng nhiều món quà càng tốt cho các bạn trong lớp. Cửa hàng có n món, món thứ i giá aᵢ nghìn đồng, mỗi món chỉ có một cái. Hỏi mua được nhiều nhất bao nhiêu món?"
+vi.input = "Dòng đầu chứa hai số nguyên n và s. Dòng thứ hai chứa giá của n món."
+vi.output = "Số món nhiều nhất."
+vi.note = "Ví dụ 1: 10 + 20 + 30 = 60, món tiếp theo giá 45 thì không đủ tiền."
+vi.hint = "Nếu đổi một món đắt trong giỏ lấy một món rẻ hơn, số món thay đổi thế nào? Số tiền còn lại thì sao?"
+vi.idea = "Món rẻ hơn luôn tốt bằng hoặc hơn món đắt. Sắp xếp giá tăng dần rồi mua lần lượt cho đến khi không đủ tiền."
+en.title = "As many gifts as possible"
+en.text = "You have s thousand dong and want to buy as many gifts as possible for your classmates. The shop has n articles, article i for aᵢ thousand dong, one piece of each. What is the greatest number you can buy?"
+en.input = "The first line has two whole numbers n and s, the second line the prices of the n articles."
+en.output = "The greatest number of articles."
+en.note = "Example 1: 10 + 20 + 30 = 60, and the next one for 45 is too expensive."
+en.hint = "If you swap an expensive article in your basket for a cheaper one, how does the number change? And the money left?"
+en.idea = "A cheaper article is always at least as good as an expensive one. Sort the prices upwards and buy one after another until the money runs out."
+ja.title = "贈り物をできるだけ多く"
+ja.text = "s 千ドンで、クラスの友だちにできるだけ多くの贈り物を買いたいです。店には n 個の品があり、i 番目は aᵢ 千ドンで、1つずつしかありません。最大で何個買えますか？"
+ja.input = "1行目に整数 n と s、2行目に n 個の品の値段が与えられます。"
+ja.output = "買える最大の個数を出力してください。"
+ja.note = "例1: 10 + 20 + 30 = 60 で、次の45は買えません。"
+ja.hint = "かごの中の高い品を安い品に取り替えると、個数はどう変わりますか？残りのお金はどうですか？"
+ja.idea = "安い品は、高い品と同じか、それ以上に得です。値段を小さい順に並べ、お金が足りなくなるまで順に買います。"
+
+[[problem]]
+id = "grd03"
+level = 2
+type = "optimum"
+limits = "1 ≤ n ≤ 1000; 0 ≤ sᵢ < fᵢ ≤ 10⁶"
+samples = [["5\n8 10\n9 11\n10 12\n11 13\n12 14", "3"], ["3\n1 9\n2 3\n4 5", "2"]]
+tests = ["1\n0 1", "3\n0 5\n0 5\n0 5", "4\n1 2\n2 3\n3 4\n4 5", "4\n0 10\n9 12\n11 20\n19 30", "5\n1 100\n2 3\n3 50\n50 60\n4 5"]
+generate = '''
+for n, last in ((60, 200), (1000, 10**6)):
+    lines = []
+    for _ in range(n):
+        start = random.randint(0, last - 1)
+        lines.append([start, random.randint(start + 1, min(last, start + last // 20))])
+    add(n, *lines)
+'''
+solution = '''
+lessons = [tuple(map(int, input().split())) for _ in range(int(input()))]
+count = free = 0
+for start, finish in sorted(lessons, key=lambda lesson: lesson[1]):
+    if start >= free:
+        count += 1
+        free = finish
+print(count)
+'''
+vi.title = "Dự nhiều buổi học nhất"
+vi.text = "Ngày hội việc làm có n buổi nói chuyện, buổi thứ i diễn ra từ thời điểm sᵢ đến fᵢ. Bạn chỉ dự được một buổi tại một thời điểm, nhưng có thể vào buổi mới ngay khi buổi trước kết thúc. Hỏi dự trọn vẹn được nhiều nhất bao nhiêu buổi?"
+vi.input = "Dòng đầu chứa số nguyên n. Mỗi dòng trong n dòng tiếp theo chứa hai số nguyên sᵢ và fᵢ."
+vi.output = "Số buổi nhiều nhất."
+vi.note = "Ví dụ 1: 8–10, 10–12 và 12–14."
+vi.hint = "Nên chọn trước buổi bắt đầu sớm nhất, buổi ngắn nhất hay buổi kết thúc sớm nhất? Hãy thử từng cách với ví dụ 2."
+vi.idea = "Buổi kết thúc sớm nhất để lại nhiều thời gian nhất cho các buổi sau. Sắp xếp theo thời điểm kết thúc, rồi chọn mỗi buổi bắt đầu không sớm hơn lúc buổi vừa chọn kết thúc."
+en.title = "Most talks"
+en.text = "A career fair offers n talks, talk i from time sᵢ to fᵢ. You can attend only one talk at a time, but may enter a new one the moment the last one ends. How many talks can you attend in full at most?"
+en.input = "The first line has the whole number n. Each of the next n lines has two whole numbers sᵢ and fᵢ."
+en.output = "The greatest number of talks."
+en.note = "Example 1: 8–10, 10–12 and 12–14."
+en.hint = "Should you first choose the talk that starts first, the shortest one, or the one that ends first? Try each way on example 2."
+en.idea = "The talk that ends first leaves the most time for later ones. Sort by the end time, then take every talk that does not start before the last chosen one ends."
+ja.title = "できるだけ多くの講演へ"
+ja.text = "就職フェアに n 個の講演があり、i 番目は時刻 sᵢ から fᵢ までです。同時に1つしか聞けませんが、前の講演が終わった瞬間に次へ入れます。最初から最後まで聞ける講演は最大で何個ですか？"
+ja.input = "1行目に整数 n、続く n 行にそれぞれ整数 sᵢ と fᵢ が与えられます。"
+ja.output = "最大の個数を出力してください。"
+ja.note = "例1: 8–10、10–12、12–14 です。"
+ja.hint = "最初に選ぶのは、最も早く始まる講演、最も短い講演、最も早く終わる講演のどれがよいですか？例2で試してみましょう。"
+ja.idea = "最も早く終わる講演を選ぶと、残りの時間が最も長くなります。終了時刻で並べ替え、直前に選んだ講演の終了より前に始まらないものを順に選びます。"
+
+[[problem]]
+id = "grd04"
+level = 2
+type = "optimum"
+limits = "1 ≤ n ≤ 1000; 1 ≤ aᵢ ≤ w ≤ 10⁶"
+samples = [["5 100\n70 50 80 50 30", "3"], ["3 100\n60 60 60", "3"]]
+tests = ["1 50\n50", "2 100\n50 50", "4 90\n40 45 45 50", "6 10\n1 2 3 4 5 6", "5 9\n9 8 1 1 1"]
+generate = '''
+add([101, 120], numbers(101, 25, 110))
+add([1000, 10**6], numbers(1000, 1, 10**6))
+'''
+solution = '''
+n, w = map(int, input().split())
+a = sorted(map(int, input().split()))
+left, right, boats = 0, n - 1, 0
+while left <= right:
+    if left < right and a[left] + a[right] <= w:
+        left += 1
+    right -= 1
+    boats += 1
+print(boats)
+'''
+vi.title = "Xuồng cứu hộ"
+vi.text = "Nước lũ dâng cao và n người cần được đưa đi. Mỗi xuồng chở được nhiều nhất hai người với tổng cân nặng không quá w kg. Hỏi cần ít nhất bao nhiêu xuồng để chở hết mọi người cùng lúc?"
+vi.input = "Dòng đầu chứa hai số nguyên n và w. Dòng thứ hai chứa cân nặng của n người."
+vi.output = "Số xuồng ít nhất."
+vi.note = "Ví dụ 1: 70 + 30, 50 + 50 và 80."
+vi.hint = "Người nặng nhất nên đi cùng ai để không lãng phí chỗ? Nếu người nhẹ nhất cũng không đi cùng được thì sao?"
+vi.idea = "Sắp xếp theo cân nặng và dùng hai con trỏ. Ghép người nặng nhất với người nhẹ nhất nếu đủ tải, nếu không thì người nặng nhất đi một mình. Mỗi lần dùng một xuồng."
+en.title = "Rescue boats"
+en.text = "The water is rising and n people have to be taken away. A boat carries at most two people with a total weight of at most w kg. How many boats are needed at least to carry everybody at the same time?"
+en.input = "The first line has two whole numbers n and w, the second line the weights of the n people."
+en.output = "The smallest number of boats."
+en.note = "Example 1: 70 + 30, 50 + 50 and 80."
+en.hint = "Who should share a boat with the heaviest person so that no space is wasted? What if even the lightest is too much?"
+en.idea = "Sort by weight and use two pointers. Pair the heaviest with the lightest if the boat can carry both, otherwise the heaviest goes alone. Every step uses one boat."
+ja.title = "救助ボート"
+ja.text = "水かさが増し、n 人を避難させる必要があります。1そうのボートには最大2人、体重の合計 w kg まで乗れます。全員を同時に運ぶには、最低何そう必要ですか？"
+ja.input = "1行目に整数 n と w、2行目に n 人の体重が与えられます。"
+ja.output = "最小のボートの数を出力してください。"
+ja.note = "例1: 70 + 30、50 + 50、80 です。"
+ja.hint = "空きを無駄にしないために、最も重い人は誰と乗るべきですか？最も軽い人とも一緒に乗れないときはどうしますか？"
+ja.idea = "体重で並べ替え、2つのポインタを使います。最も重い人と最も軽い人が一緒に乗れれば組にし、乗れなければ重い人だけで乗ります。1回ごとにボートを1そう使います。"
+
+[[problem]]
+id = "grd05"
+level = 3
+type = "sorting"
+limits = "1 ≤ n ≤ 1000; 0 ≤ aᵢ ≤ 10⁹"
+samples = [["5\n3 30 34 5 9", "9534330"], ["3\n0 0 0", "0"]]
+tests = ["1\n10", "2\n10 2", "3\n12 121 1", "4\n9 98 989 99", "3\n0 5 0", "4\n8308 830 83 8"]
+generate = '''
+add(100, numbers(100, 0, 999))
+add(1000, numbers(1000, 0, 10**9))
+'''
+solution = '''
+from functools import cmp_to_key
+input()
+parts = input().split()
+parts.sort(key=cmp_to_key(lambda a, b: (a + b < b + a) - (a + b > b + a)))
+print("0" if parts[0] == "0" else "".join(parts))
+'''
+vi.title = "Ghép số lớn nhất"
+vi.text = "Bạn có n tấm thẻ, mỗi thẻ ghi một số nguyên không âm. Hãy xếp các thẻ cạnh nhau theo thứ tự nào đó để được một số lớn nhất. Không được xoay hoặc cắt thẻ."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa n số nguyên."
+vi.output = "Số lớn nhất ghép được, không có số 0 thừa ở đầu."
+vi.hint = "Với hai thẻ 3 và 30, thẻ nào nên đứng trước? Hãy so sánh hai số 330 và 303."
+vi.idea = "Coi các số như xâu và sắp xếp bằng phép so sánh riêng: a đứng trước b nếu a ghép b lớn hơn b ghép a. Nếu thẻ đầu tiên là 0 thì mọi thẻ đều là 0, chỉ in một số `0`."
+en.title = "The largest number"
+en.text = "You have n cards, each with a whole number from 0 up. Put the cards next to each other in some order so that they form the largest number. Cards may not be turned or cut."
+en.input = "The first line has the whole number n, the second line n whole numbers."
+en.output = "The largest number, without extra zeros in front."
+en.hint = "With the cards 3 and 30, which one should come first? Compare the numbers 330 and 303."
+en.idea = "Treat the numbers as texts and sort with your own comparison: a comes before b if a followed by b is larger than b followed by a. If the first card is 0, all cards are 0, so print a single `0`."
+ja.title = "いちばん大きな数"
+ja.text = "0以上の整数が書かれた n 枚のカードがあります。カードを横に並べて、できるだけ大きな数をつくってください。カードを回したり切ったりしてはいけません。"
+ja.input = "1行目に整数 n、2行目に n 個の整数が与えられます。"
+ja.output = "つくれる最大の数を、先頭に余分な0を付けずに出力してください。"
+ja.hint = "3と30のカードでは、どちらを前に置くべきですか？330と303を比べてみましょう。"
+ja.idea = "数を文字列として扱い、独自の比較で並べ替えます。a のあとに b をつなげた数が、b のあとに a をつなげた数より大きければ a が前です。先頭のカードが0なら全部0なので、`0` を1つだけ出力します。"
+
+[[problem]]
+id = "grd06"
+level = 2
+type = "structure"
+limits = "1 ≤ n ≤ 1000; 1 ≤ aᵢ ≤ 10⁶"
+samples = [["4\n4 3 2 6", "29"], ["1\n5", "0"]]
+tests = ["2\n1 1", "3\n1 2 3", "4\n5 5 5 5", "5\n1 1 1 1 100", "6\n8 1 9 2 7 3"]
+generate = '''
+add(100, numbers(100, 1, 50))
+add(1000, numbers(1000, 1, 10**6))
+'''
+solution = '''
+import heapq
+input()
+ropes = list(map(int, input().split()))
+heapq.heapify(ropes)
+cost = 0
+while len(ropes) > 1:
+    joined = heapq.heappop(ropes) + heapq.heappop(ropes)
+    cost += joined
+    heapq.heappush(ropes, joined)
+print(cost)
+'''
+vi.title = "Nối dây thừng"
+vi.text = "Có n đoạn dây thừng dài a₁, …, aₙ. Nối hai đoạn dài x và y tốn x + y đồng và được một đoạn dài x + y. Hãy tính chi phí ít nhất để nối tất cả thành một sợi."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa n độ dài."
+vi.output = "Tổng chi phí ít nhất, bằng 0 nếu chỉ có một đoạn."
+vi.note = "Ví dụ 1: 2 + 3 = 5, 4 + 5 = 9, 6 + 9 = 15; tổng là 29."
+vi.hint = "Độ dài của một đoạn được tính vào chi phí bao nhiêu lần? Vậy nên nối đoạn nào trước?"
+vi.idea = "Luôn nối hai đoạn ngắn nhất hiện có. Dùng hàng đợi ưu tiên (heap) để lấy nhanh hai đoạn ngắn nhất và cho đoạn mới vào lại. JavaScript không có sẵn heap, bạn có thể chèn đoạn mới vào đúng chỗ trong mảng đã sắp xếp."
+en.title = "Joining ropes"
+en.text = "There are n ropes of lengths a₁, …, aₙ. Joining two ropes of lengths x and y costs x + y and gives a rope of length x + y. Compute the lowest cost of joining all of them into one."
+en.input = "The first line has the whole number n, the second line n lengths."
+en.output = "The lowest total cost, 0 if there is only one rope."
+en.note = "Example 1: 2 + 3 = 5, 4 + 5 = 9, 6 + 9 = 15; the total is 29."
+en.hint = "How many times does the length of one rope count towards the cost? So which ropes should be joined first?"
+en.idea = "Always join the two shortest ropes. A priority queue (heap) quickly gives the two shortest and takes the new rope back. JavaScript has no built-in heap; there you can insert the new rope at its place in a sorted array."
+ja.title = "ロープをつなぐ"
+ja.text = "長さ a₁、…、aₙ の n 本のロープがあります。長さ x と y のロープをつなぐには x + y の費用がかかり、長さ x + y のロープになります。全部を1本につなぐための最小の費用を求めてください。"
+ja.input = "1行目に整数 n、2行目に n 個の長さが与えられます。"
+ja.output = "費用の合計の最小値を出力してください。ロープが1本だけなら 0 です。"
+ja.note = "例1: 2 + 3 = 5、4 + 5 = 9、6 + 9 = 15 で、合計は29です。"
+ja.hint = "1本のロープの長さは、費用に何回数えられますか？では、どれを先につなぐべきですか？"
+ja.idea = "いつも最も短い2本をつなぎます。優先度付きキュー（ヒープ）を使うと、最も短い2本をすぐに取り出し、新しいロープを戻せます。JavaScript には標準のヒープがないので、並べ替えた配列の正しい位置に新しいロープを入れる方法もあります。"
+
+[[problem]]
+id = "grd07"
+level = 2
+type = "optimum"
+limits = "1 ≤ n ≤ 1000; 0 ≤ aᵢ ≤ 1000"
+samples = [["5\n2 3 1 1 4", "2"], ["4\n1 1 0 5", "-1"]]
+tests = ["1\n0", "2\n0 1", "2\n1 0", "6\n5 1 1 1 1 1", "6\n1 1 1 1 1 1", "7\n3 4 1 1 1 0 9"]
+generate = '''
+add(200, numbers(200, 1, 9))
+add(1000, numbers(1000, 0, 12)[:999] + [0])
+add(1000, [3] + numbers(999, 1, 40))
+'''
+solution = '''
+n = int(input())
+a = list(map(int, input().split()))
+jumps = end = reach = 0
+for i in range(n - 1):
+    reach = max(reach, i + a[i])
+    if reach <= i:
+        jumps = -1
+        break
+    if i == end:
+        jumps += 1
+        end = reach
+print(jumps)
+'''
+vi.title = "Nhảy qua suối"
+vi.text = "Có n hòn đá xếp thẳng hàng qua suối. Từ hòn đá thứ i, bạn nhảy được tối đa aᵢ hòn về phía trước. Bạn đang đứng ở hòn đầu tiên. Hỏi cần ít nhất bao nhiêu bước nhảy để đến hòn cuối cùng?"
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa a₁, …, aₙ."
+vi.output = "Số bước nhảy ít nhất, hoặc `-1` nếu không thể đến được."
+vi.note = "Ví dụ 1: từ hòn 1 sang hòn 2, rồi đến hòn 5."
+vi.hint = "Trong những hòn đá đến được sau k bước, hòn nào cho bạn đi xa nhất ở bước k + 1?"
+vi.idea = "Giữ hai số: vị trí xa nhất đến được với số bước hiện tại, và vị trí xa nhất nếu nhảy thêm một bước. Khi đi hết phạm vi hiện tại thì tăng số bước và mở rộng phạm vi. Nếu phạm vi không mở rộng được thì in `-1`."
+en.title = "Across the stream"
+en.text = "n stones lie in a line across a stream. From stone i you can jump at most aᵢ stones forwards. You stand on the first stone. How many jumps do you need at least to reach the last one?"
+en.input = "The first line has the whole number n, the second line a₁, …, aₙ."
+en.output = "The smallest number of jumps, or `-1` if the last stone cannot be reached."
+en.note = "Example 1: from stone 1 to stone 2, then to stone 5."
+en.hint = "Among the stones you can reach with k jumps, which one takes you furthest with jump k + 1?"
+en.idea = "Keep two numbers: the furthest position reachable with the current number of jumps, and the furthest with one jump more. When you reach the end of the current range, add a jump and extend the range. If it cannot be extended, print `-1`."
+ja.title = "川を渡る"
+ja.text = "n 個の石が川を渡って一列に並んでいます。i 番目の石からは、最大 aᵢ 個先の石まで跳べます。いま最初の石にいます。最後の石に着くには、最低何回跳ぶ必要がありますか？"
+ja.input = "1行目に整数 n、2行目に a₁、…、aₙ が与えられます。"
+ja.output = "最小の回数を出力してください。着けないときは `-1` です。"
+ja.note = "例1: 石1から石2へ、そして石5へ跳びます。"
+ja.hint = "k 回で着ける石のうち、k + 1 回目に最も遠くまで行けるのはどの石ですか？"
+ja.idea = "2つの数を持ちます。いまの回数で着ける最も遠い位置と、もう1回跳んだときの最も遠い位置です。いまの範囲の端まで来たら回数を1増やし、範囲を広げます。広げられなければ `-1` です。"
+
+[[problem]]
+id = "grd08"
+level = 2
+type = "counting"
+limits = "1 ≤ n ≤ 1000; 0 ≤ sᵢ < fᵢ ≤ 10⁶"
+samples = [["4\n9 11\n10 12\n11 13\n10 11", "3"], ["2\n1 2\n2 3", "1"]]
+tests = ["1\n5 6", "3\n1 10\n2 9\n3 8", "4\n0 1\n1 2\n2 3\n3 4", "5\n0 5\n5 10\n0 10\n4 6\n9 10", "2\n0 1000000\n999999 1000000"]
+generate = '''
+for n, last, length in ((50, 100, 20), (1000, 10**6, 10**5)):
+    lines = []
+    for _ in range(n):
+        start = random.randint(0, last - 1)
+        lines.append([start, random.randint(start + 1, min(last, start + length))])
+    add(n, *lines)
+'''
+solution = '''
+events = []
+for _ in range(int(input())):
+    start, finish = map(int, input().split())
+    events += [(start, 1), (finish, -1)]
+rooms = best = 0
+for _time, change in sorted(events):
+    rooms += change
+    best = max(best, rooms)
+print(best)
+'''
+vi.title = "Cần bao nhiêu phòng họp?"
+vi.text = "Công ty có n cuộc họp trong ngày, cuộc thứ i kéo dài từ sᵢ đến fᵢ. Hai cuộc họp trùng giờ phải ở hai phòng khác nhau; một phòng dùng lại được ngay khi cuộc họp trước kết thúc. Hỏi cần ít nhất bao nhiêu phòng?"
+vi.input = "Dòng đầu chứa số nguyên n. Mỗi dòng trong n dòng tiếp theo chứa hai số nguyên sᵢ và fᵢ."
+vi.output = "Số phòng ít nhất."
+vi.note = "Ví dụ 1: từ 10 đến 11 có ba cuộc họp cùng lúc."
+vi.hint = "Số phòng cần dùng thay đổi vào những thời điểm nào? Nếu một cuộc kết thúc đúng lúc cuộc khác bắt đầu, sự kiện nào phải xét trước?"
+vi.idea = "Tạo hai sự kiện cho mỗi cuộc họp: bắt đầu (+1) và kết thúc (−1). Sắp xếp theo thời gian, cùng thời điểm thì kết thúc trước, rồi cộng dồn. Giá trị lớn nhất là đáp án."
+en.title = "How many meeting rooms?"
+en.text = "A company has n meetings today, meeting i from sᵢ to fᵢ. Meetings that overlap need different rooms; a room can be used again the moment a meeting ends. How many rooms are needed at least?"
+en.input = "The first line has the whole number n. Each of the next n lines has two whole numbers sᵢ and fᵢ."
+en.output = "The smallest number of rooms."
+en.note = "Example 1: from 10 to 11 there are three meetings at once."
+en.hint = "At which moments does the number of used rooms change? If one meeting ends exactly when another begins, which event must be handled first?"
+en.idea = "Create two events per meeting: start (+1) and end (−1). Sort them by time, ends before starts at the same moment, and add them up. The largest value is the answer."
+ja.title = "会議室はいくつ必要？"
+ja.text = "会社で今日 n 件の会議があり、i 番目は sᵢ から fᵢ までです。時間の重なる会議には別々の部屋が要ります。会議が終わった瞬間に、部屋は次の会議に使えます。最低何部屋必要ですか？"
+ja.input = "1行目に整数 n、続く n 行にそれぞれ整数 sᵢ と fᵢ が与えられます。"
+ja.output = "最小の部屋数を出力してください。"
+ja.note = "例1: 10から11までは同時に3件の会議があります。"
+ja.hint = "使う部屋の数はどの瞬間に変わりますか？ある会議の終わりと別の会議の始まりが同じ時刻なら、どちらを先に処理しますか？"
+ja.idea = "会議ごとに、開始（+1）と終了（−1）の2つの出来事をつくります。時刻で並べ替え、同じ時刻なら終了を先にして、順に足していきます。途中の最大値が答えです。"

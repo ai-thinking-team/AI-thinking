@@ -1,0 +1,338 @@
+[group]
+vi = "Ngăn xếp và hàng đợi"
+en = "Stacks and queues"
+ja = "スタックとキュー"
+
+[[problem]]
+id = "stk01"
+level = 1
+type = "structure"
+limits = "1 ≤ |s| ≤ 1000"
+samples = [["{[()]()}", "YES"], ["([)]", "NO"]]
+tests = ["(", ")", "()[]{}", "(()", "())", "}{", "[[[[]]]]", "((((((((((]"]
+generate = '''
+add("(" * 500 + ")" * 500)
+add("[{" * 250 + "}]" * 249 + "]}")
+'''
+solution = '''
+pairs = {")": "(", "]": "[", "}": "{"}
+stack, valid = [], True
+for c in input():
+    if c not in pairs:
+        stack.append(c)
+    elif not stack or stack.pop() != pairs[c]:
+        valid = False
+        break
+print("YES" if valid and not stack else "NO")
+'''
+vi.title = "Kiểm tra dấu ngoặc"
+vi.text = "Trình soạn thảo báo lỗi khi các dấu ngoặc trong mã nguồn không khớp. Một dãy gồm `()[]{}` là đúng nếu mỗi ngoặc mở được đóng bằng ngoặc cùng loại và theo đúng thứ tự lồng nhau. Hãy kiểm tra dãy ngoặc s."
+vi.input = "Một dòng chứa dãy s chỉ gồm các dấu ngoặc."
+vi.output = "In `YES` nếu dãy đúng, ngược lại in `NO`."
+vi.hint = "Khi gặp một ngoặc đóng, nó phải khớp với ngoặc mở nào: ngoặc mở đầu tiên hay ngoặc mở gần nhất chưa đóng?"
+vi.idea = "Dùng ngăn xếp: gặp ngoặc mở thì đẩy vào, gặp ngoặc đóng thì lấy đỉnh ra và so loại. Dãy sai nếu ngăn xếp rỗng khi cần lấy, nếu khác loại, hoặc nếu cuối cùng ngăn xếp vẫn còn ngoặc."
+en.title = "Checking brackets"
+en.text = "An editor complains when the brackets in the source code do not match. A text of `()[]{}` is correct if every opening bracket is closed by one of the same kind and in properly nested order. Check the text s."
+en.input = "One line with the text s, made only of brackets."
+en.output = "Print `YES` if it is correct, otherwise `NO`."
+en.hint = "When a closing bracket appears, which opening bracket must it match: the first one or the latest one still open?"
+en.idea = "Use a stack: push every opening bracket; for a closing bracket pop the top and compare the kinds. The text is wrong if the stack is empty when you need to pop, if the kinds differ, or if brackets remain at the end."
+ja.title = "かっこの対応"
+ja.text = "エディタは、ソースコードのかっこが対応していないとエラーを出します。`()[]{}` からなる文字列は、どの開きかっこも同じ種類のかっこで、正しい入れ子の順に閉じられているとき正しいといいます。文字列 s を調べてください。"
+ja.input = "かっこだけからなる文字列 s が1行で与えられます。"
+ja.output = "正しければ `YES`、そうでなければ `NO` を出力してください。"
+ja.hint = "閉じかっこが出たとき、対応するのは最初の開きかっこですか、まだ閉じていない直前の開きかっこですか？"
+ja.idea = "スタックを使います。開きかっこは積み、閉じかっこが出たらいちばん上を取り出して種類を比べます。取り出すときに空だったとき、種類が違うとき、最後にかっこが残ったときは正しくありません。"
+
+[[problem]]
+id = "stk02"
+level = 1
+type = "simulation"
+limits = "1 ≤ n ≤ 1000; 1 ≤ |p| ≤ 20"
+samples = [["6\nVISIT news\nVISIT sport\nBACK\nVISIT music\nBACK\nBACK", "news\nsport\nnews\nmusic\nnews\nhome"]]
+tests = ["1\nBACK", "1\nVISIT a", "4\nBACK\nBACK\nVISIT x\nBACK", "5\nVISIT a\nVISIT a\nBACK\nBACK\nBACK"]
+generate = '''
+for n, share in ((50, 0.5), (300, 0.7), (1000, 0.55)):
+    add(n, *["VISIT " + word(random.randint(1, 8)) if random.random() < share else "BACK" for _ in range(n)])
+'''
+solution = '''
+pages = ["home"]
+for _ in range(int(input())):
+    command = input().split()
+    if command[0] == "VISIT":
+        pages.append(command[1])
+    elif len(pages) > 1:
+        pages.pop()
+    print(pages[-1])
+'''
+vi.title = "Nút quay lại của trình duyệt"
+vi.text = "Trình duyệt bắt đầu ở trang `home`. Lệnh `VISIT p` mở trang p, lệnh `BACK` quay về trang trước đó; nếu đang ở trang đầu tiên thì `BACK` không làm gì. Sau mỗi lệnh, hãy in trang đang hiển thị."
+vi.input = "Dòng đầu chứa số lệnh n. Mỗi dòng trong n dòng tiếp theo chứa một lệnh. Tên trang gồm chữ cái thường."
+vi.output = "n dòng, mỗi dòng là tên trang đang hiển thị sau lệnh tương ứng."
+vi.hint = "Khi bấm `BACK`, trang nào được mở lại: trang mở sớm nhất hay trang mở gần nhất?"
+vi.idea = "Lưu các trang trong ngăn xếp, ban đầu có `home`. `VISIT` đẩy trang mới vào, `BACK` bỏ trang ở đỉnh nếu còn nhiều hơn một trang. Trang hiển thị luôn là trang ở đỉnh."
+en.title = "The browser's back button"
+en.text = "A browser starts on the page `home`. The command `VISIT p` opens page p, and `BACK` returns to the page before; on the very first page `BACK` does nothing. After every command print the page that is shown."
+en.input = "The first line has the number of commands n. Each of the next n lines has one command. Page names are lower-case letters."
+en.output = "n lines, each with the page shown after that command."
+en.hint = "When you press `BACK`, which page comes back: the one opened first or the one opened last?"
+en.idea = "Keep the pages in a stack that starts with `home`. `VISIT` pushes the new page, `BACK` pops the top if more than one page is left. The page shown is always the top."
+ja.title = "ブラウザの「戻る」"
+ja.text = "ブラウザは最初 `home` のページを表示しています。命令 `VISIT p` はページ p を開き、`BACK` は1つ前のページに戻ります。最初のページでは `BACK` は何もしません。命令ごとに、表示中のページを出力してください。"
+ja.input = "1行目に命令の数 n、続く n 行に命令が1つずつ与えられます。ページ名は小文字の英字です。"
+ja.output = "命令ごとに、表示中のページ名を n 行で出力してください。"
+ja.hint = "`BACK` を押すと、最初に開いたページと最後に開いたページのどちらが戻ってきますか？"
+ja.idea = "`home` から始まるスタックにページを入れます。`VISIT` で新しいページを積み、`BACK` ではページが2つ以上あればいちばん上を捨てます。表示中のページはいつもいちばん上です。"
+
+[[problem]]
+id = "stk03"
+level = 1
+type = "simulation"
+limits = "1 ≤ n ≤ 1000; 1 ≤ |s| ≤ 20"
+samples = [["5\nJOIN an\nJOIN binh\nCALL\nCALL\nCALL", "an\nbinh\nEMPTY"]]
+tests = ["1\nCALL", "3\nJOIN a\nCALL\nCALL", "6\nJOIN a\nJOIN a\nCALL\nJOIN b\nCALL\nCALL", "2\nCALL\nCALL", "4\nJOIN x\nCALL\nJOIN y\nCALL"]
+generate = '''
+for n, share in ((60, 0.5), (1000, 0.6)):
+    add(n, *["JOIN " + word(random.randint(1, 8)) if random.random() < share else "CALL" for _ in range(n - 1)], "CALL")
+'''
+solution = '''
+from collections import deque
+queue = deque()
+for _ in range(int(input())):
+    command = input().split()
+    if command[0] == "JOIN":
+        queue.append(command[1])
+    else:
+        print(queue.popleft() if queue else "EMPTY")
+'''
+vi.title = "Xếp hàng ở ngân hàng"
+vi.text = "Ở ngân hàng, ai đến trước được phục vụ trước. Lệnh `JOIN s` nghĩa là khách tên s vào cuối hàng, lệnh `CALL` nghĩa là gọi khách đứng đầu hàng. Hãy in tên khách mỗi lần gọi."
+vi.input = "Dòng đầu chứa số lệnh n. Mỗi dòng trong n dòng tiếp theo chứa một lệnh, có ít nhất một lệnh `CALL`. Tên gồm chữ cái thường."
+vi.output = "Với mỗi lệnh `CALL`, in tên khách được gọi, hoặc `EMPTY` nếu không có ai trong hàng."
+vi.hint = "Trong ngăn xếp, ai được lấy ra trước? Ở ngân hàng thì sao?"
+vi.idea = "Dùng hàng đợi: thêm vào cuối, lấy ra ở đầu. Trong Python hãy dùng `collections.deque`, trong JavaScript giữ một chỉ số đầu hàng, vì xóa phần tử đầu của mảng thường phải dời mọi phần tử."
+en.title = "Queue at the bank"
+en.text = "At a bank, whoever comes first is served first. `JOIN s` means that a customer named s joins the end of the queue, and `CALL` that the first customer is called. Print the name at every call."
+en.input = "The first line has the number of commands n. Each of the next n lines has one command, with at least one `CALL`. Names are lower-case letters."
+en.output = "For every `CALL` print the name of the customer called, or `EMPTY` if nobody is waiting."
+en.hint = "Who leaves a stack first? And who leaves the queue at a bank first?"
+en.idea = "Use a queue: add at the end, take from the front. In Python use `collections.deque`, in JavaScript keep an index of the front, because removing the first element of an array usually moves all others."
+ja.title = "銀行の順番待ち"
+ja.text = "銀行では先に来た人から順に案内されます。`JOIN s` は名前 s の客が列の最後に並ぶこと、`CALL` は先頭の客を呼ぶことを表します。呼ばれるたびに名前を出力してください。"
+ja.input = "1行目に命令の数 n、続く n 行に命令が1つずつ与えられます。`CALL` は1回以上あります。名前は小文字の英字です。"
+ja.output = "`CALL` ごとに、呼ばれた客の名前を出力してください。誰も並んでいなければ `EMPTY` です。"
+ja.hint = "スタックから先に出るのは誰ですか？銀行の列ではどうですか？"
+ja.idea = "キューを使い、最後に加えて先頭から取り出します。配列の先頭を消すと残り全部がずれるので、Python では `collections.deque` を使い、JavaScript では先頭の番号を変数で持ちます。"
+
+[[problem]]
+id = "stk04"
+level = 1
+type = "simulation"
+limits = "1 ≤ |s| ≤ 1000"
+samples = [["abbaca", "ca"], ["aabb", "EMPTY"]]
+tests = ["a", "aa", "aaa", "abcddcba", "abccbx", "zyxwv"]
+generate = '''
+half = word(500)
+add(half + half[::-1])
+add(word(1000, "ab"))
+add(word(1000, "abc"))
+'''
+solution = '''
+stack = []
+for c in input():
+    if stack and stack[-1] == c:
+        stack.pop()
+    else:
+        stack.append(c)
+print("".join(stack) or "EMPTY")
+'''
+vi.title = "Trò chơi nổ bóng"
+vi.text = "Một hàng bóng được ghi bằng xâu s, mỗi chữ cái là một màu. Khi hai quả cạnh nhau cùng màu, chúng nổ và biến mất, hai phía dồn lại và có thể nổ tiếp. Hãy in hàng bóng khi không còn gì để nổ. Thứ tự nổ không làm thay đổi kết quả."
+vi.input = "Một dòng chứa xâu s gồm chữ cái thường."
+vi.output = "Những quả bóng còn lại, hoặc `EMPTY` nếu không còn quả nào."
+vi.note = "Ví dụ 1: `abbaca` → `aaca` → `ca`."
+vi.hint = "Sau khi hai quả `b` nổ, quả bóng tiếp theo đứng cạnh quả nào?"
+vi.idea = "Dùng ngăn xếp chứa các quả còn lại ở bên trái. Nếu quả mới trùng màu với đỉnh ngăn xếp thì bỏ đỉnh, ngược lại đẩy quả mới vào. Mỗi quả chỉ được xét một lần."
+en.title = "Popping balloons"
+en.text = "A row of balloons is written as a text s, one letter per colour. Two neighbours of the same colour pop and vanish, the two sides close up and may pop again. Print the row when nothing pops any more. The order of popping does not change the result."
+en.input = "One line with the text s of lower-case letters."
+en.output = "The balloons that are left, or `EMPTY` if there are none."
+en.note = "Example 1: `abbaca` → `aaca` → `ca`."
+en.hint = "After the two `b`s have popped, which balloon stands next to the following one?"
+en.idea = "Keep the remaining balloons on the left in a stack. If the new balloon has the colour of the top, pop the top; otherwise push the new one. Every balloon is looked at only once."
+ja.title = "風船割りゲーム"
+ja.text = "風船の列を文字列 s で表し、1文字が1つの色です。同じ色の風船が隣り合うと割れて消え、両側がつまってまた割れることがあります。もう割れなくなったときの列を出力してください。割れる順番が違っても結果は同じです。"
+ja.input = "小文字の英字からなる文字列 s が1行で与えられます。"
+ja.output = "残った風船を出力してください。1つも残らなければ `EMPTY` です。"
+ja.note = "例1: `abbaca` → `aaca` → `ca`。"
+ja.hint = "2つの `b` が割れたあと、次の風船の隣に来るのはどの風船ですか？"
+ja.idea = "左側に残っている風船をスタックに入れます。新しい風船がいちばん上と同じ色なら取り出し、違えば積みます。どの風船も1回ずつ見るだけで済みます。"
+
+[[problem]]
+id = "stk05"
+level = 2
+type = "simulation"
+limits = "1 ≤ k ≤ 500"
+samples = [["5\n3 4 + 2 *", "14"], ["3\n2 7 -", "-5"]]
+tests = ["1\n42", "3\n100 100 *", "7\n1 2 3 4 + + +", "7\n8 3 - 2 - 1 -", "9\n5 1 2 + 4 * + 3 -", "3\n0 5 -"]
+generate = '''
+def expression(depth):
+    if depth == 0 or random.random() < 0.1:
+        return [random.randint(0, 9)]
+    left, right = expression(depth - 1), expression(depth - 1)
+    return left + right + [random.choice("+-+-*" if depth < 3 else "+-")]
+
+for depth in (3, 5, 7):
+    tokens = expression(depth)
+    add(len(tokens), tokens)
+'''
+solution = '''
+input()
+stack = []
+for token in input().split():
+    if token in "+-*":
+        b, a = stack.pop(), stack.pop()
+        stack.append(a + b if token == "+" else a - b if token == "-" else a * b)
+    else:
+        stack.append(int(token))
+print(stack[0])
+'''
+vi.title = "Máy tính hậu tố"
+vi.text = "Trong kí pháp hậu tố, phép toán đứng sau hai số của nó, nên không cần dấu ngoặc: (3 + 4) × 2 được viết là `3 4 + 2 *`. Hãy tính giá trị của một biểu thức hậu tố."
+vi.input = "Dòng đầu chứa số phần tử k. Dòng thứ hai chứa k phần tử cách nhau một dấu cách: các số nguyên không âm và các phép toán `+`, `-`, `*`. Biểu thức luôn hợp lệ."
+vi.output = "Giá trị của biểu thức. Mọi giá trị ở giữa đều vừa 64 bit."
+vi.hint = "Với `2 7 -`, số nào được lấy ra khỏi ngăn xếp trước? Kết quả là 2 − 7 hay 7 − 2?"
+vi.idea = "Duyệt từ trái sang phải: gặp số thì đẩy vào ngăn xếp, gặp phép toán thì lấy ra b rồi a, tính a phép b và đẩy kết quả vào. Phần tử cuối cùng còn lại là đáp án."
+en.title = "Postfix calculator"
+en.text = "In postfix notation the operator follows its two numbers, so no brackets are needed: (3 + 4) × 2 is written `3 4 + 2 *`. Compute the value of a postfix expression."
+en.input = "The first line has the number of tokens k, the second line k tokens separated by spaces: whole numbers from 0 up and the operators `+`, `-`, `*`. The expression is always valid."
+en.output = "The value of the expression. All values on the way fit into 64 bits."
+en.hint = "For `2 7 -`, which number leaves the stack first? Is the result 2 − 7 or 7 − 2?"
+en.idea = "Go from left to right: push numbers onto a stack; for an operator pop b, then a, compute a operator b and push the result. The last element left is the answer."
+ja.title = "後置記法の計算機"
+ja.text = "後置記法では演算子を2つの数の後ろに書くので、かっこが要りません。(3 + 4) × 2 は `3 4 + 2 *` と書きます。後置記法の式の値を求めてください。"
+ja.input = "1行目に要素の数 k、2行目に k 個の要素が空白区切りで与えられます。要素は0以上の整数と演算子 `+`、`-`、`*` です。式は必ず正しい形です。"
+ja.output = "式の値を出力してください。途中の値はすべて64ビットに収まります。"
+ja.hint = "`2 7 -` では、どちらの数が先にスタックから出てきますか？答えは 2 − 7 ですか、7 − 2 ですか？"
+ja.idea = "左から順に見て、数はスタックに積みます。演算子なら b、a の順に取り出して a 演算子 b を計算し、結果を積みます。最後に残った1つが答えです。"
+
+[[problem]]
+id = "stk06"
+level = 2
+type = "simulation"
+limits = "1 ≤ n ≤ 500; 1 ≤ k ≤ 1000"
+samples = [["7 3", "3 6 2 7 5 1 4"], ["4 1", "1 2 3 4"]]
+tests = ["1 1000", "2 2", "5 2", "6 6", "10 1000", "500 7", "499 1000"]
+solution = '''
+from collections import deque
+n, k = map(int, input().split())
+circle = deque(range(1, n + 1))
+order = []
+while circle:
+    circle.rotate(-((k - 1) % len(circle)))
+    order.append(circle.popleft())
+print(*order)
+'''
+vi.title = "Vòng tròn đếm số"
+vi.text = "n bạn đánh số từ 1 đến n đứng thành vòng tròn và đếm từ bạn 1. Bạn nào đếm đến k thì ra khỏi vòng, rồi bạn kế tiếp đếm lại từ 1. Hãy in thứ tự các bạn ra khỏi vòng."
+vi.input = "Một dòng chứa hai số nguyên n và k."
+vi.output = "Số của các bạn theo thứ tự ra khỏi vòng, cách nhau một dấu cách."
+vi.hint = "Bạn vừa đếm nhưng chưa đến k thì đứng ở đâu so với những bạn chưa đếm?"
+vi.idea = "Dùng hàng đợi: đưa k − 1 bạn từ đầu hàng xuống cuối hàng, rồi cho bạn đứng đầu ra ngoài. Lặp lại đến khi hết người."
+en.title = "Counting out"
+en.text = "n children numbered from 1 to n stand in a circle and count, starting with child 1. Whoever says k leaves the circle, and the next child starts again at 1. Print the order in which they leave."
+en.input = "One line with two whole numbers n and k."
+en.output = "The numbers of the children in the order of leaving, separated by spaces."
+en.hint = "Where does a child who has counted, but not to k, stand compared with those who have not counted yet?"
+en.idea = "Use a queue: move k − 1 children from the front to the back, then let the one in front leave. Repeat until nobody is left."
+ja.title = "数えて抜けるゲーム"
+ja.text = "1から n までの番号の付いた n 人が輪になり、1番の人から数えます。k と言った人は輪から抜け、次の人がまた1から数えます。抜ける順番を出力してください。"
+ja.input = "整数 n と k が1行に与えられます。"
+ja.output = "抜ける順番に番号を空白区切りで出力してください。"
+ja.hint = "数えたけれど k ではなかった人は、まだ数えていない人たちに対してどこに並びますか？"
+ja.idea = "キューを使います。先頭から k − 1 人を後ろへ回し、その次に先頭にいる人を抜きます。誰もいなくなるまで繰り返します。"
+
+[[problem]]
+id = "stk07"
+level = 2
+type = "structure"
+limits = "1 ≤ n ≤ 1000; 1 ≤ aᵢ ≤ 10⁹"
+samples = [["6\n4 2 6 1 3 5", "6 6 -1 3 5 -1"]]
+tests = ["1\n9", "4\n1 2 3 4", "4\n4 3 2 1", "5\n5 5 5 6 5", "7\n7 1 2 3 4 5 8"]
+generate = '''
+add(100, numbers(100, 1, 20))
+add(1000, numbers(1000, 1, 10**9))
+'''
+solution = '''
+n = int(input())
+a = list(map(int, input().split()))
+answer, waiting = [-1] * n, []
+for i, x in enumerate(a):
+    while waiting and a[waiting[-1]] < x:
+        answer[waiting.pop()] = x
+    waiting.append(i)
+print(*answer)
+'''
+vi.title = "Người cao hơn phía trước"
+vi.text = "n người xếp hàng nhìn về bên phải. Với mỗi người, hãy tìm chiều cao của người đầu tiên ở bên phải cao hơn hẳn họ."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa chiều cao của n người từ trái sang phải."
+vi.output = "n số cách nhau một dấu cách. In `-1` cho người không có ai cao hơn ở bên phải."
+vi.hint = "Khi một người cao xuất hiện, những ai đứng trước tìm được câu trả lời cùng lúc?"
+vi.idea = "Ngăn xếp chứa vị trí những người chưa có câu trả lời, chiều cao giảm dần từ đáy lên đỉnh. Khi người mới cao hơn đỉnh, người mới là câu trả lời của đỉnh, lấy đỉnh ra và lặp lại. Mỗi người vào và ra ngăn xếp một lần."
+en.title = "Someone taller ahead"
+en.text = "n people stand in a line and look to the right. For each of them find the height of the first person to the right who is strictly taller."
+en.input = "The first line has the whole number n, the second line the heights of the n people from left to right."
+en.output = "n numbers separated by spaces. Print `-1` for someone with nobody taller to the right."
+en.hint = "When a tall person appears, who among those before gets an answer at the same moment?"
+en.idea = "Keep the positions of people without an answer on a stack; their heights fall from bottom to top. While the new person is taller than the top, the new person is the answer for the top, so pop it. Everybody enters and leaves the stack once."
+ja.title = "前にいる背の高い人"
+ja.text = "n 人が1列に並び、右を向いています。それぞれの人について、右側にいて自分より背の高い最初の人の身長を求めてください。"
+ja.input = "1行目に整数 n、2行目に n 人の身長が左から順に与えられます。"
+ja.output = "n 個の数を空白区切りで出力してください。右側に自分より高い人がいなければ `-1` です。"
+ja.hint = "背の高い人が現れたとき、それより前の誰の答えが同時に決まりますか？"
+ja.idea = "答えの決まっていない人の位置をスタックに入れます。身長は下から上へ低くなります。新しい人がいちばん上の人より高い間、その人の答えを新しい人とし、取り出します。1人が出入りするのは1回ずつです。"
+
+[[problem]]
+id = "stk08"
+level = 3
+type = "structure"
+limits = "1 ≤ k ≤ n ≤ 1000; −10⁹ ≤ aᵢ ≤ 10⁹"
+samples = [["8 3\n1 3 -1 -3 5 3 6 7", "3 3 5 5 6 7"]]
+tests = ["1 1\n-4", "4 4\n2 9 1 3", "5 1\n5 4 3 2 1", "5 2\n5 4 3 2 1", "6 3\n1 2 3 4 5 6", "5 3\n7 7 7 7 7"]
+generate = '''
+add([200, 10], numbers(200, -100, 100))
+add([1000, 77], numbers(1000, -10**9, 10**9))
+'''
+solution = '''
+from collections import deque
+n, k = map(int, input().split())
+a = list(map(int, input().split()))
+window, result = deque(), []
+for i, x in enumerate(a):
+    while window and a[window[-1]] <= x:
+        window.pop()
+    window.append(i)
+    if window[0] <= i - k:
+        window.popleft()
+    if i >= k - 1:
+        result.append(a[window[0]])
+print(*result)
+'''
+vi.title = "Giá cao nhất trong k ngày"
+vi.text = "Biểu đồ giá có n ngày. Với mỗi khoảng k ngày liên tiếp, từ trái sang phải, hãy tìm giá cao nhất trong khoảng đó."
+vi.input = "Dòng đầu chứa hai số nguyên n và k. Dòng thứ hai chứa n giá."
+vi.output = "n − k + 1 số cách nhau một dấu cách."
+vi.hint = "Nếu hôm nay giá cao hơn hôm qua, giá hôm qua còn có thể là giá cao nhất của khoảng nào về sau không?"
+vi.idea = "Dùng hàng đợi hai đầu chứa vị trí với giá giảm dần. Trước khi thêm ngày mới, bỏ khỏi cuối mọi giá không lớn hơn nó. Bỏ phần tử đầu khi nó ra khỏi khoảng. Phần tử đầu luôn là giá cao nhất."
+en.title = "Highest price in k days"
+en.text = "A price chart covers n days. For every range of k consecutive days, from left to right, find the highest price in that range."
+en.input = "The first line has two whole numbers n and k, the second line the n prices."
+en.output = "n − k + 1 numbers separated by spaces."
+en.hint = "If today's price is above yesterday's, can yesterday's price ever be the highest of a later range?"
+en.idea = "Use a double-ended queue of positions with falling prices. Before adding a new day, remove all prices from the back that are not larger. Remove the front when it leaves the range. The front is always the highest price."
+ja.title = "k 日間の最高値"
+ja.text = "n 日間の価格のグラフがあります。連続する k 日間のすべての区間について、左から順に最高値を求めてください。"
+ja.input = "1行目に整数 n と k、2行目に n 個の価格が与えられます。"
+ja.output = "n − k + 1 個の数を空白区切りで出力してください。"
+ja.hint = "今日の価格が昨日より高いとき、昨日の価格がこれより後の区間の最高値になることはありますか？"
+ja.idea = "価格が大きい順になるように、位置を両端キューに入れます。新しい日を加える前に、それ以下の価格を後ろから取り除きます。先頭が区間から外れたら取り除きます。先頭がいつも最高値です。"

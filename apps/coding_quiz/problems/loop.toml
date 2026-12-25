@@ -1,0 +1,319 @@
+[group]
+vi = "Vòng lặp"
+en = "Loops"
+ja = "繰り返し"
+
+[[problem]]
+id = "loop01"
+level = 1
+type = "format"
+limits = "−1000 ≤ n ≤ 1000"
+samples = [["3", "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15\n3 x 6 = 18\n3 x 7 = 21\n3 x 8 = 24\n3 x 9 = 27\n3 x 10 = 30"]]
+tests = ["1", "9", "0", "-2", "1000", "12", "-1000"]
+solution = '''
+n = int(input())
+for i in range(1, 11):
+    print(f"{n} x {i} = {n * i}")
+'''
+vi.title = "Bảng cửu chương"
+vi.text = "Hãy in bảng nhân của số n, từ n × 1 đến n × 10."
+vi.input = "Một số nguyên n."
+vi.output = "Mười dòng theo mẫu `n x i = kết quả`, dùng chữ cái `x` và có dấu cách quanh `x` và `=`."
+vi.hint = "Dòng nào giống nhau ở cả mười dòng, và phần nào thay đổi? Biến đếm của bạn chạy từ mấy đến mấy?"
+vi.idea = "Cho i chạy từ 1 đến 10. Ở mỗi vòng, in n, i và n × i theo đúng mẫu."
+en.title = "Times table"
+en.text = "Print the times table of the number n, from n × 1 to n × 10."
+en.input = "One whole number n."
+en.output = "Ten lines of the form `n x i = result`, with the letter `x` and spaces around `x` and `=`."
+en.hint = "What stays the same in all ten lines and what changes? From where to where does your counter run?"
+en.idea = "Let i run from 1 to 10. In every round print n, i and n × i in the given form."
+ja.title = "かけ算の表"
+ja.text = "数 n のかけ算の表を、n × 1 から n × 10 まで出力してください。"
+ja.input = "整数 n が与えられます。"
+ja.output = "`n x i = 結果` の形で10行出力してください。英字の `x` を使い、`x` と `=` の前後に空白を入れます。"
+ja.hint = "10行で変わらない部分と変わる部分はどこですか？カウンタはいくつからいくつまで動きますか？"
+ja.idea = "i を1から10まで動かし、毎回 n、i、n × i を指定の形で出力します。"
+
+[[problem]]
+id = "loop02"
+level = 1
+type = "math"
+limits = "1 ≤ n ≤ 10⁵"
+samples = [["10", "33"], ["2", "0"]]
+tests = ["1", "3", "15", "16", "100", "99999", "100000"]
+solution = '''
+n = int(input())
+total = 0
+for i in range(1, n + 1):
+    if i % 3 == 0 or i % 5 == 0:
+        total += i
+print(total)
+'''
+vi.title = "Phòng được tặng hoa"
+vi.text = "Khách sạn có các phòng đánh số từ 1 đến n. Phòng nào có số chia hết cho 3 hoặc cho 5 thì được tặng hoa. Hãy tính tổng các số phòng được tặng hoa."
+vi.input = "Một số nguyên n."
+vi.output = "Tổng cần tìm."
+vi.note = "Ví dụ 1: 3 + 5 + 6 + 9 + 10 = 33."
+vi.hint = "Phòng 15 chia hết cho cả 3 và 5. Chương trình của bạn cộng nó mấy lần?"
+vi.idea = "Duyệt i từ 1 đến n, nếu i chia hết cho 3 hoặc cho 5 thì cộng vào tổng một lần. Tổng có thể vượt quá 2×10⁹ nên trong C, C++ và Java cần kiểu 64 bit."
+en.title = "Rooms with flowers"
+en.text = "A hotel has rooms numbered from 1 to n. Every room whose number is divisible by 3 or by 5 gets flowers. Compute the sum of those room numbers."
+en.input = "One whole number n."
+en.output = "The sum."
+en.note = "Example 1: 3 + 5 + 6 + 9 + 10 = 33."
+en.hint = "Room 15 is divisible by both 3 and 5. How often does your program add it?"
+en.idea = "Go through i from 1 to n and add i once if it is divisible by 3 or by 5. The sum can exceed 2×10⁹, so C, C++ and Java need a 64-bit type."
+ja.title = "花を飾る部屋"
+ja.text = "ホテルの部屋には1から n までの番号があります。番号が3または5で割り切れる部屋に花を飾ります。その部屋番号の合計を求めてください。"
+ja.input = "整数 n が与えられます。"
+ja.output = "合計を出力してください。"
+ja.note = "例1: 3 + 5 + 6 + 9 + 10 = 33。"
+ja.hint = "15号室は3でも5でも割り切れます。プログラムは何回足していますか？"
+ja.idea = "i を1から n まで調べ、3または5で割り切れるなら1回だけ足します。合計は 2×10⁹ を超えることがあるので、C、C++、Java では64ビットの型が必要です。"
+
+[[problem]]
+id = "loop03"
+level = 1
+type = "math"
+limits = "0 ≤ n ≤ 20"
+samples = [["5", "120"], ["0", "1"]]
+tests = ["1", "2", "10", "12", "13", "15", "20"]
+solution = '''
+n = int(input())
+product = 1
+for i in range(2, n + 1):
+    product *= i
+print(product)
+'''
+vi.title = "Giai thừa"
+vi.text = "Có n người xếp thành một hàng để chụp ảnh. Số cách xếp là n! = 1 × 2 × … × n, và 0! = 1. Hãy tính n!."
+vi.input = "Một số nguyên n."
+vi.output = "Giá trị n!."
+vi.hint = "Kết quả với n = 13 của bạn có đúng là 6227020800 không? Số này có vừa kiểu `int` không?"
+vi.idea = "Bắt đầu với tích bằng 1 rồi nhân lần lượt với 2, 3, …, n. Từ n = 13 kết quả vượt quá 32 bit, nên trong C, C++ dùng `long long`, trong Java dùng `long`."
+en.title = "Factorial"
+en.text = "n people line up for a photo. They can do so in n! = 1 × 2 × … × n ways, and 0! = 1. Compute n!."
+en.input = "One whole number n."
+en.output = "The value of n!."
+en.hint = "Do you get 6227020800 for n = 13? Does that number fit into an `int`?"
+en.idea = "Start with the product 1 and multiply by 2, 3, …, n. From n = 13 on the result needs more than 32 bits, so use `long long` in C and C++ and `long` in Java."
+ja.title = "階乗"
+ja.text = "n 人が写真のために1列に並びます。並び方は n! = 1 × 2 × … × n 通りで、0! = 1 です。n! を求めてください。"
+ja.input = "整数 n が与えられます。"
+ja.output = "n! の値を出力してください。"
+ja.hint = "n = 13 のとき 6227020800 になりますか？この数は `int` に収まりますか？"
+ja.idea = "積を1から始め、2、3、…、n を順にかけます。n = 13 からは32ビットに収まらないので、C と C++ では `long long`、Java では `long` を使います。"
+
+[[problem]]
+id = "loop04"
+level = 1
+type = "math"
+limits = "1 ≤ n ≤ 70"
+samples = [["6", "8"], ["1", "1"]]
+tests = ["2", "3", "10", "46", "47", "50", "70"]
+solution = '''
+a, b = 1, 1
+for _ in range(int(input()) - 1):
+    a, b = b, a + b
+print(a)
+'''
+vi.title = "Dãy Fibonacci"
+vi.text = "Một cặp thỏ sinh sôi theo dãy Fibonacci: tháng 1 và tháng 2 đều có 1 cặp, từ tháng 3 trở đi số cặp bằng tổng của hai tháng liền trước. Hỏi tháng thứ n có bao nhiêu cặp thỏ?"
+vi.input = "Một số nguyên n."
+vi.output = "Số cặp thỏ ở tháng thứ n."
+vi.hint = "Để tính tháng tiếp theo bạn cần nhớ những số nào? Sau mỗi vòng lặp, các số đó thay đổi ra sao?"
+vi.idea = "Chỉ cần giữ hai số của hai tháng gần nhất. Mỗi vòng, tính tổng của chúng rồi dời đi một bước. Kết quả vượt 32 bit từ n = 47."
+en.title = "Fibonacci numbers"
+en.text = "Rabbits multiply like the Fibonacci numbers: months 1 and 2 have 1 pair each, and from month 3 on the number of pairs is the sum of the two months before. How many pairs are there in month n?"
+en.input = "One whole number n."
+en.output = "The number of pairs in month n."
+en.hint = "Which numbers must you remember to compute the next month? How do they change after each round?"
+en.idea = "Only the numbers of the last two months are needed. In every round compute their sum and move on by one step. From n = 47 the result needs more than 32 bits."
+ja.title = "フィボナッチ数"
+ja.text = "うさぎのつがいはフィボナッチ数のように増えます。1か月目と2か月目は1組、3か月目からは直前の2か月の和です。n か月目には何組いますか？"
+ja.input = "整数 n が与えられます。"
+ja.output = "n か月目の組の数を出力してください。"
+ja.hint = "次の月を計算するには、どの数を覚えておく必要がありますか？1回ごとにそれらはどう変わりますか？"
+ja.idea = "直前の2か月の数だけを持ち、毎回その和を求めて1か月ずつ進めます。n = 47 からは32ビットに収まりません。"
+
+[[problem]]
+id = "loop05"
+level = 1
+type = "math"
+limits = "0 ≤ n ≤ 10¹⁵"
+samples = [["2025", "9"], ["7", "7"]]
+tests = ["0", "10", "999999999999999", "1000000000000000", "123456789", "4294967296", "808"]
+solution = '''
+n = int(input())
+total = 0
+while n > 0:
+    total += n % 10
+    n //= 10
+print(total)
+'''
+vi.title = "Tổng các chữ số"
+vi.text = "Bạn An chơi trò cộng các chữ số trên biển số xe. Cho số nguyên n, hãy tính tổng các chữ số của nó."
+vi.input = "Một số nguyên n."
+vi.output = "Tổng các chữ số của n."
+vi.hint = "`n % 10` cho biết điều gì về n? Làm thế nào để bỏ đi chữ số đó?"
+vi.idea = "Lặp khi n còn lớn hơn 0: cộng n % 10 rồi chia n cho 10 lấy phần nguyên. Cũng có thể đọc n như một xâu và cộng từng kí tự số."
+en.title = "Sum of digits"
+en.text = "An likes to add up the digits on number plates. Given a whole number n, compute the sum of its digits."
+en.input = "One whole number n."
+en.output = "The sum of the digits of n."
+en.hint = "What does `n % 10` tell you about n? How do you get rid of that digit?"
+en.idea = "While n is above 0, add n % 10 and divide n by 10, keeping the whole part. You can also read n as text and add up its characters."
+ja.title = "各桁の和"
+ja.text = "アンさんは車のナンバーの数字を足すのが好きです。整数 n の各桁の和を求めてください。"
+ja.input = "整数 n が与えられます。"
+ja.output = "n の各桁の和を出力してください。"
+ja.hint = "`n % 10` は n の何を表しますか？その桁を取り除くにはどうしますか？"
+ja.idea = "n が0より大きい間、n % 10 を足し、n を10で割った商に置き換えます。n を文字列として読み、1文字ずつ足す方法もあります。"
+
+[[problem]]
+id = "loop06"
+level = 1
+type = "format"
+limits = "1 ≤ n ≤ 40"
+samples = [["4", "*\n**\n***\n****"]]
+tests = ["1", "2", "3", "7", "10", "25", "40"]
+solution = '''
+for i in range(1, int(input()) + 1):
+    print("*" * i)
+'''
+vi.title = "Bậc thang bằng sao"
+vi.text = "Hãy vẽ một bậc thang gồm n dòng. Dòng thứ i có đúng i dấu sao viết liền nhau."
+vi.input = "Một số nguyên n."
+vi.output = "n dòng tạo thành bậc thang."
+vi.hint = "Dòng thứ i có bao nhiêu dấu sao? Bạn xuống dòng ở trong hay ở ngoài vòng lặp in sao?"
+vi.idea = "Dùng hai vòng lặp lồng nhau: vòng ngoài chọn dòng i, vòng trong in i dấu sao, sau đó xuống dòng."
+en.title = "Stairs of stars"
+en.text = "Draw stairs with n lines. Line i has exactly i stars without spaces between them."
+en.input = "One whole number n."
+en.output = "The n lines of the stairs."
+en.hint = "How many stars does line i have? Do you start a new line inside or outside the loop that prints stars?"
+en.idea = "Use two nested loops: the outer one picks line i, the inner one prints i stars, and after it comes a new line."
+ja.title = "星の階段"
+ja.text = "n 行の階段を描いてください。i 行目には星をちょうど i 個、空けずに並べます。"
+ja.input = "整数 n が与えられます。"
+ja.output = "階段を n 行で出力してください。"
+ja.hint = "i 行目の星は何個ですか？改行は星を出力するループの中ですか、外ですか？"
+ja.idea = "二重ループを使います。外側で行 i を選び、内側で星を i 個出力し、そのあと改行します。"
+
+[[problem]]
+id = "loop07"
+level = 2
+type = "simulation"
+limits = "0 ≤ a ≤ 10⁹; 1 ≤ b, c ≤ 10⁶; 1 ≤ t ≤ 10⁹"
+samples = [["100 50 10 300", "4"], ["500 10 1 400", "0"]]
+tests = ["0 1 1 1", "0 1 1 1000000000", "0 1000000 1 1000000", "0 1000000 1 1000001", "10 5 5 25", "10 5 5 26", "999999999 1 1 1000000000"]
+solution = '''
+saved, deposit, more, target = map(int, input().split())
+months = 0
+while saved < target:
+    saved += deposit
+    deposit += more
+    months += 1
+print(months)
+'''
+vi.title = "Nuôi heo đất"
+vi.text = "Minh đang có a nghìn đồng và muốn mua chiếc xe đạp giá t nghìn đồng. Tháng đầu Minh bỏ heo b nghìn đồng, mỗi tháng sau bỏ nhiều hơn tháng trước c nghìn đồng. Hỏi sau ít nhất bao nhiêu tháng thì Minh đủ tiền?"
+vi.input = "Một dòng chứa bốn số nguyên a, b, c và t."
+vi.output = "Số tháng ít nhất, bằng 0 nếu Minh đã đủ tiền."
+vi.note = "Ví dụ 1: số tiền lần lượt là 100, 150, 210, 280, 360."
+vi.hint = "Số lần lặp có biết trước không? Điều gì thay đổi sau mỗi tháng ngoài số tiền trong heo?"
+vi.idea = "Dùng `while` khi số tiền còn nhỏ hơn t: cộng khoản tháng này, tăng khoản tháng sau thêm c, và đếm thêm một tháng."
+en.title = "Piggy bank"
+en.text = "Minh has a thousand dong and wants a bicycle that costs t thousand. In the first month Minh saves b thousand, and in every later month c thousand more than in the month before. After how many months at least is there enough money?"
+en.input = "One line with four whole numbers a, b, c and t."
+en.output = "The smallest number of months, 0 if Minh already has enough."
+en.note = "Example 1: the savings are 100, 150, 210, 280, 360."
+en.hint = "Do you know the number of rounds in advance? What changes every month besides the savings?"
+en.idea = "Use a `while` loop as long as the savings are below t: add this month's deposit, raise the next deposit by c and count one month."
+ja.title = "貯金箱"
+ja.text = "ミンさんは a 千ドン持っていて、t 千ドンの自転車を買いたいです。最初の月は b 千ドン、その後は毎月、前の月より c 千ドン多く貯金します。お金が足りるまでに最低何か月かかりますか？"
+ja.input = "整数 a、b、c、t が1行に与えられます。"
+ja.output = "必要な最小の月数を出力してください。すでに足りていれば 0 です。"
+ja.note = "例1: 貯金は 100、150、210、280、360 と増えます。"
+ja.hint = "繰り返しの回数は前もって分かりますか？毎月、貯金額のほかに何が変わりますか？"
+ja.idea = "貯金が t より少ない間 `while` を続けます。今月の分を足し、来月の分を c 増やし、月数を1つ数えます。"
+
+[[problem]]
+id = "loop08"
+level = 2
+type = "simulation"
+limits = "1 ≤ n ≤ 10⁶"
+samples = [["6", "8"], ["1", "0"]]
+tests = ["2", "3", "7", "27", "97", "113383", "837799", "1000000"]
+solution = '''
+n = int(input())
+steps = 0
+while n != 1:
+    n = n // 2 if n % 2 == 0 else 3 * n + 1
+    steps += 1
+print(steps)
+'''
+vi.title = "Trò chơi về 1"
+vi.text = "Bắt đầu từ số n, mỗi bước: nếu số đang chẵn thì chia đôi, nếu lẻ thì nhân 3 rồi cộng 1. Hỏi sau bao nhiêu bước thì được số 1?"
+vi.input = "Một số nguyên n."
+vi.output = "Số bước."
+vi.note = "Ví dụ 1: 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1."
+vi.hint = "Với n = 113383, số lớn nhất gặp trên đường đi có vừa kiểu `int` 32 bit không?"
+vi.idea = "Lặp cho đến khi được 1 và đếm số bước. Dù n nhỏ, các số ở giữa có thể vượt quá 2×10⁹, nên trong C, C++ và Java phải dùng kiểu 64 bit."
+en.title = "Down to 1"
+en.text = "Start with the number n. In every step, halve an even number, and multiply an odd one by 3 and add 1. After how many steps do you reach 1?"
+en.input = "One whole number n."
+en.output = "The number of steps."
+en.note = "Example 1: 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1."
+en.hint = "For n = 113383, does the largest number on the way fit into a 32-bit `int`?"
+en.idea = "Repeat until the number is 1 and count the steps. Even for small n the numbers in between can exceed 2×10⁹, so C, C++ and Java need a 64-bit type."
+ja.title = "1になるまで"
+ja.text = "数 n から始めます。偶数なら2で割り、奇数なら3倍して1を足します。何回で1になりますか？"
+ja.input = "整数 n が与えられます。"
+ja.output = "回数を出力してください。"
+ja.note = "例1: 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1。"
+ja.hint = "n = 113383 のとき、途中で現れる最大の数は32ビットの `int` に収まりますか？"
+ja.idea = "1になるまで繰り返し、回数を数えます。n が小さくても途中の数は 2×10⁹ を超えることがあるので、C、C++、Java では64ビットの型を使います。"
+
+[[problem]]
+id = "loop09"
+level = 2
+type = "counting"
+limits = "1 ≤ k ≤ 1000; −10⁹ ≤ x ≤ 10⁹"
+samples = [["4\n-7\n10\n0", "3 7 10"], ["-5\n0", "1 -5 -5"]]
+tests = ["1\n0", "1000000000\n1000000000\n1000000000\n0", "-1\n-2\n-3\n0", "5\n5\n0"]
+generate = '''
+for count in (10, 200, 1000):
+    add(*[value or 1 for value in numbers(count, -10**9, 10**9)], 0)
+'''
+solution = '''
+count = total = 0
+largest = None
+while True:
+    x = int(input())
+    if x == 0:
+        break
+    count += 1
+    total += x
+    if largest is None or x > largest:
+        largest = x
+print(count, total, largest)
+'''
+vi.title = "Máy tính tiền"
+vi.text = "Thu ngân nhập lần lượt các giao dịch: số dương là tiền thu, số âm là tiền trả lại khách. Số 0 báo hiệu kết thúc. Hãy cho biết số giao dịch, tổng tiền và giao dịch lớn nhất."
+vi.input = "k giao dịch, mỗi dòng một số nguyên x khác 0, rồi đến một dòng chứa số 0. Giá trị k không được cho trước."
+vi.output = "Ba số cách nhau một dấu cách: số giao dịch, tổng và giá trị lớn nhất."
+vi.hint = "Nếu mọi giao dịch đều âm thì giá trị lớn nhất của bạn là gì? Số 0 cuối cùng có bị tính vào không?"
+vi.idea = "Đọc trong vòng lặp và dừng ngay khi gặp 0, trước khi cập nhật. Khởi tạo giá trị lớn nhất bằng giao dịch đầu tiên chứ không phải bằng 0."
+en.title = "Cash register"
+en.text = "A cashier enters the transactions one by one: positive numbers are income, negative ones are refunds. A 0 marks the end. Report the number of transactions, their total and the largest one."
+en.input = "k transactions, one whole number x other than 0 per line, then a line with 0. The value of k is not given."
+en.output = "Three numbers separated by spaces: the count, the total and the largest value."
+en.hint = "What is your largest value if every transaction is negative? Does the final 0 count?"
+en.idea = "Read inside a loop and stop at 0 before updating anything. Start the largest value with the first transaction, not with 0."
+ja.title = "レジ"
+ja.text = "レジ係が取引を1件ずつ入力します。正の数は入金、負の数は返金です。0 は終わりを表します。取引の件数、合計、最大の値を求めてください。"
+ja.input = "k 件の取引が、1行に1つずつ0でない整数 x で与えられ、最後の行は 0 です。k の値は与えられません。"
+ja.output = "件数、合計、最大値を空白区切りで出力してください。"
+ja.hint = "すべての取引が負のとき、最大値はいくつになりますか？最後の 0 を数えていませんか？"
+ja.idea = "ループの中で読み、0 が来たら更新する前に終わります。最大値は 0 ではなく最初の取引で初期化します。"

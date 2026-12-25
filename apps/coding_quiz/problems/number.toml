@@ -1,0 +1,325 @@
+[group]
+vi = "Lý thuyết số"
+en = "Number theory"
+ja = "整数の性質"
+
+[[problem]]
+id = "num01"
+level = 1
+type = "math"
+limits = "1 ≤ n ≤ 10⁹"
+samples = [["13", "YES"], ["15", "NO"]]
+tests = ["1", "2", "4", "25", "999999937", "999950884", "1000000000", "7919"]
+solution = '''
+n = int(input())
+prime = n > 1
+d = 2
+while prime and d * d <= n:
+    prime = n % d != 0
+    d += 1
+print("YES" if prime else "NO")
+'''
+vi.title = "Số nguyên tố"
+vi.text = "Số nguyên tố là số lớn hơn 1 và chỉ chia hết cho 1 và chính nó. Cho số n, hãy cho biết n có phải số nguyên tố không."
+vi.input = "Một số nguyên n."
+vi.output = "In `YES` nếu n là số nguyên tố, ngược lại in `NO`."
+vi.hint = "Nếu n = a × b thì số nhỏ hơn trong hai thừa số lớn nhất là bao nhiêu? Bạn có cần thử đến tận n không?"
+vi.idea = "Chỉ cần thử các ước d từ 2 khi d × d ≤ n, vì nếu n là hợp số thì có một ước không vượt quá căn bậc hai của n. Nhớ rằng 1 không phải số nguyên tố."
+en.title = "Prime number"
+en.text = "A prime number is greater than 1 and divisible only by 1 and itself. Tell whether the number n is prime."
+en.input = "One whole number n."
+en.output = "Print `YES` if n is prime, otherwise `NO`."
+en.hint = "If n = a × b, how large can the smaller factor be? Do you really have to try everything up to n?"
+en.idea = "Try the divisors d from 2 only while d × d ≤ n: a number that is not prime has a divisor no larger than its square root. Remember that 1 is not prime."
+ja.title = "素数判定"
+ja.text = "素数とは、1より大きく、1とその数自身でしか割り切れない数です。n が素数かどうかを答えてください。"
+ja.input = "整数 n が与えられます。"
+ja.output = "素数なら `YES`、そうでなければ `NO` を出力してください。"
+ja.hint = "n = a × b のとき、小さいほうの因数は最大でいくつですか？n まで全部試す必要はありますか？"
+ja.idea = "約数 d を2から、d × d ≤ n の間だけ試します。素数でない数には平方根以下の約数が必ずあるからです。1は素数ではないことに注意しましょう。"
+
+[[problem]]
+id = "num02"
+level = 2
+type = "math"
+limits = "1 ≤ n ≤ 10⁹"
+samples = [["12", "1 2 3 4 6 12"], ["7", "1 7"]]
+tests = ["1", "36", "100", "1000000000", "999999937", "735134400", "49"]
+solution = '''
+n = int(input())
+small, large = [], []
+d = 1
+while d * d <= n:
+    if n % d == 0:
+        small.append(d)
+        if d != n // d:
+            large.append(n // d)
+    d += 1
+print(*small, *reversed(large))
+'''
+vi.title = "Xếp ghế thành hàng"
+vi.text = "Có n chiếc ghế cần xếp thành các hàng bằng nhau. Số hàng có thể là bất kì ước nào của n. Hãy liệt kê mọi ước của n theo thứ tự tăng dần."
+vi.input = "Một số nguyên n."
+vi.output = "Các ước của n trên một dòng, cách nhau một dấu cách."
+vi.hint = "Khi tìm thấy ước 3 của 12, bạn biết ngay một ước khác là gì?"
+vi.idea = "Các ước đi theo cặp d và n / d, nên chỉ cần thử d khi d × d ≤ n. Lưu ước nhỏ và ước lớn riêng ra để in theo thứ tự tăng dần, và đừng in hai lần khi d = n / d."
+en.title = "Chairs in rows"
+en.text = "n chairs are set up in rows of equal length. The number of rows can be any divisor of n. List all divisors of n in increasing order."
+en.input = "One whole number n."
+en.output = "The divisors of n on one line, separated by spaces."
+en.hint = "Once you find that 3 divides 12, which other divisor do you know at once?"
+en.idea = "Divisors come in pairs d and n / d, so it is enough to try d while d × d ≤ n. Keep small and large divisors apart to print them in order, and do not print one twice when d = n / d."
+ja.title = "いすを並べる"
+ja.text = "n 脚のいすを、各列の数が同じになるように並べます。列の数は n のどの約数でもかまいません。n の約数をすべて小さい順に求めてください。"
+ja.input = "整数 n が与えられます。"
+ja.output = "n の約数を空白区切りで1行に出力してください。"
+ja.hint = "12が3で割り切れると分かったとき、同時にどの約数が分かりますか？"
+ja.idea = "約数は d と n / d の組になるので、d × d ≤ n の間だけ試せば十分です。小さい約数と大きい約数を分けて持てば順番に出力できます。d = n / d のときに2回出力しないよう注意します。"
+
+[[problem]]
+id = "num03"
+level = 1
+type = "math"
+limits = "1 ≤ a, b ≤ 10⁶"
+samples = [["12 18", "6 6"], ["5 7", "1 35"]]
+tests = ["1 1", "1000000 1000000", "1000000 999999", "1 1000000", "48 180", "17 51", "1000000 640"]
+solution = '''
+a, b = map(int, input().split())
+x, y = a, b
+while y:
+    x, y = y, x % y
+print(x, (a // x) * (b // x))
+'''
+vi.title = "Lát nền bằng gạch vuông"
+vi.text = "Nền nhà hình chữ nhật kích thước a × b (cm) được lát kín bằng các viên gạch vuông bằng nhau, cạnh là số nguyên và không phải cắt viên nào. Hãy tìm cạnh lớn nhất của viên gạch và số viên cần dùng."
+vi.input = "Một dòng chứa hai số nguyên a và b."
+vi.output = "Hai số cách nhau một dấu cách: cạnh viên gạch và số viên gạch."
+vi.hint = "Cạnh viên gạch phải chia hết cả hai chiều. Số lớn nhất như vậy gọi là gì?"
+vi.idea = "Cạnh cần tìm là ước chung lớn nhất g của a và b. Tìm bằng thuật toán Euclid: thay (a, b) bằng (b, a % b) đến khi b = 0. Số viên là (a / g) × (b / g), có thể tới 10¹²."
+en.title = "Square tiles"
+en.text = "A floor of a × b centimetres is covered with equal square tiles whose side is a whole number, without cutting any. Find the largest possible side and the number of tiles."
+en.input = "One line with two whole numbers a and b."
+en.output = "Two numbers separated by a space: the side of a tile and the number of tiles."
+en.hint = "The side must divide both lengths. What is the largest such number called?"
+en.idea = "The side is the greatest common divisor g of a and b. Find it with Euclid's algorithm: replace (a, b) by (b, a % b) until b = 0. The number of tiles is (a / g) × (b / g), up to 10¹²."
+ja.title = "正方形のタイル"
+ja.text = "a × b センチの長方形の床に、同じ大きさの正方形のタイルを切らずに敷きつめます。1辺は整数です。最大の1辺の長さと、必要な枚数を求めてください。"
+ja.input = "整数 a と b が1行に与えられます。"
+ja.output = "タイルの1辺の長さと枚数を空白区切りで出力してください。"
+ja.hint = "1辺の長さは縦も横も割り切る必要があります。そのような最大の数を何と呼びますか？"
+ja.idea = "1辺は a と b の最大公約数 g です。ユークリッドの互除法で、b = 0 になるまで (a, b) を (b, a % b) に置き換えます。枚数は (a / g) × (b / g) で、10¹² になることがあります。"
+
+[[problem]]
+id = "num04"
+level = 1
+type = "math"
+limits = "1 ≤ a, b ≤ 10⁶"
+samples = [["4 6", "12"], ["5 5", "5"]]
+tests = ["1 1", "1000000 999999", "1000000 1000000", "7 13", "12 1", "100000 250000", "999983 999979"]
+solution = '''
+a, b = map(int, input().split())
+x, y = a, b
+while y:
+    x, y = y, x % y
+print(a // x * b)
+'''
+vi.title = "Hai ngọn đèn nháy"
+vi.text = "Hai ngọn đèn vừa cùng nháy. Đèn thứ nhất cứ a giây nháy một lần, đèn thứ hai cứ b giây nháy một lần. Hỏi sau ít nhất bao nhiêu giây hai đèn lại cùng nháy?"
+vi.input = "Một dòng chứa hai số nguyên a và b."
+vi.output = "Số giây ít nhất."
+vi.hint = "Thời điểm cần tìm chia hết cho cả a và b. Nó có luôn bằng a × b không? Thử với 4 và 6."
+vi.idea = "Đáp án là bội chung nhỏ nhất, bằng a / ƯCLN(a, b) × b. Chia trước rồi mới nhân, và dùng kiểu 64 bit vì kết quả có thể tới 10¹²."
+en.title = "Two blinking lights"
+en.text = "Two lights have just blinked together. The first blinks every a seconds, the second every b seconds. After how many seconds at least do they blink together again?"
+en.input = "One line with two whole numbers a and b."
+en.output = "The smallest number of seconds."
+en.hint = "The moment must be divisible by both a and b. Is it always a × b? Try 4 and 6."
+en.idea = "The answer is the least common multiple, a / gcd(a, b) × b. Divide before you multiply, and use a 64-bit type, since the result can reach 10¹²."
+ja.title = "2つの点滅ライト"
+ja.text = "2つのライトが今、同時に光りました。1つ目は a 秒ごと、2つ目は b 秒ごとに光ります。次に同時に光るのは、最も早くて何秒後ですか？"
+ja.input = "整数 a と b が1行に与えられます。"
+ja.output = "最小の秒数を出力してください。"
+ja.hint = "その時刻は a でも b でも割り切れます。いつも a × b でしょうか？4と6で試しましょう。"
+ja.idea = "答えは最小公倍数で、a / 最大公約数 × b です。先に割ってからかけます。結果は 10¹² になることがあるので64ビットの型を使います。"
+
+[[problem]]
+id = "num05"
+level = 2
+type = "math"
+limits = "2 ≤ n ≤ 10⁹"
+samples = [["60", "2 2 3 5"], ["13", "13"]]
+tests = ["2", "1024", "999999937", "1000000000", "999950884", "510510", "536870912"]
+solution = '''
+n = int(input())
+factors = []
+d = 2
+while d * d <= n:
+    while n % d == 0:
+        factors.append(d)
+        n //= d
+    d += 1
+if n > 1:
+    factors.append(n)
+print(*factors)
+'''
+vi.title = "Phân tích ra thừa số nguyên tố"
+vi.text = "Mọi số lớn hơn 1 đều viết được thành tích các số nguyên tố. Hãy phân tích số n."
+vi.input = "Một số nguyên n."
+vi.output = "Các thừa số nguyên tố theo thứ tự tăng dần, số nào xuất hiện nhiều lần thì in nhiều lần, cách nhau một dấu cách."
+vi.hint = "Sau khi chia hết cho 2 mọi lần có thể, n có thể còn chia hết cho 4 không? Vậy bạn có cần kiểm tra d là số nguyên tố không?"
+vi.idea = "Với mỗi d từ 2, khi n còn chia hết cho d thì ghi lại d và chia n cho d. Dừng khi d × d > n; nếu n còn lớn hơn 1 thì chính nó là thừa số cuối cùng."
+en.title = "Prime factors"
+en.text = "Every number greater than 1 is a product of prime numbers. Split the number n into its prime factors."
+en.input = "One whole number n."
+en.output = "The prime factors in increasing order, repeated as often as they occur, separated by spaces."
+en.hint = "Once n has been divided by 2 as often as possible, can it still be divisible by 4? So do you need to check that d is prime?"
+en.idea = "For every d from 2, write down d and divide n by it as long as that is possible. Stop when d × d > n; if n is still above 1, it is the last factor itself."
+ja.title = "素因数分解"
+ja.text = "1より大きい数はすべて素数の積で表せます。n を素因数分解してください。"
+ja.input = "整数 n が与えられます。"
+ja.output = "素因数を小さい順に、同じものは現れる回数だけ繰り返し、空白区切りで出力してください。"
+ja.hint = "2で割れるだけ割ったあと、n が4で割り切れることはありますか？では、d が素数かどうか調べる必要はありますか？"
+ja.idea = "d を2から順に、n が d で割り切れる間、d を記録して n を d で割ります。d × d > n になったら終わり、n がまだ1より大きければそれが最後の素因数です。"
+
+[[problem]]
+id = "num06"
+level = 2
+type = "math"
+limits = "1 ≤ n ≤ 10⁹"
+samples = [["28", "YES"], ["12", "NO"]]
+tests = ["1", "6", "496", "8128", "33550336", "33550337", "1000000000", "16"]
+solution = '''
+n = int(input())
+total = 1 if n > 1 else 0
+d = 2
+while d * d <= n:
+    if n % d == 0:
+        total += d
+        if d != n // d:
+            total += n // d
+    d += 1
+print("YES" if total == n else "NO")
+'''
+vi.title = "Số hoàn hảo"
+vi.text = "Một số được gọi là hoàn hảo nếu nó bằng tổng các ước nhỏ hơn chính nó. Ví dụ 28 = 1 + 2 + 4 + 7 + 14. Cho số n, hãy cho biết n có hoàn hảo không."
+vi.input = "Một số nguyên n."
+vi.output = "In `YES` nếu n là số hoàn hảo, ngược lại in `NO`."
+vi.hint = "Số 1 có ước nào nhỏ hơn chính nó không? Bạn đã xử lý trường hợp này chưa?"
+vi.idea = "Cộng các ước theo cặp d và n / d khi d × d ≤ n, bắt đầu với ước 1. Không cộng n, và chỉ cộng một lần khi d = n / d. Với n = 1 tổng là 0."
+en.title = "Perfect number"
+en.text = "A number is called perfect if it equals the sum of its divisors smaller than itself. For example 28 = 1 + 2 + 4 + 7 + 14. Tell whether the number n is perfect."
+en.input = "One whole number n."
+en.output = "Print `YES` if n is perfect, otherwise `NO`."
+en.hint = "Does the number 1 have a divisor smaller than itself? Does your program handle that?"
+en.idea = "Add the divisors in pairs d and n / d while d × d ≤ n, starting with the divisor 1. Leave out n itself, and add only once when d = n / d. For n = 1 the sum is 0."
+ja.title = "完全数"
+ja.text = "自分より小さい約数の和が自分自身と等しい数を完全数と呼びます。例えば 28 = 1 + 2 + 4 + 7 + 14 です。n が完全数かどうかを答えてください。"
+ja.input = "整数 n が与えられます。"
+ja.output = "完全数なら `YES`、そうでなければ `NO` を出力してください。"
+ja.hint = "1には自分より小さい約数がありますか？その場合を正しく扱っていますか？"
+ja.idea = "約数1から始め、d × d ≤ n の間、d と n / d を組にして足します。n 自身は足さず、d = n / d のときは1回だけ足します。n = 1 のとき和は0です。"
+
+[[problem]]
+id = "num07"
+level = 2
+type = "counting"
+limits = "1 ≤ n ≤ 10⁶"
+samples = [["10", "4"], ["1", "0"]]
+tests = ["2", "3", "100", "7919", "7920", "65536", "999983", "1000000"]
+solution = '''
+n = int(input())
+prime = bytearray([1]) * (n + 1)
+prime[:2] = bytes(min(2, n + 1))
+for d in range(2, int(n ** 0.5) + 1):
+    if prime[d]:
+        prime[d * d::d] = bytes(len(range(d * d, n + 1, d)))
+print(sum(prime))
+'''
+vi.title = "Đếm số nguyên tố"
+vi.text = "Có bao nhiêu số nguyên tố không vượt quá n?"
+vi.input = "Một số nguyên n."
+vi.output = "Số lượng số nguyên tố từ 1 đến n."
+vi.hint = "Kiểm tra riêng từng số một có kịp với n = 10⁶ không? Khi biết 3 là số nguyên tố, bạn loại được ngay những số nào?"
+vi.idea = "Dùng sàng Eratosthenes: đánh dấu mọi số từ 2 đến n là nguyên tố, rồi với mỗi số nguyên tố d, gạch bỏ d × d, d × d + d, … Số còn lại là số nguyên tố."
+en.title = "Counting primes"
+en.text = "How many prime numbers are there up to n?"
+en.input = "One whole number n."
+en.output = "The number of primes from 1 to n."
+en.hint = "Is testing every number on its own fast enough for n = 10⁶? Once you know that 3 is prime, which numbers can you cross out at once?"
+en.idea = "Use the sieve of Eratosthenes: mark all numbers from 2 to n as prime, then for every prime d cross out d × d, d × d + d, … What remains is prime."
+ja.title = "素数の個数"
+ja.text = "n 以下の素数はいくつありますか？"
+ja.input = "整数 n が与えられます。"
+ja.output = "1から n までの素数の個数を出力してください。"
+ja.hint = "n = 10⁶ のとき、1つずつ調べて間に合いますか？3が素数だと分かったら、どの数をすぐに消せますか？"
+ja.idea = "エラトステネスのふるいを使います。2から n までをすべて素数とし、素数 d ごとに d × d、d × d + d、… を消します。残った数が素数です。"
+
+[[problem]]
+id = "num08"
+level = 2
+type = "math"
+limits = "1 ≤ a, b ≤ 10⁹; 1 ≤ m ≤ 10⁶"
+samples = [["2 10 1000", "24"], ["3 4 100", "81"]]
+tests = ["5 3 1", "1000000000 1000000000 1000000", "2 1000000000 999983", "7 1 10", "999999999 999999999 999999", "10 6 1000000", "123456789 987654321 1000000"]
+solution = '''
+a, b, m = map(int, input().split())
+result, a = 1 % m, a % m
+while b:
+    if b % 2:
+        result = result * a % m
+    a = a * a % m
+    b //= 2
+print(result)
+'''
+vi.title = "Lũy thừa khổng lồ"
+vi.text = "Trong mật mã, người ta thường phải tính phần dư của những lũy thừa rất lớn. Hãy tính phần dư khi chia aᵇ cho m."
+vi.input = "Một dòng chứa ba số nguyên a, b và m."
+vi.output = "Phần dư của aᵇ khi chia cho m."
+vi.hint = "Nhân một tỉ lần thì quá chậm. Biết a⁸ rồi, bạn cần mấy phép nhân để có a¹⁶?"
+vi.idea = "Lũy thừa nhanh: nếu b lẻ thì nhân kết quả với a, sau đó bình phương a và chia đôi b. Lấy phần dư cho m sau mỗi phép nhân để số không bị tràn. Với m = 1 đáp án là 0."
+en.title = "Huge powers"
+en.text = "Cryptography often needs the remainder of enormous powers. Compute the remainder of aᵇ divided by m."
+en.input = "One line with three whole numbers a, b and m."
+en.output = "The remainder of aᵇ divided by m."
+en.hint = "A billion multiplications are too slow. Once you know a⁸, how many more do you need for a¹⁶?"
+en.idea = "Fast powers: if b is odd, multiply the result by a; then square a and halve b. Take the remainder by m after every multiplication so that numbers stay small. For m = 1 the answer is 0."
+ja.title = "巨大なべき乗"
+ja.text = "暗号では、とても大きなべき乗の余りがよく必要になります。aᵇ を m で割った余りを求めてください。"
+ja.input = "整数 a、b、m が1行に与えられます。"
+ja.output = "aᵇ を m で割った余りを出力してください。"
+ja.hint = "10億回のかけ算では遅すぎます。a⁸ が分かっているとき、a¹⁶ にはあと何回かければよいですか？"
+ja.idea = "繰り返し二乗法を使います。b が奇数なら結果に a をかけ、次に a を2乗して b を半分にします。かけるたびに m で割った余りを取り、数を小さく保ちます。m = 1 のとき答えは0です。"
+
+[[problem]]
+id = "num09"
+level = 2
+type = "math"
+limits = "0 ≤ n ≤ 10⁹"
+samples = [["10", "2"], ["4", "0"]]
+tests = ["0", "5", "24", "25", "100", "125", "1000000000", "999999999"]
+solution = '''
+n = int(input())
+zeros = 0
+while n:
+    n //= 5
+    zeros += n
+print(zeros)
+'''
+vi.title = "Số 0 ở cuối giai thừa"
+vi.text = "10! = 3628800 có hai chữ số 0 ở cuối. Cho n, hãy cho biết n! có bao nhiêu chữ số 0 ở cuối."
+vi.input = "Một số nguyên n."
+vi.output = "Số chữ số 0 ở cuối của n!."
+vi.hint = "Mỗi số 0 ở cuối là một thừa số 10 = 2 × 5. Trong n!, thừa số 2 hay thừa số 5 hiếm hơn? Số 25 góp mấy thừa số 5?"
+vi.idea = "Không cần tính n!. Hãy đếm số thừa số 5: n / 5 + n / 25 + n / 125 + …, mỗi phép chia lấy phần nguyên."
+en.title = "Zeros at the end of a factorial"
+en.text = "10! = 3628800 ends in two zeros. Given n, tell how many zeros n! ends in."
+en.input = "One whole number n."
+en.output = "The number of zeros at the end of n!."
+en.hint = "Every final zero is a factor 10 = 2 × 5. Which is rarer in n!, the factor 2 or the factor 5? How many fives does 25 add?"
+en.idea = "There is no need to compute n!. Count the factors 5: n / 5 + n / 25 + n / 125 + …, keeping only whole parts."
+ja.title = "階乗の末尾の0"
+ja.text = "10! = 3628800 の末尾には0が2つ並びます。n! の末尾に0がいくつ並ぶかを求めてください。"
+ja.input = "整数 n が与えられます。"
+ja.output = "n! の末尾に並ぶ0の個数を出力してください。"
+ja.hint = "末尾の0は1つごとに因数 10 = 2 × 5 を表します。n! では2と5のどちらが少ないですか？25には5がいくつ含まれますか？"
+ja.idea = "n! を計算する必要はありません。因数5の個数 n / 5 + n / 25 + n / 125 + … を、それぞれ商だけ取って足します。"
