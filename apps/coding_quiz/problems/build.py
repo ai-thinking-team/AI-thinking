@@ -3,6 +3,7 @@
 import io
 import json
 import random
+import re
 import sys
 import time
 import tomllib
@@ -21,10 +22,17 @@ MAX_INPUTS = 40_000
 MAX_OUTPUT = 30_000
 # Python in the browser is slower, and learners are not expected to find the fastest program.
 MAX_SECONDS = 0.6
+# n, or a letter with an index such as aᵢ and a₁.
+SYMBOL = re.compile(r"(?<![A-Za-zÀ-ỹ])([A-Za-z]+)([₀-₉ᵢⱼₙₘₜ]*)(?![A-Za-zÀ-ỹ])")
 
 
 class ProblemError(ValueError):
     pass
+
+
+def symbols(text):
+    """The names in a text; a₁, aₙ and aᵢ are the same one."""
+    return {name + "ᵢ" * bool(index) for name, index in SYMBOL.findall(text)}
 
 
 def run(solution, text):
@@ -70,6 +78,8 @@ def build_problem(problem):
         texts[language] = {key: value.strip() for key, value in problem[language].items()}
         check(all(texts[language].get(key) for key in TEXTS), f"a text is missing in {language}")
         check(set(texts[language]) <= {*TEXTS, "note"}, f"unknown text in {language}")
+        unexplained = symbols(problem["limits"]) - symbols(" ".join(texts[language].values()))
+        check(not unexplained, f"{sorted(unexplained)} of the limits is not explained in {language}")
     check(len({frozenset(text) for text in texts.values()}) == 1, "a note is missing in some language")
 
     solution = problem["solution"].strip()

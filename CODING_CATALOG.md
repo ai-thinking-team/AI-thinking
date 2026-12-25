@@ -39,8 +39,8 @@ website reads. Nothing about exercises is stored in the database.
    ```
 
 The build runs the reference solution to get every expected output. It refuses an exercise with a missing
-translation, a sample that does not match the solution, fewer than 8 tests, two equal inputs, the same
-answer for every test, or a slow solution. A test fails when `problems.json` was not built after a change.
+translation, a symbol in the limits that a text does not explain, a sample that does not match the solution,
+fewer than 8 tests, two equal inputs, the same answer for every test, or a slow solution. A test fails when `problems.json` was not built after a change.
 
 ## Good to know
 

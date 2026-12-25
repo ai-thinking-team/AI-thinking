@@ -1,4 +1,5 @@
-{% load coding i18n %}{% comment %}Submissions as a table. `show` names extra columns: exercise, who, place. Without it the table is small.{% endcomment %}
+{% load coding i18n %}{% comment %}Submissions as a table. `show` names extra columns: exercise, who, place. Without it the table is small.
+A phone shows only the columns that matter most on its page.{% endcomment %}
 <div class="oj-table-wrap">
   <table class="oj-table">
     <thead>
@@ -7,11 +8,11 @@
         {% if 'exercise' in show %}<th scope="col">{% trans "Exercise" %}</th>{% endif %}
         {% if 'who' in show %}<th scope="col">{% trans "Learner" %}</th>{% endif %}
         <th scope="col" class="oj-num">{% trans "Result" %}</th>
-        <th scope="col" class="oj-num">{% trans "Points" %}</th>
+        <th scope="col" class="oj-num{% if 'place' in show %} oj-wide{% endif %}">{% trans "Points" %}</th>
         <th scope="col" class="oj-num oj-wide">{% trans "Language" %}</th>
-        <th scope="col" class="oj-num oj-wide">{% trans "Time" %}</th>
+        <th scope="col" class="oj-num{% if 'place' in show %}{% else %} oj-wide{% endif %}">{% trans "Time" %}</th>
         {% if show is not None %}<th scope="col" class="oj-num oj-wide">{% trans "Memory" %}</th>{% endif %}
-        <th scope="col" class="oj-when">{% trans "Submitted" %}</th>
+        <th scope="col"{% if show is not None %} class="oj-when"{% endif %}>{% trans "Submitted" %}</th>
       </tr>
     </thead>
     <tbody>
@@ -21,11 +22,11 @@
         {% if 'exercise' in show %}<td>{% if row.problem %}<a href="{% url 'coding_quiz:exercise' submission.problem %}">{{ row.title }}</a>{% else %}{{ row.title }}{% endif %}</td>{% endif %}
         {% if 'who' in show %}<td class="oj-name">{{ row.who }}{% if row.own %} <span class="oj-type">{% trans "You" %}</span>{% endif %}</td>{% endif %}
         <td class="oj-num">{% if row.own %}<a href="{% url 'coding_quiz:submission' submission.pk %}">{% include "coding_quiz/_verdict.html" %}</a>{% else %}{% include "coding_quiz/_verdict.html" %}{% endif %}</td>
-        <td class="oj-num">{% if submission.total %}{{ submission.points|floatformat:2 }}{% else %}–{% endif %}</td>
+        <td class="oj-num{% if 'place' in show %} oj-wide{% endif %}">{% if submission.total %}{{ submission.points|floatformat:2 }}{% else %}–{% endif %}</td>
         <td class="oj-num oj-wide">{{ row.language }}</td>
-        <td class="oj-num oj-wide">{% if submission.time_ms is None %}–{% else %}{{ submission.time_ms }} ms{% endif %}</td>
+        <td class="oj-num{% if 'place' in show %}{% else %} oj-wide{% endif %}">{% if submission.time_ms is None %}–{% else %}{{ submission.time_ms }} ms{% endif %}</td>
         {% if show is not None %}<td class="oj-num oj-wide">{% if submission.memory_kb %}{{ submission.memory_kb|memory }}{% else %}–{% endif %}</td>{% endif %}
-        <td class="oj-when"><time datetime="{{ submission.created_at|date:'c' }}" data-local>{{ submission.created_at|date:"Y-m-d H:i" }} UTC</time></td>
+        <td{% if show is not None %} class="oj-when"{% endif %}><time datetime="{{ submission.created_at|date:'c' }}" data-local>{{ submission.created_at|date:"Y-m-d H:i" }} UTC</time></td>
       </tr>
       {% endwith %}{% endfor %}
     </tbody>
