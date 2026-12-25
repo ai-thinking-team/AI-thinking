@@ -5,7 +5,7 @@
 {% block content %}
 <section class="ac-panel" aria-labelledby="page-title">
   <h1 id="page-title">{% trans "Create an account" %}</h1>
-  <p class="ac-lead">{% trans "Your exercises, results and study notes are kept in your account, so you can continue on any device." %}</p>
+  <p class="ac-lead">{% trans "Your code and results are kept in your account, so you can continue on any device." %}</p>
   {% if has_browser_work %}<p class="ac-note">{% trans "What you have already done in this browser will be saved in the new account." %}</p>{% endif %}
   {% include "accounts/_temporary.html" %}
   <form method="post">

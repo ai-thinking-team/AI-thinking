@@ -56,9 +56,34 @@
 .oj-note { font-size: .85rem; }
 .oj-note p { margin: 0 0 .4rem; }
 
+/* ---- Progress ---- */
+.oj-heading { font-size: 1.15rem; }
+.oj-save { margin: 0 0 1.25rem; padding: .7rem 1rem; border: 1px solid var(--color-border); border-radius: .4rem; background: var(--color-surface); font-size: .9rem; }
+.oj-totals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 1.75rem; border: 1px solid var(--color-border); border-radius: .4rem; background: var(--color-surface); }
+.oj-totals div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: .85rem 1.1rem; }
+.oj-totals div + div { border-left: 1px solid var(--color-border); }
+.oj-totals dt { color: var(--color-muted-fg); font-size: .85rem; }
+.oj-totals dd { margin: 0; font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.oj-totals small { color: var(--color-muted-fg); font-size: .95rem; font-weight: 500; }
+.oj-review { color: var(--color-accent); }
+.oj-more { float: right; margin-left: .75rem; font-size: .85rem; }
+.oj-nothing { padding: 2rem; background: var(--color-surface); text-align: center; }
+.oj-groups { display: grid; gap: .7rem; list-style: none; font-size: .88rem; }
+.oj-groups li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .75rem; }
+.oj-groups a { color: var(--oj-link); text-decoration: none; }
+.oj-groups a:hover { text-decoration: underline; }
+.oj-groups span { color: var(--color-muted-fg); font-variant-numeric: tabular-nums; }
+.oj-groups progress { grid-column: 1 / -1; width: 100%; height: .35rem; border: 0; border-radius: 99px; background: var(--color-border); accent-color: var(--color-primary); }
+.oj-groups progress::-webkit-progress-bar { border-radius: 99px; background: var(--color-border); }
+.oj-groups progress::-webkit-progress-value { border-radius: 99px; background: var(--color-primary); }
+.oj-groups progress::-moz-progress-bar { border-radius: 99px; background: var(--color-primary); }
+
 @media (max-width: 960px) { .oj-layout { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
   .coding-list-page .container { width: calc(100% - 1rem); }
+  .oj-totals { grid-template-columns: 1fr 1fr; }
+  .oj-totals div:nth-child(odd) { border-left: 0; }
+  .oj-totals div:nth-child(n + 3) { border-top: 1px solid var(--color-border); }
   .oj-table .oj-id, .oj-table .oj-group, .oj-table .oj-level { display: none; }
   .oj-table td + td, .oj-table th + th { border-left: 0; }
   .oj-table th, .oj-table td { padding-inline: .5rem; }

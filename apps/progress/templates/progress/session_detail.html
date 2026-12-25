@@ -2,10 +2,10 @@
 
 {% block title %}Coding session evidence{% endblock %}
 
+{% block navbar %}{% include "components/navbar.html" with nav="progress" %}{% endblock %}
+
 {% block content %}
-{% comment %}Back to the focused Coding subject page, the level this drill-down came
-from, not the all-subjects grid, which is one level further up.{% endcomment %}
-<p><a href="{% url 'progress:dashboard' %}?subject=coding">← Back to Coding progress</a></p>
+<p><a href="{% url 'progress:dashboard' %}">← Back to your progress</a></p>
 <header class="page-header progress-header">
   <div>
     <p class="eyebrow">Coding evidence trail</p>

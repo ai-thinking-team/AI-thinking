@@ -1,31 +1,15 @@
-{% load i18n %}
+{% load i18n static %}
 <nav class="navbar" aria-label="{% trans 'Primary navigation' %}">
-  <div class="navbar-back">
-    <a class="navbar-back-btn" href="{% url 'core:home' %}" aria-label="{% trans 'Back to home' %}">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
-    </a>
-  </div>
-  <div class="navbar-center">
-    {% if subject_name %}
-      <span class="navbar-subject">
-        <span class="navbar-subject-chip">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            {% if subject_icon == "coding" %}{% include "components/icons/coding.html" %}
-            {% elif subject_icon == "study" %}{% include "components/icons/study.html" %}
-            {% elif subject_icon == "progress" %}{% include "components/icons/progress.html" %}
-            {% elif subject_icon == "account" %}{% include "components/icons/account.html" %}
-            {% else %}{% include "components/icons/generic.html" %}
-            {% endif %}
-          </svg>
-        </span>
-        {% trans subject_name %}
-      </span>
-    {% endif %}
-  </div>
+  <a class="navbar-brand" href="{% url 'coding_quiz:home' %}">
+    <img src="{% static 'img/trellis-logo.png' %}" alt="Trellis" width="900" height="422">
+  </a>
   <div class="navbar-links">
-    <a href="{% url 'core:home' %}">{% trans "Home" %}</a>
-    <a href="{% url 'progress:dashboard' %}">{% trans "Progress" %}</a>
-    {% if user.is_authenticated %}<a class="navbar-account" href="{% url 'accounts:account' %}" title="{% trans 'Account' %}: {{ user.get_username }}">{{ user.get_username }}</a>
-    {% elif subject_icon != "account" %}<a href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}">{% trans "Log in" %}</a>{% endif %}
+    <a href="{% url 'coding_quiz:home' %}"{% if nav == "exercises" %} aria-current="page"{% endif %}>{% trans "Exercises" %}</a>
+    <a href="{% url 'progress:dashboard' %}"{% if nav == "progress" %} aria-current="page"{% endif %}>{% trans "Progress" %}</a>
+  </div>
+  <div class="navbar-tools">
+    {% if user.is_authenticated %}<a class="navbar-account" href="{% url 'accounts:account' %}" title="{% trans 'Account' %}: {{ user.get_username }}"{% if nav == "account" %} aria-current="page"{% endif %}>{{ user.get_username }}</a>
+    {% elif nav != "account" %}<a href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}">{% trans "Log in" %}</a>{% endif %}
+    {% include "components/settings.html" %}
   </div>
 </nav>

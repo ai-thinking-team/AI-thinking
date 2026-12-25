@@ -1,33 +1,72 @@
 {% extends "base.html" %}
+{% load i18n static %}
 
-{% block title %}Learning progress{% endblock %}
-
-{% block navbar %}{% include "components/navbar.html" with subject_name="Progress" subject_icon="progress" %}{% endblock %}
+{% block title %}{% trans "Your progress" %} | Trellis{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/coding.css' %}">{% endblock %}
+{% block body_class %}coding-list-page{% endblock %}
+{% block navbar %}{% include "components/navbar.html" with nav="progress" %}{% endblock %}
 
 {% block content %}
-<h1>Learning progress</h1>
-<p>This page shows what you have done here with the evidence behind it, not only quiz scores.</p>
+<header class="oj-title"><h1>{% trans "Your progress" %}</h1></header>
+{% include "coding_quiz/_save_note.html" with show=progress.rows %}
 
-{% if focused_subject %}
-  <a class="back-link" href="{% url 'progress:dashboard' %}">← All subjects</a>
-  {% include "progress/_subject_card.html" with entry=focused_subject topics=focused_subject.topics focused=True %}
-{% elif subjects %}
-  <div class="overall-summary style-plain stats-row">
-    <div class="stat"><div class="num">{{ overall_progress.mastered }}</div><div class="label">Mastered</div></div>
-    <div class="stat"><div class="num">{{ overall_progress.needs_review }}</div><div class="label">Needs review</div></div>
-    <div class="stat"><div class="num">{{ overall_progress.in_progress }}</div><div class="label">In progress</div></div>
-  </div>
+<dl class="oj-totals">
+  <div><dt>{% trans "Points" %}</dt><dd>{{ progress.points|floatformat:"-2" }}<small>/{{ progress.exercise_count }}</small></dd></div>
+  <div><dt>{% trans "Solved" %}</dt><dd>{{ progress.solved_count }}</dd></div>
+  <div><dt>{% trans "Worth another look" %}</dt><dd>{{ progress.review_count }}</dd></div>
+  <div><dt>{% trans "Submissions" %}</dt><dd>{{ progress.submission_count }}</dd></div>
+</dl>
 
-  <div class="progress-grid">
-    {% for entry in subjects %}
-      {% include "progress/_subject_card.html" with entry=entry topics=entry.preview_topics focused=False %}
-    {% endfor %}
-  </div>
-{% else %}
-  <div class="empty-state">
-    <h2>No progress yet</h2>
-    <p>Once you start a topic in any subject, it'll show up here.</p>
-    <a class="button-link" href="{% url 'core:home' %}">Choose a subject →</a>
-  </div>
-{% endif %}
+<div class="oj-layout">
+  <section aria-labelledby="tried">
+    <h2 class="oj-heading" id="tried">{% trans "Exercises you have submitted" %}</h2>
+    {% if progress.rows %}
+    <div class="oj-table-wrap">
+      <table class="oj-table">
+        <thead>
+          <tr>
+            <th scope="col">{% trans "Exercise" %}</th>
+            <th scope="col" class="oj-group">{% trans "Group" %}</th>
+            <th scope="col" class="oj-num">{% trans "Points" %}</th>
+            <th scope="col">{% trans "Status" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in progress.rows %}
+          <tr>
+            <td><a href="{% url 'coding_quiz:exercise_detail' row.exercise.slug %}">{{ row.exercise.activity.title }}</a></td>
+            <td class="oj-group">{{ row.exercise.activity.concept.topic.name }}</td>
+            <td class="oj-num">{{ row.points|floatformat:2 }}</td>
+            <td>
+              {% if row.status == 'completed' %}{% trans "Solved" %}{% else %}{% trans "In progress" %}{% endif %}{% if row.needs_review %} · <strong class="oj-review">{% trans "look at it again" %}</strong>{% endif %}
+              <a class="oj-more" href="{% url 'progress:coding_session_detail' row.session.pk %}">{% trans "Details" %}<span class="visually-hidden">: {{ row.exercise.activity.title }}</span></a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="oj-table-wrap oj-nothing">
+      <p>{% trans "Nothing submitted yet. Your points appear here after the first submission." %}</p>
+      <p><a class="ide-button" href="{% url 'coding_quiz:home' %}">{% trans "Choose an exercise" %}</a></p>
+    </div>
+    {% endif %}
+  </section>
+
+  <aside class="oj-side">
+    <section class="oj-box">
+      <h2>{% trans "By group" %}</h2>
+      <ul class="oj-box-body oj-groups">
+        {% for group in progress.groups %}
+        <li>
+          <a href="{% url 'coding_quiz:topic_exercises' group.topic.slug %}">{{ group.topic.name }}</a>
+          <span>{{ group.solved }}/{{ group.total }}</span>
+          <progress value="{{ group.solved }}" max="{{ group.total }}" aria-label="{{ group.topic.name }}"></progress>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </aside>
+</div>
 {% endblock %}

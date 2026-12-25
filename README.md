@@ -14,33 +14,15 @@ AIに聞けば、考えなくてもすぐ答えが返ってくる。その結果
 
 ## 日本語
 
-<img src="static/img/screenshots/home.png" alt="Trellis のホーム画面。教科のカードと進捗サマリーが並ぶ" width="800">
-
 ### 主な機能
-
-<table>
-<tr>
-<td width="50%">
 
 **コーディング**
 問題文・入力・出力を読んでコードを書く → 提出すると全テストを実行し、合格数（例 2/3）を履歴に保存 → 間違えたらAIコーチの質問と段階的なヒントで直す → 自分の言葉で説明 →（任意）ヒントなしのチャレンジで習得判定
 
-<img src="static/img/screenshots/coding.png" alt="コーディング教科のトピック選択画面" width="380">
+<img src="static/img/screenshots/coding.png" alt="問題一覧の画面" width="800">
 
-</td>
-<td width="50%">
-
-**スライドから試験対策**
-授業のスライドや資料（PDF / PowerPoint / Word）をアップロードすると、短い理論のまとめを文章・図・音声つきレッスンで作成し、要点を理解できたかを質問で確認
-
-<img src="static/img/screenshots/study-notes.png" alt="スライドから試験対策の画面" width="380">
-
-</td>
-</tr>
-</table>
-
-- **進捗ダッシュボード** — 全教科の習得済み・要復習・進行中を一覧表示
-- **アカウント** — ユーザー名とパスワードだけで登録。課題、結果、学習ノートがどの端末からでも開ける。登録前にブラウザーで学習した内容も引き継がれる
+- **進捗ページ** — 合格したテストの割合で得点がつき、解決済み・進行中・見直したい問題をグループ別に表示
+- **アカウント** — ユーザー名とパスワードだけで登録。課題と結果がどの端末からでも開ける。登録前にブラウザーで学習した内容も引き継がれる
 - **多言語対応** — 日本語・英語・ベトナム語
 
 ### 技術的な工夫
@@ -127,33 +109,15 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 Design a learning experience that lets students think, judge, and grow for themselves in an era where using AI is taken for granted.
 
-<img src="static/img/screenshots/home.png" alt="Trellis home screen with subject cards and a progress summary" width="800">
-
 ### Main Features
-
-<table>
-<tr>
-<td width="50%">
 
 **Coding**
 Read the task with its input and output, then write code → submitting runs every test and keeps the score (such as 2/3) in your history → if it fails, fix it with the AI coach's question and step-by-step hints → explain it in your own words → optional challenge without hints for the mastery decision
 
-<img src="static/img/screenshots/coding.png" alt="Coding topic selection screen" width="380">
+<img src="static/img/screenshots/coding.png" alt="Exercise list" width="800">
 
-</td>
-<td width="50%">
-
-**Study notes**
-Upload class slides or handouts (PDF / PowerPoint / Word) to get a short theory summary as text, a diagram and a narrated lesson, then answer questions that show which part to read again
-
-<img src="static/img/screenshots/study-notes.png" alt="Study notes screen" width="380">
-
-</td>
-</tr>
-</table>
-
-- **Progress dashboard** — Mastered / needs-review / in-progress status across every subject in one view
-- **Accounts** — Sign up with just a username and a password. Exercises, results and study notes open on every device, including what was done in the browser before signing up
+- **Progress page** — Every passed test earns its share of a point; solved, unfinished and worth-another-look exercises, by group
+- **Accounts** — Sign up with just a username and a password. Exercises and results open on every device, including what was done in the browser before signing up
 - **Multilingual** — Japanese, English, Vietnamese
 
 ### Technical Highlights
@@ -378,33 +342,15 @@ Trong thời đại AI được sử dụng như một điều hiển nhiên, h�
 
 *(Bản dịch tiếng Việt được tạo tự động, mong các bạn thành viên người Việt kiểm tra lại giúp.)*
 
-<img src="static/img/screenshots/home.png" alt="Màn hình chính của Trellis với các thẻ môn học và tóm tắt tiến độ" width="800">
-
 ### Tính năng chính
-
-<table>
-<tr>
-<td width="50%">
 
 **Lập trình (Coding)**
 Đọc đề bài kèm input và output rồi viết code → khi nộp, hệ thống chạy hết các test và lưu số test đúng (ví dụ 2/3) vào lịch sử → nếu sai, sửa cùng câu hỏi và gợi ý từng bước của gia sư AI → giải thích lại bằng lời của mình → thử thách không gợi ý (tự chọn) để xác nhận thành thạo
 
-<img src="static/img/screenshots/coding.png" alt="Màn hình chọn chủ đề lập trình" width="380">
+<img src="static/img/screenshots/coding.png" alt="Trang danh sách bài" width="800">
 
-</td>
-<td width="50%">
-
-**Ôn thi từ slide (Study notes)**
-Tải lên slide hoặc tài liệu ở trường (PDF / PowerPoint / Word) để có bản lý thuyết ngắn dạng văn bản, sơ đồ và bài giảng có lời đọc, rồi trả lời câu hỏi để biết cần đọc lại phần nào
-
-<img src="static/img/screenshots/study-notes.png" alt="Màn hình phần Ôn thi từ slide" width="380">
-
-</td>
-</tr>
-</table>
-
-- **Bảng tiến độ** — Xem trạng thái đã thành thạo / cần ôn lại / đang tiến hành của mọi môn học trong một màn hình
-- **Tài khoản** — Đăng ký chỉ cần tên đăng nhập và mật khẩu. Bài tập, kết quả và tài liệu ôn thi mở được trên mọi máy, kể cả những gì đã học trước khi đăng ký
+- **Trang tiến độ** — Mỗi test đúng được một phần điểm; xem bài đã giải, đang làm và nên xem lại theo từng nhóm
+- **Tài khoản** — Đăng ký chỉ cần tên đăng nhập và mật khẩu. Bài tập và kết quả mở được trên mọi máy, kể cả những gì đã học trước khi đăng ký
 - **Đa ngôn ngữ** — Tiếng Nhật, tiếng Anh, tiếng Việt
 
 ### Điểm kỹ thuật nổi bật

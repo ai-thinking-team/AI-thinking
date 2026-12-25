@@ -14,7 +14,6 @@ from django.utils import timezone, translation
 from apps.coding_quiz.models import CodingExercise
 from apps.learning_core.models import LearnerAttempt, LearningSession
 from apps.learning_core.state_machine import WorkflowState
-from apps.study_notes.models import StudyDocument
 from config.environment import database_url
 
 from .forms import MAX_FAILED_LOGINS
@@ -62,21 +61,23 @@ class AccountTestCase(TestCase):
         LearningSession.objects.filter(pk=session.pk).update(updated_at=timezone.now() - timedelta(hours=age))
         return session
 
-    def document(self, key, title='Slides'):
-        return StudyDocument.objects.create(browser_session_key=key, title=title, language='en')
+    def assert_sees(self, client, learning_session, visible=True):
+        """The page of one session answers only the learner it belongs to."""
+        response = client.get(reverse('progress:coding_session_detail', args=[learning_session.pk]))
+        self.assertEqual(response.status_code, 200 if visible else 404)
 
 
 class SignUpTests(AccountTestCase):
     def test_signing_up_logs_in_and_returns_to_the_page_the_learner_came_from(self):
-        response = self.sign_up(next=reverse('study_notes:home'))
+        response = self.sign_up(next=reverse('progress:dashboard'))
 
-        self.assertRedirects(response, reverse('study_notes:home'))
-        self.assertEqual(self.client.get(reverse('core:home')).context['user'].username, 'minh')
+        self.assertRedirects(response, reverse('progress:dashboard'))
+        self.assertEqual(self.client.get(reverse('coding_quiz:home')).context['user'].username, 'minh')
 
     def test_another_site_is_never_the_next_page(self):
-        self.assertRedirects(self.sign_up(next='https://evil.example/'), reverse('core:home'))
+        self.assertRedirects(self.sign_up(next='https://evil.example/'), reverse('coding_quiz:home'))
         self.client.logout()
-        self.assertRedirects(self.log_in(next='//evil.example/'), reverse('core:home'))
+        self.assertRedirects(self.log_in(next='//evil.example/'), reverse('coding_quiz:home'))
 
     def test_names_that_differ_only_in_case_are_the_same_name(self):
         User.objects.create_user('Minh', password=PASSWORD)
@@ -100,7 +101,7 @@ class SignUpTests(AccountTestCase):
     def test_pages_for_visitors_send_a_logged_in_learner_on(self):
         self.sign_up()
         for name in ('login', 'signup'):
-            self.assertRedirects(self.client.get(reverse(f'accounts:{name}')), reverse('core:home'))
+            self.assertRedirects(self.client.get(reverse(f'accounts:{name}')), reverse('coding_quiz:home'))
 
     def test_the_forms_are_translated(self):
         # The page leaves its language active, and later tests expect English.
@@ -117,59 +118,53 @@ class KeepingWorkTests(AccountTestCase):
         LearnerAttempt.objects.create(
             learning_session=learning_session, activity=exercise.activity, answer='x', reasoning='',
         )
-        document = self.document(cookie_of(self.client))
         self.assertContains(self.client.get(reverse('accounts:signup')), 'will be saved in the new account')
 
         self.sign_up()
 
         self.assertEqual(self.open_exercise(self.client, exercise), learning_session)
-        self.assertEqual(self.client.get(reverse('study_notes:document', args=[document.pk])).status_code, 200)
-        self.assertContains(self.client.get(reverse('core:home')), '1 in progress')
+        progress = self.client.get(reverse('progress:dashboard')).context['progress']
+        self.assertEqual([row['exercise'] for row in progress['rows']], [exercise])
 
     def test_the_account_opens_on_another_device(self):
         self.sign_up()
         learning_session = self.open_exercise(self.client, self.exercises[0])
-        document = self.document(account_key(User.objects.get()))
 
         other = Client()
         self.log_in(other, username='MINH')
 
         self.assertEqual(self.open_exercise(other, self.exercises[0]), learning_session)
-        self.assertEqual(other.get(reverse('study_notes:document', args=[document.pk])).status_code, 200)
+        self.assert_sees(other, learning_session)
 
     def test_nothing_is_visible_after_logging_out(self):
         self.sign_up()
         learning_session = self.open_exercise(self.client, self.exercises[0])
-        document = self.document(account_key(User.objects.get()))
 
-        self.assertRedirects(self.client.post(reverse('accounts:logout')), reverse('core:home'))
+        self.assertRedirects(self.client.post(reverse('accounts:logout')), reverse('coding_quiz:home'))
 
-        self.assertEqual(self.client.get(reverse('study_notes:document', args=[document.pk])).status_code, 404)
-        self.assertEqual(
-            self.client.get(reverse('progress:coding_session_detail', args=[learning_session.pk])).status_code, 404,
-        )
+        self.assert_sees(self.client, learning_session, visible=False)
         self.assertNotEqual(self.open_exercise(self.client, self.exercises[0]), learning_session)
 
     def test_accounts_do_not_see_each_other(self):
         self.sign_up()
-        document = self.document(account_key(User.objects.get()))
+        learning_session = self.open_exercise(self.client, self.exercises[0])
         other = Client()
         self.sign_up(other, username='lan')
 
-        self.assertEqual(other.get(reverse('study_notes:document', args=[document.pk])).status_code, 404)
+        self.assert_sees(other, learning_session, visible=False)
 
     def test_a_cookie_cannot_name_an_account(self):
         user = User.objects.create_user('victim', password=PASSWORD, id=1234567)
-        document = self.document(account_key(user))
+        learning_session = self.session(account_key(user), self.exercises[0])
         forged = {'sessionid': account_key(user)}
 
         self.client.cookies.load(forged)
-        self.assertEqual(self.client.get(reverse('study_notes:document', args=[document.pk])).status_code, 404)
+        self.assert_sees(self.client, learning_session, visible=False)
         self.client.cookies.load(forged)
         self.sign_up()
 
-        document.refresh_from_db()
-        self.assertEqual(document.browser_session_key, account_key(user))
+        learning_session.refresh_from_db()
+        self.assertEqual(learning_session.browser_session_key, account_key(user))
 
 
 class AdoptionTests(AccountTestCase):
@@ -218,12 +213,12 @@ class AdoptionTests(AccountTestCase):
         self.assertEqual(LearningSession.objects.count(), 2)
 
     def test_other_browsers_are_left_alone(self):
-        self.document('b' * 32)
+        self.session('b' * 32, self.exercises[0])
         for key in ('', None, 'user:99', 'B' * 32):
             adopt_browser_work(key, self.user)
         adopt_browser_work(self.browser, self.user)
 
-        self.assertFalse(StudyDocument.objects.filter(browser_session_key=self.key).exists())
+        self.assertFalse(LearningSession.objects.filter(browser_session_key=self.key).exists())
 
 
 class LogInTests(AccountTestCase):
@@ -234,14 +229,14 @@ class LogInTests(AccountTestCase):
             self.assertContains(self.log_in(password='wrong'), 'is not right')
 
         self.assertContains(self.log_in(username='Minh'), 'Wait 15 minutes')
-        self.assertRedirects(self.log_in(username='lan'), reverse('core:home'))
+        self.assertRedirects(self.log_in(username='lan'), reverse('coding_quiz:home'))
 
     def test_a_right_password_clears_the_count(self):
         User.objects.create_user('minh', password=PASSWORD)
         for _round in range(2):
             for _attempt in range(MAX_FAILED_LOGINS - 1):
                 self.log_in(password='wrong')
-            self.assertRedirects(self.log_in(), reverse('core:home'))
+            self.assertRedirects(self.log_in(), reverse('coding_quiz:home'))
             self.client.logout()
 
     def test_the_owner_can_set_a_new_password_in_the_admin(self):
@@ -252,7 +247,7 @@ class LogInTests(AccountTestCase):
             'password1': 'another-garden-42', 'password2': 'another-garden-42', 'usable_password': 'true',
         })
 
-        self.assertRedirects(self.log_in(Client(), password='another-garden-42'), reverse('core:home'))
+        self.assertRedirects(self.log_in(Client(), password='another-garden-42'), reverse('coding_quiz:home'))
 
 
 class AccountPageTests(AccountTestCase):
@@ -269,14 +264,11 @@ class AccountPageTests(AccountTestCase):
 
     def test_it_counts_what_is_saved(self):
         self.session(self.key, self.exercises[0])
-        self.document(self.key)
-        self.document('b' * 32)
+        self.session('b' * 32, self.exercises[1])
 
         response = self.client.get(reverse('accounts:account'))
 
-        self.assertEqual(
-            [response.context[name] for name in ('exercise_count', 'attempt_count', 'document_count')], [1, 1, 1],
-        )
+        self.assertEqual([response.context[name] for name in ('exercise_count', 'attempt_count')], [1, 1])
 
     def test_changing_the_password_keeps_the_learner_logged_in(self):
         response = self.client.post(reverse('accounts:password'), {
@@ -284,12 +276,11 @@ class AccountPageTests(AccountTestCase):
         })
 
         self.assertRedirects(response, reverse('accounts:account'))
-        self.assertRedirects(self.log_in(Client(), password='another-garden-42'), reverse('core:home'))
+        self.assertRedirects(self.log_in(Client(), password='another-garden-42'), reverse('coding_quiz:home'))
 
     def test_deleting_the_account_needs_the_password_and_removes_its_work(self):
         self.session(self.key, self.exercises[0])
-        self.document(self.key)
-        kept = self.document('b' * 32)
+        kept = self.session('b' * 32, self.exercises[0])
 
         self.assertContains(self.client.post(reverse('accounts:account'), {'password': 'wrong'}), 'is not right')
         self.assertTrue(User.objects.exists())
@@ -297,40 +288,36 @@ class AccountPageTests(AccountTestCase):
 
         self.assertRedirects(response, reverse('accounts:login'))
         self.assertFalse(User.objects.exists())
-        self.assertFalse(LearningSession.objects.exists())
-        self.assertEqual(list(StudyDocument.objects.all()), [kept])
+        self.assertEqual(list(LearningSession.objects.all()), [kept])
 
 
 class PageTests(AccountTestCase):
     def test_every_page_leads_to_the_login_or_the_account(self):
         exercise = reverse('coding_quiz:exercise_detail', args=[self.exercises[0].slug])
-        self.assertContains(self.client.get(reverse('core:home')), reverse('accounts:login'))
+        self.assertContains(self.client.get(reverse('coding_quiz:home')), reverse('accounts:login'))
         self.assertContains(self.client.get(exercise), f'{reverse("accounts:login")}?next={exercise}')
 
         self.sign_up()
 
-        for path in (reverse('core:home'), exercise, reverse('study_notes:home')):
+        for path in (reverse('coding_quiz:home'), exercise, reverse('progress:dashboard')):
             response = self.client.get(path)
             self.assertContains(response, reverse('accounts:account'))
             self.assertNotContains(response, reverse('accounts:login'))
 
     def test_only_unsaved_work_is_pointed_out(self):
         note = 'Saved only in this browser.'
-        self.assertNotContains(self.client.get(reverse('core:home')), note)
+        pages = ('coding_quiz:home', 'progress:dashboard')
         self.open_exercise(self.client, self.exercises[0])
-        self.document(cookie_of(self.client))
-        for name in ('core:home', 'study_notes:home'):
+        for name in pages:
+            self.assertNotContains(self.client.get(reverse(name)), note)
+        self.session(cookie_of(self.client), self.exercises[1])
+        for name in pages:
             self.assertContains(self.client.get(reverse(name)), note)
 
         self.sign_up()
 
-        for name in ('core:home', 'study_notes:home'):
+        for name in pages:
             self.assertNotContains(self.client.get(reverse(name)), note)
-
-    def test_home_does_not_wake_the_database_for_a_visitor_without_a_session(self):
-        """Health checks ask for Home all day; a free database has to sleep."""
-        with self.assertNumQueries(0):
-            self.client.get(reverse('core:home'))
 
     def test_a_temporary_database_is_admitted_before_signing_up(self):
         warning = 'trial database'

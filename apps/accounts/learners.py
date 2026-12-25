@@ -11,10 +11,8 @@ from django.db.models import Exists, OuterRef
 from django.utils import timezone
 
 from apps.learning_core.models import LearnerAttempt, LearningSession
-from apps.study_notes.models import StudyDocument
 
 
-OWNED_MODELS = (LearningSession, StudyDocument)
 _SESSION_KEY = re.compile(r'[a-z0-9]{32}')
 
 
@@ -37,9 +35,7 @@ def learner_key(request, *, create=False):
 
 
 def has_work(key):
-    return bool(key) and any(
-        model.objects.filter(browser_session_key=key).exists() for model in OWNED_MODELS
-    )
+    return bool(key) and LearningSession.objects.filter(browser_session_key=key).exists()
 
 
 def _open_sessions(key):
@@ -73,11 +69,8 @@ def adopt_browser_work(session_key, user):
             LearningSession.objects.filter(pk=earlier.pk).update(
                 ended_at=timezone.now(), active_slot=None,
             )
-    for model in OWNED_MODELS:
-        model.objects.filter(browser_session_key=session_key).update(browser_session_key=key)
+    LearningSession.objects.filter(browser_session_key=session_key).update(browser_session_key=key)
 
 
-@transaction.atomic
 def forget_learner(key):
-    for model in OWNED_MODELS:
-        model.objects.filter(browser_session_key=key).delete()
+    LearningSession.objects.filter(browser_session_key=key).delete()

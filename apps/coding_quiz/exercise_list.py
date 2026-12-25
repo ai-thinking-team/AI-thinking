@@ -75,6 +75,11 @@ def best_scores(browser_session_key):
     return best
 
 
+def points(score):
+    """Every exercise is worth one point, and each passed test earns its share of it."""
+    return score[0] / score[1] if score else 0
+
+
 def acceptance_stats():
     """{activity_id: {'attempts', 'solvers', 'rate'}} from submissions that really ran.
 

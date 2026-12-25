@@ -13,22 +13,11 @@ msgstr "本文へスキップ"
 msgid "Primary navigation"
 msgstr "メインナビゲーション"
 
-msgid "Back to home"
-msgstr "ホームに戻る"
-
 msgid "Home"
 msgstr "ホーム"
 
 msgid "Progress"
 msgstr "進捗"
-
-msgid ""
-"Trellis is an AI tutor that makes you think<br class=\"tagline-break\"> "
-"before it helps."
-msgstr "Trellisは、答えを教える前に<br class=\"tagline-break\">まず考えさせるAIチューターです。"
-
-msgid "Learning areas"
-msgstr "学習分野"
 
 msgid "Not started yet"
 msgstr "未着手"
@@ -39,29 +28,11 @@ msgstr "プログラミング"
 msgid "Languages"
 msgstr "語学"
 
-msgid "Write, diagnose, transfer."
-msgstr "書く、診断する、応用する。"
-
 msgid "Needs review"
 msgstr "要復習"
 
 msgid "In progress"
 msgstr "学習中"
-
-msgid "View progress"
-msgstr "進捗を見る"
-
-msgid "%(total)s topics started"
-msgstr "%(total)s件のトピックを開始"
-
-msgid "%(count)s mastered"
-msgstr "習得 %(count)s"
-
-msgid "%(count)s to review"
-msgstr "要復習 %(count)s"
-
-msgid "%(count)s in progress"
-msgstr "学習中 %(count)s"
 
 msgid "Settings"
 msgstr "設定"
@@ -417,9 +388,6 @@ msgstr "4択クイズ"
 msgid "optional"
 msgstr "任意"
 
-msgid "noun"
-msgstr "名詞"
-
 msgid "verb"
 msgstr "動詞"
 
@@ -432,26 +400,14 @@ msgstr "数"
 msgid "Correct"
 msgstr "正解です"
 
-msgid "Your answer"
-msgstr "あなたの答え"
-
 msgid "Next"
 msgstr "次へ"
-
-msgid "Finish"
-msgstr "終わる"
-
-msgid "Again"
-msgstr "忘れた"
 
 msgid "Check"
 msgstr "答え合わせ"
 
 msgid "Start"
 msgstr "始める"
-
-msgid "Words"
-msgstr "単語"
 
 msgid "Continue"
 msgstr "続ける"
@@ -461,9 +417,6 @@ msgstr "削除"
 
 msgid "Word"
 msgstr "単語"
-
-msgid "Reading"
-msgstr "読み方"
 
 msgid "Note"
 msgstr "メモ"
@@ -480,559 +433,11 @@ msgstr "日本語"
 msgid "Study notes"
 msgstr "スライドで試験対策"
 
-msgid "All documents"
-msgstr "資料一覧"
-
-msgid "From"
-msgstr "元のファイル"
-
-msgid "This page needs JavaScript to write and show the summary."
-msgstr "要約の作成と表示にはJavaScriptが必要です。"
-
-msgid "Try again"
-msgstr "もう一度試す"
-
-msgid "Ways to read the summary"
-msgstr "要約の表示方法"
-
 msgid "Text"
 msgstr "テキスト"
 
-msgid "Diagram"
-msgstr "図"
-
-msgid "Narrated lesson"
-msgstr "音声つき講義"
-
-msgid "Contents"
-msgstr "目次"
-
-msgid "Print or save as PDF"
-msgstr "印刷・PDFで保存"
-
-msgid "Select a section to read its text."
-msgstr "セクションを選ぶと、その本文に移動します。"
-
-msgid "Zoom out"
-msgstr "縮小"
-
-msgid "Reset zoom"
-msgstr "表示倍率を元に戻す"
-
-msgid "Zoom in"
-msgstr "拡大"
-
-msgid "Download as SVG"
-msgstr "SVGでダウンロード"
-
-msgid ""
-"Slides with a spoken explanation, played live by your browser. This is not a"
-" video file."
-msgstr "ブラウザがスライドを見せながら説明を読み上げます。動画ファイルではありません。"
-
-msgid "Play the lesson"
-msgstr "講義を再生"
-
-msgid "Position in the lesson"
-msgstr "講義の再生位置"
-
-msgid "Previous part"
-msgstr "前のパート"
-
-msgid "Play"
-msgstr "再生"
-
-msgid "Next part"
-msgstr "次のパート"
-
-msgid "Speed"
-msgstr "速度"
-
-msgid "Voice"
-msgstr "音声"
-
-msgid "Captions"
-msgstr "字幕"
-
-msgid "Full screen"
-msgstr "全画面"
-
-msgid "Check your understanding"
-msgstr "理解度をチェック"
-
-msgid ""
-"Leave the notes and answer from memory first. What you miss shows you which "
-"part to read again."
-msgstr "まずは要約を見ずに、覚えていることだけで答えてみましょう。間違えたところが、読み直すべき部分です。"
-
-msgid "Start the questions"
-msgstr "問題を始める"
-
-msgid "Only wrong or unanswered ones"
-msgstr "間違えた問題と未回答だけ"
-
-msgid "The connection was lost or the server took too long."
-msgstr "接続が切れたか、サーバーの応答に時間がかかりすぎました。"
-
-msgid "{ready} of {total} sections ready"
-msgstr "{total}セクション中{ready}セクション完成"
-
-msgid "Now writing: {title}. You can start reading the finished sections."
-msgstr "作成中: {title}。完成したセクションから読み始められます。"
-
-msgid "Now writing: {title}. The first section takes a few seconds."
-msgstr "作成中: {title}。最初のセクションには数秒かかります。"
-
-msgid "The remaining sections are already being written. Waiting for them…"
-msgstr "残りのセクションはすでに作成中です。完了を待っています…"
-
-msgid "All {total} sections are ready."
-msgstr "全{total}セクションが完成しました。"
-
-msgid "The summary stopped at section {number}. Finished sections are saved."
-msgstr "セクション{number}で作成が止まりました。完成したセクションは保存されています。"
-
-msgid ""
-"Written by AI from your document. Check anything important against the "
-"original slides."
-msgstr "AIが資料をもとに書いた要約です。重要な点は元のスライドで確認してください。"
-
-msgid "Put together from the document’s own sentences, without AI."
-msgstr "AIを使わず、資料の文をそのまま抜き出してまとめています。"
-
-msgid ""
-"Written by AI from your document, except the sections marked “Without AI”, "
-"which use the document’s own sentences."
-msgstr "AIが資料をもとに書いた要約です。「AIなし」のセクションだけは、資料の文をそのまま使っています。"
-
-msgid "Without AI"
-msgstr "AIなし"
-
-msgid "Key points"
-msgstr "要点"
-
-msgid "Real-life example"
-msgstr "身近な例"
-
-msgid "Key terms"
-msgstr "重要用語"
-
-msgid "Questions on this part ({count})"
-msgstr "このセクションの問題（{count}問）"
-
-msgid "Not written yet"
-msgstr "まだ作成されていません"
-
-msgid "Nothing to show until the first section is ready."
-msgstr "最初のセクションが完成すると表示されます。"
-
-msgid "Questions: {total}"
-msgstr "問題数: {total}"
-
-msgid "Questions: {total} ({answered} answered, {correct} correct)"
-msgstr "問題数: {total}（回答済み{answered}、正解{correct}）"
-
-msgid "More questions arrive with the remaining sections."
-msgstr "残りのセクションが完成すると問題も増えます。"
-
-msgid "Pause"
-msgstr "一時停止"
-
-msgid "Play the lesson ({time})"
-msgstr "講義を再生（{time}）"
-
-msgid "{now} of {total}, part {number}: {title}"
-msgstr "{total}中{now}、パート{number}: {title}"
-
-msgid "Part {number} of {total}"
-msgstr "パート{number}/{total}"
-
-msgid ""
-"This device has no {language} voice, so the lesson plays silently with "
-"captions."
-msgstr "この端末には{language}の音声がないため、字幕だけで再生します。"
-
-msgid ""
-"The voice did not start on this device, so the lesson plays silently with "
-"captions."
-msgstr "この端末で音声を再生できなかったため、字幕だけで再生します。"
-
-msgid "Voice off. Captions show the narration."
-msgstr "音声はオフです。説明は字幕で表示します。"
-
-msgid ""
-"The next part is still being written. The lesson continues when it is ready."
-msgstr "次のパートを作成中です。完成したら続きを再生します。"
-
-msgid "End of the lesson. Now try the questions below without looking back."
-msgstr "講義はここまでです。次は、見返さずに下の問題に答えてみましょう。"
-
-msgid "Turn your slides into study notes"
-msgstr "スライドを試験勉強用のまとめに"
-
-msgid "New summary"
-msgstr "新しい要約"
-
-msgid "Drag your files here"
-msgstr "ここにファイルをドラッグ"
-
-msgid "Choose files"
-msgstr "ファイルを選ぶ"
-
-msgid ""
-"PDF, PowerPoint (.pptx), Word (.docx) or text (.txt, .md). Up to 5 files, 10"
-" MB each, 20 MB together."
-msgstr ""
-"PDF、PowerPoint（.pptx）、Word（.docx）、テキスト（.txt、.md）。5ファイルまで、1ファイル10MB、合計20MBまで。"
-
-msgid "Title (optional)"
-msgstr "タイトル（任意）"
-
-msgid "Language of the summary"
-msgstr "要約の言語"
-
-msgid "Create the summary"
-msgstr "要約を作成"
-
-msgid ""
-"AI is off here, so the summary is put together from the document's own "
-"sentences, in the document's own language. The files themselves are not "
-"stored."
-msgstr "AIはオフのため、資料の文を元の言語のまま抜き出して要約を作ります。ファイル自体は保存しません。"
-
-msgid ""
-"The document was too long to use in full, so this summary leaves out part of"
-" it. Upload one chapter at a time to cover everything."
-msgstr "資料が長すぎるため、この要約には含まれていない部分があります。全体をまとめるには、1章ずつアップロードしてください。"
-
-#, python-format
-msgid ""
-"Pages skipped because they have no readable text: %(count)s. Scans and "
-"pictures cannot be read."
-msgstr "文字を読み取れず省いたページ: %(count)s。スキャンや画像の文字は読み取れません。"
-
-msgid "Your documents"
-msgstr "あなたの資料"
-
-#, python-format
-msgid "Summary: %(ready)s of %(total)s sections ready"
-msgstr "要約: %(total)sセクション中%(ready)s完成"
-
-#, python-format
-msgid "Questions: %(answered)s of %(total)s answered, %(correct)s correct"
-msgstr "問題: %(total)s問中%(answered)s問回答、%(correct)s問正解"
-
-msgid "No questions answered yet"
-msgstr "まだ問題に答えていません"
-
 msgid "Open"
 msgstr "開く"
-
-msgid "Delete this summary and its answers? This cannot be undone."
-msgstr "この要約と回答を削除しますか？元に戻せません。"
-
-msgid "Yes, delete"
-msgstr "削除する"
-
-msgid "Uploading and reading your files…"
-msgstr "アップロードして読み込んでいます…"
-
-msgid "Choose at most {max} files."
-msgstr "ファイルは{max}個まで選べます。"
-
-msgid "{name} is not a supported type. Use {types}."
-msgstr "{name}は対応していない形式です。{types}を使ってください。"
-
-msgid "{name} is larger than {max} MB."
-msgstr "{name}は{max}MBを超えています。"
-
-msgid "Together the files are larger than {max} MB."
-msgstr "ファイルの合計が{max}MBを超えています。"
-
-msgid "Choose at least one file."
-msgstr "ファイルを1つ以上選んでください。"
-
-msgid "Back to the summary"
-msgstr "要約に戻る"
-
-msgid "This page needs JavaScript to ask the questions."
-msgstr "問題の表示にはJavaScriptが必要です。"
-
-msgid "Question {number} of {total}"
-msgstr "問題 {number}/{total}"
-
-msgid ""
-"Answer from memory first, even if you are unsure. Trying to recall is what "
-"makes it stick."
-msgstr "自信がなくても、まずは何も見ずに答えましょう。思い出そうとすることで記憶に残ります。"
-
-msgid "Tip: press {first}–{last} to choose."
-msgstr "ヒント: {first}〜{last}のキーでも選べます。"
-
-msgid "One or two sentences in your own words are enough."
-msgstr "自分の言葉で1〜2文書けば十分です。"
-
-msgid "Check my answer"
-msgstr "答え合わせ"
-
-msgid "Checking…"
-msgstr "確認中…"
-
-msgid "Write an answer first. A rough one is fine."
-msgstr "まず答えを書いてください。おおまかで構いません。"
-
-msgid "Your answer was not saved, but it is still here."
-msgstr "答えはまだ保存されていませんが、入力した内容は残っています。"
-
-msgid "Partly right"
-msgstr "一部正解"
-
-msgid "Not right yet"
-msgstr "まだ正解ではありません"
-
-msgid "Compare with the key points"
-msgstr "要点と比べてみましょう"
-
-msgid ""
-"AI is not available to mark this one, so you decide: does your answer cover "
-"these points?"
-msgstr "この問題はAIで採点できないため、自分で判断してください。あなたの答えに次の要点は入っていますか？"
-
-msgid "Yes, I got it"
-msgstr "はい、書けていました"
-
-msgid "Not yet"
-msgstr "まだです"
-
-msgid "Right answer"
-msgstr "正しい答え"
-
-msgid "Model answer"
-msgstr "模範解答"
-
-msgid "Next question"
-msgstr "次の問題"
-
-msgid "See the result"
-msgstr "結果を見る"
-
-msgid "{correct} of {total} right"
-msgstr "{total}問中{correct}問正解"
-
-msgid "{correct} of {total} right, {partly} partly"
-msgstr "{total}問中{correct}問正解、{partly}問は一部正解"
-
-msgid ""
-"You have the main theory. Come back in a few days and try once more to keep "
-"it."
-msgstr "理論の要点は身についています。数日後にもう一度挑戦すると、さらに定着します。"
-
-msgid ""
-"Start with the first part below: read it again, then retry the questions you"
-" missed."
-msgstr "下の一番上のセクションから読み直し、間違えた問題にもう一度挑戦しましょう。"
-
-msgid "Result by section"
-msgstr "セクション別の結果"
-
-msgid "Needs another read"
-msgstr "読み直しが必要"
-
-msgid "Solid"
-msgstr "理解できています"
-
-msgid "Read this part again"
-msgstr "このセクションを読み直す"
-
-msgid "Retry the wrong questions"
-msgstr "間違えた問題に再挑戦"
-
-msgid "Nothing left to retry"
-msgstr "やり直す問題はありません"
-
-msgid "Every question has been answered correctly."
-msgstr "すべての問題に正解しています。"
-
-msgid "No questions yet"
-msgstr "まだ問題がありません"
-
-msgid "Questions are written together with each section of the summary."
-msgstr "問題は要約の各セクションと一緒に作られます。"
-
-msgid "Answer all questions again"
-msgstr "すべての問題をもう一度解く"
-
-msgid "Turn your slides into a short summary, then test yourself."
-msgstr "スライドを短い要約にして、理解度を確認しましょう。"
-
-#, python-format
-msgid "The document says: “%(sentence)s”"
-msgstr "資料の記述：「%(sentence)s」"
-
-msgid "Without looking back, what are the main ideas of this part?"
-msgstr "見返さずに、この部分の要点を書いてください。"
-
-#, python-format
-msgid "In your own words, what does “%(term)s” mean?"
-msgstr "「%(term)s」とは何か、自分の言葉で説明してください。"
-
-#, python-format
-msgid "Without looking back, what are the main ideas of “%(title)s”?"
-msgstr "見返さずに、「%(title)s」の要点を書いてください。"
-
-#, python-format
-msgid "Choose the term that fits the blank: “%(sentence)s”"
-msgstr "空欄に入る言葉を選んでください：「%(sentence)s」"
-
-#, python-format
-msgid "Which word or phrase is missing? “%(sentence)s”"
-msgstr "空欄に入る言葉は何ですか？「%(sentence)s」"
-
-#, python-format
-msgid ""
-"“%(name)s” is damaged and could not be read. Open it, save a new copy and "
-"upload that one."
-msgstr "「%(name)s」は壊れていて読み込めません。開いて新しく保存し直してからアップロードしてください。"
-
-#, python-format
-msgid ""
-"“%(name)s” is protected with a password. Save a copy without the password "
-"and upload that one."
-msgstr "「%(name)s」はパスワードで保護されています。パスワードなしで保存し直してからアップロードしてください。"
-
-#, python-format
-msgid ""
-"The content of “%(name)s” does not match its file type. Save it again as "
-"PDF, PowerPoint (.pptx) or Word (.docx)."
-msgstr ""
-"「%(name)s」の中身がファイル形式と一致しません。PDF、PowerPoint（.pptx）、Word（.docx）のいずれかで保存し直してください。"
-
-#, python-format
-msgid ""
-"“%(name)s” has no readable text; it looks like scanned pages or pictures. "
-"Upload the original slides or document, or run text recognition (OCR) on it "
-"first."
-msgstr ""
-"「%(name)s」には読み取れる文字がありません。スキャンか画像のようです。元のスライドや文書をアップロードするか、先に文字認識（OCR）をかけてください。"
-
-#, python-format
-msgid ""
-"The text in “%(name)s” could not be read. Save the file as UTF-8 and upload "
-"it again."
-msgstr "「%(name)s」の文字を読み取れません。UTF-8で保存し直してからアップロードしてください。"
-
-msgid "The server is busy reading another document. Try again in a minute."
-msgstr "サーバーが別の資料を読み込んでいます。1分ほどしてからもう一度お試しください。"
-
-msgid ""
-"There is too little text to summarise. Upload a document with at least a few"
-" sentences."
-msgstr "要約するには文字が少なすぎます。数文以上ある資料をアップロードしてください。"
-
-#, python-format
-msgid ""
-"“%(name)s” is too large once unpacked. Split it into smaller files or export"
-" it as PDF."
-msgstr "「%(name)s」は展開すると大きすぎます。小さく分割するか、PDFに書き出してください。"
-
-#, python-format
-msgid ""
-"“%(name)s” has more than %(limit)s pages. Upload only the chapters you are "
-"revising."
-msgstr "「%(name)s」は%(limit)sページを超えています。復習する章だけをアップロードしてください。"
-
-#, python-format
-msgid ""
-"“%(name)s” is protected with a password or saved in an old Office format. "
-"Save it again as .pptx or .docx without a password."
-msgstr ""
-"「%(name)s」はパスワードで保護されているか、古いOffice形式です。パスワードなしの.pptxか.docxで保存し直してください。"
-
-#, python-format
-msgid ""
-"“%(name)s” is not a supported file. Upload PDF, PowerPoint (.pptx), Word "
-"(.docx), .txt or .md files."
-msgstr ""
-"「%(name)s」は対応していない形式です。PDF、PowerPoint（.pptx）、Word（.docx）、.txt、.mdをアップロードしてください。"
-
-#, python-format
-msgid ""
-"“%(name)s” is larger than %(limit)s MB. Remove large pictures or split it "
-"into parts."
-msgstr "「%(name)s」は%(limit)s MBを超えています。大きな画像を減らすか、分割してください。"
-
-#, python-format
-msgid "“%(name)s” is empty."
-msgstr "「%(name)s」は空のファイルです。"
-
-#, python-format
-msgid ""
-"The letters in “%(name)s” come out wrong because of its fonts. Upload the "
-"original PowerPoint or Word file, or convert the text to Unicode first."
-msgstr ""
-"「%(name)s」はフォントの影響で文字化けしています。元のPowerPointかWordをアップロードするか、先に文字をUnicodeに変換してください。"
-
-msgid "Slides or handouts"
-msgstr "スライドや資料"
-
-#, python-format
-msgid "Upload at most %(count)s files at a time."
-msgstr "一度にアップロードできるのは%(count)sファイルまでです。"
-
-#, python-format
-msgid ""
-"These files are larger than %(limit)s MB together. Upload fewer at a time."
-msgstr "ファイルの合計が%(limit)s MBを超えています。一度にアップロードする数を減らしてください。"
-
-msgid ""
-"That was a lot of requests in a short time. Wait a few minutes and try "
-"again."
-msgstr "短い時間に多くのリクエストがありました。数分待ってからもう一度お試しください。"
-
-msgid "Write or choose an answer first."
-msgstr "先に答えを書くか選んでください。"
-
-msgid "That answer is too long. Keep it to a few sentences."
-msgstr "答えが長すぎます。数文にまとめてください。"
-
-msgid "Answer the question before you rate it."
-msgstr "自己評価の前に、まず質問に答えてください。"
-
-#, python-format
-msgid ""
-"You already have %(count)s documents. Delete one you no longer need before "
-"adding another."
-msgstr "資料はすでに%(count)s件あります。追加する前に、不要なものを削除してください。"
-
-msgid "Choose one of the options."
-msgstr "選択肢から1つ選んでください。"
-
-#, python-format
-msgid "Part %(number)s"
-msgstr "パート%(number)s"
-
-#, python-format
-msgid "%(correct)s/%(total)s correct"
-msgstr "%(total)s問中%(correct)s問正解"
-
-msgid "The request could not be read. Reload the page and try again."
-msgstr "リクエストを読み取れませんでした。ページを再読み込みしてもう一度お試しください。"
-
-msgid "This question does not exist."
-msgstr "この質問は存在しません。"
-
-msgid "This section does not exist."
-msgstr "このセクションは存在しません。"
-
-msgid ""
-"Upload slides or handouts from class. You get the main theory in short form,"
-" then questions that show which parts to read again."
-msgstr "授業のスライドや資料をアップロードすると、主な理論を短くまとめます。そのあと質問に答えると、読み返すべき部分がわかります。"
-
-msgid ""
-"The text in your files is sent to an AI service, which writes the summary "
-"and adds real-life examples. The files themselves are not stored."
-msgstr "ファイル内の文章はAIサービスに送られ、要約と身近な例が作られます。ファイル自体は保存されません。"
 
 msgid "Function to write"
 msgstr "書く関数"
@@ -1145,11 +550,6 @@ msgstr ""
 "このサイトはまだ仮のデータベースで動いています。再起動や更新のときにアカウントや結果が消えることがあるため、大切な記録にはまだ使わないでください。"
 
 msgid ""
-"Your exercises, results and study notes are kept in your account, so you can"
-" continue on any device."
-msgstr "課題、結果、学習ノートはアカウントに保存されるので、どの端末からでも続きができます。"
-
-msgid ""
 "What you have already done in this browser will be added to the account you "
 "log in to."
 msgstr "このブラウザーでこれまでに学習した内容は、ログインするアカウントに追加されます。"
@@ -1187,9 +587,6 @@ msgstr "取り組んだコーディング課題"
 msgid "Code submissions"
 msgstr "コードの提出回数"
 
-msgid "Study documents"
-msgstr "学習資料"
-
 msgid "Change password"
 msgstr "パスワードを変更"
 
@@ -1198,11 +595,6 @@ msgstr "アカウントを削除"
 
 msgid "Delete my account"
 msgstr "自分のアカウントを削除する"
-
-msgid ""
-"This deletes the account with every exercise, result and study document in "
-"it. It cannot be undone."
-msgstr "アカウントと、その中の課題、結果、学習資料がすべて削除されます。元に戻すことはできません。"
 
 msgid "Back to your account"
 msgstr "アカウントに戻る"
@@ -1213,18 +605,49 @@ msgstr "このブラウザーにだけ保存されています。"
 msgid "Log in to keep it on every device"
 msgstr "ログインすると、どの端末からでも使えます"
 
-msgid ""
-"Nothing here yet. Your summaries appear here and only you can open them."
-msgstr "まだ何もありません。作成したまとめはここに表示され、あなただけが開けます。"
+msgid "Exercises"
+msgstr "問題"
+
+msgid "Your progress"
+msgstr "あなたの進捗"
+
+msgid "Points"
+msgstr "得点"
+
+msgid "Solved"
+msgstr "解決済み"
+
+msgid "Worth another look"
+msgstr "見直したい問題"
+
+msgid "Submissions"
+msgstr "提出回数"
+
+msgid "Exercises you have submitted"
+msgstr "提出した問題"
+
+msgid "look at it again"
+msgstr "もう一度見直しましょう"
+
+msgid "Details"
+msgstr "詳細"
 
 msgid ""
-"This document does not exist, or it belongs to another account or browser."
-msgstr "この資料は存在しないか、別のアカウントまたはブラウザーのものです。"
+"Nothing submitted yet. Your points appear here after the first submission."
+msgstr "まだ提出がありません。最初の提出のあと、ここに得点が表示されます。"
 
-msgid "Continue without waiting"
-msgstr "待たずに続ける"
+msgid "Choose an exercise"
+msgstr "問題を選ぶ"
+
+msgid "By group"
+msgstr "グループ別"
 
 msgid ""
-"The AI is overloaded. Trying again in about {seconds} seconds. If you do not"
-" want to wait, sections it cannot write use the document’s own sentences."
-msgstr "AIが混み合っています。約{seconds}秒後にもう一度試します。待たない場合、AIが書けないセクションには資料の文をそのまま使います。"
+"Your code and results are kept in your account, so you can continue on any "
+"device."
+msgstr "コードと結果はアカウントに保存され、どの端末からでも続けられます。"
+
+msgid ""
+"This deletes the account with all code and results in it. It cannot be "
+"undone."
+msgstr "アカウントと、その中のコードと結果をすべて削除します。元に戻せません。"

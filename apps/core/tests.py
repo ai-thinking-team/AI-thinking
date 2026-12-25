@@ -4,52 +4,23 @@ from django.urls import reverse
 from django.utils import translation
 
 from apps.ai_engine.languages import LANGUAGE_INSTRUCTIONS
-from apps.learning_core.models import LearningSession, Subject, Topic
-from apps.learning_core.state_machine import WorkflowState
 
 
-class CoreRouteTests(TestCase):
-    def test_home_lists_all_subjects(self):
-        response = self.client.get(reverse('core:home'))
+class HomeTests(TestCase):
+    def test_home_opens_the_exercise_list(self):
+        self.assertRedirects(self.client.get(reverse('core:home')), reverse('coding_quiz:home'))
 
-        self.assertEqual(response.status_code, 200)
-        self.assertNotContains(response, '<nav class="navbar"')
-        for label in ('Coding', 'Study notes'):
-            self.assertContains(response, label)
+    def test_home_does_not_wake_the_database(self):
+        """Health checks ask for Home all day; a free database has to sleep."""
+        with self.assertNumQueries(0):
+            self.client.get(reverse('core:home'))
 
-    def test_no_subject_card_is_stuck_on_a_hardcoded_label(self):
-        """Every card reads its badge from progress_summary. Three of them used
-        to print "Coming soon" no matter what the learner had done."""
-        response = self.client.get(reverse('core:home'))
-
-        self.assertNotContains(response, 'Coming soon')
-        self.assertContains(response, 'Not started yet', count=2)
-
-    def _master_one_topic(self):
-        session = self.client.session
-        session.save()
-        subject, _ = Subject.objects.get_or_create(slug='coding', defaults={'name': 'Coding'})
-        LearningSession.objects.create(
-            browser_session_key=session.session_key,
-            topic=Topic.objects.create(subject=subject, name='Home card', slug='home-card'),
-            current_state=WorkflowState.MASTERED,
-        )
-
-    def test_a_card_reflects_real_progress(self):
-        self._master_one_topic()
-
-        response = self.client.get(reverse('core:home'))
-
-        self.assertContains(response, '1 mastered')
-
-    def test_the_standalone_subject_page_shows_the_same_badges(self):
-        """core/home.html includes this partial, but /subjects/ serves it on
-        its own — a context missing there fails silently in the template."""
-        self._master_one_topic()
-
-        response = self.client.get(reverse('core:subject_selection'))
-
-        self.assertContains(response, '1 mastered')
+    def test_the_menu_marks_the_current_page_and_offers_nothing_but_coding(self):
+        for name in ('coding_quiz:home', 'progress:dashboard'):
+            with self.subTest(page=name):
+                html = self.client.get(reverse(name)).content.decode()
+                self.assertIn(f'<a href="{reverse(name)}" aria-current="page">', html)
+                self.assertNotIn('Study notes', html)
 
 
 class SettingsTests(TestCase):
@@ -58,9 +29,12 @@ class SettingsTests(TestCase):
         # into whichever test runs next in the same process.
         self.addCleanup(translation.activate, settings.LANGUAGE_CODE)
 
-    def test_home_offers_theme_text_size_motion_and_every_language(self):
-        response = self.client.get(reverse('core:home'))
+    def test_every_page_offers_theme_text_size_motion_and_every_language(self):
+        for name in ('coding_quiz:home', 'progress:dashboard', 'accounts:login'):
+            with self.subTest(page=name):
+                self.assert_offers_every_setting(self.client.get(reverse(name)))
 
+    def assert_offers_every_setting(self, response):
         self.assertContains(response, 'id="settings-dialog"')
         for theme in ('light', 'dark', 'system'):
             self.assertContains(response, f'name="theme" value="{theme}"')
@@ -70,23 +44,23 @@ class SettingsTests(TestCase):
             self.assertContains(response, f'value="{code}"')
             self.assertContains(response, name)
 
-    def test_choosing_a_language_translates_home_and_the_shared_navbar(self):
-        home = reverse('core:home')
-        for code, not_started, nav_home in (
-            ('vi', 'Chưa bắt đầu', 'Trang chủ'),
-            ('ja', '未着手', 'ホーム'),
+    def test_choosing_a_language_translates_the_page_and_returns_to_it(self):
+        exercises = reverse('coding_quiz:home')
+        for code, not_started, nav_progress in (
+            ('vi', 'Chưa bắt đầu', 'Tiến độ'),
+            ('ja', '未着手', '進捗'),
         ):
             with self.subTest(code=code):
                 response = self.client.post(
-                    reverse('set_language'), {'language': code, 'next': home}, follow=True,
+                    reverse('set_language'), {'language': code, 'next': exercises}, follow=True,
                 )
-                self.assertRedirects(response, home)
+                self.assertRedirects(response, exercises)
                 self.assertContains(response, f'<html lang="{code}">')
-                self.assertContains(response, not_started, count=2)
-                self.assertContains(self.client.get(reverse('coding_quiz:home')), nav_home)
+                self.assertContains(response, not_started)
+                self.assertContains(response, nav_progress)
 
     def test_saved_theme_is_applied_before_stylesheets_on_every_page(self):
-        for name in ('core:home', 'coding_quiz:home', 'progress:dashboard'):
+        for name in ('coding_quiz:home', 'progress:dashboard'):
             with self.subTest(page=name):
                 html = self.client.get(reverse(name)).content.decode()
                 self.assertLess(html.index('window.trellisPrefs ='), html.index('rel="stylesheet"'))

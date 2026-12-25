@@ -15,7 +15,6 @@ from django.views.decorators.http import require_http_methods
 from django.views.generic import CreateView
 
 from apps.learning_core.models import LearnerAttempt
-from apps.study_notes.models import StudyDocument
 
 from .forms import DeleteAccountForm, LoginForm, NewPasswordForm, SignUpForm
 from .learners import account_key, has_work, learner_key
@@ -77,7 +76,6 @@ def account(request):
         'form': form,
         'exercise_count': attempts.values('activity').distinct().count(),
         'attempt_count': attempts.count(),
-        'document_count': StudyDocument.objects.filter(browser_session_key=key).count(),
         'data_is_temporary': settings.DATA_IS_TEMPORARY,
     })
 

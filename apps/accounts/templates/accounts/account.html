@@ -11,7 +11,6 @@
   <dl class="ac-saved">
     <div><dt>{% trans "Coding exercises tried" %}</dt><dd>{{ exercise_count }}</dd></div>
     <div><dt>{% trans "Code submissions" %}</dt><dd>{{ attempt_count }}</dd></div>
-    <div><dt>{% trans "Study documents" %}</dt><dd>{{ document_count }}</dd></div>
   </dl>
   <div class="ac-actions">
     <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit">{% trans "Log out" %}</button></form>
@@ -19,7 +18,7 @@
   </div>
   <details class="ac-delete"{% if form.errors %} open{% endif %}>
     <summary>{% trans "Delete account" %}</summary>
-    <p>{% trans "This deletes the account with every exercise, result and study document in it. It cannot be undone." %}</p>
+    <p>{% trans "This deletes the account with all code and results in it. It cannot be undone." %}</p>
     <form method="post">
       {% csrf_token %}
       {% include "accounts/_field.html" with field=form.password %}

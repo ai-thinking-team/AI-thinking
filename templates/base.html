@@ -5,10 +5,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}gPBL Learning App{% endblock %}</title>
+  <title>{% block title %}Trellis{% endblock %}</title>
   <script>
     // Applies saved preferences before first paint, so dark mode never flashes
-    // white. The controls are in core/_settings.html.
+    // white. The controls are in components/settings.html.
     window.trellisPrefs = (() => {
       const defaults = { 'theme': 'light', 'text-size': 'normal', 'reduce-motion': 'off' };
       const memory = {};
@@ -39,7 +39,7 @@
   <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'css/base.css' %}?v=20260814-4">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
   <link rel="stylesheet" href="{% static 'css/theme.css' %}">
   {% block extra_head %}{% endblock %}
 </head>

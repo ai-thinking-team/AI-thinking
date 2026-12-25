@@ -79,7 +79,6 @@ INSTALLED_APPS = [
     'apps.progress.apps.ProgressConfig',
     'apps.coding_quiz.apps.CodingQuizConfig',
     'apps.code_runner.apps.CodeRunnerConfig',
-    'apps.study_notes.apps.StudyNotesConfig',
 ]
 
 MIDDLEWARE = [
@@ -178,8 +177,8 @@ DATA_IS_TEMPORARY = running_on_render and not DATABASE_URL and DB_ENGINE == 'sql
 # Accounts
 
 LOGIN_URL = 'accounts:login'
-LOGIN_REDIRECT_URL = 'core:home'
-LOGOUT_REDIRECT_URL = 'core:home'
+LOGIN_REDIRECT_URL = 'coding_quiz:home'
+LOGOUT_REDIRECT_URL = 'coding_quiz:home'
 
 # The first one hashes new passwords; the second still reads those made before.
 PASSWORD_HASHERS = [
@@ -252,8 +251,8 @@ STORAGES = {
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = 'DENY'
 SECURE_REFERRER_POLICY = 'same-origin'
-# Without an account, the session is what a learner's progress and documents
-# belong to, so it must outlive Django's default two weeks.
+# Without an account, the session is what a learner's progress
+# belongs to, so it must outlive Django's default two weeks.
 SESSION_COOKIE_AGE = 365 * 24 * 60 * 60
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = 'Lax'

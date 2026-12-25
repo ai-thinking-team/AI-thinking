@@ -93,7 +93,7 @@ class GeminiProvider:
                 'contents': [{'role': 'user', 'parts': [{'text': user_prompt}]}],
                 'generationConfig': {
                     'responseMimeType': 'application/json',
-                    # Study notes for one section are the longest answer; too few tokens cut the JSON off.
+                    # Thinking counts too; too few tokens cut the JSON off.
                     'maxOutputTokens': 8192,
                     'temperature': 0,
                     **self._thinking(),

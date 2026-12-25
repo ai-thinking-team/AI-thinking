@@ -8,37 +8,15 @@ from apps.accounts.learners import learner_key
 from .coding import coding_session_detail as coding_session_evidence
 from .coding import coding_session_for_browser
 from .dev_seed import clear_demo_progress, seed_demo_progress
-from .services import overall_progress_totals, subject_progress_detail, summary_from_detail
+from .services import coding_progress
 
 
 def dashboard(request):
-    subjects = subject_progress_detail(learner_key(request))
-    focused_subject = None
-    subject_slug = request.GET.get('subject')
-    if subject_slug:
-        focused_subject = next(
-            (entry for entry in subjects if entry['subject'].slug == subject_slug), None
-        )
-    if focused_subject:
-        return render(request, 'progress/dashboard.html', {
-            'focused_subject': focused_subject,
-        })
-
-    for entry in subjects:
-        entry['preview_topics'] = entry['topics'][:3]
-        entry['more_count'] = entry['total'] - 3
-    summary = summary_from_detail(subjects)
-    return render(request, 'progress/dashboard.html', {
-        'subjects': subjects,
-        'overall_progress': overall_progress_totals(summary),
-    })
+    return render(request, 'progress/dashboard.html', {'progress': coding_progress(learner_key(request))})
 
 
 def coding_session_detail(request, session_id):
-    """One Coding session's full evidence — the drill-down one level below
-    dashboard()'s ?subject=coding view. Coding is the only subject with a
-    per-session view so far, hence the coding-specific name and module (see
-    progress/coding.py)."""
+    """Everything the learner did in one try at an exercise, one level below dashboard()."""
     learning_session = coding_session_for_browser(learner_key(request), session_id)
     if learning_session is None:
         raise Http404('Learning session not found.')

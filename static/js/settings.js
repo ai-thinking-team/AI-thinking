@@ -1,4 +1,4 @@
-// Settings dialog on the home page. Preferences live in localStorage and are
+// Settings dialog in the navigation bar. Preferences live in localStorage and are
 // applied on every page by the inline script in templates/base.html.
 (() => {
   const dialog = document.getElementById('settings-dialog');

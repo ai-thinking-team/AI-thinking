@@ -442,12 +442,12 @@ class GeminiProviderTests(SimpleTestCase):
         self.assertNotIn('const', encoded_schema)
 
     def test_schema_leaves_out_the_limits_that_make_gemini_reject_it(self):
-        from apps.study_notes.generation import NOTES_SCHEMA
+        schema = TeachBackResponse.schema_contract(expected_fields=['a'], allowed_misconception_codes=['b'])
 
-        encoded = json.dumps(_gemini_compatible_schema(NOTES_SCHEMA))
+        encoded = json.dumps(_gemini_compatible_schema(schema))
         self.assertNotRegex(encoded, 'minItems|maxItems|additionalProperties')
-        self.assertIn('"required": ["title", "points"', encoded)
-        self.assertIn('maxItems', json.dumps(NOTES_SCHEMA))
+        self.assertIn('"required": ["', encoded)
+        self.assertIn('maxItems', json.dumps(schema))
 
     def test_a_rejected_schema_is_described_in_the_prompt_instead(self):
         def rejected():
@@ -615,9 +615,12 @@ class ClaudeProviderTests(SimpleTestCase):
     def test_every_schema_of_the_app_is_accepted_by_the_sdk(self):
         from anthropic import transform_schema
 
-        from apps.study_notes.generation import GRADE_SCHEMA, NOTES_SCHEMA
-
-        for schema in (GRADE_SCHEMA, NOTES_SCHEMA):
+        hint = {'response_type': 'guiding_question', 'hint_level': 1, 'should_reveal_solution': False}
+        for schema in (
+            DiagnosticResponse.schema_contract(allowed_misconception_codes=['a']),
+            TeachBackResponse.schema_contract(expected_fields=['a'], allowed_misconception_codes=['b']),
+            HintResponse.schema_contract(allowed_misconception_codes=['a'], **hint),
+        ):
             sent = transform_schema(schema)
             self.assertEqual(sent['type'], 'object')
             self.assertEqual(set(sent['properties']), set(schema['properties']))

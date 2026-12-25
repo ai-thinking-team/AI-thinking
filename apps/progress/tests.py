@@ -1,4 +1,5 @@
 import json
+from datetime import timedelta
 
 from django.db import connection
 from django.test import Client, TestCase, override_settings
@@ -8,7 +9,6 @@ from django.urls import reverse
 from apps.coding_quiz.models import CodingExercise, CodingPlanEvidence
 from apps.learning_core.models import (
     CoachInteraction,
-    Concept,
     ConceptMastery,
     HintUsage,
     LearnerAttempt,
@@ -21,142 +21,105 @@ from apps.learning_core.models import (
 )
 from apps.learning_core.state_machine import WorkflowState
 
-from .services import subject_progress_detail, subject_progress_summary
 
-
-class ProgressRouteTests(TestCase):
-    def test_dashboard_loads(self):
-        self.assertEqual(self.client.get(reverse('progress:dashboard')).status_code, 200)
-
-
-class ClassificationTests(TestCase):
-    """subject_progress_summary()を通じて、_is_review_item()の判定ロジックを確認する。"""
-
-    def setUp(self):
-        self.session_key = 'classification-test-session'
-        self.subject = Subject.objects.get_or_create(slug='coding', defaults={'name': 'Coding'})[0]
-        concept_topic = Topic.objects.create(subject=self.subject, name='Concept host', slug='concept-host')
-        self.concept = Concept.objects.create(topic=concept_topic, name='Loop values', slug='loop-values')
-
-    def _make_session(self, slug, state):
-        topic = Topic.objects.create(subject=self.subject, name=slug, slug=slug)
-        return LearningSession.objects.create(
-            browser_session_key=self.session_key, topic=topic, current_state=state,
-        )
-
-    def test_mastered_state_counts_as_mastered(self):
-        self._make_session('mastered-topic', WorkflowState.MASTERED)
-        bucket = subject_progress_summary(self.session_key)['coding']
-        self.assertEqual((bucket['mastered'], bucket['needs_review'], bucket['in_progress']), (1, 0, 0))
-
-    def test_needs_review_state_counts_as_needs_review(self):
-        self._make_session('review-topic', WorkflowState.NEEDS_REVIEW)
-        bucket = subject_progress_summary(self.session_key)['coding']
-        self.assertEqual((bucket['mastered'], bucket['needs_review'], bucket['in_progress']), (0, 1, 0))
-
-    def test_confirmed_misconception_counts_as_needs_review(self):
-        session = self._make_session('misconception-topic', WorkflowState.FIRST_ATTEMPT)
-        MisconceptionRecord.objects.create(
-            learning_session=session, concept=self.concept, code='off-by-one', evidence='...', status=MisconceptionRecord.Status.CONFIRMED,
-        )
-        bucket = subject_progress_summary(self.session_key)['coding']
-        self.assertEqual((bucket['mastered'], bucket['needs_review'], bucket['in_progress']), (0, 1, 0))
-
-    def test_unconfirmed_misconception_counts_as_in_progress(self):
-        session = self._make_session('unconfirmed-topic', WorkflowState.FIRST_ATTEMPT)
-        MisconceptionRecord.objects.create(
-            learning_session=session, concept=self.concept, code='off-by-one', evidence='...', status=MisconceptionRecord.Status.HYPOTHESIS,
-        )
-        bucket = subject_progress_summary(self.session_key)['coding']
-        self.assertEqual((bucket['mastered'], bucket['needs_review'], bucket['in_progress']), (0, 0, 1))
-
-    def test_plain_non_terminal_state_counts_as_in_progress(self):
-        self._make_session('plain-topic', WorkflowState.TEACH_BACK)
-        bucket = subject_progress_summary(self.session_key)['coding']
-        self.assertEqual((bucket['mastered'], bucket['needs_review'], bucket['in_progress']), (0, 0, 1))
-
-
-class SubjectFilterTests(TestCase):
+class DashboardTests(TestCase):
     def setUp(self):
         session = self.client.session
         session.save()
-        self.session_key = session.session_key
-        subject = Subject.objects.get_or_create(slug='coding', defaults={'name': 'Coding'})[0]
-        topic = Topic.objects.create(subject=subject, name='Loops', slug='loops')
-        LearningSession.objects.create(
-            browser_session_key=self.session_key, topic=topic, current_state=WorkflowState.MASTERED,
+        self.key = session.session_key
+        self.exercises = list(
+            CodingExercise.objects.filter(active=True).select_related('activity__concept__topic')[:6]
         )
 
-    def test_valid_subject_slug_shows_only_that_subject(self):
-        response = self.client.get(reverse('progress:dashboard'), {'subject': 'coding'})
-        self.assertContains(response, 'Loops')
-        self.assertContains(response, 'All subjects')
-
-    def test_unknown_subject_slug_falls_back_to_the_grid(self):
-        response = self.client.get(reverse('progress:dashboard'), {'subject': 'does-not-exist'})
-        self.assertNotContains(response, 'All subjects')
-        self.assertContains(response, 'Coding')
-
-
-class KnownSubjectTests(TestCase):
-    def test_every_subject_appears_before_anything_is_used(self):
-        """Study notes never writes a Subject row, so the grid must not depend on one existing."""
-        slugs = [entry['subject'].slug for entry in subject_progress_detail('unused-browser')]
-
-        self.assertEqual(sorted(slugs), ['coding', 'study'])
-
-    def test_a_real_subject_row_is_preferred_over_the_stand_in(self):
-        Subject.objects.get_or_create(slug='study', defaults={'name': 'Study notes'})
-
-        entry = next(
-            entry for entry in subject_progress_detail('unused-browser')
-            if entry['subject'].slug == 'study'
+    def submitted(self, exercise, state, passed, total=4, key=None):
+        session = LearningSession.objects.create(
+            browser_session_key=key or self.key, topic=exercise.activity.concept.topic,
+            activity=exercise.activity, current_state=state,
         )
-        self.assertIsInstance(entry['subject'], Subject)
-
-    def test_a_removed_section_left_in_an_old_database_is_not_shown(self):
-        subject = Subject.objects.create(slug='languages', name='Languages')
-        LearningSession.objects.create(
-            browser_session_key='old-browser',
-            topic=Topic.objects.create(subject=subject, name='Greetings', slug='greetings'),
-            current_state=WorkflowState.MASTERED,
+        LearnerAttempt.objects.create(
+            learning_session=session, activity=exercise.activity, answer='x', reasoning='',
+            evaluation={'status': 'PASSED' if passed == total else 'LOGIC_ERROR',
+                        'passed_tests': passed, 'total_tests': total},
         )
+        return session
 
-        slugs = [entry['subject'].slug for entry in subject_progress_detail('old-browser')]
-
-        self.assertEqual(slugs, ['coding', 'study'])
-
-
-class EmptySubjectTests(TestCase):
-    def test_subject_with_no_sessions_still_shows_as_not_started(self):
-        Subject.objects.get_or_create(slug='coding', defaults={'name': 'Coding'})[0]
-
+    def progress(self):
         response = self.client.get(reverse('progress:dashboard'))
-        self.assertContains(response, 'Coding')
-        self.assertContains(response, 'Study notes')
-        self.assertContains(response, 'Not started yet')
+        self.assertEqual(response.status_code, 200)
+        return response.context['progress']
 
+    def test_a_new_visitor_is_led_to_the_exercises(self):
+        response = Client().get(reverse('progress:dashboard'))
 
-class SessionIsolationTests(TestCase):
-    def test_other_browsers_sessions_are_not_shown(self):
-        session = self.client.session
-        session.save()
-        my_key = session.session_key
+        self.assertContains(response, 'Nothing submitted yet')
+        self.assertEqual(response.context['progress']['exercise_count'], 210)
 
-        subject = Subject.objects.get_or_create(slug='coding', defaults={'name': 'Coding'})[0]
-        my_topic = Topic.objects.create(subject=subject, name='My Topic', slug='my-topic')
-        someone_elses_topic = Topic.objects.create(subject=subject, name='Someone Elses Topic', slug='someone-else')
+    def test_each_passed_test_earns_its_share_of_a_point(self):
+        solved, half, *_rest = self.exercises
+        self.submitted(solved, WorkflowState.TRANSFER_TASK, 4)
+        self.submitted(half, WorkflowState.GUIDED_REVISION, 2)
+
+        progress = self.progress()
+
+        self.assertEqual((progress['points'], progress['solved_count'], progress['submission_count']), (1.5, 1, 2))
+        self.assertEqual({row['exercise'].slug: row['points'] for row in progress['rows']}, {solved.slug: 1, half.slug: .5})
+        groups = {group['topic']: group for group in progress['groups']}
+        self.assertEqual(groups[solved.activity.concept.topic]['solved'], 1)
+        self.assertEqual(sum(group['points'] for group in progress['groups']), 1.5)
+
+    def test_an_exercise_that_was_only_opened_is_not_listed(self):
+        self.client.get(reverse('coding_quiz:exercise_detail', args=(self.exercises[0].slug,)))
+
+        self.assertEqual(self.progress()['rows'], [])
+
+    def test_a_failed_challenge_or_an_open_misconception_is_worth_another_look(self):
+        def misconception(session, *statuses):
+            for status in statuses:
+                MisconceptionRecord.objects.create(
+                    learning_session=session, concept=session.activity.concept, code='off-by-one', evidence='...',
+                    status=status,
+                )
+
+        failed, confirmed, resolved, guessed, mastered = self.exercises[:5]
+        status = MisconceptionRecord.Status
+        self.submitted(failed, WorkflowState.NEEDS_REVIEW, 4)
+        misconception(self.submitted(confirmed, WorkflowState.GUIDED_REVISION, 1), status.CONFIRMED)
+        misconception(self.submitted(resolved, WorkflowState.TEACH_BACK, 4), status.CONFIRMED, status.RESOLVED)
+        misconception(self.submitted(guessed, WorkflowState.GUIDED_REVISION, 1), status.HYPOTHESIS)
+        misconception(self.submitted(mastered, WorkflowState.MASTERED, 4), status.CONFIRMED)
+
+        rows = self.progress()['rows']
+
+        self.assertEqual({row['exercise'] for row in rows if row['needs_review']}, {failed, confirmed})
+        self.assertEqual({row['exercise'] for row in rows[:2]}, {failed, confirmed})
+
+    def test_only_the_newest_try_decides_but_a_solved_exercise_stays_solved(self):
+        exercise = self.exercises[0]
+        first = self.submitted(exercise, WorkflowState.NEEDS_REVIEW, 4)
+        LearningSession.objects.filter(pk=first.pk).update(active_slot=None, started_at=first.started_at - timedelta(days=1))
+        second = self.submitted(exercise, WorkflowState.GUIDED_REVISION, 1)
+
+        [row] = self.progress()['rows']
+
+        self.assertEqual((row['session'], row['needs_review'], row['status'], row['points']), (second, False, 'completed', 1))
+
+    def test_work_of_others_and_of_removed_sections_is_not_shown(self):
+        self.submitted(self.exercises[0], WorkflowState.MASTERED, 4, key='someone-elses-session')
         LearningSession.objects.create(
-            browser_session_key=my_key, topic=my_topic, current_state=WorkflowState.MASTERED,
-        )
-        LearningSession.objects.create(
-            browser_session_key='someone-elses-session', topic=someone_elses_topic,
-            current_state=WorkflowState.MASTERED,
+            browser_session_key=self.key, current_state=WorkflowState.MASTERED,
+            topic=Topic.objects.create(
+                subject=Subject.objects.create(slug='languages', name='Languages'), name='Greetings', slug='greetings',
+            ),
         )
 
-        response = self.client.get(reverse('progress:dashboard'))
-        self.assertContains(response, 'My Topic')
-        self.assertNotContains(response, 'Someone Elses Topic')
+        self.assertEqual(self.progress()['rows'], [])
+
+    def test_query_count_does_not_grow_with_the_exercises(self):
+        for exercise in self.exercises:
+            self.submitted(exercise, WorkflowState.GUIDED_REVISION, 1)
+        # Browser session, statuses, scores, sessions, their misconceptions, exercises, submissions.
+        with self.assertNumQueries(7):
+            self.client.get(reverse('progress:dashboard'))
 
 
 class DevToolsTests(TestCase):
@@ -171,6 +134,7 @@ class DevToolsTests(TestCase):
         self.assertEqual(LearningSession.objects.count(), 0)
         self.client.post(reverse('progress:dev_seed'))
         self.assertGreater(LearningSession.objects.count(), 0)
+        self.assertEqual(len(self.client.get(reverse('progress:dashboard')).context['progress']['rows']), 5)
 
     @override_settings(DEBUG=True)
     def test_dev_clear_removes_sessions_on_post(self):
@@ -186,69 +150,8 @@ class DevToolsTests(TestCase):
         self.assertEqual(self.client.post(reverse('progress:dev_seed')).status_code, 404)
 
 
-class QueryCountTests(TestCase):
-    def setUp(self):
-        session = self.client.session
-        session.save()
-        session_key = session.session_key
-        subject = Subject.objects.get_or_create(slug='coding', defaults={'name': 'Coding'})[0]
-        concept_topic = Topic.objects.create(subject=subject, name='Concept host', slug='concept-host')
-        concept = Concept.objects.create(topic=concept_topic, name='C', slug='c')
-        for i in range(5):
-            topic = Topic.objects.create(subject=subject, name=f'Topic {i}', slug=f'topic-{i}')
-            learning_session = LearningSession.objects.create(
-                browser_session_key=session_key, topic=topic, current_state=WorkflowState.FIRST_ATTEMPT,
-            )
-            MisconceptionRecord.objects.create(
-                learning_session=learning_session, concept=concept, code='x', evidence='y', status=MisconceptionRecord.Status.CONFIRMED,
-            )
-
-    def test_dashboard_grid_query_count_does_not_scale_with_topic_count(self):
-        """Guards against the N+1 query pattern in _is_review_item() coming back.
-
-        5 queries, none of them per-topic: the browser session, all subjects,
-        learning sessions, prefetched misconceptions, then the documents of Study notes, which keeps its
-        progress outside learning_core.
-        """
-        with self.assertNumQueries(5):
-            self.client.get(reverse('progress:dashboard'))
-
-
 class CodingSessionEvidenceTests(TestCase):
-    """The Coding drill-down at progress:coding_session_detail. Its own
-    class because these build real Coding evidence via coding_quiz views,
-    unlike the subject-neutral dashboard tests above."""
-
-    def test_coding_subject_page_links_each_session_to_its_detail(self):
-        self.client.get(reverse('coding_quiz:exercise_detail', args=('double-numbers',)))
-        learning_session = LearningSession.objects.get(
-            browser_session_key=self.client.session.session_key,
-        )
-
-        response = self.client.get(reverse('progress:dashboard'), {'subject': 'coding'})
-
-        self.assertContains(
-            response,
-            reverse('progress:coding_session_detail', args=(learning_session.pk,)),
-        )
-
-    def test_sessions_without_a_coding_exercise_are_not_linked(self):
-        """dev_seed seeds Coding topics with no activity; linking those 404s."""
-        session_key = 'no-activity-browser'
-        subject, _ = Subject.objects.get_or_create(slug='coding', defaults={'name': 'Coding'})
-        topic = Topic.objects.create(subject=subject, name='Seeded topic', slug='seeded-topic')
-        LearningSession.objects.create(
-            browser_session_key=session_key,
-            topic=topic,
-            current_state=WorkflowState.FIRST_ATTEMPT,
-        )
-
-        entry = next(
-            entry for entry in subject_progress_detail(session_key)
-            if entry['subject'].slug == 'coding'
-        )
-        seeded = next(topic for topic in entry['topics'] if topic['name'] == 'Seeded topic')
-        self.assertIsNone(seeded['detail_session_id'])
+    """The page of one session at progress:coding_session_detail."""
 
     def test_detail_shows_exercise_history(self):
         self.client.get(reverse('coding_quiz:exercise_detail', args=('double-numbers',)))

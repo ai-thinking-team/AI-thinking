@@ -105,6 +105,7 @@ def _exercise_list(request, group=None):
         'page_numbers': page.paginator.get_elided_page_range(page.number, on_each_side=2, on_ends=1),
         'rows': rows,
         'filters': filters,
+        'has_work': bool(statuses),
         'filter_query': urlencode({key: value for key, value in filters.items() if value}),
         'featured': exercise_list.featured_exercises(stats),
         'ai_status': ai_provider_status(),

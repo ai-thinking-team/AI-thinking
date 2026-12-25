@@ -1,4 +1,4 @@
-/* User preferences (see apps/core/templates/core/_settings.html): dark theme,
+/* User preferences (see templates/components/settings.html): dark theme,
    text size, reduced motion, plus the settings dialog itself.
 
    Loaded right after base.css. Dark rules use :where() so they keep the same
@@ -12,47 +12,10 @@
 :root[data-reduce-motion="on"] *::after { transition: none !important; animation: none !important; }
 
 /* ---- Settings button and dialog ---- */
-.settings-open {
-  position: absolute;
-  z-index: 2;
-  top: 1.25rem;
-  right: 1.25rem;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border-radius: 999px;
-  background: var(--color-surface);
-  color: var(--color-primary);
-  box-shadow: 0 4px 14px var(--color-shadow);
-}
+.settings-open { display: grid; flex: none; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border-radius: 999px; background: transparent; color: var(--color-muted-fg); }
 .settings-open[hidden] { display: none; }
-.home-account {
-  position: absolute;
-  z-index: 2;
-  top: 1.25rem;
-  right: 4.75rem;
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  max-width: min(16rem, calc(100% - 6rem));
-  height: 2.75rem;
-  padding: 0 1.1rem 0 .9rem;
-  border-radius: 999px;
-  background: var(--color-surface);
-  color: var(--color-primary);
-  box-shadow: 0 4px 14px var(--color-shadow);
-  font-weight: 600;
-  text-decoration: none;
-}
-.home-account:hover, .home-account:focus-visible { background: var(--color-muted); text-decoration: none; }
-.home-account svg { flex: none; width: 1.25rem; height: 1.25rem; }
-.home-account span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.home-account:focus-visible { outline-color: #ffffff; }
-.settings-open:hover, .settings-open:focus-visible { background: var(--color-muted); }
-.settings-open:focus-visible { outline-color: #ffffff; }
-.settings-open svg { width: 1.4rem; height: 1.4rem; }
+.settings-open:hover, .settings-open:focus-visible { background: var(--color-muted); color: var(--color-primary); }
+.settings-open svg { width: 1.35rem; height: 1.35rem; }
 
 .settings-dialog {
   width: min(27rem, calc(100% - 2rem));
@@ -103,10 +66,6 @@
 .settings-note { margin: .5rem 0 0; color: var(--color-muted-fg); font-size: .8rem; }
 .settings-switch { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0; font-size: .9rem; font-weight: 700; cursor: pointer; }
 .settings-switch input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--color-primary); cursor: pointer; }
-@media (max-width: 900px) {
-  /* The green block is at the bottom here, so the button sits on the page background. */
-  .settings-open:focus-visible, .home-account:focus-visible { outline-color: var(--color-accent); }
-}
 
 /* ---- Dark theme: tokens ---- */
 :root[data-theme="dark"] {
@@ -135,56 +94,39 @@
 }
 
 /* ---- Dark theme: brand fills that carry white text ---- */
-:where([data-theme="dark"]) .navbar,
-:where([data-theme="dark"]) .home-bg-block,
-:where([data-theme="dark"]) .overall-summary.style-indigo { background: #14532d; }
+:where([data-theme="dark"]) .navbar-brand img { filter: brightness(2.1) saturate(.85); }
+:where([data-theme="dark"]) .settings-open, :where([data-theme="dark"]) .settings-close { background: transparent; }
+:where([data-theme="dark"]) .settings-open:hover, :where([data-theme="dark"]) .settings-open:focus-visible { background: var(--color-muted); }
 :where([data-theme="dark"]) button,
 :where([data-theme="dark"]) .button-link,
-:where([data-theme="dark"]) .empty-state .button-link,
 :where([data-theme="dark"]) .workflow li.current { background: var(--dark-brand); }
 :where([data-theme="dark"]) button:hover,
 :where([data-theme="dark"]) button:focus-visible,
 :where([data-theme="dark"]) .button-link:hover,
-:where([data-theme="dark"]) .button-link:focus-visible,
-:where([data-theme="dark"]) .empty-state .button-link:hover { background: var(--dark-brand-hover); }
+:where([data-theme="dark"]) .button-link:focus-visible { background: var(--dark-brand-hover); }
 :where([data-theme="dark"]) .button-secondary { background: #57534e; }
 :where([data-theme="dark"]) .button-link.button-secondary:hover,
 :where([data-theme="dark"]) .button-link.button-secondary:focus-visible { background: #44403c; }
 :where([data-theme="dark"]) .workflow li.current span { color: var(--dark-brand); }
 :where([data-theme="dark"]) .skip-link { background: var(--color-surface); }
-:where([data-theme="dark"]) .home-logo img { filter: brightness(2.1) saturate(.85); }
-:where([data-theme="dark"]) .home-orb { opacity: .18; }
 
 /* ---- Dark theme: neutral surfaces ---- */
-:where([data-theme="dark"]) .hero-section { background: var(--color-surface); border-color: var(--color-border); }
-/* No border-color shorthand here: the top edge carries each section's own colour. */
-
-:where([data-theme="dark"]) .interaction-entry,
-:where([data-theme="dark"]) .progress-table th { background: var(--color-muted); border-color: var(--color-border); }
+:where([data-theme="dark"]) .interaction-entry { background: var(--color-muted); border-color: var(--color-border); }
 :where([data-theme="dark"]) input:focus,
 :where([data-theme="dark"]) textarea:focus,
 :where([data-theme="dark"]) select:focus { background: var(--color-surface); }
-:where([data-theme="dark"]) .progress-table th,
-:where([data-theme="dark"]) .progress-table td { border-color: var(--color-border); }
 /* These use --color-fg as a dark background in base.css. */
 :where([data-theme="dark"]) pre { background: #0d0c0b; }
 
 /* ---- Dark theme: muted text ---- */
 :where([data-theme="dark"]) label { color: var(--color-fg); }
-:where([data-theme="dark"]) .hero-lead,
-:where([data-theme="dark"]) .eyebrow,
-:where([data-theme="dark"]) .progress-table th { color: var(--color-muted-fg); }
+:where([data-theme="dark"]) .eyebrow { color: var(--color-muted-fg); }
 
 /* ---- Dark theme: status tints ---- */
-:where([data-theme="dark"]) .mastered-card,
 :where([data-theme="dark"]) .badge-success,
-:where([data-theme="dark"]) .badge-info,
 :where([data-theme="dark"]) .badge.badge-success,
-:where([data-theme="dark"]) .step-num,
 :where([data-theme="dark"]) .workflow li.complete,
-:where([data-theme="dark"]) .message.success,
-:where([data-theme="dark"]) .metric-success,
-:where([data-theme="dark"]) .evidence-callout-success { background: var(--dark-green); border-color: #2f6b45; }
+:where([data-theme="dark"]) .message.success { background: var(--dark-green); border-color: #2f6b45; }
 :where([data-theme="dark"]) .badge-success,
 :where([data-theme="dark"]) .badge.badge-success,
 :where([data-theme="dark"]) .workflow li.complete { color: #86efac; }
@@ -192,21 +134,15 @@
 :where([data-theme="dark"]) .badge-warning,
 :where([data-theme="dark"]) .badge.badge-warning,
 :where([data-theme="dark"]) .badge.badge-fallback,
-:where([data-theme="dark"]) .hint-panel,
-:where([data-theme="dark"]) .solution-reveal,
-:where([data-theme="dark"]) .metric-review,
 :where([data-theme="dark"]) .evidence-callout-review,
 :where([data-theme="dark"]) .hint-history { background: var(--dark-amber); border-color: #8a6a1f; }
 :where([data-theme="dark"]) .badge-warning,
 :where([data-theme="dark"]) .badge.badge-warning,
 :where([data-theme="dark"]) .badge.badge-fallback { color: #fcd34d; }
-/* The maths section reuses this class name for an unboxed list. */
-[data-theme="dark"] .hint-block .hint-history { background: transparent; }
 
 :where([data-theme="dark"]) .form-field-error,
 :where([data-theme="dark"]) .error-summary,
-:where([data-theme="dark"]) .badge.badge-danger,
-:where([data-theme="dark"]) .evidence-callout-danger { background: var(--dark-red); border-color: #7f3434; }
+:where([data-theme="dark"]) .badge.badge-danger { background: var(--dark-red); border-color: #7f3434; }
 :where([data-theme="dark"]) .form-field-error textarea,
 :where([data-theme="dark"]) .form-field-error input,
 :where([data-theme="dark"]) .form-field-error select { background: var(--color-surface); }
@@ -215,14 +151,4 @@
 :where([data-theme="dark"]) .message:not(.success),
 :where([data-theme="dark"]) .question,
 :where([data-theme="dark"]) .locked-note,
-:where([data-theme="dark"]) .evidence-callout:not(.evidence-callout-success):not(.evidence-callout-danger):not(.evidence-callout-review),
 :where([data-theme="dark"]) .badge.badge-ai { background: var(--dark-indigo); border-color: #4a4f8a; }
-/* The maths section reuses this class name for a plain muted line. */
-[data-theme="dark"] .stage-form .locked-note { background: transparent; }
-
-/* ---- Dark theme: hard-coded colours in the maths page styles ---- */
-[data-theme="dark"] .status-banner.success { color: #6ee7b7; }
-[data-theme="dark"] .status-banner.warning { color: #fcd34d; }
-[data-theme="dark"] .new-card,
-[data-theme="dark"] #dropzone { border-color: #2f6b45; }
-[data-theme="dark"] #dropzone.dragover { background: var(--dark-green); }

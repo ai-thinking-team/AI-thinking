@@ -4,13 +4,14 @@
 {% block title %}{% if topic %}{{ topic.name }}{% else %}{% trans "Coding exercises" %}{% endif %} | Trellis{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'css/coding.css' %}">{% endblock %}
 {% block body_class %}coding-list-page{% endblock %}
-{% block navbar %}{% include "components/navbar.html" with subject_name="Coding" subject_icon="coding" %}{% endblock %}
+{% block navbar %}{% include "components/navbar.html" with nav="exercises" %}{% endblock %}
 
 {% block content %}
 <header class="oj-title">
   <h1>{% if topic %}{{ topic.name }}{% else %}{% trans "Exercise list" %}{% endif %}</h1>
   {% if topic %}<a href="{% url 'coding_quiz:home' %}">{% trans "All exercises" %}</a>{% endif %}
 </header>
+{% include "coding_quiz/_save_note.html" with show=has_work %}
 
 <div class="oj-layout">
   <section aria-label="{% trans 'Exercise list' %}">
