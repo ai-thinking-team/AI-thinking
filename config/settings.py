@@ -281,9 +281,11 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Optional: a server of your own that runs programs in containers (see runner_service). Without it
 # they run in the learner's browser.
 CODE_RUNNER_URL = os.environ.get('CODE_RUNNER_URL', '').strip()
-CODE_RUNNER_AUTH_TOKEN = os.environ.get('CODE_RUNNER_AUTH_TOKEN', '')
-CODE_RUNNER_REQUIRED = env_bool('CODE_RUNNER_REQUIRED', IS_PRODUCTION)
-CODE_RUNNER_TIMEOUT_SECONDS = int(os.environ.get('CODE_RUNNER_TIMEOUT_SECONDS', '40'))
+CODE_RUNNER_AUTH_TOKEN = (
+    require_env('CODE_RUNNER_AUTH_TOKEN') if IS_PRODUCTION and CODE_RUNNER_URL
+    else os.environ.get('CODE_RUNNER_AUTH_TOKEN', '')
+)
+CODE_RUNNER_TIMEOUT_SECONDS = int(os.environ.get('CODE_RUNNER_TIMEOUT_SECONDS', '120'))
 CODE_RUNNER_AUTOSTART = env_bool('CODE_RUNNER_AUTOSTART', not IS_PRODUCTION)
 CODE_RUNNER_AUTOSTART_TIMEOUT_SECONDS = int(os.environ.get('CODE_RUNNER_AUTOSTART_TIMEOUT_SECONDS', '75'))
 # What runs programs in the learner's own browser: Clang for C and C++, a Java compiler with its runtime,
@@ -297,12 +299,9 @@ BROWSER_TOOLS = {
     'python': os.environ.get('BROWSER_PYTHON_URL')
     or 'https://cdn.jsdelivr.net/npm/pyodide@314.0.8/',
 }
-if IS_PRODUCTION and CODE_RUNNER_REQUIRED:
-    CODE_RUNNER_URL = require_env('CODE_RUNNER_URL')
-    CODE_RUNNER_AUTH_TOKEN = require_env('CODE_RUNNER_AUTH_TOKEN')
 # An explicit AI_PROVIDER_CLASS still names exactly one provider class,
 # same as before (many tests override this to force a single provider —
-# see apps/ai_engine/tests.py, apps/coding_quiz/tests.py). Left
+# see apps/ai_engine/tests.py). Left
 # unset, it now points at FallbackProvider whenever *any* provider key is
 # configured — FallbackProvider itself builds the real Claude -> DeepSeek
 # -> Gemini -> Groq chain from whichever keys are present (see

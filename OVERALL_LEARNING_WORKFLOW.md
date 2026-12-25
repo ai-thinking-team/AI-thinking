@@ -1,5 +1,8 @@
 # Overall Learning Workflow
 
+> **August 2026.** This document is kept for its history. What the application does today is described in
+> [`CODING_WORKFLOW.md`](CODING_WORKFLOW.md) and [`README.md`](README.md).
+
 ## 1. Purpose
 
 This document defines the learning process of the web application, for its learning area and for any added later:

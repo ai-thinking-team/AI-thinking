@@ -1,5 +1,8 @@
 # Gemini Project Handoff
 
+> **August 2026.** This document is kept for its history. What the application does today is described in
+> [`CODING_WORKFLOW.md`](CODING_WORKFLOW.md) and [`README.md`](README.md).
+
 This document describes the repository as audited on 2026-08-12. It is a handoff, not a
 replacement for reading the source. The repository is a Django project in the
 `AI-thinking-review` directory. The current Git branch is

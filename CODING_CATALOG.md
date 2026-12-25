@@ -1,51 +1,51 @@
-# Coding catalog authoring
+# Writing exercises
 
-Coding exercises are authored in `apps/coding_quiz/catalog.py`. The source catalog is reviewed in
-Git, while MySQL stores the published runtime records used by the web app.
+An exercise is a program that reads standard input and prints its answer. Every group is one TOML file in
+`apps/coding_quiz/problems/`; `problems.json` beside them is built from these files and is all that the
+website reads. Nothing about exercises is stored in the database.
 
-## Validate before syncing
+## Add or change an exercise
 
-Validation checks required exercise fields, unique slug/order/title, rubric structure, public versus
-hidden runner IDs, Transfer Check IDs, and known IDs in `runner_service.harness.TEST_CATALOG`.
-The input and output shown to learners come from the public tests in that catalog; parameter names come
-from the starter code.
+1. Edit the TOML file of its group (or add a file and its name to `GROUP_ORDER` in `build.py`):
 
-```powershell
-.\venv\Scripts\python.exe manage.py validate_coding_catalog
-.\venv\Scripts\python.exe manage.py validate_coding_catalog --json
-```
+   ```toml
+   [[problem]]
+   id = "io02"              # letters of the group and two digits; stays the same for ever
+   level = 1                # 1 easy, 2 medium, 3 hard
+   type = "math"            # one of TYPES in __init__.py
+   limits = "−10⁹ ≤ a, b ≤ 10⁹"
+   samples = [["3 5", "8"], ["-4 1", "-3"]]       # shown to the learner: input and output
+   tests = ["0 0", "1000000000 1000000000"]       # hidden: only the input
+   generate = 'add(numbers(2, -10**9, 10**9))'    # optional: more hidden inputs
+   solution = '''
+   a, b = map(int, input().split())
+   print(a + b)
+   '''
+   vi.title = "Tổng hai số"
+   vi.text = "Cho hai số nguyên a và b. Hãy tính tổng của chúng."
+   vi.input = "…"
+   vi.output = "…"
+   vi.hint = "…"            # step 2 of the AI coach: a question or a small example
+   vi.idea = "…"            # step 3: the method in words, without code
+   vi.note = "…"            # optional: explains the samples
+   en.title = "…"           # the same texts in English (en) and Japanese (ja)
+   ```
 
-An exercise cannot be active in Admin if it fails the same validation. Hidden IDs must exist in the
-runner catalog but are never sent to the learner browser.
+2. Build and test:
 
-## Preview and publish
+   ```bash
+   python manage.py build_problems
+   python manage.py test apps.coding_quiz
+   ```
 
-Preview database changes first:
+The build runs the reference solution to get every expected output. It refuses an exercise with a missing
+translation, a sample that does not match the solution, fewer than 8 tests, two equal inputs, the same
+answer for every test, or a slow solution. A test fails when `problems.json` was not built after a change.
 
-```powershell
-.\venv\Scripts\python.exe manage.py sync_coding_catalog --dry-run
-```
+## Good to know
 
-Then publish the validated source catalog:
-
-```powershell
-.\venv\Scripts\python.exe manage.py sync_coding_catalog
-```
-
-The command is idempotent and reports created, updated, and unchanged slugs. It never deletes a
-database exercise, attempt, session, misconception, Transfer Check, or mastery record. Set an
-exercise's `active` field to `false` in the source catalog and sync it to stop new learners from
-selecting it while preserving its historical evidence.
-
-## Adding a new exercise
-
-1. Add a curated runner test case to `runner_service/harness.py` and, when the runner is HTTP,
-   allow its ID in `runner_service/server.py`.
-2. Add the exercise and its Transfer Check to `CODING_CATALOG` with a unique slug and display order.
-3. Run `validate_coding_catalog` and inspect the JSON output.
-4. Run `sync_coding_catalog --dry-run`, review the report, then run the sync command.
-5. Add focused tests for the operation, hidden boundary cases, misconception rubric, and Transfer
-   Check. Run the full suite before using the exercise.
-
-Catalog sync is a management operation, not a request-time side effect. Opening `/coding/` never
-creates or modifies catalog records.
+- Learners write C++, C, Java, Python or JavaScript, so numbers must fit into 64 bits and the text must not
+  mention the features of one language.
+- Accept only one right output. If several are possible, ask for the smallest, the first, or a count.
+- Submissions keep the id of their exercise. When an exercise is removed, they stay visible but no longer
+  count.
