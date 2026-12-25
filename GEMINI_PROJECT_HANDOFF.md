@@ -493,7 +493,7 @@ performs state transitions and mastery decisions.
 `DEEPSEEK_API_KEY` is present, then Gemini when `GEMINI_API_KEY` is present. `DeepSeekProvider`
 uses the OpenAI-compatible `/chat/completions` HTTP endpoint with JSON Object mode and includes the
 requested schema in the system instruction. `GeminiProvider` remains available through
-`google-genai`. Both use a 2048-token output limit. Secrets are read from environment variables;
+its `generateContent` HTTP endpoint. Both use a 2048-token output limit. Secrets are read from environment variables;
 no secret belongs in this document.
 
 If no provider is configured, the provider raises `AIServiceUnavailable`. Unexpected provider

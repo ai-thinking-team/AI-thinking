@@ -49,7 +49,10 @@ def _rest(name, error, took):
         first, longest = REST_AFTER_FAILURE, REST_AFTER_REJECTION
         if error.status and took <= QUICK_REFUSAL_SECONDS:
             first, longest = REST_AFTER_QUICK_REFUSAL, LONGEST_REST_AFTER_QUICK_REFUSALS
-        previous = _resting.get(name, (0, 0))[1]
+        until, previous = _resting.get(name, (0, 0))
+        if time.monotonic() - took < until:
+            # Asked before that rest: the same trouble, met by several learners at once.
+            return
         seconds = min(max(first, previous * 2), longest)
     _resting[name] = (time.monotonic() + seconds, seconds)
     # The status says what to repair; provider messages are left out of the log.

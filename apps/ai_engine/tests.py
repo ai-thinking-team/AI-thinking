@@ -2,11 +2,9 @@ import json
 import threading
 import time
 from io import BytesIO
-from types import SimpleNamespace
 from unittest.mock import Mock, patch
 from urllib.error import HTTPError
 
-import httpx
 from django.conf import settings
 from django.test import SimpleTestCase, override_settings
 
@@ -404,32 +402,42 @@ class AIProviderHealthTests(SimpleTestCase):
 
 
 class GeminiProviderTests(SimpleTestCase):
-    def test_gemini_uses_structured_json_without_schema_controlling_mastery(self):
-        models = Mock()
-        models.generate_content.return_value = SimpleNamespace(
-            parsed=VALID_DIAGNOSTIC,
-            text=json.dumps(VALID_DIAGNOSTIC),
-        )
-        provider = GeminiProvider(
-            api_key='test-key',
-            model='gemini-test-model',
-            client=SimpleNamespace(models=models),
+    schema = {'type': 'object', 'required': ['status'], 'properties': {'status': {'type': 'string'}}}
+
+    @staticmethod
+    def answer(*parts):
+        return BytesIO(json.dumps({'candidates': [{'content': {'parts': list(parts)}}]}).encode())
+
+    def ask(self, *answers, model='gemini-test-model', schema=None):
+        """(result, sent requests); the answers are given in turn."""
+        self.opener = Mock(side_effect=answers)
+        return GeminiProvider(api_key='test-key', model=model, timeout=7, opener=self.opener).generate(
+            system_prompt='system', user_prompt='privacy-minimized signals', response_schema=schema,
         )
 
-        result = provider.generate(
-            system_prompt='system',
-            user_prompt='privacy-minimized signals',
-            response_schema=DiagnosticResponse.schema_contract(),
+    def sent(self):
+        return [json.loads(call.args[0].data) for call in self.opener.call_args_list]
+
+    def test_gemini_uses_structured_json_without_schema_controlling_mastery(self):
+        result = self.ask(
+            self.answer({'text': json.dumps(VALID_DIAGNOSTIC)}), schema=DiagnosticResponse.schema_contract(),
         )
 
         self.assertEqual(result, VALID_DIAGNOSTIC)
-        call = models.generate_content.call_args.kwargs
-        self.assertEqual(call['model'], 'gemini-test-model')
-        self.assertEqual(call['contents'], 'privacy-minimized signals')
-        self.assertEqual(call['config']['response_mime_type'], 'application/json')
-        self.assertEqual(call['config']['thinking_config'].thinking_level.value, 'LOW')
-        self.assertEqual(call['config']['max_output_tokens'], 8192)
-        encoded_schema = json.dumps(call['config']['response_json_schema'])
+        request = self.opener.call_args.args[0]
+        self.assertEqual(
+            request.full_url,
+            'https://generativelanguage.googleapis.com/v1beta/models/gemini-test-model:generateContent',
+        )
+        self.assertEqual(request.get_header('X-goog-api-key'), 'test-key')
+        self.assertEqual(self.opener.call_args.kwargs['timeout'], 7)
+        [sent] = self.sent()
+        self.assertEqual(sent['systemInstruction'], {'parts': [{'text': 'system'}]})
+        self.assertEqual(sent['contents'], [{'role': 'user', 'parts': [{'text': 'privacy-minimized signals'}]}])
+        config = sent['generationConfig']
+        self.assertEqual(config['responseMimeType'], 'application/json')
+        self.assertEqual(config['maxOutputTokens'], 8192)
+        encoded_schema = json.dumps(config['responseJsonSchema'])
         self.assertNotIn('additionalProperties', encoded_schema)
         self.assertNotIn('const', encoded_schema)
 
@@ -442,80 +450,64 @@ class GeminiProviderTests(SimpleTestCase):
         self.assertIn('maxItems', json.dumps(NOTES_SCHEMA))
 
     def test_a_rejected_schema_is_described_in_the_prompt_instead(self):
-        from google.genai import errors as genai_errors
+        def rejected():
+            return HTTPError('https://gemini.test', 400, 'schema too complex', {}, BytesIO())
 
-        rejected = genai_errors.ClientError(400, {'error': {'message': 'schema too complex'}})
-        models = Mock()
-        models.generate_content.side_effect = [rejected, SimpleNamespace(parsed=None, text='{"status": "ok"}')]
-        provider = GeminiProvider(api_key='test-key', client=SimpleNamespace(models=models))
-        schema = {'type': 'object', 'required': ['status'], 'properties': {'status': {'type': 'string'}}}
+        self.assertEqual(
+            self.ask(rejected(), self.answer({'text': '{"status": "ok"}'}), schema=self.schema), {'status': 'ok'},
+        )
+        first, second = self.sent()
+        self.assertIn('responseJsonSchema', first['generationConfig'])
+        self.assertNotIn('responseJsonSchema', second['generationConfig'])
+        self.assertIn(json.dumps(self.schema), second['systemInstruction']['parts'][0]['text'])
 
-        result = provider.generate(system_prompt='system', user_prompt='learner', response_schema=schema)
-
-        self.assertEqual(result, {'status': 'ok'})
-        first, second = (call.kwargs['config'] for call in models.generate_content.call_args_list)
-        self.assertIn('response_json_schema', first)
-        self.assertNotIn('response_json_schema', second)
-        self.assertIn(json.dumps(schema), second['system_instruction'])
-
-        models.generate_content.side_effect = rejected
         with self.assertRaises(AIServiceUnavailable) as failure:
-            provider.generate(system_prompt='system', user_prompt='learner', response_schema=schema)
+            self.ask(rejected(), rejected(), schema=self.schema)
         self.assertEqual(failure.exception.status, 400)
 
-    def test_sdk_api_error_is_normalized_to_aiengineerror(self):
-        # Regression: a failed request (e.g. a deprecated/unavailable
-        # model name) raised google.genai.errors.APIError straight
-        # through, unrecognized by anything expecting AIEngineError — in
-        # particular FallbackProvider, which only moves to the next
-        # provider on AIEngineError and let the real exception type skip
-        # the rest of the chain instead of falling through to it.
-        from google.genai import errors as genai_errors
+    def test_failures_keep_what_the_fallback_needs(self):
+        for error, status in (
+            (HTTPError('https://gemini.test', 404, 'secret detail', {}, BytesIO()), 404),
+            (HTTPError('https://gemini.test', 503, 'secret detail', {}, BytesIO()), 503),
+            (OSError('offline'), None), (TimeoutError('slow'), None),
+        ):
+            with self.subTest(error=str(error)), self.assertRaises(AIServiceUnavailable) as failure:
+                self.ask(error, schema=self.schema)
+            self.assertEqual(failure.exception.status, status)
+            self.assertNotIn('secret', str(failure.exception))
+            self.opener.assert_called_once()
 
-        models = Mock()
-        models.generate_content.side_effect = genai_errors.ClientError(
-            404, {'error': {'message': 'model not found'}},
-        )
-        provider = GeminiProvider(
-            api_key='test-key',
-            model='gemini-test-model',
-            client=SimpleNamespace(models=models),
-        )
+    def test_unusable_answers_are_rejected(self):
+        for answer in (
+            BytesIO(b'not json'), BytesIO(b'{}'), BytesIO(b'{"candidates": [{"finishReason": "SAFETY"}]}'),
+            self.answer(), self.answer({'text': '{"cut": "of'}), self.answer({'text': '[1]'}),
+            BytesIO(b' ' * 300_000),
+        ):
+            with self.subTest(answer=answer.getvalue()[:40]), self.assertRaises(InvalidAIResponse):
+                self.ask(answer)
 
+    def test_thoughts_are_not_part_of_the_answer(self):
+        answer = self.answer({'text': 'Let me think', 'thought': True}, {'text': '{"status":'}, {'text': ' "ok"}'})
+        self.assertEqual(self.ask(answer), {'status': 'ok'})
+
+    @patch.dict('os.environ', {'GEMINI_API_KEY': ''})
+    def test_missing_key_fails_safely(self):
+        opener = Mock()
         with self.assertRaises(AIServiceUnavailable):
-            provider.generate(system_prompt='system', user_prompt='learner')
-
-    def test_connection_failure_is_normalized_to_aiengineerror(self):
-        # httpx timeouts are not OSErrors; unrecognized, they kept the
-        # FallbackProvider from trying the next provider.
-        for failure in (OSError('offline'), httpx.ReadTimeout('slow'), httpx.ConnectError('offline')):
-            with self.subTest(failure=type(failure).__name__):
-                models = Mock()
-                models.generate_content.side_effect = failure
-                provider = GeminiProvider(
-                    api_key='test-key',
-                    model='gemini-test-model',
-                    client=SimpleNamespace(models=models),
-                )
-
-                with self.assertRaises(AIServiceUnavailable):
-                    provider.generate(system_prompt='system', user_prompt='learner')
+            GeminiProvider(opener=opener).generate(system_prompt='s', user_prompt='u')
+        opener.assert_not_called()
 
     def test_thinking_level_is_only_sent_to_models_that_accept_it(self):
-        for model, sent in (
+        for model, level in (
             ('gemini-flash-latest', 'LOW'), ('gemini-3.8-flash', 'LOW'), ('gemini-10-flash', 'LOW'),
             ('gemini-2.5-flash', None), ('gemini-2.0-flash', None), ('gemini-flash-lite-latest', None),
             ('gemma-4-26b-a4b-it', 'MINIMAL'),
         ):
             with self.subTest(model=model):
-                models = Mock()
-                models.generate_content.return_value = SimpleNamespace(parsed={'status': 'ok'}, text='')
-                GeminiProvider(api_key='test-key', model=model, client=SimpleNamespace(models=models)).generate(
-                    system_prompt='system', user_prompt='learner',
+                self.ask(self.answer({'text': '{}'}), model=model)
+                self.assertEqual(
+                    self.sent()[0]['generationConfig'].get('thinkingConfig'), level and {'thinkingLevel': level},
                 )
-                config = models.generate_content.call_args.kwargs['config']
-                thinking = config.get('thinking_config')
-                self.assertEqual(thinking and thinking.thinking_level.name, sent)
 
 
 class ClaudeProviderTests(SimpleTestCase):
@@ -1052,6 +1044,14 @@ class RestingProviderTests(SimpleTestCase):
                         self.assertEqual(self.ask(), {'from': 'second'})
                     self.assertIn(f'skipped for {rest} seconds', logs.output[0])
                     self.now += rest
+
+    def test_failures_at_the_same_time_count_once(self):
+        for now, asked_at, rest in ((1030, 1000, 60), (1031, 1002, 60), (1032, 1029, 60), (1110, 1100, 120)):
+            with self.subTest(asked_at=asked_at):
+                self.now = now
+                fallback._rest('First', AIServiceUnavailable('Too slow.'), now - asked_at)
+                self.assertEqual(fallback._resting['First'][1], rest)
+        self.assertEqual(fallback._resting['First'][0], 1110 + 120)
 
     def test_one_model_resting_leaves_the_same_providers_other_model_available(self):
         main, backup = self.First(), self.First()
