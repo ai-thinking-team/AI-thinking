@@ -4,30 +4,18 @@ from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
 
 from apps.accounts.learners import learner_key
+from apps.coding_quiz.statement import site_language, statement_language
 
-from .coding import coding_session_detail as coding_session_evidence
-from .coding import coding_session_for_browser
 from .dev_seed import clear_demo_progress, seed_demo_progress
 from .services import coding_progress
 
 
 def dashboard(request):
-    return render(request, 'progress/dashboard.html', {'progress': coding_progress(learner_key(request))})
-
-
-def coding_session_detail(request, session_id):
-    """Everything the learner did in one try at an exercise, one level below dashboard()."""
-    learning_session = coding_session_for_browser(learner_key(request), session_id)
-    if learning_session is None:
-        raise Http404('Learning session not found.')
-    return render(
-        request,
-        'progress/session_detail.html',
-        {
-            'learning_session': learning_session,
-            'evidence': coding_session_evidence(learning_session),
-        },
-    )
+    titles = statement_language(request)
+    return render(request, 'progress/dashboard.html', {
+        'progress': coding_progress(learner_key(request), titles=titles, labels=site_language()),
+        'statement_language': titles,
+    })
 
 
 def dev_tools(request):

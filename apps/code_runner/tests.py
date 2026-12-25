@@ -1,165 +1,99 @@
 import json
-from unittest.mock import MagicMock, patch
-from urllib.error import URLError
+from io import BytesIO
+from unittest.mock import patch
+from urllib.error import HTTPError, URLError
 
 from django.test import SimpleTestCase, override_settings
 
-from .exceptions import UnsupportedLanguage
-from .http_gateway import HttpCodeExecutionGateway
-from .runner import (
-    ExecutionRequest,
-    ExecutionStatus,
-    UnavailableCodeExecutionGateway,
-    code_runner_status,
-    get_code_execution_gateway,
+from . import isolated
+from .isolated import RunnerUnavailable, isolated_runner_configured, run_isolated
+from .languages import LANGUAGES
+from .results import InvalidResult, read_result
+
+DONE = {'status': 'ok', 'time': 1.6, 'memory': 65, 'output': '3\n', 'log': '', 'error': ''}
+
+
+class ResultTests(SimpleTestCase):
+    def test_measurements_become_whole_numbers(self):
+        self.assertEqual(read_result({'cases': [DONE]}, 1), {'cases': [DONE | {'time': 2}]})
+        self.assertEqual(read_result({'cases': [{'status': 'skipped'}]}, 1)['cases'][0], {
+            'status': 'skipped', 'time': None, 'memory': None, 'output': '', 'log': '', 'error': '',
+        })
+        self.assertLess(read_result({'cases': [DONE | {'time': 1e30}]}, 1)['cases'][0]['time'], 2**31)
+
+    def test_compiler_messages_are_shortened(self):
+        self.assertEqual(read_result({'errors': 'line 1'}, 3), {'errors': 'line 1'})
+        self.assertLess(len(read_result({'errors': 'x' * 100_000}, 3)['errors']), 10_000)
+
+    def test_anything_else_is_refused(self):
+        for data in (
+            None, [], 'ok', {}, {'errors': ''}, {'errors': ['x']}, {'cases': None}, {'cases': []},
+            {'cases': [DONE, DONE]}, {'cases': ['ok']}, {'cases': [DONE | {'status': 'AC'}]},
+            {'cases': [DONE | {'time': -1}]}, {'cases': [DONE | {'time': True}]},
+            {'cases': [DONE | {'time': float('nan')}]}, {'cases': [DONE | {'memory': '1'}]},
+            {'cases': [DONE | {'output': None}]},
+        ):
+            with self.subTest(data=data), self.assertRaises(InvalidResult):
+                read_result(data, 1)
+
+    def test_texts_fit_into_every_database(self):
+        output = read_result(json.loads(r'{"cases": [{"status": "ok", "output": "a\u0000b\ud83d"}]}'), 1)['cases'][0]['output']
+        self.assertEqual(output, 'a\N{REPLACEMENT CHARACTER}b?')
+
+
+@override_settings(
+    CODE_RUNNER_URL='https://runner.example.test/', CODE_RUNNER_AUTH_TOKEN='runner-token', CODE_RUNNER_TIMEOUT_SECONDS=17,
 )
+class IsolatedRunnerTests(SimpleTestCase):
+    def run_with(self, answer):
+        with patch.object(isolated, 'urlopen', side_effect=[answer]) as self.urlopen:
+            return run_isolated(language='cpp', source='int main() {}', inputs=['1 2'], seconds=2)
 
+    def test_the_program_and_every_input_are_sent(self):
+        self.assertEqual(self.run_with(BytesIO(json.dumps({'cases': [DONE]}).encode()))['cases'][0]['output'], '3\n')
 
-class CodeRunnerBoundaryTests(SimpleTestCase):
-    @override_settings(CODE_RUNNER_URL='', CODE_RUNNER_GATEWAY_CLASS='')
-    def test_status_without_an_isolated_runner_is_the_learners_browser(self):
-        status = code_runner_status()
-        self.assertEqual(status['mode'], 'BROWSER')
-        self.assertEqual(status['label'], 'Your browser')
-
-    @override_settings(CODE_RUNNER_URL='http://127.0.0.1:8765', CODE_RUNNER_GATEWAY_CLASS='')
-    @patch('apps.code_runner.runner._runner_port_open', return_value=False)
-    def test_status_distinguishes_configured_but_unavailable_local_runner(self, mocked_port):
-        status = code_runner_status()
-        self.assertEqual(status['mode'], 'UNAVAILABLE')
-        self.assertEqual(status['label'], 'Configured, unavailable')
-        mocked_port.assert_called_once_with('127.0.0.1', 8765)
-
-    @override_settings(CODE_RUNNER_URL='https://runner.example.test/execute', CODE_RUNNER_GATEWAY_CLASS='')
-    def test_status_does_not_probe_remote_runner_or_expose_credentials(self):
-        status = code_runner_status()
-        self.assertEqual(status['mode'], 'CONFIGURED')
-        self.assertNotIn('token', status['detail'].lower())
-
-    def test_local_placeholder_never_claims_code_was_run(self):
-        result = UnavailableCodeExecutionGateway().run(
-            ExecutionRequest(language='python', source_code='print(1)')
+        request = self.urlopen.call_args.args[0]
+        self.assertEqual(request.full_url, 'https://runner.example.test/execute')
+        self.assertEqual(request.get_header('X-runner-token'), 'runner-token')
+        self.assertEqual(self.urlopen.call_args.kwargs, {'timeout': 17})
+        self.assertEqual(
+            json.loads(request.data), {'language': 'cpp', 'source': 'int main() {}', 'inputs': ['1 2'], 'seconds': 2},
         )
 
-        self.assertEqual(result.status, ExecutionStatus.NOT_EXECUTED)
+    def test_every_failure_is_the_same_to_the_website(self):
+        refused = HTTPError('https://runner.example.test/execute', 401, 'Unauthorized', {}, BytesIO())
+        for answer in (URLError('offline'), TimeoutError(), refused, BytesIO(b'not json'), BytesIO(b'{"cases": []}')):
+            with self.subTest(answer=answer), self.assertRaises(RunnerUnavailable):
+                self.run_with(answer)
 
-    def test_only_python_is_accepted(self):
-        with self.assertRaises(UnsupportedLanguage):
-            UnavailableCodeExecutionGateway().run(
-                ExecutionRequest(language='javascript', source_code='console.log(1)')
-            )
+    def test_it_is_optional(self):
+        self.assertTrue(isolated_runner_configured())
+        with override_settings(CODE_RUNNER_URL=''):
+            self.assertFalse(isolated_runner_configured())
 
 
-class HttpCodeExecutionGatewayTests(SimpleTestCase):
-    def setUp(self):
-        self.gateway = HttpCodeExecutionGateway(base_url='http://127.0.0.1:8765')
-        self.request = ExecutionRequest(
-            language='python',
-            source_code='def double_numbers(values):\n    return [value * 2 for value in values]',
-            test_case_ids=('double-public', 'empty-list'),
-        )
+@override_settings(CODE_RUNNER_AUTOSTART=True, CODE_RUNNER_AUTOSTART_TIMEOUT_SECONDS=0, IS_PRODUCTION=False)
+class LocalRunnerTests(SimpleTestCase):
+    def starts(self, url='http://127.0.0.1:8765', port_open=False):
+        with (
+            patch.object(isolated, '_port_open', return_value=port_open),
+            patch.object(isolated.subprocess, 'Popen') as popen, patch.object(isolated, '_local_process', None),
+        ):
+            isolated.ensure_local_runner_started(url)
+        return popen.called
 
-    @patch('apps.code_runner.http_gateway.urlopen')
-    def test_valid_runner_response_is_mapped_to_execution_result(self, mocked_urlopen):
-        response = MagicMock()
-        response.read.return_value = json.dumps({
-            'status': 'PASSED',
-            'message': 'All tests passed.',
-            'tests': [{'id': 'double-public', 'passed': True}],
-        }).encode()
-        mocked_urlopen.return_value.__enter__.return_value = response
+    def test_a_developer_need_not_start_it(self):
+        self.assertTrue(self.starts())
+        self.assertFalse(self.starts(port_open=True))
+        self.assertFalse(self.starts('https://runner.example.test'))
 
-        result = self.gateway.run(self.request)
+    def test_production_never_starts_programs(self):
+        with override_settings(IS_PRODUCTION=True):
+            self.assertFalse(self.starts())
 
-        self.assertEqual(result.status, ExecutionStatus.PASSED)
-        self.assertEqual(result.tests[0]['id'], 'double-public')
-        sent_request = mocked_urlopen.call_args.args[0]
-        sent_payload = json.loads(sent_request.data)
-        self.assertEqual(sent_payload['test_case_ids'], ['double-public', 'empty-list'])
 
-    @patch('apps.code_runner.http_gateway.urlopen')
-    def test_classified_failure_statuses_are_mapped_without_becoming_unavailable(
-        self,
-        mocked_urlopen,
-    ):
-        for status in ('OUTPUT_MISMATCH', 'LOGIC_ERROR', 'RUNNER_ERROR'):
-            with self.subTest(status=status):
-                response = MagicMock()
-                response.read.return_value = json.dumps({
-                    'status': status,
-                    'message': 'Classified learner result.',
-                    'tests': [{'id': 'double-public', 'passed': False}],
-                }).encode()
-                mocked_urlopen.return_value.__enter__.return_value = response
-
-                result = self.gateway.run(self.request)
-
-                self.assertEqual(result.status, ExecutionStatus(status))
-
-    @patch('apps.code_runner.http_gateway.urlopen')
-    def test_unknown_runner_status_still_fails_closed(self, mocked_urlopen):
-        response = MagicMock()
-        response.read.return_value = json.dumps({
-            'status': 'MASTERED',
-            'message': 'Unauthorized workflow result.',
-        }).encode()
-        mocked_urlopen.return_value.__enter__.return_value = response
-
-        result = self.gateway.run(self.request)
-
-        self.assertEqual(result.status, ExecutionStatus.RUNNER_ERROR)
-
-    @patch('apps.code_runner.http_gateway.urlopen', side_effect=URLError('offline'))
-    def test_unavailable_runner_is_runner_error(self, mocked_urlopen):
-        result = self.gateway.run(self.request)
-
-        self.assertEqual(result.status, ExecutionStatus.RUNNER_ERROR)
-        self.assertIn('could not be reached', result.message)
-
-    @override_settings(
-        CODE_RUNNER_URL='http://127.0.0.1:8765',
-        CODE_RUNNER_AUTH_TOKEN='runner-token',
-        CODE_RUNNER_TIMEOUT_SECONDS=17,
-        CODE_RUNNER_GATEWAY_CLASS='',
-    )
-    def test_factory_uses_http_gateway_when_url_is_configured(self):
-        gateway = get_code_execution_gateway()
-
-        self.assertIsInstance(gateway, HttpCodeExecutionGateway)
-        self.assertEqual(gateway.auth_token, 'runner-token')
-        self.assertEqual(gateway.timeout, 17)
-
-    @override_settings(
-        CODE_RUNNER_URL='http://127.0.0.1:8765',
-        CODE_RUNNER_AUTOSTART=True,
-        IS_PRODUCTION=False,
-    )
-    @patch('apps.code_runner.runner._runner_port_open', return_value=True)
-    @patch('apps.code_runner.runner.subprocess.Popen')
-    def test_factory_does_not_spawn_when_local_runner_is_already_ready(self, mocked_popen, mocked_port):
-        get_code_execution_gateway()
-        mocked_popen.assert_not_called()
-        mocked_port.assert_called()
-
-    @override_settings(
-        CODE_RUNNER_URL='http://127.0.0.1:8765',
-        CODE_RUNNER_AUTOSTART=True,
-        IS_PRODUCTION=False,
-        CODE_RUNNER_AUTOSTART_TIMEOUT_SECONDS=0,
-    )
-    @patch('apps.code_runner.runner._runner_port_open', return_value=False)
-    @patch('apps.code_runner.runner.subprocess.Popen')
-    def test_factory_can_start_local_runner_on_demand(self, mocked_popen, mocked_port):
-        mocked_popen.return_value.poll.return_value = None
-        get_code_execution_gateway()
-        mocked_popen.assert_called_once()
-
-    @override_settings(
-        CODE_RUNNER_URL='http://127.0.0.1:8765',
-        CODE_RUNNER_AUTOSTART=True,
-        IS_PRODUCTION=True,
-    )
-    @patch('apps.code_runner.runner.subprocess.Popen')
-    def test_production_never_spawns_local_runner(self, mocked_popen):
-        get_code_execution_gateway()
-        mocked_popen.assert_not_called()
+class LanguageTests(SimpleTestCase):
+    def test_every_template_leaves_room_for_the_note(self):
+        for code, language in LANGUAGES.items():
+            with self.subTest(language=code):
+                self.assertEqual(language.template.count('{note}'), 1)

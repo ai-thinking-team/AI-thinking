@@ -73,6 +73,11 @@ class Judge {
     return this.helpers[name];
   }
 
+  // Downloads what a language needs, before the learner asks to run something.
+  prepare(language) {
+    Judge.LANGUAGES[language].forEach((name) => { if (name) this.start(name).catch(() => {}); });
+  }
+
   // Resolves to {errors} when the program cannot be compiled, otherwise to {cases}, one
   // {status, time, memory, output, log, error} per input. `report` hears (step, number).
   async run({ language, source, inputs, seconds }, report = () => {}) {

@@ -13,8 +13,8 @@
 <dl class="oj-totals">
   <div><dt>{% trans "Points" %}</dt><dd>{{ progress.points|floatformat:"-2" }}<small>/{{ progress.exercise_count }}</small></dd></div>
   <div><dt>{% trans "Solved" %}</dt><dd>{{ progress.solved_count }}</dd></div>
-  <div><dt>{% trans "Worth another look" %}</dt><dd>{{ progress.review_count }}</dd></div>
-  <div><dt>{% trans "Submissions" %}</dt><dd>{% if progress.submission_count %}<a href="{% url 'coding_quiz:submissions' %}">{{ progress.submission_count }}</a>{% else %}0{% endif %}</dd></div>
+  <div><dt>{% trans "Tried, not solved yet" %}</dt><dd>{{ progress.open_count }}</dd></div>
+  <div><dt>{% trans "Submissions" %}</dt><dd>{% if progress.submission_count %}<a href="{% url 'coding_quiz:submissions' %}?mine=1">{{ progress.submission_count }}</a>{% else %}0{% endif %}</dd></div>
 </dl>
 
 <div class="oj-layout">
@@ -29,18 +29,17 @@
             <th scope="col" class="oj-group">{% trans "Group" %}</th>
             <th scope="col" class="oj-num">{% trans "Points" %}</th>
             <th scope="col">{% trans "Status" %}</th>
+            <th scope="col" class="oj-num">{% trans "Submissions" %}</th>
           </tr>
         </thead>
         <tbody>
           {% for row in progress.rows %}
           <tr>
-            <td><a href="{% url 'coding_quiz:exercise_detail' row.exercise.slug %}">{{ row.exercise.activity.title }}</a></td>
-            <td class="oj-group">{{ row.exercise.activity.concept.topic.name }}</td>
+            <td><a href="{% url 'coding_quiz:exercise' row.id %}" lang="{{ statement_language }}">{{ row.title }}</a></td>
+            <td class="oj-group">{{ row.group }}</td>
             <td class="oj-num">{{ row.points|floatformat:2 }}</td>
-            <td>
-              {% if row.status == 'completed' %}{% trans "Solved" %}{% else %}{% trans "In progress" %}{% endif %}{% if row.needs_review %} · <strong class="oj-review">{% trans "look at it again" %}</strong>{% endif %}
-              <a class="oj-more" href="{% url 'progress:coding_session_detail' row.session.pk %}">{% trans "Details" %}<span class="visually-hidden">: {{ row.exercise.activity.title }}</span></a>
-            </td>
+            <td>{% if row.solved %}{% trans "Solved" %}{% else %}{% trans "Not solved yet" %}{% endif %}</td>
+            <td class="oj-num"><a href="{% url 'coding_quiz:submissions' %}?mine=1&amp;problem={{ row.id }}" aria-label="{% trans 'Your submissions' %}: {{ row.title }}">{{ row.count }}</a></td>
           </tr>
           {% endfor %}
         </tbody>
@@ -60,9 +59,9 @@
       <ul class="oj-box-body oj-groups">
         {% for group in progress.groups %}
         <li>
-          <a href="{% url 'coding_quiz:topic_exercises' group.topic.slug %}">{{ group.topic.name }}</a>
+          <a href="{% url 'coding_quiz:group' group.id %}">{{ group.name }}</a>
           <span>{{ group.solved }}/{{ group.total }}</span>
-          <progress value="{{ group.solved }}" max="{{ group.total }}" aria-label="{{ group.topic.name }}"></progress>
+          <progress value="{{ group.solved }}" max="{{ group.total }}" aria-label="{{ group.name }}"></progress>
         </li>
         {% endfor %}
       </ul>

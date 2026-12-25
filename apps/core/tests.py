@@ -45,8 +45,8 @@ class SettingsTests(TestCase):
     def test_choosing_a_language_translates_the_page_and_returns_to_it(self):
         exercises = reverse('coding_quiz:home')
         for code, not_started, nav_progress in (
-            ('vi', 'Chưa bắt đầu', 'Tiến độ'),
-            ('ja', '未着手', '進捗'),
+            ('vi', 'Chưa làm', 'Tiến độ'),
+            ('ja', '未挑戦', '進捗'),
         ):
             with self.subTest(code=code):
                 response = self.client.post(

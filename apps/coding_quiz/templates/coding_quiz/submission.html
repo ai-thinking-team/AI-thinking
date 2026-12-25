@@ -1,27 +1,27 @@
 {% extends "base.html" %}
 {% load i18n static %}
 
-{% block title %}{% trans "Submission" %} #{{ attempt.pk|stringformat:"d" }} | Trellis{% endblock %}
+{% block title %}{% trans "Submission" %} #{{ submission.pk|stringformat:"d" }} | Trellis{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'css/coding.css' %}">{% endblock %}
 {% block body_class %}coding-list-page{% endblock %}
 {% block navbar %}{% include "components/navbar.html" with nav="submissions" %}{% endblock %}
 
 {% block content %}
 <header class="oj-title">
-  <h1>{% trans "Submission" %} #{{ attempt.pk|stringformat:"d" }}</h1>
-  <a href="{% url 'coding_quiz:submissions' %}">{% trans "Your submissions" %}</a>
+  <h1>{% trans "Submission" %} #{{ submission.pk|stringformat:"d" }}</h1>
+  <a href="{% url 'coding_quiz:submissions' %}?mine=1">{% trans "Your submissions" %}</a>
 </header>
 <p class="oj-about">
-  <a href="{% url 'coding_quiz:exercise_detail' exercise.slug %}">{{ exercise.activity.title }}</a>
-  · {% if row.score %}{% blocktrans with points=row.points|floatformat:2 %}{{ points }} points{% endblocktrans %} · {% endif %}<time datetime="{{ attempt.created_at|date:'c' }}" data-local>{{ attempt.created_at|date:"Y-m-d H:i" }} UTC</time>
+  {% if problem %}<a href="{% url 'coding_quiz:exercise' problem.id %}">{{ title }}</a>{% else %}{{ title }}{% endif %}
+  · <time datetime="{{ submission.created_at|date:'c' }}" data-local>{{ submission.created_at|date:"Y-m-d H:i" }} UTC</time>
 </p>
-{% include "coding_quiz/_result.html" %}
-<h2 class="oj-heading">{% trans "Code" %}</h2>
-<pre class="oj-code" tabindex="0"><code>{{ attempt.answer }}</code></pre>
-{% if attempt.reasoning %}
-<h2 class="oj-heading">{% trans "Your idea" %}</h2>
-<p>{{ attempt.reasoning|linebreaksbr }}</p>
-{% endif %}
-<p><a class="ide-button" href="{% url 'coding_quiz:exercise_detail' exercise.slug %}">{% trans "Open the exercise" %}</a></p>
+<div class="oj-submission">
+  {% include "coding_quiz/_result.html" with detailed=True %}
+  <section aria-labelledby="program">
+    <h2 class="oj-heading" id="program">{% trans "Program" %}</h2>
+    <pre class="oj-code" tabindex="0"><code>{{ submission.source }}</code></pre>
+    {% if problem %}<p><a class="ide-button" href="{% url 'coding_quiz:exercise' problem.id %}?from={{ submission.pk|stringformat:'d' }}">{% trans "Change it and submit again" %}</a></p>{% endif %}
+  </section>
+</div>
 <script src="{% static 'js/local-times.js' %}"></script>
 {% endblock %}

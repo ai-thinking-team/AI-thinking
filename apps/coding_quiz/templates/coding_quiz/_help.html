@@ -1,0 +1,53 @@
+{% load coding i18n %}<section class="ide-help" id="help" data-part aria-label="{% trans 'Help' %}">
+{% if submission.verdict == 'AC' %}
+  <form class="ide-coach" action="{% url 'coding_quiz:explain' problem.id %}" method="post" data-help>
+    {% csrf_token %}
+    <h3>{% trans "Why does it work?" %} <small>{% trans "optional" %}</small></h3>
+    {% if explanation %}
+    <blockquote>{{ explanation.text|linebreaksbr }}</blockquote>
+    {% if explanation.understood is None %}
+    <p>{% trans "The AI coach is not available, so compare your explanation with the idea of the model solution:" %}</p>
+    <p>{{ texts.idea|markup }}</p>
+    {% else %}<p>{% if explanation.understood %}✓ {% endif %}{{ explanation.feedback|markup }}</p>{% endif %}
+    {% endif %}
+    {% if explanation is None or explanation.understood is False %}
+    <label for="explanation">{% trans "Explain it in one to three sentences, as if to a classmate. The AI coach tells you whether the main idea comes across." %}</label>
+    <textarea id="explanation" name="text" rows="3" maxlength="2000" required></textarea>
+    <button type="submit">{% trans "Check my explanation" %}</button>
+    {% endif %}
+  </form>
+  {% if next_problem %}<p><a class="ide-button" href="{% url 'coding_quiz:exercise' next_problem.id %}">{% trans "Next exercise" %} →</a></p>{% endif %}
+{% elif coach_messages or coach_step %}
+  <form class="ide-coach" action="{% url 'coding_quiz:coach' problem.id %}" method="post" data-help>
+    {% csrf_token %}
+    <h3>{% trans "AI coach" %}</h3>
+    {% if coach_messages %}
+    <ol>
+      {% for message in coach_messages %}
+      <li>
+        <strong>{{ message.get_step_display }}</strong>{% if message.from_ai %} <small>AI</small>{% endif %}
+        {% if message.text %}<p>{{ message.text|markup }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+    {% if coach_step and coach_step_is_open %}
+      {% if coach_step <= 2 %}
+      <label for="note">{% trans "What does your program do, in one or two sentences? (optional)" %}</label>
+      <textarea id="note" name="note" rows="2" maxlength="1000"></textarea>
+      {% endif %}
+      <button type="submit">{% if coach_step == 1 %}{% trans "Help me find the mistake" %}{% elif coach_step == 2 %}{% trans "Give me a hint" %}{% elif coach_step == 3 %}{% trans "Show me the idea" %}{% else %}{% trans "Show me the solution" %}{% endif %}</button>
+    {% elif coach_step %}
+      <p class="ide-small">{% trans "Still to come:" %} {{ coach_step.label }}. {% trans "It opens after you change your program and submit it again." %}</p>
+    {% endif %}
+  </form>
+{% endif %}
+{% if show_solution %}
+  <details class="ide-solution">
+    <summary>{% trans "Model solution" %}</summary>
+    <p>{{ texts.idea|markup }}</p>
+    <pre><code>{{ problem.solution }}</code></pre>
+    <p class="ide-small">{% if solved %}{% trans "Written in Python. Where does it differ from yours?" %}{% else %}{% trans "Written in Python. Read it, close it, then write your own version." %}{% endif %}</p>
+  </details>
+{% endif %}
+</section>

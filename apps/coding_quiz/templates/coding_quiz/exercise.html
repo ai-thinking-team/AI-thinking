@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% load i18n static %}
+{% load coding i18n static %}
 
-{% block title %}{{ exercise.activity.title }}{% endblock %}
+{% block title %}{{ title }} | Trellis{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'vendor/codemirror/codemirror.css' %}">
@@ -14,164 +14,95 @@
 
 {% block content %}
 <header class="ide-bar">
-  <a class="back-link" href="{% url 'coding_quiz:topic_exercises' exercise.activity.concept.topic.slug %}">&larr; {{ exercise.activity.concept.topic.name }}</a>
-  <h1>{{ exercise.activity.title }}</h1>
-  <ol class="workflow" aria-label="{% trans 'Steps' %}">
-    {% for step in progress_steps %}
-      <li class="{% if step.current %}current{% elif step.complete %}complete{% else %}locked{% endif %}"{% if step.current %} aria-current="step"{% endif %}><span>{% if step.complete %}✓{% else %}{{ forloop.counter }}{% endif %}</span>{{ step.label }}</li>
-    {% endfor %}
-  </ol>
-  <form method="post" class="reset-form">
-    {% csrf_token %}
-    <input type="hidden" name="action" value="reset">
-    <button class="button-secondary" type="submit">{% trans "Start again" %}</button>
-  </form>
+  <a class="back-link" href="{% url 'coding_quiz:group' problem.group %}">&larr; {{ group_name }}</a>
+  {% for statement in statements %}<h1 lang="{{ statement.language }}" data-statement{% if not statement.shown %} hidden{% endif %}>{{ statement.texts.title }}</h1>{% endfor %}
 </header>
 
 <div class="ide-split">
-<section class="ide-pane" aria-label="{% trans 'Problem' %}">
-<div class="ide-pane-head ide-tabs" role="tablist" aria-label="{% trans 'Problem' %}">
-  <button type="button" role="tab" id="tab-problem" aria-controls="panel-problem" aria-selected="true">{% trans "Problem" %}</button>
-  <button type="button" role="tab" id="tab-submissions" aria-controls="panel-submissions" aria-selected="false">{% trans "Your submissions" %} ({{ submission_count }})</button>
-</div>
-<div class="ide-pane-body">
-<div role="tabpanel" id="panel-problem" aria-labelledby="tab-problem">
-{% if stage == 'fix' %}
-<section class="ide-coach" id="coach">
-  <h3>{% trans "AI coach" %}</h3>
-  {% if coach_question %}<p>{{ coach_question }}</p>{% endif %}
-  {% if hints %}<ol>{% for hint in hints %}{% if not solution or not forloop.last %}<li>{{ hint.content }}</li>{% endif %}{% endfor %}</ol>{% endif %}
-  {% if solution %}
-    <details{% if rewrite %} open{% endif %}>
-      <summary>{% trans "Solution" %}</summary>
-      <pre>{{ solution.response.message }}</pre>
-    </details>
-    <p>{% trans "Read it, close it, then write the code again yourself. The editor starts empty on purpose." %}</p>
-  {% else %}
-    <form method="post" data-busy>
-      {% csrf_token %}
-      <input type="hidden" name="action" value="hint">
-      <button type="submit">{% if hints|length >= 4 %}{% trans "Show the solution" %}{% else %}{% trans "Give me a hint" %}{% endif %}</button>
-    </form>
-    <p class="locked-note">{% blocktrans with used=hints|length %}{{ used }} of 4 hints used. Each new hint opens after you change your code and submit again.{% endblocktrans %}</p>
-  {% endif %}
-</section>
-{% endif %}
-
-<section class="problem-panel">
-  <dl class="ide-facts">
-    <div><dt>{% trans "Points" %}</dt><dd>1</dd></div>
-    <div><dt>{% trans "Time limit" %}</dt><dd>{% if browser_test_seconds %}{% blocktrans with seconds=browser_test_seconds %}{{ seconds }} s per test{% endblocktrans %}{% else %}{{ runner_seconds }} s{% endif %}</dd></div>
-    <div><dt>{% trans "Exercise type" %}</dt><dd><a href="{% url 'coding_quiz:home' %}?type={{ exercise.activity.concept.slug }}">{{ exercise.activity.concept.name }}</a></dd></div>
-    <div><dt>{% trans "Language" %}</dt><dd>{{ exercise.language|capfirst }}</dd></div>
-    {% if stats %}<div><dt><abbr title="{% trans 'Share of judged submissions that passed' %}">% AC</abbr></dt><dd>{{ stats.rate|floatformat:1 }}%</dd></div>{% endif %}
-  </dl>
-  <h3>{% if stage == 'challenge' %}{% trans "Challenge" %}{% else %}{% trans "Problem" %}{% endif %}</h3>
-  <p>{% if stage == 'challenge' %}{{ exercise.transfer_prompt }}{% else %}{{ exercise.activity.prompt }}{% endif %}</p>
-  <p>{% trans "Function to write" %}: <code>{{ statement.function }}</code></p>
-  <table class="ide-samples">
-    <thead><tr><th scope="col">{% trans "Input" %}</th><th scope="col">{% trans "Matching output" %}</th></tr></thead>
-    <tbody>
-    {% for sample in statement.samples %}<tr><td><pre>{{ sample.input }}</pre></td><td><pre>{{ sample.output }}</pre></td></tr>{% endfor %}
-    </tbody>
-  </table>
-  {% if stage == 'challenge' %}<p class="locked-note">{% trans "Same idea, new task. No hints here: this shows what you can do on your own." %}</p>{% endif %}
-</section>
-</div>
-
-<div role="tabpanel" id="panel-submissions" aria-labelledby="tab-submissions">
-  {% if submissions %}
-  <ol class="ide-history">
-    {% for item in submissions %}
-    <li>
-      <details>
-        <summary>
-          <span class="ide-history-number">#{{ item.number }}</span>
-          <span class="ide-history-label{% if item.passed %} is-passed{% endif %}">{{ item.label }}</span>
-          <span class="ide-history-score">{% if item.total_tests %}{% blocktrans with passed=item.passed_tests total=item.total_tests %}{{ passed }}/{{ total }} tests{% endblocktrans %}{% endif %}</span>
-          <time datetime="{{ item.created_at|date:'c' }}" data-local>{{ item.created_at|date:"Y-m-d H:i" }} UTC</time>
-        </summary>
-        <pre><code>{{ item.code }}</code></pre>
-        {% if item.note %}<p>{{ item.note }}</p>{% endif %}
-      </details>
-    </li>
-    {% endfor %}
-  </ol>
-  {% if submission_count > submissions|length %}<p class="locked-note">{% blocktrans with shown=submissions|length %}Showing the latest {{ shown }} of {{ submission_count }}.{% endblocktrans %}</p>{% endif %}
-  {% else %}
-  <p>{% trans "Nothing submitted yet. Every submission is kept here with the number of tests it passed." %}</p>
-  {% endif %}
-</div>
-</div>
+<section class="ide-pane" aria-label="{% trans 'Exercise' %}">
+  <div class="ide-pane-head ide-tabs">
+    <div role="tablist" aria-label="{% trans 'Exercise' %}">
+      <button type="button" role="tab" id="tab-problem" aria-controls="panel-problem" aria-selected="true">{% trans "Problem" %}</button>
+      <button type="button" role="tab" id="tab-history" aria-controls="history" aria-selected="false">{% trans "Your submissions" %}</button>
+    </div>
+    <div class="ide-languages" role="group" aria-label="{% trans 'Language of the exercise' %}">
+      {% for statement in statements %}<button type="button" lang="{{ statement.language }}" data-statement-language aria-pressed="{% if statement.shown %}true{% else %}false{% endif %}">{{ statement.name }}</button>{% endfor %}
+    </div>
+  </div>
+  <div class="ide-pane-body">
+    <div role="tabpanel" id="panel-problem" aria-labelledby="tab-problem">
+      <dl class="ide-facts">
+        <div><dt>{% trans "Points" %}</dt><dd>1</dd></div>
+        <div><dt>{% trans "Level" %}</dt><dd>{{ level }}</dd></div>
+        <div><dt>{% trans "Time limit" %}</dt><dd id="time-limit"></dd></div>
+        <div><dt>{% trans "Memory limit" %}</dt><dd>{{ memory_mb }} MB</dd></div>
+        <div><dt>{% trans "Exercise type" %}</dt><dd><a href="{% url 'coding_quiz:home' %}?type={{ problem.type }}">{{ type_name }}</a></dd></div>
+        {% if stats %}<div><dt><abbr title="{% trans 'Share of judged submissions that were accepted' %}">% AC</abbr></dt><dd>{{ stats.rate|floatformat:1 }}%</dd></div>{% endif %}
+      </dl>
+      {% for statement in statements %}{% language statement.language %}
+      <article class="ide-statement" lang="{{ statement.language }}" data-statement{% if not statement.shown %} hidden{% endif %}>
+        <p>{{ statement.texts.text|markup }}</p>
+        <h2>{% trans "Input" %}</h2>
+        <p>{{ statement.texts.input|markup }}</p>
+        <h2>{% trans "Limits" %}</h2>
+        <p>{{ problem.limits }}</p>
+        <h2>{% trans "Output" %}</h2>
+        <p>{{ statement.texts.output|markup }}</p>
+        {% for sample in samples %}
+        <h2>{% trans "Example" %} {{ sample.number }}</h2>
+        <div class="ide-sample">
+          <figure><figcaption>{% trans "Input" %} <button type="button" data-copy hidden>{% trans "Copy" %}</button></figcaption><pre>{{ sample.input }}</pre></figure>
+          <figure><figcaption>{% trans "Output" %} <button type="button" data-copy hidden>{% trans "Copy" %}</button></figcaption><pre>{{ sample.output }}</pre></figure>
+        </div>
+        {% endfor %}
+        {% if statement.texts.note %}
+        <h2>{% trans "Explanation" %}</h2>
+        <p>{{ statement.texts.note|markup }}</p>
+        {% endif %}
+      </article>
+      {% endlanguage %}{% endfor %}
+      <p class="ide-links"><a href="{% url 'coding_quiz:submissions' %}?problem={{ problem.id }}">{% trans "All submissions" %}</a> · <a href="{% url 'coding_quiz:best' problem.id %}">{% trans "Best submissions" %}</a></p>
+    </div>
+    {% include "coding_quiz/_history.html" %}
+  </div>
 </section>
 
 <div class="ide-splitter" role="separator" tabindex="0" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="70" aria-valuenow="42" aria-label="{% trans 'Resize panes' %}"></div>
 
-<section class="ide-pane" aria-labelledby="ide-work-title">
-<h2 class="ide-pane-head" id="ide-work-title">{% trans "Your work" %}</h2>
-<div class="ide-pane-body">
-
-{% if stage == 'code' or stage == 'fix' %}
-  {% include "coding_quiz/_result.html" %}
-  {% include "coding_quiz/_code_form.html" with form=code_form action="submit" submit_label=_("Submit") %}
-{% elif stage == 'explain' %}
-  <h3>{% trans "Why does your code work?" %}</h3>
-  <p>{% trans "Explain it in one to three sentences, as if to a classmate: what happens to one value, step by step?" %}</p>
-  {% if teach_back %}
-    <div class="status">
-      <p>{{ teach_back.feedback }}</p>
-      {% if teach_back.follow_up_question %}<p><strong>{{ teach_back.follow_up_question }}</strong></p>{% endif %}
-    </div>
-  {% endif %}
-  <form method="post" data-busy>
-    {% csrf_token %}
-    <input type="hidden" name="action" value="explain">
-    {% include "components/form_errors.html" with form=explain_form %}
-    {% include "components/form_field.html" with field=explain_form.explanation %}
-    <div class="ide-submit"><button type="submit">{% trans "Check my explanation" %}</button></div>
-  </form>
-{% elif stage == 'challenge' %}
-  {% include "coding_quiz/_code_form.html" with form=challenge_form action="challenge" submit_label=_("Submit challenge") %}
-{% else %}
-  <section class="result-panel" id="completed">
-    <h3>{% trans "Exercise solved" %} ✓</h3>
-    {% if teach_back.evaluation == 'ASSISTED_COMPLETION' %}
-      <p>{% trans "Your code works. Compare your explanation with this one:" %}</p>
-      <blockquote>{{ teach_back.feedback }}</blockquote>
-    {% endif %}
-    {% if challenge_attempt.evaluation.total_tests %}<p class="ide-score">{% blocktrans with passed=challenge_attempt.evaluation.passed_tests total=challenge_attempt.evaluation.total_tests %}{{ passed }}/{{ total }} tests passed{% endblocktrans %}</p>{% endif %}
-    {% if mastery_record.status == 'MASTERED' %}
-      <p><strong>{% trans "Challenge passed: you can use this idea on your own." %}</strong></p>
-    {% elif mastery_record %}
-      <p><strong>{% trans "Challenge not passed yet." %}</strong> {{ mastery_record.recommendation }}</p>
-    {% else %}
-      <p>{% trans "Want to be sure it stuck? Try the same idea on a new task, without hints." %}</p>
-      <p><a class="ide-button" href="?challenge=1">{% trans "Take the challenge" %}</a></p>
-    {% endif %}
-    <p><a href="{% url 'coding_quiz:topic_exercises' exercise.activity.concept.topic.slug %}">{% trans "Choose another exercise" %}</a> · <a href="{% url 'progress:coding_session_detail' learning_session.pk %}">{% trans "See everything you did" %}</a></p>
-  </section>
-{% endif %}
-</div>
+<section class="ide-pane" aria-label="{% trans 'Your program' %}">
+  <div class="ide-pane-head ide-tools">
+    <label for="language">{% trans "Programming language" %}</label>
+    <select id="language" name="language" form="program">
+      {% for code, language in languages.items %}<option value="{{ code }}">{{ language.name }}</option>{% endfor %}
+    </select>
+    <button class="button-secondary" type="button" id="start-over">{% trans "Start over" %}</button>
+  </div>
+  <div class="ide-pane-body">
+    <noscript><p class="ide-small">{% trans "Writing and running programs needs JavaScript. Turn it on for this site." %}</p></noscript>
+    <form id="program" action="{% url 'coding_quiz:submit' problem.id %}" method="post">
+      {% csrf_token %}
+      <label class="visually-hidden" for="source">{% trans "Your program" %}</label>
+      <textarea id="source" name="source" rows="14" spellcheck="false"></textarea>
+      <p class="ide-small">{% trans "Tab indents. Press Esc, then Tab, to leave the editor." %}{% if in_browser %} <span id="wide-numbers" hidden>{% trans "Use long long for large numbers: long holds only 32 bits here." %}</span>{% endif %}</p>
+      <details class="ide-own">
+        <summary>{% trans "Try your own input" %}</summary>
+        <textarea id="own-input" rows="3" spellcheck="false" aria-label="{% trans 'Your own input' %}"></textarea>
+      </details>
+    </form>
+    <div class="ide-run" id="run-output" role="status" hidden></div>
+    {% include "coding_quiz/_result.html" %}
+    {% include "coding_quiz/_help.html" %}
+  </div>
+  <div class="ide-submit">
+    <button class="button-secondary" type="button" id="run">▶ {% trans "Run the examples" %}</button>
+    <button type="submit" form="program" id="submit">{% trans "Submit" %}</button>
+  </div>
 </section>
 </div>
 
-<p class="ide-editor-help" id="ide-editor-help" hidden>{% trans "Tab indents. Press Esc, then Tab, to leave the editor." %}</p>
-
-{% trans "Starting Python… the first time takes a few seconds." as text_loading %}
-{% trans "Running…" as text_running %}
-{% trans "Python could not start in this browser. Check your connection and reload the page. You can still submit to save your code." as text_unavailable %}
-{% trans "Works for the example. Submit to run every test." as text_example_ok %}
-{% trans "Does not match the example yet." as text_example_wrong %}
-{% trans "Input" as text_input %}
-{% trans "Expected" as text_expected %}
-{% trans "Your result" as text_result %}
-{% trans "Printed output" as text_printed %}
-{% trans "The code did not finish. Look for a loop that never ends." as text_timeout %}
-{% trans "Define this function first:" as text_missing %}
-{% trans "Submitting…" as text_submitting %}
-<script id="run-strings" type="application/json">{"loading": "{{ text_loading|escapejs }}", "running": "{{ text_running|escapejs }}", "unavailable": "{{ text_unavailable|escapejs }}", "exampleOk": "{{ text_example_ok|escapejs }}", "exampleWrong": "{{ text_example_wrong|escapejs }}", "input": "{{ text_input|escapejs }}", "expected": "{{ text_expected|escapejs }}", "result": "{{ text_result|escapejs }}", "printed": "{{ text_printed|escapejs }}", "timeout": "{{ text_timeout|escapejs }}", "missing": "{{ text_missing|escapejs }}", "submitting": "{{ text_submitting|escapejs }}"}</script>
-{{ run_config|json_script:"run-config" }}
+{{ config|json_script:"config" }}
 <script src="{% static 'vendor/codemirror/codemirror.min.js' %}"></script>
 <script src="{% static 'js/local-times.js' %}"></script>
+<script src="{% static 'js/judge.js' %}"></script>
 <script src="{% static 'js/coding.js' %}"></script>
 {% endblock %}

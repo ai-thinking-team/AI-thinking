@@ -1,21 +1,45 @@
-{% load i18n %}{% if evaluation %}
-<div class="status">
-  {% if evaluation.total_tests %}
-  <p class="ide-score">{% blocktrans with passed=evaluation.passed_tests total=evaluation.total_tests %}{{ passed }}/{{ total }} tests passed{% endblocktrans %}</p>
-  <ul class="ide-test-list">
-    {% for test in test_outcomes %}
-    <li class="is-{{ test.state }}">{% if test.state == 'passed' %}<span role="img" aria-label="{% trans 'Passed' %}">✓</span>{% elif test.state == 'failed' %}<span role="img" aria-label="{% trans 'Not passed' %}">✗</span>{% else %}–{% endif %} {% trans "Test" %} {{ test.number }}{% if test.hidden %} ({% trans "hidden" %}){% endif %}{% if test.error %} · {{ test.error }}{% elif test.state == 'not_run' %} · {% trans "not run" %}{% endif %}</li>
-    {% endfor %}
-  </ul>
+{% load coding i18n %}<section class="ide-result" id="result" data-part tabindex="-1" aria-label="{% trans 'Result' %}">
+{% if submission %}
+  <p class="ide-verdict">{% include "coding_quiz/_verdict.html" %} <strong>{{ submission.get_verdict_display }}</strong>{% if cases %} <span>{% blocktrans with passed=submission.passed total=submission.total %}{{ passed }}/{{ total }} tests{% endblocktrans %}</span>{% endif %}</p>
+  <p class="ide-measured">
+    {% blocktrans with points=submission.points|floatformat:2 %}{{ points }} points{% endblocktrans %}
+    · {{ language_name }}
+    {% if submission.time_ms is not None %}· {% blocktrans with time=submission.time_ms %}slowest test {{ time }} ms{% endblocktrans %}{% endif %}
+    {% if submission.memory_kb %}· {{ submission.memory_kb|memory }}{% endif %}
+    {% if not detailed %}· <a href="{% url 'coding_quiz:submission' submission.pk %}">{% trans "Submission" %} #{{ submission.pk|stringformat:"d" }}</a>{% endif %}
+  </p>
+  {% if submission.verdict == 'IE' %}<p>{% trans "The program was saved, but nothing could run it just now. Submit it again in a few minutes." %}</p>{% endif %}
+  {% if submission.message %}<pre class="ide-message">{{ submission.message }}</pre>{% endif %}
+  {% if cases and detailed %}
+  <div class="oj-table-wrap">
+    <table class="oj-table">
+      <thead><tr><th scope="col">{% trans "Test" %}</th><th scope="col">{% trans "Result" %}</th><th scope="col" class="oj-num">{% trans "Time" %}</th><th scope="col" class="oj-num">{% trans "Memory" %}</th></tr></thead>
+      <tbody>
+        {% for case in cases %}
+        <tr>
+          <td>{{ case.number }}{% if case.sample %} <span class="oj-type">{% trans "Example" %}</span>{% endif %}</td>
+          <td><span class="oj-verdict is-{{ case.verdict }}">{{ case.verdict }}</span>{% if case.error and not case.sample %} <code>{{ case.error }}</code>{% endif %}</td>
+          <td class="oj-num">{% if case.time is None %}–{% else %}{{ case.time }} ms{% endif %}</td>
+          <td class="oj-num">{% if case.memory %}{{ case.memory|memory }}{% else %}–{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% elif cases %}
+  <ol class="ide-cases">
+    {% for case in cases %}<li class="is-{{ case.verdict }}"{% if case.error %} title="{{ case.error }}"{% endif %}><span>{% if case.sample %}{% trans "Example" %}{% else %}{% trans "Test" %}{% endif %} {{ case.number }}</span> <strong>{{ case.verdict }}</strong>{% if case.time is not None %} {{ case.time }} ms{% endif %}</li>{% endfor %}
+  </ol>
   {% endif %}
-  {% if evaluation.status == 'LOGIC_ERROR' and evaluation.total_tests and not evaluation.tests %}
-  <p><strong>{% trans "Define this function first:" %}</strong> <code>{{ statement.function }}</code></p>
-  {% else %}
-  <p><strong>{{ execution_feedback.label }}.</strong> {{ execution_feedback.guidance }}</p>
-  {% endif %}
-  {% if evaluation.status == 'SYNTAX_ERROR' or evaluation.status == 'RUNTIME_ERROR' %}<p><code>{{ evaluation.message }}</code></p>{% endif %}
-  {% for test in failed_public_tests %}
-    <p>{% trans "Expected" %}: <code>{{ test.expected|stringformat:'r' }}</code> · {% trans "Your result" %}: <code>{{ test.actual|stringformat:'r' }}</code></p>
+  {% for case in failed_samples %}
+  <h3>{% trans "Example" %} {{ case.number }}</h3>
+  <table class="ide-compare">
+    <tr><th scope="row">{% trans "Input" %}</th><td><pre>{{ case.input }}</pre></td></tr>
+    <tr><th scope="row">{% trans "Expected" %}</th><td><pre>{{ case.expected }}</pre></td></tr>
+    <tr><th scope="row">{% trans "Your output" %}</th><td><pre>{{ case.output|default:"–" }}</pre></td></tr>
+    {% if case.error %}<tr><th scope="row">{% trans "Error" %}</th><td><pre>{{ case.error }}</pre></td></tr>{% endif %}
+    {% if case.log %}<tr><th scope="row">{% trans "Printed as an error" %}</th><td><pre>{{ case.log }}</pre></td></tr>{% endif %}
+  </table>
   {% endfor %}
-</div>
 {% endif %}
+</section>

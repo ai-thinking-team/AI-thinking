@@ -1,71 +1,41 @@
+import json
 import random
 from urllib.parse import urlencode
 
 from django.conf import settings
-from django.contrib import messages
-from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
-from django.http import HttpResponseBadRequest
+from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.templatetags.static import static
 from django.utils.translation import gettext as _t
 from django.utils.translation import gettext_lazy as _
+from django.views.decorators.http import require_POST
 
 from apps.accounts.learners import learner_key
-from apps.ai_engine.client import ai_provider_status
-from apps.code_runner.browser import BrowserExecutionGateway, browser_cases
-from apps.code_runner.runner import isolated_runner_configured
-from apps.learning_core.models import Concept, Topic
-from apps.learning_core.state_machine import WorkflowState
-from runner_service.harness import EXECUTION_SECONDS, TEST_CATALOG
+from apps.code_runner.isolated import RunnerUnavailable, isolated_runner_configured, run_isolated
+from apps.code_runner.languages import LANGUAGES, MEMORY_MB, NOTE
+from apps.code_runner.results import InvalidResult, read_result
 
-from . import exercise_list, ranking, submissions
-from .forms import CodeForm, ExplainForm
-from .models import CodingExercise
-from .services import (
-    execution_status_feedback,
-    get_demo_session,
-    open_session,
-    outcomes_by_test,
-    request_curated_hint,
-    reset_demo_session,
-    submission_history,
-    submit_code,
-    submit_teach_back,
-    submit_transfer_check,
-)
-from .statement import problem_statement
-
-
-STEPS = (
-    ('code', _('Write code')),
-    ('fix', _('Fix it with the AI coach')),
-    ('explain', _('Explain it')),
-)
-STATE_TO_STAGE = {
-    WorkflowState.FIRST_ATTEMPT: 'code',
-    WorkflowState.GUIDED_REVISION: 'fix',
-    WorkflowState.TEACH_BACK: 'explain',
-    WorkflowState.TRANSFER_TASK: 'done',
-    WorkflowState.MASTERED: 'done',
-    WorkflowState.NEEDS_REVIEW: 'done',
-}
-
-# How long the learner's browser may take for one test, when it runs the code.
-BROWSER_TEST_SECONDS = 5
+from . import coach, exercise_list, problems, ranking, submissions
+from .forms import ExplanationForm, NoteForm, SubmitForm
+from .judging import judge
+from .models import Explanation, Submission
+from .statement import site_language, statement_language
 
 RANKING_PAGE_SIZE = 50
+HISTORY_SIZE = 50
+LEVELS = {1: _('Easy'), 2: _('Medium'), 3: _('Hard')}
 TABLE_COLUMNS = (
     ('id', 'ID', '', 'oj-id'),
     ('name', _('Exercise'), '', ''),
     ('group', _('Group'), '', 'oj-group'),
+    ('level', _('Level'), '', 'oj-num oj-wide'),
     ('points', _('Points'), _('What your best submission earned. Each exercise is worth one point.'), 'oj-num'),
-    ('rate', '% AC', _('Share of judged submissions that passed'), 'oj-num'),
-    ('solvers', '# AC', _('Learners who passed'), 'oj-num oj-wide'),
+    ('rate', '% AC', _('Share of judged submissions that were accepted'), 'oj-num'),
+    ('solvers', '# AC', _('Learners who solved it'), 'oj-num oj-wide'),
     ('status', _('Status'), '', 'oj-num'),
 )
-
-CODING_SESSION_TRACKING_KEY = 'coding_demo_learning_session_id'
+BROWSER_LIMITS = {'stack': 64 * 2**20, 'memory': MEMORY_MB * 2**20, 'output': 64 * 2**10}
 
 
 def _pages(page):
@@ -76,57 +46,68 @@ def _query(**values):
     return urlencode({key: value for key, value in values.items() if value})
 
 
-def _exercise_list(request, group=None):
-    """The exercise table. `group` is set on a topic's own page; elsewhere it
-    comes from the sidebar filter."""
-    group_slug = group.slug if group else request.GET.get('group', '')
-    query = request.GET.get('q', '').strip()
-    concept_slug = request.GET.get('type', '')
-    status = request.GET.get('status', '')
-    if status not in exercise_list.STATUSES:
-        status = ''
+def _choice(request, name, allowed):
+    value = request.GET.get(name, '')
+    return value if value in allowed else ''
 
-    learner = learner_key(request)
-    statuses = exercise_list.learner_statuses(learner)
-    exercises = [
-        item for item in exercise_list.filtered_exercises(
-            query=query, group=group_slug, concept=concept_slug,
+
+def _find(problem_id):
+    problem = problems.find(problem_id)
+    if problem is None:
+        raise Http404('No such exercise.')
+    return problem
+
+
+def _groups():
+    """[(id, name)] in the language of the site."""
+    return [(group.id, group.names[site_language()]) for group in problems.groups()]
+
+
+def _exercise_list(request, group=''):
+    """The exercise table. `group` is set on a group's own page; elsewhere it comes from the filter."""
+    names = dict(_groups())
+    filters = {
+        'q': request.GET.get('q', '').strip()[:100],
+        'group': group or _choice(request, 'group', names),
+        'type': _choice(request, 'type', problems.TYPES),
+        'level': _choice(request, 'level', {str(level) for level in LEVELS}),
+        'status': _choice(request, 'status', exercise_list.STATUSES),
+        'show_type': '1' if request.GET.get('show_type') else '',
+    }
+    best = exercise_list.best_results(learner_key(request))
+    found = [
+        problem for problem in exercise_list.matching_problems(
+            query=filters['q'], group=filters['group'], type_id=filters['type'], level=filters['level'],
         )
-        if not status or statuses.get(item.activity_id, exercise_list.NOT_STARTED) == status
+        if filters['status'] in ('', exercise_list.status_of(best.get(problem.id)))
     ]
-    if 'random' in request.GET and exercises:
-        return redirect('coding_quiz:exercise_detail', slug=random.choice(exercises).slug)
+    if 'random' in request.GET and found:
+        return redirect('coding_quiz:exercise', random.choice(found).id)
 
     stats = exercise_list.acceptance_stats()
-    scores = exercise_list.best_scores(learner)
+    language = statement_language(request)
     rows = [
         {
-            'exercise': item,
-            'stats': stats.get(item.activity_id),
-            'status': statuses.get(item.activity_id, exercise_list.NOT_STARTED),
-            'points': exercise_list.points(scores.get(item.activity_id)),
+            'problem': problem,
+            'title': problem.texts[language]['title'],
+            'group': names[problem.group],
+            'type': problems.TYPES[problem.type][site_language()],
+            'level': LEVELS[problem.level],
+            'stats': stats.get(problem.id),
+            'status': exercise_list.status_of(best.get(problem.id)),
+            'points': best[problem.id]['points'] if problem.id in best else 0,
         }
-        for item in exercises
+        for problem in found
     ]
     order = exercise_list.sort_rows(rows, request.GET.get('order', ''))
     page = Paginator(rows, exercise_list.PAGE_SIZE).get_page(request.GET.get('page'))
-    filters = {
-        'q': query, 'group': group_slug, 'type': concept_slug, 'status': status,
-        'show_type': '1' if request.GET.get('show_type') else '',
-    }
-    topics = Topic.objects.filter(
-        subject__slug='coding', concepts__activities__coding_exercise__active=True,
-    ).distinct().order_by('name')
-    concepts = Concept.objects.filter(
-        topic__in=topics, activities__coding_exercise__active=True,
-    ).distinct().order_by('name')
     return render(request, 'coding_quiz/exercise_list.html', {
-        'topic': group,
-        'topics': topics,
-        'concepts': concepts,
+        'group': names.get(group),
+        'groups': _groups(),
+        'types': [(type_id, labels[site_language()]) for type_id, labels in problems.TYPES.items()],
+        'levels': [(str(level), label) for level, label in LEVELS.items()],
         'page': page,
         'page_numbers': _pages(page),
-        'rows': page.object_list,
         'columns': [
             {
                 'label': label, 'title': title, 'css': css,
@@ -137,10 +118,13 @@ def _exercise_list(request, group=None):
         ],
         'filters': filters,
         'order': order,
-        'has_work': bool(statuses),
+        'statement_language': language,
+        'has_work': bool(best),
         'filter_query': _query(**filters, order=order),
-        'featured': exercise_list.featured_exercises(stats),
-        'ai_status': ai_provider_status(),
+        'featured': [
+            {'id': problem.id, 'title': problem.texts[language]['title']}
+            for problem in exercise_list.featured_problems(stats)
+        ],
     })
 
 
@@ -148,40 +132,284 @@ def home(request):
     return _exercise_list(request)
 
 
-def topic_exercises(request, topic_slug):
-    return _exercise_list(request, group=get_object_or_404(
-        Topic.objects.filter(subject__slug='coding'), slug=topic_slug,
-    ))
+def group(request, group_id):
+    if group_id not in dict(_groups()):
+        raise Http404('No such group.')
+    return _exercise_list(request, group=group_id)
 
+
+# ---- One exercise ----
+
+def _own(request, problem):
+    # Without a session there is no key, and nothing was handed in without a key.
+    return Submission.objects.filter(learner=learner_key(request) or '', problem=problem.id)
+
+
+def _work(request, problem):
+    """What the exercise page shows of the learner's own work: result, help and history."""
+    learner = learner_key(request)
+    language = statement_language(request)
+    own = list(_own(request, problem)[:HISTORY_SIZE])
+    latest = own[0] if own else None
+    messages = coach.messages_for(learner, problem) if own else []
+    step, step_is_open = coach.next_step(latest, messages)
+    solved = bool(own) and _own(request, problem).filter(verdict=Submission.Verdict.ACCEPTED).exists()
+    return {
+        'problem': problem,
+        **_judged(latest, problem),
+        'coach_messages': messages,
+        'coach_step': step,
+        'coach_step_is_open': step_is_open,
+        'solved': solved,
+        'show_solution': solved or any(message.step == coach.Step.SOLUTION for message in messages),
+        'texts': problem.texts[language],
+        'explanation': Explanation.objects.filter(
+            submission__learner=learner, submission__problem=problem.id,
+        ).last() if solved else None,
+        'next_problem': exercise_list.next_problem(problem),
+        'history': submissions.submission_rows(own, learner=learner, language=language),
+        'history_is_cut': len(own) == HISTORY_SIZE,
+    }
+
+
+def _judged(submission, problem):
+    """What _result.html shows of a submission. `problem` is None for an exercise that has been taken out."""
+    if submission is None:
+        return {'submission': None}
+    samples = problem.tests[:problem.samples] if problem else ()
+    cases = [
+        case | {'number': number, 'sample': number <= len(samples)}
+        | (dict(zip(('input', 'expected'), samples[number - 1])) if number <= len(samples) else {})
+        for number, case in enumerate(submission.cases, 1)
+    ]
+    return {
+        'submission': submission, 'cases': cases, 'language_name': submissions.language_name(submission.language),
+        'failed_samples': [case for case in cases if case['sample'] and 'output' in case],
+    }
+
+
+def _page_config(request, problem, own):
+    """What coding.js needs."""
+    in_browser = not isolated_runner_configured()
+    programs = {}
+    for submission in own:
+        programs.setdefault(submission.language, submission.source)
+    config = {
+        'id': problem.id,
+        'languages': {
+            code: {
+                'name': language.name, 'mode': language.mode, 'seconds': language.seconds,
+                'download': language.download, 'template': language.template.replace('{note}', str(NOTE)),
+            }
+            for code, language in LANGUAGES.items()
+        },
+        'programs': programs,
+        'latest': own[0].language if own else '',
+        'samples': problem.tests[:problem.samples],
+        # Only needed where this browser runs the hidden tests as well. Their answers stay here.
+        'hidden': [given for given, _expected in problem.tests[problem.samples:]] if in_browser else None,
+        'judge': {
+            'workers': {
+                name: static(f'js/judge/{name}.js')
+                for name in ('c', 'java', 'wasm', 'python', 'javascript')
+            },
+            'tools': settings.BROWSER_TOOLS,
+            'limits': BROWSER_LIMITS,
+        },
+        'text': {
+            'loading': _t('Downloading what {language} needs, about {size} MB. Only the first time takes long.'),
+            'compiling': _t('Compiling…'),
+            'running': _t('Test {number} of {total}…'),
+            'saving': _t('Saving…'),
+            'waiting': _t('One moment…'),
+            'noTool': _t('{language} could not start in this browser. Check your connection and try again. Your program is kept here.'),
+            'notSaved': _t('That did not work. Check your connection, reload the page and try again. Your program is kept here.'),
+            'empty': _t('Write your program first.'),
+            'samplesPass': _t('Right for every example. Submit to run all tests.'),
+            'samplesFail': _t('Not right for every example yet.'),
+            'compileError': _t('The program could not be compiled.'),
+            'ownInput': _t('Your own input'),
+            'example': _t('Example'),
+            'input': _t('Input'), 'expected': _t('Expected'), 'printed': _t('Your output'),
+            'nothing': _t('(nothing)'),
+            'log': _t('Printed as an error'),
+            'copied': _t('Copied'),
+            'verdicts': {
+                'ok': _t('Finished'), 'wrong': _t('Wrong answer'), 'timeout': _t('Time limit exceeded'),
+                'runtime_error': _t('Runtime error'), 'memory_limit': _t('Memory limit exceeded'),
+                'output_limit': _t('Output limit exceeded'), 'skipped': _t('not run'),
+            },
+        },
+    }
+    if request.GET.get('from', '').isdecimal():
+        chosen = next((item for item in own if item.pk == int(request.GET['from'])), None)
+        if chosen:
+            config['open'] = {'language': chosen.language, 'source': chosen.source}
+    return config
+
+
+def exercise(request, problem_id):
+    problem = _find(problem_id)
+    work = _work(request, problem)
+    chosen = statement_language(request)
+    names = dict(settings.LANGUAGES)
+    return render(request, 'coding_quiz/exercise.html', {
+        **work,
+        'title': problem.texts[chosen]['title'],
+        'group_name': dict(_groups())[problem.group],
+        'type_name': problems.TYPES[problem.type][site_language()],
+        'level': LEVELS[problem.level],
+        'statements': [
+            {
+                'language': language, 'name': names[language], 'shown': language == chosen,
+                'texts': problem.texts[language],
+            }
+            for language in problems.LANGUAGES
+        ],
+        'samples': [
+            {'number': number, 'input': given, 'output': expected}
+            for number, (given, expected) in enumerate(problem.tests[:problem.samples], 1)
+        ],
+        'languages': LANGUAGES,
+        'memory_mb': MEMORY_MB,
+        'in_browser': not isolated_runner_configured(),
+        'stats': exercise_list.acceptance_stats(problem=problem.id).get(problem.id),
+        'config': _page_config(request, problem, [row['submission'] for row in work['history']]),
+    })
+
+
+def _judge_submission(problem, data):
+    """The verdict fields for a valid SubmitForm, or None when the page sent no usable results."""
+    seconds = LANGUAGES[data['language']].seconds
+    inputs = [given for given, _expected in problem.tests]
+    if isolated_runner_configured():
+        try:
+            result = run_isolated(
+                language=data['language'], source=data['source'], inputs=inputs, seconds=seconds,
+            )
+        except RunnerUnavailable:
+            return {'verdict': Submission.Verdict.INTERNAL_ERROR}
+    else:
+        try:
+            result = read_result(json.loads(data['results']), len(inputs))
+        except (InvalidResult, ValueError, RecursionError):
+            return None
+    return judge(problem, result, seconds)
+
+
+@require_POST
+def submit(request, problem_id):
+    """Judge and save a program. Answers with the parts of the exercise page that change."""
+    problem = _find(problem_id)
+    form = SubmitForm(request.POST)
+    fields = _judge_submission(problem, form.cleaned_data) if form.is_valid() else None
+    if fields is None:
+        return HttpResponse(status=400)
+    Submission.objects.create(
+        learner=learner_key(request, create=True), problem=problem.id,
+        language=form.cleaned_data['language'], source=form.cleaned_data['source'], **fields,
+    )
+    return render(request, 'coding_quiz/_work.html', _work(request, problem))
+
+
+@require_POST
+def ask_coach(request, problem_id):
+    problem = _find(problem_id)
+    form = NoteForm(request.POST)
+    if not form.is_valid():
+        return HttpResponse(status=400)
+    try:
+        coach.give_help(
+            learner=learner_key(request), problem=problem, submission=_own(request, problem).first(),
+            language=statement_language(request), note=form.cleaned_data['note'],
+        )
+    except coach.NotAvailable:
+        # The page was out of date; the answer brings it up to date.
+        pass
+    return render(request, 'coding_quiz/_help.html', _work(request, problem))
+
+
+@require_POST
+def explain(request, problem_id):
+    problem = _find(problem_id)
+    form = ExplanationForm(request.POST)
+    if not form.is_valid():
+        return HttpResponse(status=400)
+    try:
+        coach.check_explanation(
+            problem=problem, language=statement_language(request), text=form.cleaned_data['text'],
+            submission=_own(request, problem).filter(verdict=Submission.Verdict.ACCEPTED).first(),
+        )
+    except coach.NotAvailable:
+        pass
+    return render(request, 'coding_quiz/_help.html', _work(request, problem))
+
+
+# ---- Submissions and ranking ----
 
 def submission_list(request):
-    mine = submissions.learner_submissions(learner_key(request))
-    counts = submissions.result_counts(mine)
-    result = request.GET.get('result', '')
-    if result not in {item['status'] for item in counts}:
-        result = ''
+    learner = learner_key(request)
+    mine = bool(request.GET.get('mine'))
+    problem = problems.find(request.GET.get('problem', ''))
+    language = _choice(request, 'language', LANGUAGES)
+    listed = Submission.objects.all()
+    if mine:
+        listed = listed.filter(learner=learner) if learner else listed.none()
+    if problem:
+        listed = listed.filter(problem=problem.id)
+    if language:
+        listed = listed.filter(language=language)
+    counts = submissions.verdict_counts(listed)
+    verdict = _choice(request, 'verdict', Submission.Verdict.values)
     page = Paginator(
-        mine.filter(evaluation__status=result) if result else mine, submissions.PAGE_SIZE,
+        (listed.filter(verdict=verdict) if verdict else listed).defer('source', 'cases'), submissions.PAGE_SIZE,
     ).get_page(request.GET.get('page'))
+    filters = {
+        'mine': '1' if mine else '', 'problem': problem.id if problem else '',
+        'language': language, 'verdict': verdict,
+    }
+    shown_in = statement_language(request)
     return render(request, 'coding_quiz/submissions.html', {
         'page': page,
         'page_numbers': _pages(page),
-        'filter_query': _query(result=result),
-        'rows': [submissions.submission_row(attempt) for attempt in page],
-        'result': result,
-        'result_counts': counts,
+        'rows': submissions.submission_rows(page, learner=learner, language=shown_in),
+        # On top of the ones that every table has.
+        'columns': [name for name, wanted in (('exercise', not problem), ('who', not mine)) if wanted],
+        'filters': filters,
+        'filter_query': _query(**filters),
+        'all_query': _query(**filters | {'mine': ''}),
+        'mine_query': _query(**filters | {'mine': '1'}),
+        'problem': problem,
+        'title': problem.texts[shown_in]['title'] if problem else '',
+        'languages': LANGUAGES,
+        'verdicts': [
+            item | {'query': _query(**filters | {'verdict': item['code']})} for item in counts
+        ],
+        'every_verdict_query': _query(**filters | {'verdict': ''}),
         'total': sum(item['count'] for item in counts),
     })
 
 
 def submission_detail(request, submission_id):
-    """One submission with its code. Only its author can open it."""
-    attempt = get_object_or_404(submissions.learner_submissions(learner_key(request)), pk=submission_id)
-    row = submissions.submission_row(attempt)
+    """One submission with its program. Only its author can open it."""
+    submission = get_object_or_404(Submission, pk=submission_id, learner=learner_key(request) or '')
+    problem = problems.find(submission.problem)
     return render(request, 'coding_quiz/submission.html', {
-        'row': row, 'attempt': attempt, 'exercise': row['exercise'],
-        'statement': problem_statement(row['exercise'].public_test_ids, row['exercise'].starter_code),
-        **_judgement(attempt.evaluation, row['exercise']),
+        **_judged(submission, problem),
+        'problem': problem,
+        'title': problem.texts[statement_language(request)]['title'] if problem else submission.problem,
+    })
+
+
+def best_submissions(request, problem_id):
+    problem = _find(problem_id)
+    language = statement_language(request)
+    return render(request, 'coding_quiz/best.html', {
+        'problem': problem,
+        'title': problem.texts[language]['title'],
+        'rows': submissions.submission_rows(
+            submissions.best_submissions(problem.id), learner=learner_key(request), language=language,
+        ),
     })
 
 
@@ -198,216 +426,4 @@ def ranking_list(request):
         'name': name,
         'has_accounts': bool(everyone),
         'own': next((row for row in everyone if row['user_id'] == request.user.pk), None),
-    })
-
-
-def _judgement(evaluation, exercise):
-    """What _result.html shows of a stored evaluation."""
-    return {
-        'evaluation': evaluation,
-        'test_outcomes': outcomes_by_test(evaluation, exercise) if evaluation else [],
-        'execution_feedback': execution_status_feedback(evaluation['status']) if evaluation else None,
-        'failed_public_tests': [
-            test for test in (evaluation or {}).get('tests', ()) if 'expected' in test
-        ],
-    }
-
-
-def _session_tracking_key(exercise):
-    if exercise.slug == 'double-numbers':
-        return CODING_SESSION_TRACKING_KEY
-    return f'{CODING_SESSION_TRACKING_KEY}:{exercise.slug}'
-
-
-def _browser_learning_session(request, exercise):
-    learning_session, _ = get_demo_session(
-        browser_session_key=learner_key(request, create=True),
-        exercise=exercise,
-    )
-    request.session[_session_tracking_key(exercise)] = learning_session.pk
-    return open_session(learning_session)
-
-
-def _gateway(form):
-    """None means the configured isolated runner; otherwise judge what the browser computed."""
-    if isolated_runner_configured():
-        return None
-    return BrowserExecutionGateway(form.cleaned_data['browser_results'])
-
-
-def _handle_action(request, learning_session, exercise, forms):
-    action = request.POST.get('action', '')
-    form = forms.get(action)
-    if form is not None and not form.is_valid():
-        return None
-
-    if action == 'submit':
-        attempt, result = submit_code(
-            learning_session=learning_session,
-            exercise=exercise,
-            source_code=form.cleaned_data['source_code'],
-            reasoning=form.cleaned_data['reasoning'],
-            gateway=_gateway(form),
-        )
-        if result.status.value == 'PASSED':
-            messages.success(request, _t('%(passed)s/%(total)s tests passed. One last step: explain why it works.') % {
-                'passed': attempt.evaluation['passed_tests'], 'total': attempt.evaluation['total_tests'],
-            })
-    elif action == 'hint':
-        request_curated_hint(learning_session=learning_session)
-    elif action == 'explain':
-        submit_teach_back(
-            learning_session=learning_session,
-            explanation=form.cleaned_data['explanation'],
-        )
-        if learning_session.current_state == WorkflowState.TEACH_BACK:
-            # Keep the text on screen so the learner can improve it.
-            return None
-    elif action == 'challenge':
-        _attempt, result = submit_transfer_check(
-            learning_session=learning_session,
-            exercise=exercise,
-            source_code=form.cleaned_data['source_code'],
-            reasoning=form.cleaned_data['reasoning'],
-            gateway=_gateway(form),
-        )
-        if learning_session.current_state == WorkflowState.TRANSFER_TASK:
-            messages.warning(request, _t('Your code is saved but could not be checked. You can submit it again.'))
-            return redirect(f'{request.path}?challenge=1')
-    elif action == 'reset':
-        reset_demo_session(
-            browser_session_key=learner_key(request),
-            exercise=exercise,
-        )
-        request.session.pop(_session_tracking_key(exercise), None)
-    else:
-        return HttpResponseBadRequest('This action is not available. Return to the current step and try again.')
-    return redirect(request.path)
-
-
-def _run_config(exercise, statement, *, challenge):
-    test_ids = exercise.transfer_test_ids if challenge else [
-        *exercise.public_test_ids, *exercise.hidden_test_ids,
-    ]
-    sample = statement['samples'][0]
-    in_browser = not isolated_runner_configured()
-    return {
-        'workerUrl': static('js/python-worker.js'),
-        'pythonUrl': settings.BROWSER_PYTHON_URL,
-        'gradeInBrowser': in_browser,
-        'testSeconds': BROWSER_TEST_SECONDS,
-        # What "Run" tries; the page shows this one with its output anyway.
-        'example': browser_cases([sample['id']])[0] | {
-            'expected': TEST_CATALOG[sample['id']]['expected'],
-            'input': sample['input'], 'output': sample['output'],
-        },
-        # Hidden inputs are only sent when this browser has to run them.
-        'cases': browser_cases(test_ids) if in_browser else [],
-    }
-
-
-def exercise(request, slug='double-numbers'):
-    selected_exercise = get_object_or_404(
-        CodingExercise.objects.select_related(
-            'activity__concept__topic', 'transfer_activity'
-        ),
-        slug=slug,
-        active=True,
-    )
-    learning_session = _browser_learning_session(request, selected_exercise)
-    latest_attempt = learning_session.attempts.order_by('-revision_number', '-created_at').first()
-    solution = learning_session.coach_interactions.filter(
-        interaction_type='HINT',
-        request_context__phase='revision',
-        response__should_reveal_solution=True,
-    ).order_by('-created_at', '-pk').first()
-    latest_challenge = learning_session.transfer_attempts.order_by('-created_at', '-pk').first()
-    # After seeing the solution the learner writes it again instead of patching old code.
-    rewrite = bool(solution and latest_attempt and latest_attempt.pk == solution.learner_attempt_id)
-
-    def bound(form_class, action, initial=None):
-        is_action = request.method == 'POST' and request.POST.get('action') == action
-        return form_class(request.POST if is_action else None, initial=initial)
-
-    forms = {
-        'submit': bound(CodeForm, 'submit', {
-            'source_code': (
-                latest_attempt.answer if latest_attempt and not rewrite
-                else selected_exercise.starter_code
-            ),
-            'reasoning': latest_attempt.reasoning if latest_attempt else '',
-        }),
-        'explain': bound(ExplainForm, 'explain'),
-        'challenge': bound(CodeForm, 'challenge', {
-            'source_code': latest_challenge.response if latest_challenge else '',
-            'reasoning': latest_challenge.reasoning if latest_challenge else '',
-        }),
-    }
-
-    if request.method == 'POST':
-        try:
-            response = _handle_action(request, learning_session, selected_exercise, forms)
-        except (ValidationError, PermissionDenied) as exc:
-            error_text = '; '.join(exc.messages) if isinstance(exc, ValidationError) else str(exc)
-            messages.error(request, error_text)
-            response = None
-        if response is not None:
-            return response
-
-    learning_session.refresh_from_db()
-    state = WorkflowState(learning_session.current_state)
-    stage = STATE_TO_STAGE[state]
-    if stage == 'done' and state == WorkflowState.TRANSFER_TASK and (
-        'challenge' in request.GET or request.POST.get('action') == 'challenge'
-    ):
-        stage = 'challenge'
-    step_keys = [key for key, _label in STEPS]
-    current_index = step_keys.index(stage) if stage in step_keys else len(STEPS)
-    evaluation = latest_attempt.evaluation if latest_attempt else None
-    question = learning_session.coach_interactions.filter(
-        interaction_type='DIAGNOSTIC',
-    ).order_by('-created_at', '-pk').first()
-
-    if stage == 'challenge':
-        # The challenge has no public test, so its largest input doubles as the example.
-        sample = max(selected_exercise.transfer_test_ids, key=lambda test_id: len(repr(TEST_CATALOG[test_id]['args'])))
-        statement = problem_statement([sample])
-    else:
-        statement = problem_statement(selected_exercise.public_test_ids, selected_exercise.starter_code)
-    submissions, submission_count = submission_history(
-        browser_session_key=learner_key(request), exercise=selected_exercise,
-    )
-
-    return render(request, 'coding_quiz/exercise.html', {
-        'exercise': selected_exercise,
-        'learning_session': learning_session,
-        'stage': stage,
-        'progress_steps': [
-            {'label': label, 'current': index == current_index, 'complete': index < current_index}
-            for index, (_key, label) in enumerate(STEPS)
-        ],
-        'code_form': forms['submit'],
-        'explain_form': forms['explain'],
-        'challenge_form': forms['challenge'],
-        'statement': statement,
-        'submissions': submissions,
-        'submission_count': submission_count,
-        **_judgement(evaluation, selected_exercise),
-        'stats': exercise_list.acceptance_stats(
-            learning_session__activity=selected_exercise.activity,
-        ).get(selected_exercise.activity_id),
-        'browser_test_seconds': None if isolated_runner_configured() else BROWSER_TEST_SECONDS,
-        'runner_seconds': EXECUTION_SECONDS,
-        'coach_question': question.response.get('message') if question else '',
-        'hints': [
-            hint for attempt in learning_session.attempts.order_by('created_at').prefetch_related('hint_usage')
-            for hint in attempt.hint_usage.all()
-        ],
-        'solution': solution,
-        'rewrite': rewrite,
-        'teach_back': learning_session.teach_back_attempts.order_by('-created_at', '-pk').first(),
-        'challenge_attempt': latest_challenge,
-        'mastery_record': learning_session.mastery_records.order_by('-created_at').first(),
-        'run_config': _run_config(selected_exercise, statement, challenge=stage == 'challenge'),
-        'ai_status': ai_provider_status(),
     })

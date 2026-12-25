@@ -9,13 +9,13 @@
   {% include "accounts/_temporary.html" %}
   <h2>{% trans "Saved in this account" %}</h2>
   <dl class="ac-saved">
-    <div><dt>{% trans "Coding exercises tried" %}</dt><dd>{{ exercise_count }}</dd></div>
-    <div><dt>{% trans "Code submissions" %}</dt><dd>{{ attempt_count }}</dd></div>
+    <div><dt>{% trans "Exercises tried" %}</dt><dd>{{ exercise_count }}</dd></div>
+    <div><dt>{% trans "Submissions" %}</dt><dd>{{ submission_count }}</dd></div>
   </dl>
-  <h2 id="ranking">{% trans "Ranking" %}</h2>
+  <h2 id="ranking">{% trans "Who sees your name" %}</h2>
   <form class="ac-choice" method="post" action="{% url 'accounts:ranking' %}">
     {% csrf_token %}
-    <p>{% if in_ranking %}{% trans "Everyone can see your username, points and number of solved exercises in the ranking." %}{% else %}{% trans "You are not in the ranking." %}{% endif %}</p>
+    <p>{% if in_ranking %}{% trans "Everyone can see your username in the ranking and next to the results of your submissions. Only you can see your programs." %}{% else %}{% trans "You are not in the ranking, and your submissions carry no name." %}{% endif %}</p>
     <button class="ac-quiet" type="submit" name="show" value="{% if in_ranking %}0{% else %}1{% endif %}">{% if in_ranking %}{% trans "Hide my username" %}{% else %}{% trans "Show my username" %}{% endif %}</button>
   </form>
   <div class="ac-actions">

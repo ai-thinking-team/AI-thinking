@@ -4,35 +4,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "Mastered"
-msgstr "Mastered"
-
 msgid "Skip to main content"
 msgstr "本文へスキップ"
 
 msgid "Primary navigation"
 msgstr "メインナビゲーション"
 
-msgid "Home"
-msgstr "ホーム"
-
 msgid "Progress"
 msgstr "進捗"
-
-msgid "Not started yet"
-msgstr "未着手"
-
-msgid "Coding"
-msgstr "プログラミング"
-
-msgid "Languages"
-msgstr "語学"
-
-msgid "Needs review"
-msgstr "要復習"
-
-msgid "In progress"
-msgstr "学習中"
 
 msgid "Settings"
 msgstr "設定"
@@ -97,20 +76,8 @@ msgstr "グループ"
 msgid "Level"
 msgstr "レベル"
 
-msgid "Beginner"
-msgstr "初級"
-
 msgid "Status"
 msgstr "状態"
-
-msgid "Completed"
-msgstr "完了"
-
-msgid "Share of judged submissions that passed"
-msgstr "採点された提出のうち正解した割合"
-
-msgid "Learners who passed"
-msgstr "正解した学習者数"
 
 msgid "No exercises match these filters."
 msgstr "条件に合う問題がありません。"
@@ -142,14 +109,8 @@ msgstr "ランダム"
 msgid "Featured exercises"
 msgstr "注目の問題"
 
-msgid "AI Coach"
-msgstr "AIコーチ"
-
 msgid "Problem"
 msgstr "問題文"
-
-msgid "Your work"
-msgstr "あなたの解答"
 
 msgid "Resize panes"
 msgstr "画面の幅を調整"
@@ -157,50 +118,11 @@ msgstr "画面の幅を調整"
 msgid "Tab indents. Press Esc, then Tab, to leave the editor."
 msgstr "Tabで字下げします。エディタから出るにはEsc、Tabの順に押してください。"
 
-msgid "Write code"
-msgstr "コードを書く"
-
-msgid "Fix it with the AI coach"
-msgstr "AIコーチと直す"
-
-msgid "Explain it"
-msgstr "説明する"
-
-msgid "Steps"
-msgstr "ステップ"
-
-msgid "Start again"
-msgstr "最初からやり直す"
-
 msgid "AI coach"
 msgstr "AIコーチ"
 
-msgid "Solution"
-msgstr "解答"
-
-msgid ""
-"Read it, close it, then write the code again yourself. The editor starts "
-"empty on purpose."
-msgstr "読んで理解したら閉じて、自分でもう一度書いてみましょう。エディターが最初の状態に戻るのは意図的です。"
-
-msgid "Show the solution"
-msgstr "解答を見る"
-
 msgid "Give me a hint"
 msgstr "ヒントを見る"
-
-#, python-format
-msgid ""
-"%(used)s of 4 hints used. Each new hint opens after you change your code and"
-" submit again."
-msgstr "ヒントを4つ中%(used)s個使いました。次のヒントは、コードを変えて再提出すると開きます。"
-
-msgid "Challenge"
-msgstr "チャレンジ"
-
-msgid ""
-"Same idea, new task. No hints here: this shows what you can do on your own."
-msgstr "考え方は同じ、課題は新しいものです。ヒントなしで、自分の力を確かめましょう。"
 
 msgid "Example"
 msgstr "例"
@@ -209,275 +131,35 @@ msgid "Your submissions"
 msgstr "提出履歴"
 
 msgid "Expected"
-msgstr "正しい結果"
-
-msgid "Your result"
-msgstr "あなたの結果"
+msgstr "正しい出力"
 
 msgid "Submit"
 msgstr "提出"
 
-msgid "Submit challenge"
-msgstr "チャレンジを提出"
-
-msgid "Why does your code work?"
-msgstr "なぜこのコードは正しく動くのでしょう？"
-
-msgid ""
-"Explain it in one to three sentences, as if to a classmate: what happens to "
-"one value, step by step?"
-msgstr "クラスメートに話すつもりで1〜3文で説明してください。1つの値は、順番にどう処理されますか？"
-
 msgid "Check my explanation"
 msgstr "説明を確認する"
-
-msgid "Exercise solved"
-msgstr "問題クリア"
-
-msgid "Your code works. Compare your explanation with this one:"
-msgstr "コードは正しく動きます。あなたの説明とこの説明を比べてみましょう："
-
-msgid "Challenge passed: you can use this idea on your own."
-msgstr "チャレンジ成功！この考え方を自分で使えるようになりました。"
-
-msgid "Challenge not passed yet."
-msgstr "チャレンジはまだクリアしていません。"
-
-msgid ""
-"Want to be sure it stuck? Try the same idea on a new task, without hints."
-msgstr "身についたか確かめたいですか？同じ考え方を新しい課題で、ヒントなしで試しましょう。"
-
-msgid "Take the challenge"
-msgstr "チャレンジする"
-
-msgid "Choose another exercise"
-msgstr "別の問題を選ぶ"
-
-msgid "See everything you did"
-msgstr "これまでの記録を見る"
-
-msgid "Starting Python… the first time takes a few seconds."
-msgstr "Pythonを起動しています…初回は数秒かかります。"
-
-msgid "Running…"
-msgstr "実行中…"
-
-msgid ""
-"Python could not start in this browser. Check your connection and reload the"
-" page. You can still submit to save your code."
-msgstr "このブラウザーでPythonを起動できませんでした。接続を確認してページを再読み込みしてください。提出すればコードは保存されます。"
-
-msgid "Works for the example. Submit to run every test."
-msgstr "例では正しく動きました。提出するとすべてのテストを実行します。"
-
-msgid "Does not match the example yet."
-msgstr "まだ例と一致しません。"
 
 msgid "Input"
 msgstr "入力"
 
-msgid "Printed output"
-msgstr "出力された内容"
-
-msgid "The code did not finish. Look for a loop that never ends."
-msgstr "コードが終わりませんでした。終わらないループがないか探してください。"
-
-msgid "Define this function first:"
-msgstr "まずこの関数を定義してください："
-
-msgid "Submitting…"
-msgstr "提出中…"
-
-msgid "Note your idea (optional)"
-msgstr "考えをメモする（任意）"
-
-msgid "Run"
-msgstr "実行"
-
 msgid "Please review the form."
 msgstr "入力内容を確認してください。"
-
-msgid "This field is required."
-msgstr "この項目は必須です。"
-
-msgid "Python code"
-msgstr "Pythonコード"
-
-msgid "Your idea in one or two sentences (optional)"
-msgstr "考えを1〜2文で（任意）"
-
-msgid "Your explanation"
-msgstr "あなたの説明"
-
-msgid "Your code is saved but could not be checked. You can submit it again."
-msgstr "コードは保存されましたが、確認できませんでした。もう一度提出できます。"
-
-msgid "Passed"
-msgstr "合格"
-
-msgid "Every test passed."
-msgstr "すべてのテストに合格しました。"
-
-msgid "Output mismatch"
-msgstr "結果が違います"
-
-msgid ""
-"The result is not what the test expects. Follow one small input through your"
-" code by hand."
-msgstr "結果がテストと違います。小さな入力を使って、コードを手で追ってみましょう。"
-
-msgid "Logic or boundary error"
-msgstr "ロジックまたは境界のエラー"
-
-msgid ""
-"The example works, but another case does not. Try an empty, zero or very "
-"small input."
-msgstr "例では動きますが、別のケースで失敗します。空、0、とても小さい入力を試してください。"
-
-msgid "Tests did not pass"
-msgstr "テストに合格していません"
-
-msgid "Compare the expected result with yours, then change one thing."
-msgstr "正しい結果と自分の結果を比べて、1か所ずつ直しましょう。"
-
-msgid "Syntax error"
-msgstr "構文エラー"
-
-msgid ""
-"Python could not read the code. Check brackets, colons and indentation on "
-"that line."
-msgstr "Pythonがコードを読めませんでした。その行の括弧、コロン、インデントを確認してください。"
 
 msgid "Runtime error"
 msgstr "実行時エラー"
 
-msgid ""
-"The code stopped while running. Read the error name: it tells you what went "
-"wrong."
-msgstr "実行中に止まりました。エラー名を読むと、何が問題かわかります。"
-
-msgid "Timed out"
-msgstr "時間切れ"
-
-msgid "Runner error"
-msgstr "採点システムのエラー"
-
-msgid ""
-"The code is saved, but the checking service did not answer. Submit it again."
-msgstr "コードは保存されましたが、採点サービスから応答がありません。もう一度提出してください。"
-
-msgid "Not executed"
-msgstr "未実行"
-
-msgid ""
-"The code is saved but was not checked. Check your connection, reload the "
-"page and submit again."
-msgstr "コードは保存されましたが、確認されていません。接続を確認し、ページを再読み込みしてもう一度提出してください。"
-
-msgid ""
-"Changes menus, buttons and instructions. The exercises themselves may stay "
-"in English."
-msgstr "メニュー、ボタン、説明の言語が変わります。問題文は英語のままの場合があります。"
-
-msgid "Listen"
-msgstr "聞く"
-
-msgid "Quiz"
-msgstr "4択クイズ"
-
 msgid "optional"
 msgstr "任意"
-
-msgid "verb"
-msgstr "動詞"
-
-msgid "phrase"
-msgstr "表現"
-
-msgid "number"
-msgstr "数"
-
-msgid "Correct"
-msgstr "正解です"
-
-msgid "Next"
-msgstr "次へ"
-
-msgid "Check"
-msgstr "答え合わせ"
-
-msgid "Start"
-msgstr "始める"
-
-msgid "Continue"
-msgstr "続ける"
-
-msgid "Delete"
-msgstr "削除"
-
-msgid "Word"
-msgstr "単語"
-
-msgid "Note"
-msgstr "メモ"
-
-msgid "Back"
-msgstr "戻る"
-
-msgid "English"
-msgstr "英語"
-
-msgid "Japanese"
-msgstr "日本語"
-
-msgid "Study notes"
-msgstr "スライドで試験対策"
-
-msgid "Text"
-msgstr "テキスト"
-
-msgid "Open"
-msgstr "開く"
-
-msgid "Function to write"
-msgstr "書く関数"
-
-msgid "Matching output"
-msgstr "対応する出力"
 
 #, python-format
 msgid "%(passed)s/%(total)s tests"
 msgstr "テスト %(passed)s/%(total)s"
 
-#, python-format
-msgid "%(passed)s/%(total)s tests passed"
-msgstr "テスト %(total)s 件中 %(passed)s 件合格"
-
-#, python-format
-msgid ""
-"%(passed)s/%(total)s tests passed. One last step: explain why it works."
-msgstr "テスト %(total)s 件中 %(passed)s 件合格。最後のステップ：なぜ動くのか説明しましょう。"
-
-#, python-format
-msgid "Showing the latest %(shown)s of %(submission_count)s."
-msgstr "全 %(submission_count)s 件のうち最新の %(shown)s 件を表示しています。"
-
-msgid ""
-"Nothing submitted yet. Every submission is kept here with the number of "
-"tests it passed."
-msgstr "まだ提出がありません。提出するたびに、合格したテストの数と一緒にここに残ります。"
-
 msgid "Test"
 msgstr "テスト"
 
-msgid "hidden"
-msgstr "非公開"
-
 msgid "not run"
 msgstr "未実行"
-
-msgid "Not passed"
-msgstr "不合格"
 
 msgid "Log in"
 msgstr "ログイン"
@@ -578,12 +260,6 @@ msgstr "%(date)s にアカウントを作成"
 msgid "Saved in this account"
 msgstr "このアカウントに保存されているもの"
 
-msgid "Coding exercises tried"
-msgstr "取り組んだコーディング課題"
-
-msgid "Code submissions"
-msgstr "コードの提出回数"
-
 msgid "Change password"
 msgstr "パスワードを変更"
 
@@ -614,20 +290,11 @@ msgstr "得点"
 msgid "Solved"
 msgstr "解決済み"
 
-msgid "Worth another look"
-msgstr "見直したい問題"
-
 msgid "Submissions"
 msgstr "提出"
 
 msgid "Exercises you have submitted"
 msgstr "提出した問題"
-
-msgid "look at it again"
-msgstr "もう一度見直しましょう"
-
-msgid "Details"
-msgstr "詳細"
 
 msgid ""
 "Nothing submitted yet. Your points appear here after the first submission."
@@ -661,14 +328,8 @@ msgstr "結果"
 msgid "Results"
 msgstr "結果"
 
-msgid "Tests"
-msgstr "テスト"
-
 msgid "Submitted"
 msgstr "提出日時"
-
-msgid "Open submission"
-msgstr "提出を開く"
 
 msgid "Submission"
 msgstr "提出"
@@ -676,12 +337,6 @@ msgstr "提出"
 #, python-format
 msgid "%(points)s points"
 msgstr "%(points)s点"
-
-msgid "Code"
-msgstr "コード"
-
-msgid "Your idea"
-msgstr "あなたの考え"
 
 msgid "Open the exercise"
 msgstr "問題を開く"
@@ -735,21 +390,345 @@ msgid "Find a learner"
 msgstr "学習者を探す"
 
 msgid ""
-"Everyone can see your username, points and number of solved exercises in the"
-" ranking."
-msgstr "ランキングでは、ユーザー名、得点、解決した問題の数が全員に見えます。"
-
-msgid "You are not in the ranking."
-msgstr "ランキングには表示されていません。"
-
-msgid ""
-"The ranking shows your username to everyone, so do not use your real name if"
-" you want to stay private. You can hide it later in your account."
-msgstr "ランキングではユーザー名が全員に表示されます。知られたくない場合は本名を使わないでください。あとからアカウントのページで隠せます。"
+"Everyone can see your username in the ranking and in the list of "
+"submissions, so do not use your real name if you want to stay private. You "
+"can hide it later in your account."
+msgstr ""
+"ユーザー名は、ランキングと提出の一覧で全員に表示されます。知られたくない場合は本名を使わないでください。あとからアカウントのページで非表示にできます。"
 
 msgid "Time limit"
 msgstr "制限時間"
 
+msgid "Tried, not solved yet"
+msgstr "挑戦中（未解決）"
+
+msgid "Not solved yet"
+msgstr "未解決"
+
+msgid ""
+"Follow your program by hand with the first example it gets wrong: after "
+"which line does a value differ from what you expect?"
+msgstr "最初に間違えた例を使って、プログラムを手でたどってみましょう。どの行の後で、値が予想と違ってきますか？"
+
+msgid ""
+"Read the first message of the compiler: which line does it name, and what "
+"does it expect there?"
+msgstr "コンパイラーの最初のメッセージを読んでみましょう。何行目を指していて、そこに何があるはずだと言っていますか？"
+
+msgid ""
+"How many steps does your program take for the largest input that is allowed?"
+" Which of its loops could be shorter, or left out?"
+msgstr "許されている最大の入力で、プログラムは何ステップかかりますか？短くできるループや、なくせるループはどれですか？"
+
+msgid ""
+"Which line can fail: a place outside the list, a division by zero, or input "
+"that arrives in another form than you read it?"
+msgstr "エラーになりうるのはどの行ですか？リストの範囲外の参照、0での割り算、想定と違う形の入力のうち、どれが起こりそうですか？"
+
+msgid ""
+"Which values does your program keep although it does not need them any more?"
+msgstr "もう必要ないのに、プログラムが持ち続けている値はどれですか？"
+
+msgid "Which loop prints something, and when does it stop?"
+msgstr "出力をしているのはどのループで、それはいつ止まりますか？"
+
+msgid ""
+"Your program is right for the examples. Which other inputs are allowed: the "
+"smallest, the largest, equal values, negative numbers? What does it print "
+"for them?"
+msgstr "例では正しく動いています。ほかにどんな入力がありえますか？最小、最大、同じ値、負の数のとき、プログラムは何を出力しますか？"
+
+msgid "Accepted"
+msgstr "正解"
+
+msgid "Wrong answer"
+msgstr "不正解"
+
+msgid "Time limit exceeded"
+msgstr "実行時間制限超過"
+
+msgid "Memory limit exceeded"
+msgstr "メモリ制限超過"
+
+msgid "Output limit exceeded"
+msgstr "出力制限超過"
+
+msgid "Compile error"
+msgstr "コンパイルエラー"
+
+msgid "Not judged"
+msgstr "未判定"
+
+msgid "A question"
+msgstr "質問"
+
+msgid "A hint"
+msgstr "ヒント"
+
+msgid "The idea"
+msgstr "考え方"
+
+msgid "The solution"
+msgstr "解答例"
+
+msgid "Easy"
+msgstr "やさしい"
+
+msgid "Medium"
+msgstr "ふつう"
+
+msgid "Hard"
+msgstr "むずかしい"
+
+msgid "Share of judged submissions that were accepted"
+msgstr "採点された提出のうち正解した割合"
+
+msgid "Learners who solved it"
+msgstr "解いた学習者の数"
+
+msgid ""
+"Downloading what {language} needs, about {size} MB. Only the first time "
+"takes long."
+msgstr "{language}の実行に必要なファイル（約{size} MB）をダウンロードしています。時間がかかるのは初回だけです。"
+
+msgid "Compiling…"
+msgstr "コンパイルしています…"
+
+msgid "Test {number} of {total}…"
+msgstr "テスト{number}/{total}を実行しています…"
+
+msgid "Saving…"
+msgstr "保存しています…"
+
+msgid "One moment…"
+msgstr "少しお待ちください…"
+
+msgid ""
+"{language} could not start in this browser. Check your connection and try "
+"again. Your program is kept here."
+msgstr "このブラウザーで{language}を起動できませんでした。接続を確認して、もう一度お試しください。プログラムはこのまま残っています。"
+
+msgid ""
+"That did not work. Check your connection, reload the page and try again. "
+"Your program is kept here."
+msgstr "送信できませんでした。接続を確認し、ページを再読み込みして、もう一度お試しください。プログラムはこのまま残っています。"
+
+msgid "Write your program first."
+msgstr "先にプログラムを書いてください。"
+
+msgid "Right for every example. Submit to run all tests."
+msgstr "すべての例で正しい結果です。提出すると、すべてのテストを実行します。"
+
+msgid "Not right for every example yet."
+msgstr "まだ正しくない例があります。"
+
+msgid "The program could not be compiled."
+msgstr "プログラムをコンパイルできませんでした。"
+
+msgid "Your own input"
+msgstr "自分の入力"
+
+msgid "Your output"
+msgstr "あなたの出力"
+
+msgid "(nothing)"
+msgstr "（出力なし）"
+
+msgid "Printed as an error"
+msgstr "標準エラー出力"
+
+msgid "Copied"
+msgstr "コピーしました"
+
+msgid "Finished"
+msgstr "実行完了"
+
+msgid "Anonymous"
+msgstr "匿名"
+
+msgid "Guest"
+msgstr "ゲスト"
+
+msgid "Show all of them"
+msgstr "すべて見る"
+
+msgid ""
+"Nothing submitted yet. Every submission is kept here with its result and "
+"program."
+msgstr "まだ提出がありません。提出するたびに、結果とプログラムがここに残ります。"
+
+msgid "Help"
+msgstr "ヘルプ"
+
+msgid "Why does it work?"
+msgstr "なぜ正しく動くのでしょう？"
+
+msgid ""
+"The AI coach is not available, so compare your explanation with the idea of "
+"the model solution:"
+msgstr "AIコーチを利用できないため、自分の説明を解答例の考え方と比べてみましょう："
+
+msgid ""
+"Explain it in one to three sentences, as if to a classmate. The AI coach "
+"tells you whether the main idea comes across."
+msgstr "クラスメートに話すつもりで1〜3文で説明してください。大事な考え方が伝わるかどうか、AIコーチが答えます。"
+
+msgid "Next exercise"
+msgstr "次の問題"
+
+msgid "What does your program do, in one or two sentences? (optional)"
+msgstr "あなたのプログラムは何をしていますか？1〜2文で（任意）"
+
+msgid "Help me find the mistake"
+msgstr "間違いを見つける手助けがほしい"
+
+msgid "Show me the idea"
+msgstr "考え方を見る"
+
+msgid "Show me the solution"
+msgstr "解答例を見る"
+
+msgid "Still to come:"
+msgstr "次のステップ："
+
+msgid "It opens after you change your program and submit it again."
+msgstr "プログラムを直してもう一度提出すると開きます。"
+
+msgid "Model solution"
+msgstr "解答例"
+
+msgid "Written in Python. Where does it differ from yours?"
+msgstr "Pythonで書かれています。あなたのプログラムとどこが違いますか？"
+
+msgid "Written in Python. Read it, close it, then write your own version."
+msgstr "Pythonで書かれています。読んで理解したら閉じて、自分で書いてみましょう。"
+
 #, python-format
-msgid "%(seconds)s s per test"
-msgstr "1テスト%(seconds)s秒"
+msgid "slowest test %(time)s ms"
+msgstr "最も遅いテスト %(time)s ms"
+
+msgid ""
+"The program was saved, but nothing could run it just now. Submit it again in"
+" a few minutes."
+msgstr "プログラムは保存しましたが、今は実行できませんでした。数分後にもう一度提出してください。"
+
+msgid "Time"
+msgstr "実行時間"
+
+msgid "Memory"
+msgstr "メモリ"
+
+msgid "Error"
+msgstr "エラー"
+
+msgid "Learner"
+msgstr "提出者"
+
+msgid "Tried"
+msgstr "挑戦中"
+
+msgid "Not tried yet"
+msgstr "未挑戦"
+
+msgid "Language of the exercise"
+msgstr "問題文の言語"
+
+msgid "Memory limit"
+msgstr "メモリ制限"
+
+msgid "Limits"
+msgstr "制約"
+
+msgid "Output"
+msgstr "出力"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Explanation"
+msgstr "説明"
+
+msgid "All submissions"
+msgstr "すべての提出"
+
+msgid "Best submissions"
+msgstr "速い提出"
+
+msgid "Your program"
+msgstr "あなたのプログラム"
+
+msgid "Programming language"
+msgstr "プログラミング言語"
+
+msgid "Start over"
+msgstr "最初から書き直す"
+
+msgid ""
+"Writing and running programs needs JavaScript. Turn it on for this site."
+msgstr "プログラムを書いて実行するにはJavaScriptが必要です。このサイトで有効にしてください。"
+
+msgid "Use long long for large numbers: long holds only 32 bits here."
+msgstr "大きな数にはlong longを使ってください。ここではlongは32ビットです。"
+
+msgid "Try your own input"
+msgstr "自分の入力で試す"
+
+msgid "Run the examples"
+msgstr "例を実行"
+
+msgid ""
+"The fastest accepted submission of every learner. Times depend on the device"
+" the program ran on."
+msgstr "学習者ごとに、正解した提出のうち最も速いものです。実行時間は、プログラムを動かした端末によって変わります。"
+
+msgid "Nobody has solved this exercise yet."
+msgstr "この問題を解いた人はまだいません。"
+
+msgid "Be the first"
+msgstr "最初に解く"
+
+msgid "Whose submissions"
+msgstr "誰の提出か"
+
+msgid "Everyone"
+msgstr "全員"
+
+msgid "Mine"
+msgstr "自分"
+
+msgid "No submissions match these filters."
+msgstr "条件に合う提出がありません。"
+
+msgid "Filter"
+msgstr "絞り込み"
+
+msgid "Show"
+msgstr "表示"
+
+msgid "Program"
+msgstr "プログラム"
+
+msgid "Change it and submit again"
+msgstr "直してもう一度提出"
+
+msgid "Read the input, then print only what the exercise asks for."
+msgstr "入力を読み込み、問題で求められたものだけを出力します。"
+
+msgid "Exercises tried"
+msgstr "取り組んだ問題"
+
+msgid "Who sees your name"
+msgstr "名前の公開"
+
+msgid ""
+"Everyone can see your username in the ranking and next to the results of "
+"your submissions. Only you can see your programs."
+msgstr "ユーザー名は、ランキングと提出結果の横で全員に表示されます。プログラムを見られるのはあなただけです。"
+
+msgid "You are not in the ranking, and your submissions carry no name."
+msgstr "ランキングには表示されず、提出にも名前は出ません。"
+
+msgid ""
+"Changes the whole site. On an exercise you can also pick another language "
+"for the exercise alone."
+msgstr "サイト全体の言語が変わります。問題のページでは、問題文だけを別の言語で表示することもできます。"

@@ -1,66 +1,62 @@
 {% extends "base.html" %}
 {% load i18n static %}
 
-{% block title %}{% trans "Your submissions" %} | Trellis{% endblock %}
+{% block title %}{% if filters.mine %}{% trans "Your submissions" %}{% else %}{% trans "Submissions" %}{% endif %} | Trellis{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'css/coding.css' %}">{% endblock %}
 {% block body_class %}coding-list-page{% endblock %}
 {% block navbar %}{% include "components/navbar.html" with nav="submissions" %}{% endblock %}
 
 {% block content %}
-<header class="oj-title"><h1>{% trans "Your submissions" %}</h1></header>
-{% include "coding_quiz/_save_note.html" with show=total %}
+<header class="oj-title">
+  <h1>{% trans "Submissions" %}{% if problem %}: <a href="{% url 'coding_quiz:exercise' problem.id %}">{{ title }}</a>{% endif %}</h1>
+  <nav class="oj-switch" aria-label="{% trans 'Whose submissions' %}">
+    <a href="?{{ all_query }}"{% if not filters.mine %} aria-current="true"{% endif %}>{% trans "Everyone" %}</a>
+    <a href="?{{ mine_query }}"{% if filters.mine %} aria-current="true"{% endif %}>{% trans "Mine" %}</a>
+  </nav>
+</header>
+{% if filters.mine %}{% include "coding_quiz/_save_note.html" with show=total %}{% endif %}
 
 <div class="oj-layout">
-  <section aria-label="{% trans 'Your submissions' %}">
+  <section aria-label="{% trans 'Submissions' %}">
     {% if rows %}
     {% include "coding_quiz/_pages.html" %}
-    <div class="oj-table-wrap">
-      <table class="oj-table">
-        <thead>
-          <tr>
-            <th scope="col" class="oj-num">#</th>
-            <th scope="col">{% trans "Exercise" %}</th>
-            <th scope="col">{% trans "Result" %}</th>
-            <th scope="col" class="oj-num oj-wide">{% trans "Tests" %}</th>
-            <th scope="col" class="oj-num">{% trans "Points" %}</th>
-            <th scope="col" class="oj-when">{% trans "Submitted" %}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for row in rows %}
-          <tr>
-            <td class="oj-num"><a href="{% url 'coding_quiz:submission_detail' row.attempt.pk %}" aria-label="{% trans 'Open submission' %} {{ row.attempt.pk }}: {{ row.exercise.activity.title }}">{{ row.attempt.pk|stringformat:"d" }}</a></td>
-            <td><a href="{% url 'coding_quiz:exercise_detail' row.exercise.slug %}">{{ row.exercise.activity.title }}</a></td>
-            <td><span class="oj-result{% if row.passed %} is-passed{% elif row.score %} is-failed{% endif %}">{{ row.label }}</span></td>
-            <td class="oj-num oj-wide">{% if row.score %}{{ row.score.0 }}/{{ row.score.1 }}{% else %}–{% endif %}</td>
-            <td class="oj-num">{% if row.score %}{{ row.points|floatformat:2 }}{% else %}–{% endif %}</td>
-            <td class="oj-when"><time datetime="{{ row.attempt.created_at|date:'c' }}" data-local>{{ row.attempt.created_at|date:"Y-m-d H:i" }} UTC</time></td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
+    {% include "coding_quiz/_rows.html" with show=columns %}
     {% else %}
     <div class="oj-table-wrap oj-nothing">
-      <p>{% trans "Nothing submitted yet. Every submission is kept here with the number of tests it passed." %}</p>
-      <p><a class="ide-button" href="{% url 'coding_quiz:home' %}">{% trans "Choose an exercise" %}</a></p>
+      <p>{% if filters.verdict or filters.language %}{% trans "No submissions match these filters." %}{% else %}{% trans "Nothing submitted yet. Every submission is kept here with its result and program." %}{% endif %}</p>
+      <p><a class="ide-button" href="{% if problem %}{% url 'coding_quiz:exercise' problem.id %}{% else %}{% url 'coding_quiz:home' %}{% endif %}">{% if problem %}{% trans "Open the exercise" %}{% else %}{% trans "Choose an exercise" %}{% endif %}</a></p>
     </div>
     {% endif %}
   </section>
 
-  {% if total %}
   <aside class="oj-side">
+    <form class="oj-box" method="get">
+      <h2>{% trans "Filter" %}</h2>
+      <div class="oj-box-body">
+        {% if filters.mine %}<input type="hidden" name="mine" value="1">{% endif %}
+        {% if problem %}<input type="hidden" name="problem" value="{{ problem.id }}">{% endif %}
+        {% if filters.verdict %}<input type="hidden" name="verdict" value="{{ filters.verdict }}">{% endif %}
+        <label>{% trans "Programming language" %}
+          <select name="language">
+            <option value="">{% trans "All" %}</option>
+            {% for code, language in languages.items %}<option value="{{ code }}"{% if code == filters.language %} selected{% endif %}>{{ language.name }}</option>{% endfor %}
+          </select>
+        </label>
+        <div class="oj-actions"><button type="submit">{% trans "Show" %}</button></div>
+      </div>
+    </form>
+    {% if verdicts %}
     <nav class="oj-box" aria-labelledby="results">
       <h2 id="results">{% trans "Results" %}</h2>
       <ul class="oj-box-body oj-counts">
-        <li><a href="{% url 'coding_quiz:submissions' %}"{% if not result %} aria-current="true"{% endif %}>{% trans "All" %}</a><span>{{ total }}</span></li>
-        {% for item in result_counts %}
-        <li><a href="?result={{ item.status }}"{% if item.status == result %} aria-current="true"{% endif %}>{{ item.label }}</a><span>{{ item.count }}</span></li>
+        <li><a href="?{{ every_verdict_query }}"{% if not filters.verdict %} aria-current="true"{% endif %}>{% trans "All" %}</a><span>{{ total }}</span></li>
+        {% for item in verdicts %}
+        <li><a href="?{{ item.query }}"{% if item.code == filters.verdict %} aria-current="true"{% endif %}><span class="oj-verdict is-{{ item.code }}">{{ item.code }}</span> {{ item.label }}</a><span>{{ item.count }}</span></li>
         {% endfor %}
       </ul>
     </nav>
+    {% endif %}
   </aside>
-  {% endif %}
 </div>
 <script src="{% static 'js/local-times.js' %}"></script>
 {% endblock %}

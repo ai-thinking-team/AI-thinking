@@ -1,0 +1,33 @@
+{% load coding i18n %}{% comment %}Submissions as a table. `show` names extra columns: exercise, who, place. Without it the table is small.{% endcomment %}
+<div class="oj-table-wrap">
+  <table class="oj-table">
+    <thead>
+      <tr>
+        {% if 'place' in show %}<th scope="col" class="oj-num">{% trans "Rank" %}</th>{% else %}<th scope="col" class="oj-num">#</th>{% endif %}
+        {% if 'exercise' in show %}<th scope="col">{% trans "Exercise" %}</th>{% endif %}
+        {% if 'who' in show %}<th scope="col">{% trans "Learner" %}</th>{% endif %}
+        <th scope="col" class="oj-num">{% trans "Result" %}</th>
+        <th scope="col" class="oj-num">{% trans "Points" %}</th>
+        <th scope="col" class="oj-num oj-wide">{% trans "Language" %}</th>
+        <th scope="col" class="oj-num oj-wide">{% trans "Time" %}</th>
+        {% if show is not None %}<th scope="col" class="oj-num oj-wide">{% trans "Memory" %}</th>{% endif %}
+        <th scope="col" class="oj-when">{% trans "Submitted" %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}{% with submission=row.submission %}
+      <tr{% if row.own and 'who' in show %} class="is-own"{% endif %}>
+        <td class="oj-num">{% if 'place' in show %}{{ forloop.counter }}{% elif row.own %}<a href="{% url 'coding_quiz:submission' submission.pk %}">{{ submission.pk|stringformat:"d" }}</a>{% else %}{{ submission.pk|stringformat:"d" }}{% endif %}</td>
+        {% if 'exercise' in show %}<td>{% if row.problem %}<a href="{% url 'coding_quiz:exercise' submission.problem %}">{{ row.title }}</a>{% else %}{{ row.title }}{% endif %}</td>{% endif %}
+        {% if 'who' in show %}<td class="oj-name">{{ row.who }}{% if row.own %} <span class="oj-type">{% trans "You" %}</span>{% endif %}</td>{% endif %}
+        <td class="oj-num">{% if row.own %}<a href="{% url 'coding_quiz:submission' submission.pk %}">{% include "coding_quiz/_verdict.html" %}</a>{% else %}{% include "coding_quiz/_verdict.html" %}{% endif %}</td>
+        <td class="oj-num">{% if submission.total %}{{ submission.points|floatformat:2 }}{% else %}–{% endif %}</td>
+        <td class="oj-num oj-wide">{{ row.language }}</td>
+        <td class="oj-num oj-wide">{% if submission.time_ms is None %}–{% else %}{{ submission.time_ms }} ms{% endif %}</td>
+        {% if show is not None %}<td class="oj-num oj-wide">{% if submission.memory_kb %}{{ submission.memory_kb|memory }}{% else %}–{% endif %}</td>{% endif %}
+        <td class="oj-when"><time datetime="{{ submission.created_at|date:'c' }}" data-local>{{ submission.created_at|date:"Y-m-d H:i" }} UTC</time></td>
+      </tr>
+      {% endwith %}{% endfor %}
+    </tbody>
+  </table>
+</div>

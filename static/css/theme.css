@@ -97,21 +97,13 @@
 :where([data-theme="dark"]) .navbar-brand img { filter: brightness(2.1) saturate(.85); }
 :where([data-theme="dark"]) .settings-open, :where([data-theme="dark"]) .settings-close { background: transparent; }
 :where([data-theme="dark"]) .settings-open:hover, :where([data-theme="dark"]) .settings-open:focus-visible { background: var(--color-muted); }
-:where([data-theme="dark"]) button,
-:where([data-theme="dark"]) .button-link,
-:where([data-theme="dark"]) .workflow li.current { background: var(--dark-brand); }
+:where([data-theme="dark"]) button { background: var(--dark-brand); }
 :where([data-theme="dark"]) button:hover,
-:where([data-theme="dark"]) button:focus-visible,
-:where([data-theme="dark"]) .button-link:hover,
-:where([data-theme="dark"]) .button-link:focus-visible { background: var(--dark-brand-hover); }
+:where([data-theme="dark"]) button:focus-visible { background: var(--dark-brand-hover); }
 :where([data-theme="dark"]) .button-secondary { background: #57534e; }
-:where([data-theme="dark"]) .button-link.button-secondary:hover,
-:where([data-theme="dark"]) .button-link.button-secondary:focus-visible { background: #44403c; }
-:where([data-theme="dark"]) .workflow li.current span { color: var(--dark-brand); }
 :where([data-theme="dark"]) .skip-link { background: var(--color-surface); }
 
 /* ---- Dark theme: neutral surfaces ---- */
-:where([data-theme="dark"]) .interaction-entry { background: var(--color-muted); border-color: var(--color-border); }
 :where([data-theme="dark"]) input:focus,
 :where([data-theme="dark"]) textarea:focus,
 :where([data-theme="dark"]) select:focus { background: var(--color-surface); }
@@ -120,35 +112,15 @@
 
 /* ---- Dark theme: muted text ---- */
 :where([data-theme="dark"]) label { color: var(--color-fg); }
-:where([data-theme="dark"]) .eyebrow { color: var(--color-muted-fg); }
 
 /* ---- Dark theme: status tints ---- */
-:where([data-theme="dark"]) .badge-success,
-:where([data-theme="dark"]) .badge.badge-success,
-:where([data-theme="dark"]) .workflow li.complete,
 :where([data-theme="dark"]) .message.success { background: var(--dark-green); border-color: #2f6b45; }
-:where([data-theme="dark"]) .badge-success,
-:where([data-theme="dark"]) .badge.badge-success,
-:where([data-theme="dark"]) .workflow li.complete { color: #86efac; }
-
-:where([data-theme="dark"]) .badge-warning,
-:where([data-theme="dark"]) .badge.badge-warning,
-:where([data-theme="dark"]) .badge.badge-fallback,
-:where([data-theme="dark"]) .evidence-callout-review,
-:where([data-theme="dark"]) .hint-history { background: var(--dark-amber); border-color: #8a6a1f; }
-:where([data-theme="dark"]) .badge-warning,
-:where([data-theme="dark"]) .badge.badge-warning,
-:where([data-theme="dark"]) .badge.badge-fallback { color: #fcd34d; }
 
 :where([data-theme="dark"]) .form-field-error,
-:where([data-theme="dark"]) .error-summary,
-:where([data-theme="dark"]) .badge.badge-danger { background: var(--dark-red); border-color: #7f3434; }
+:where([data-theme="dark"]) .error-summary { background: var(--dark-red); border-color: #7f3434; }
 :where([data-theme="dark"]) .form-field-error textarea,
 :where([data-theme="dark"]) .form-field-error input,
 :where([data-theme="dark"]) .form-field-error select { background: var(--color-surface); }
 :where([data-theme="dark"]) .error-summary { color: #fca5a5; }
 
-:where([data-theme="dark"]) .message:not(.success),
-:where([data-theme="dark"]) .question,
-:where([data-theme="dark"]) .locked-note,
-:where([data-theme="dark"]) .badge.badge-ai { background: var(--dark-indigo); border-color: #4a4f8a; }
+:where([data-theme="dark"]) .message:not(.success) { background: var(--dark-indigo); border-color: #4a4f8a; }

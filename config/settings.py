@@ -278,20 +278,25 @@ if env_bool('DJANGO_TRUST_PROXY_HEADERS', running_on_render):
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-CODE_RUNNER_URL = os.environ.get(
-    'CODE_RUNNER_URL',
-    '' if IS_PRODUCTION else 'http://127.0.0.1:8765',
-)
+# Optional: a server of your own that runs programs in containers (see runner_service). Without it
+# they run in the learner's browser.
+CODE_RUNNER_URL = os.environ.get('CODE_RUNNER_URL', '').strip()
 CODE_RUNNER_AUTH_TOKEN = os.environ.get('CODE_RUNNER_AUTH_TOKEN', '')
 CODE_RUNNER_REQUIRED = env_bool('CODE_RUNNER_REQUIRED', IS_PRODUCTION)
 CODE_RUNNER_TIMEOUT_SECONDS = int(os.environ.get('CODE_RUNNER_TIMEOUT_SECONDS', '40'))
 CODE_RUNNER_AUTOSTART = env_bool('CODE_RUNNER_AUTOSTART', not IS_PRODUCTION)
 CODE_RUNNER_AUTOSTART_TIMEOUT_SECONDS = int(os.environ.get('CODE_RUNNER_AUTOSTART_TIMEOUT_SECONDS', '75'))
-# Python for the learner's own browser (Pyodide). It powers "Run" everywhere, and grading
-# where no isolated runner is configured. Must end with a slash.
-BROWSER_PYTHON_URL = os.environ.get(
-    'BROWSER_PYTHON_URL', 'https://cdn.jsdelivr.net/npm/pyodide@314.0.8/',
-)
+# What runs programs in the learner's own browser: Clang for C and C++, a Java compiler with its runtime,
+# and Python (Pyodide). It powers "Run" everywhere, and grading where no isolated runner is configured.
+# Every address must end with a slash.
+BROWSER_TOOLS = {
+    'c': os.environ.get('BROWSER_C_URL')
+    or 'https://cdn.jsdelivr.net/npm/@yowasp/clang@22.0.0-git20695-13/',
+    'java': os.environ.get('BROWSER_JAVA_URL')
+    or 'https://cdn.jsdelivr.net/npm/@live-codes/java-wasm@0.1.0/',
+    'python': os.environ.get('BROWSER_PYTHON_URL')
+    or 'https://cdn.jsdelivr.net/npm/pyodide@314.0.8/',
+}
 if IS_PRODUCTION and CODE_RUNNER_REQUIRED:
     CODE_RUNNER_URL = require_env('CODE_RUNNER_URL')
     CODE_RUNNER_AUTH_TOKEN = require_env('CODE_RUNNER_AUTH_TOKEN')
@@ -338,7 +343,6 @@ GROQ_TIMEOUT_SECONDS = int(os.environ.get('GROQ_TIMEOUT_SECONDS', '30'))
 if 'test' in sys.argv:
     AI_PROVIDER_CLASS = ''
     CODE_RUNNER_URL = ''
-    CODE_RUNNER_GATEWAY_CLASS = ''
     CODE_RUNNER_AUTOSTART = False
 
 

@@ -1,7 +1,23 @@
+"""Work that learners did in the first version of Coding.
+
+Nothing writes to these tables any more. They stay because deleting them would delete that work;
+an account that is deleted takes its records here along.
+"""
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
-from .state_machine import WorkflowState
+
+class WorkflowState(models.TextChoices):
+    TOPIC_SELECTED = 'TOPIC_SELECTED', 'Topic selected'
+    DIAGNOSTIC_QUIZ = 'DIAGNOSTIC_QUIZ', 'Diagnostic quiz'
+    FIRST_ATTEMPT = 'FIRST_ATTEMPT', 'First attempt'
+    RESPONSE_EVALUATION = 'RESPONSE_EVALUATION', 'Response evaluation'
+    DIAGNOSIS = 'DIAGNOSIS', 'Diagnosis'
+    GUIDED_REVISION = 'GUIDED_REVISION', 'Guided revision'
+    TEACH_BACK = 'TEACH_BACK', 'Teach-Back'
+    TRANSFER_TASK = 'TRANSFER_TASK', 'Transfer task'
+    MASTERED = 'MASTERED', 'Mastered'
+    NEEDS_REVIEW = 'NEEDS_REVIEW', 'Needs review'
 
 
 class Subject(models.Model):

@@ -16,6 +16,11 @@
     });
   });
 
+  // The exercises follow the new language too, until the learner picks another one on an exercise.
+  dialog.querySelector('form').addEventListener('submit', () => {
+    document.cookie = 'trellis_statement=; path=/; max-age=0; samesite=lax';
+  });
+
   openButton.hidden = false;
   openButton.addEventListener('click', () => dialog.showModal());
   document.getElementById('settings-close').addEventListener('click', () => dialog.close());

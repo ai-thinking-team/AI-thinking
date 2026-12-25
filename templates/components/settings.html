@@ -30,7 +30,7 @@
         <button type="submit" name="language" value="{{ code }}" lang="{{ code }}"{% if code == LANGUAGE_CODE %} aria-current="true"{% endif %}>{{ name }}</button>
         {% endfor %}
       </div>
-      <p class="settings-note">{% trans "Changes menus, buttons and instructions. The exercises themselves may stay in English." %}</p>
+      <p class="settings-note">{% trans "Changes the whole site. On an exercise you can also pick another language for the exercise alone." %}</p>
     </form>
 
     <fieldset class="settings-group">

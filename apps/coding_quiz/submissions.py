@@ -1,44 +1,72 @@
-"""A learner's own submissions across all exercises, newest first."""
-from collections import Counter
+"""Lists of submissions. Everyone sees the results; only the author sees the program."""
+from django.contrib.auth import get_user_model
+from django.db.models import Count, F
+from django.utils.translation import gettext as _
 
-from apps.code_runner.runner import ExecutionStatus
-from apps.learning_core.models import LearnerAttempt
+from apps.accounts.learners import ACCOUNT_PREFIX, account_key
+from apps.code_runner.languages import LANGUAGES
 
-from .exercise_list import points
-from .services import EXECUTION_STATUS_FEEDBACK, execution_status_feedback
+from . import problems
+from .models import Submission
 
 PAGE_SIZE = 30
+BEST_COUNT = 50
 
 
-def learner_submissions(learner):
-    if not learner:
-        return LearnerAttempt.objects.none()
-    return LearnerAttempt.objects.filter(
-        learning_session__browser_session_key=learner,
-        learning_session__activity__coding_exercise__isnull=False,
-    ).select_related(
-        'learning_session__activity__coding_exercise', 'learning_session__activity__concept__topic',
-    ).order_by('-created_at', '-pk')
+def public_accounts():
+    """Accounts whose name everyone may see."""
+    return get_user_model().objects.filter(is_active=True).exclude(profile__in_ranking=False)
 
 
-def result_counts(submissions):
-    """[{'status', 'label', 'count'}] for the results that occur, in the order of the feedback table."""
-    counts = Counter(submissions.order_by().values_list('evaluation__status', flat=True))
+def _names(learners):
+    ids = [learner.removeprefix(ACCOUNT_PREFIX) for learner in learners if learner.startswith(ACCOUNT_PREFIX)]
+    return {
+        account_key(user_id): name
+        for user_id, name in public_accounts().filter(pk__in=ids).values_list('pk', 'username')
+    }
+
+
+def submission_rows(submissions, *, learner, language):
+    """What a table shows of these submissions; titles in the given language."""
+    submissions = list(submissions)
+    names = _names({submission.learner for submission in submissions})
+    rows = []
+    for submission in submissions:
+        problem = problems.find(submission.problem)
+        account = submission.learner.startswith(ACCOUNT_PREFIX)
+        rows.append({
+            'submission': submission,
+            'own': submission.learner == learner,
+            'who': names.get(submission.learner) or (_('Anonymous') if account else _('Guest')),
+            # An exercise that has been taken out keeps its id.
+            'title': problem.texts[language]['title'] if problem else submission.problem,
+            'problem': problem,
+            'language': language_name(submission.language),
+        })
+    return rows
+
+
+def language_name(code):
+    return LANGUAGES[code].name if code in LANGUAGES else code
+
+
+def verdict_counts(submissions):
+    """[{'code', 'label', 'count'}] of the verdicts that occur."""
+    counts = dict(submissions.order_by().values_list('verdict').annotate(Count('pk')))
     return [
-        {'status': status, 'label': label, 'count': counts[status]}
-        for status, (label, _guidance) in EXECUTION_STATUS_FEEDBACK.items() if counts[status]
+        {'code': code, 'label': label, 'count': counts[code]}
+        for code, label in Submission.Verdict.choices if code in counts
     ]
 
 
-def submission_row(attempt):
-    evaluation = attempt.evaluation
-    passed, total = evaluation.get('passed_tests'), evaluation.get('total_tests')
-    return {
-        'attempt': attempt,
-        'exercise': attempt.learning_session.activity.coding_exercise,
-        'label': execution_status_feedback(evaluation.get('status'))['label'],
-        'passed': evaluation.get('status') == ExecutionStatus.PASSED.value,
-        # Missing when the code was never judged.
-        'score': (passed, total) if total else None,
-        'points': points((passed, total)) if total else None,
-    }
+def best_submissions(problem_id):
+    """The fastest accepted submission of every learner, fastest first."""
+    best = {}
+    accepted = Submission.objects.filter(
+        problem=problem_id, verdict=Submission.Verdict.ACCEPTED,
+    ).defer('source', 'cases').order_by(F('time_ms').asc(nulls_last=True), 'pk')
+    for submission in accepted.iterator():
+        best.setdefault(submission.learner, submission)
+        if len(best) == BEST_COUNT:
+            break
+    return list(best.values())

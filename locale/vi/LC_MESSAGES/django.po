@@ -5,35 +5,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "Mastered"
-msgstr "Đã thành thạo"
-
 msgid "Skip to main content"
 msgstr "Bỏ qua đến nội dung chính"
 
 msgid "Primary navigation"
 msgstr "Điều hướng chính"
 
-msgid "Home"
-msgstr "Trang chủ"
-
 msgid "Progress"
 msgstr "Tiến độ"
-
-msgid "Not started yet"
-msgstr "Chưa bắt đầu"
-
-msgid "Coding"
-msgstr "Lập trình"
-
-msgid "Languages"
-msgstr "Ngoại ngữ"
-
-msgid "Needs review"
-msgstr "Cần ôn lại"
-
-msgid "In progress"
-msgstr "Đang học"
 
 msgid "Settings"
 msgstr "Cài đặt"
@@ -98,20 +77,8 @@ msgstr "Nhóm"
 msgid "Level"
 msgstr "Độ khó"
 
-msgid "Beginner"
-msgstr "Cơ bản"
-
 msgid "Status"
 msgstr "Trạng thái"
-
-msgid "Completed"
-msgstr "Đã hoàn thành"
-
-msgid "Share of judged submissions that passed"
-msgstr "Tỉ lệ bài nộp được chấm là đúng"
-
-msgid "Learners who passed"
-msgstr "Số người đã làm đúng"
 
 msgid "No exercises match these filters."
 msgstr "Không có bài nào khớp với bộ lọc."
@@ -143,14 +110,8 @@ msgstr "Ngẫu nhiên"
 msgid "Featured exercises"
 msgstr "Những bài tập nổi bật"
 
-msgid "AI Coach"
-msgstr "Trợ lý AI"
-
 msgid "Problem"
 msgstr "Đề bài"
-
-msgid "Your work"
-msgstr "Bài làm của bạn"
 
 msgid "Resize panes"
 msgstr "Chỉnh độ rộng hai bên"
@@ -158,56 +119,11 @@ msgstr "Chỉnh độ rộng hai bên"
 msgid "Tab indents. Press Esc, then Tab, to leave the editor."
 msgstr "Phím Tab để thụt lề. Bấm Esc rồi Tab để ra khỏi khung code."
 
-msgid "Write code"
-msgstr "Viết code"
-
-msgid "Fix it with the AI coach"
-msgstr "Sửa cùng AI"
-
-msgid "Explain it"
-msgstr "Giải thích lại"
-
-msgid "Steps"
-msgstr "Các bước"
-
-msgid "Start again"
-msgstr "Làm lại từ đầu"
-
 msgid "AI coach"
 msgstr "Gia sư AI"
 
-msgid "Solution"
-msgstr "Lời giải"
-
-msgid ""
-"Read it, close it, then write the code again yourself. The editor starts "
-"empty on purpose."
-msgstr ""
-"Đọc hiểu, đóng lại, rồi tự viết lại code. Khung code được xóa về ban đầu là "
-"có chủ ý."
-
-msgid "Show the solution"
-msgstr "Xem lời giải"
-
 msgid "Give me a hint"
 msgstr "Cho tôi một gợi ý"
-
-#, python-format
-msgid ""
-"%(used)s of 4 hints used. Each new hint opens after you change your code and"
-" submit again."
-msgstr ""
-"Đã dùng %(used)s/4 gợi ý. Gợi ý tiếp theo mở ra sau khi bạn sửa code và nộp "
-"lại."
-
-msgid "Challenge"
-msgstr "Thử thách"
-
-msgid ""
-"Same idea, new task. No hints here: this shows what you can do on your own."
-msgstr ""
-"Cùng một ý tưởng, bài mới. Ở đây không có gợi ý, để bạn biết mình tự làm "
-"được đến đâu."
 
 msgid "Example"
 msgstr "Ví dụ"
@@ -216,294 +132,35 @@ msgid "Your submissions"
 msgstr "Bài nộp của bạn"
 
 msgid "Expected"
-msgstr "Kết quả đúng"
-
-msgid "Your result"
-msgstr "Kết quả của bạn"
+msgstr "Output đúng"
 
 msgid "Submit"
 msgstr "Nộp bài"
 
-msgid "Submit challenge"
-msgstr "Nộp thử thách"
-
-msgid "Why does your code work?"
-msgstr "Vì sao code của bạn chạy đúng?"
-
-msgid ""
-"Explain it in one to three sentences, as if to a classmate: what happens to "
-"one value, step by step?"
-msgstr ""
-"Giải thích trong 1–3 câu như đang nói với bạn cùng lớp: một giá trị được xử "
-"lý qua từng bước thế nào?"
-
 msgid "Check my explanation"
 msgstr "Kiểm tra lời giải thích"
-
-msgid "Exercise solved"
-msgstr "Đã giải xong"
-
-msgid "Your code works. Compare your explanation with this one:"
-msgstr ""
-"Code của bạn chạy đúng. Hãy so lời giải thích của bạn với lời giải thích "
-"này:"
-
-msgid "Challenge passed: you can use this idea on your own."
-msgstr "Vượt qua thử thách: bạn đã tự áp dụng được ý tưởng này."
-
-msgid "Challenge not passed yet."
-msgstr "Chưa vượt qua thử thách."
-
-msgid ""
-"Want to be sure it stuck? Try the same idea on a new task, without hints."
-msgstr ""
-"Muốn chắc là mình đã nhớ? Hãy thử ý tưởng này với một bài mới, không có gợi "
-"ý."
-
-msgid "Take the challenge"
-msgstr "Làm thử thách"
-
-msgid "Choose another exercise"
-msgstr "Chọn bài khác"
-
-msgid "See everything you did"
-msgstr "Xem lại toàn bộ quá trình làm bài"
-
-msgid "Starting Python… the first time takes a few seconds."
-msgstr "Đang khởi động Python… lần đầu mất vài giây."
-
-msgid "Running…"
-msgstr "Đang chạy…"
-
-msgid ""
-"Python could not start in this browser. Check your connection and reload the"
-" page. You can still submit to save your code."
-msgstr ""
-"Không khởi động được Python trong trình duyệt này. Hãy kiểm tra mạng rồi tải"
-" lại trang. Bạn vẫn có thể nộp để lưu code."
-
-msgid "Works for the example. Submit to run every test."
-msgstr "Đúng với ví dụ. Nộp bài để chạy mọi test."
-
-msgid "Does not match the example yet."
-msgstr "Chưa khớp với ví dụ."
 
 msgid "Input"
 msgstr "Input"
 
-msgid "Printed output"
-msgstr "Nội dung in ra"
-
-msgid "The code did not finish. Look for a loop that never ends."
-msgstr "Code chạy mãi không dừng. Hãy tìm vòng lặp không có điểm kết thúc."
-
-msgid "Define this function first:"
-msgstr "Hãy định nghĩa hàm này trước:"
-
-msgid "Submitting…"
-msgstr "Đang nộp…"
-
-msgid "Note your idea (optional)"
-msgstr "Ghi lại ý tưởng (không bắt buộc)"
-
-msgid "Run"
-msgstr "Chạy thử"
-
 msgid "Please review the form."
 msgstr "Vui lòng xem lại phần đã nhập."
-
-msgid "This field is required."
-msgstr "Vui lòng điền mục này."
-
-msgid "Python code"
-msgstr "Code Python"
-
-msgid "Your idea in one or two sentences (optional)"
-msgstr "Ý tưởng của bạn trong một hai câu (không bắt buộc)"
-
-msgid "Your explanation"
-msgstr "Lời giải thích của bạn"
-
-msgid "Your code is saved but could not be checked. You can submit it again."
-msgstr "Code đã được lưu nhưng chưa chấm được. Bạn có thể nộp lại."
-
-msgid "Passed"
-msgstr "Đã đạt"
-
-msgid "Every test passed."
-msgstr "Đã qua mọi test."
-
-msgid "Output mismatch"
-msgstr "Sai kết quả"
-
-msgid ""
-"The result is not what the test expects. Follow one small input through your"
-" code by hand."
-msgstr "Kết quả chưa giống yêu cầu. Hãy tự lần theo code với một đầu vào nhỏ."
-
-msgid "Logic or boundary error"
-msgstr "Lỗi logic hoặc trường hợp biên"
-
-msgid ""
-"The example works, but another case does not. Try an empty, zero or very "
-"small input."
-msgstr ""
-"Đúng với ví dụ nhưng sai ở trường hợp khác. Hãy thử đầu vào rỗng, số 0 hoặc "
-"rất nhỏ."
-
-msgid "Tests did not pass"
-msgstr "Chưa qua test"
-
-msgid "Compare the expected result with yours, then change one thing."
-msgstr "So kết quả đúng với kết quả của bạn, rồi sửa từng chỗ một."
-
-msgid "Syntax error"
-msgstr "Lỗi cú pháp"
-
-msgid ""
-"Python could not read the code. Check brackets, colons and indentation on "
-"that line."
-msgstr ""
-"Python không đọc được code. Hãy kiểm tra dấu ngoặc, dấu hai chấm và thụt lề "
-"ở dòng đó."
 
 msgid "Runtime error"
 msgstr "Lỗi khi chạy"
 
-msgid ""
-"The code stopped while running. Read the error name: it tells you what went "
-"wrong."
-msgstr "Code bị dừng giữa chừng. Hãy đọc tên lỗi, nó cho biết sai ở đâu."
-
-msgid "Timed out"
-msgstr "Quá thời gian"
-
-msgid "Runner error"
-msgstr "Lỗi hệ thống chấm"
-
-msgid ""
-"The code is saved, but the checking service did not answer. Submit it again."
-msgstr "Code đã được lưu nhưng hệ thống chấm không trả lời. Hãy nộp lại."
-
-msgid "Not executed"
-msgstr "Chưa chạy"
-
-msgid ""
-"The code is saved but was not checked. Check your connection, reload the "
-"page and submit again."
-msgstr ""
-"Code đã được lưu nhưng chưa được chấm. Hãy kiểm tra mạng, tải lại trang rồi "
-"nộp lại."
-
-msgid ""
-"Changes menus, buttons and instructions. The exercises themselves may stay "
-"in English."
-msgstr ""
-"Đổi ngôn ngữ của menu, nút bấm và phần hướng dẫn. Nội dung bài tập có thể "
-"vẫn là tiếng Anh."
-
-msgid "Listen"
-msgstr "Nghe"
-
-msgid "Quiz"
-msgstr "Trắc nghiệm"
-
 msgid "optional"
 msgstr "không bắt buộc"
-
-msgid "verb"
-msgstr "động từ"
-
-msgid "phrase"
-msgstr "cụm từ"
-
-msgid "number"
-msgstr "số từ"
-
-msgid "Correct"
-msgstr "Đúng rồi"
-
-msgid "Next"
-msgstr "Tiếp"
-
-msgid "Check"
-msgstr "Kiểm tra"
-
-msgid "Start"
-msgstr "Bắt đầu"
-
-msgid "Continue"
-msgstr "Học tiếp"
-
-msgid "Delete"
-msgstr "Xóa"
-
-msgid "Word"
-msgstr "Từ"
-
-msgid "Note"
-msgstr "Ghi chú"
-
-msgid "Back"
-msgstr "Quay lại"
-
-msgid "English"
-msgstr "Tiếng Anh"
-
-msgid "Japanese"
-msgstr "Tiếng Nhật"
-
-msgid "Study notes"
-msgstr "Ôn thi từ slide"
-
-msgid "Text"
-msgstr "Văn bản"
-
-msgid "Open"
-msgstr "Mở"
-
-msgid "Function to write"
-msgstr "Hàm cần viết"
-
-msgid "Matching output"
-msgstr "Output tương ứng"
 
 #, python-format
 msgid "%(passed)s/%(total)s tests"
 msgstr "%(passed)s/%(total)s test"
 
-#, python-format
-msgid "%(passed)s/%(total)s tests passed"
-msgstr "Đúng %(passed)s/%(total)s test"
-
-#, python-format
-msgid ""
-"%(passed)s/%(total)s tests passed. One last step: explain why it works."
-msgstr ""
-"Đúng %(passed)s/%(total)s test. Còn một bước cuối: giải thích vì sao code "
-"chạy đúng."
-
-#, python-format
-msgid "Showing the latest %(shown)s of %(submission_count)s."
-msgstr ""
-"Đang hiện %(shown)s lần nộp gần nhất trong tổng số %(submission_count)s lần."
-
-msgid ""
-"Nothing submitted yet. Every submission is kept here with the number of "
-"tests it passed."
-msgstr "Chưa có lần nộp nào. Mỗi lần nộp sẽ được lưu ở đây kèm số test đúng."
-
 msgid "Test"
 msgstr "Test"
 
-msgid "hidden"
-msgstr "ẩn"
-
 msgid "not run"
 msgstr "chưa chạy"
-
-msgid "Not passed"
-msgstr "Chưa đúng"
 
 msgid "Log in"
 msgstr "Đăng nhập"
@@ -615,12 +272,6 @@ msgstr "Tài khoản tạo ngày %(date)s"
 msgid "Saved in this account"
 msgstr "Đã lưu trong tài khoản"
 
-msgid "Coding exercises tried"
-msgstr "Bài code đã làm"
-
-msgid "Code submissions"
-msgstr "Lần nộp code"
-
 msgid "Change password"
 msgstr "Đổi mật khẩu"
 
@@ -651,20 +302,11 @@ msgstr "Điểm"
 msgid "Solved"
 msgstr "Đã giải"
 
-msgid "Worth another look"
-msgstr "Nên xem lại"
-
 msgid "Submissions"
 msgstr "Bài nộp"
 
 msgid "Exercises you have submitted"
 msgstr "Các bài đã nộp"
-
-msgid "look at it again"
-msgstr "nên xem lại"
-
-msgid "Details"
-msgstr "Chi tiết"
 
 msgid ""
 "Nothing submitted yet. Your points appear here after the first submission."
@@ -702,14 +344,8 @@ msgstr "Kết quả"
 msgid "Results"
 msgstr "Kết quả"
 
-msgid "Tests"
-msgstr "Số test"
-
 msgid "Submitted"
 msgstr "Thời gian nộp"
-
-msgid "Open submission"
-msgstr "Mở bài nộp"
 
 msgid "Submission"
 msgstr "Bài nộp"
@@ -717,12 +353,6 @@ msgstr "Bài nộp"
 #, python-format
 msgid "%(points)s points"
 msgstr "%(points)s điểm"
-
-msgid "Code"
-msgstr "Mã đã nộp"
-
-msgid "Your idea"
-msgstr "Ý tưởng của bạn"
 
 msgid "Open the exercise"
 msgstr "Mở bài tập"
@@ -782,25 +412,379 @@ msgid "Find a learner"
 msgstr "Tìm người học"
 
 msgid ""
-"Everyone can see your username, points and number of solved exercises in the"
-" ranking."
+"Everyone can see your username in the ranking and in the list of "
+"submissions, so do not use your real name if you want to stay private. You "
+"can hide it later in your account."
 msgstr ""
-"Mọi người xem được tên đăng nhập, điểm và số bài đã giải của bạn trong bảng "
-"xếp hạng."
-
-msgid "You are not in the ranking."
-msgstr "Bạn không có trong bảng xếp hạng."
-
-msgid ""
-"The ranking shows your username to everyone, so do not use your real name if"
-" you want to stay private. You can hide it later in your account."
-msgstr ""
-"Bảng xếp hạng hiện tên đăng nhập cho mọi người xem, nên đừng dùng tên thật "
-"nếu bạn muốn giữ riêng tư. Bạn có thể ẩn tên sau trong trang tài khoản."
+"Mọi người thấy tên đăng nhập trong bảng xếp hạng và danh sách bài nộp, nên "
+"đừng dùng tên thật nếu bạn muốn giữ riêng tư. Sau này bạn có thể ẩn tên "
+"trong trang tài khoản."
 
 msgid "Time limit"
 msgstr "Giới hạn thời gian"
 
+msgid "Tried, not solved yet"
+msgstr "Đã thử, chưa giải được"
+
+msgid "Not solved yet"
+msgstr "Chưa giải được"
+
+msgid ""
+"Follow your program by hand with the first example it gets wrong: after "
+"which line does a value differ from what you expect?"
+msgstr ""
+"Hãy tự chạy tay chương trình với ví dụ đầu tiên bị sai: sau dòng nào thì có "
+"một giá trị khác với điều bạn mong đợi?"
+
+msgid ""
+"Read the first message of the compiler: which line does it name, and what "
+"does it expect there?"
+msgstr ""
+"Hãy đọc thông báo đầu tiên của trình biên dịch: nó chỉ vào dòng nào, và ở đó"
+" nó chờ thứ gì?"
+
+msgid ""
+"How many steps does your program take for the largest input that is allowed?"
+" Which of its loops could be shorter, or left out?"
+msgstr ""
+"Với input lớn nhất mà đề cho phép, chương trình của bạn chạy bao nhiêu bước?"
+" Vòng lặp nào có thể ngắn lại hoặc bỏ đi?"
+
+msgid ""
+"Which line can fail: a place outside the list, a division by zero, or input "
+"that arrives in another form than you read it?"
+msgstr ""
+"Dòng nào có thể gây lỗi: truy cập ngoài danh sách, chia cho 0, hay input có "
+"dạng khác với cách bạn đọc?"
+
+msgid ""
+"Which values does your program keep although it does not need them any more?"
+msgstr "Chương trình đang giữ những giá trị nào dù không còn cần đến nữa?"
+
+msgid "Which loop prints something, and when does it stop?"
+msgstr "Vòng lặp nào đang in ra, và khi nào nó dừng?"
+
+msgid ""
+"Your program is right for the examples. Which other inputs are allowed: the "
+"smallest, the largest, equal values, negative numbers? What does it print "
+"for them?"
+msgstr ""
+"Chương trình đã đúng với các ví dụ. Đề còn cho phép những input nào khác: "
+"nhỏ nhất, lớn nhất, các giá trị bằng nhau, số âm? Với chúng, chương trình in"
+" ra gì?"
+
+msgid "Accepted"
+msgstr "Kết quả đúng"
+
+msgid "Wrong answer"
+msgstr "Kết quả sai"
+
+msgid "Time limit exceeded"
+msgstr "Chạy quá thời gian"
+
+msgid "Memory limit exceeded"
+msgstr "Dùng quá bộ nhớ"
+
+msgid "Output limit exceeded"
+msgstr "In ra quá nhiều"
+
+msgid "Compile error"
+msgstr "Lỗi biên dịch"
+
+msgid "Not judged"
+msgstr "Chưa chấm được"
+
+msgid "A question"
+msgstr "Một câu hỏi"
+
+msgid "A hint"
+msgstr "Một gợi ý"
+
+msgid "The idea"
+msgstr "Ý tưởng"
+
+msgid "The solution"
+msgstr "Lời giải"
+
+msgid "Easy"
+msgstr "Dễ"
+
+msgid "Medium"
+msgstr "Trung bình"
+
+msgid "Hard"
+msgstr "Khó"
+
+msgid "Share of judged submissions that were accepted"
+msgstr "Tỉ lệ bài nộp được chấm là đúng"
+
+msgid "Learners who solved it"
+msgstr "Số người đã giải được"
+
+msgid ""
+"Downloading what {language} needs, about {size} MB. Only the first time "
+"takes long."
+msgstr "Đang tải bộ chạy {language}, khoảng {size} MB. Chỉ lần đầu mới lâu."
+
+msgid "Compiling…"
+msgstr "Đang biên dịch…"
+
+msgid "Test {number} of {total}…"
+msgstr "Đang chạy test {number}/{total}…"
+
+msgid "Saving…"
+msgstr "Đang lưu…"
+
+msgid "One moment…"
+msgstr "Chờ một chút…"
+
+msgid ""
+"{language} could not start in this browser. Check your connection and try "
+"again. Your program is kept here."
+msgstr ""
+"Không khởi động được {language} trên trình duyệt này. Hãy kiểm tra mạng rồi "
+"thử lại. Bài làm của bạn vẫn còn ở đây."
+
+msgid ""
+"That did not work. Check your connection, reload the page and try again. "
+"Your program is kept here."
+msgstr ""
+"Chưa gửi được. Hãy kiểm tra mạng, tải lại trang rồi thử lại. Bài làm của bạn"
+" vẫn còn ở đây."
+
+msgid "Write your program first."
+msgstr "Hãy viết chương trình trước đã."
+
+msgid "Right for every example. Submit to run all tests."
+msgstr "Đúng với mọi ví dụ. Hãy nộp bài để chạy hết các test."
+
+msgid "Not right for every example yet."
+msgstr "Vẫn còn ví dụ chưa đúng."
+
+msgid "The program could not be compiled."
+msgstr "Chương trình chưa biên dịch được."
+
+msgid "Your own input"
+msgstr "Input của bạn"
+
+msgid "Your output"
+msgstr "Output của bạn"
+
+msgid "(nothing)"
+msgstr "(không in gì)"
+
+msgid "Printed as an error"
+msgstr "In ra luồng lỗi (stderr)"
+
+msgid "Copied"
+msgstr "Đã chép"
+
+msgid "Finished"
+msgstr "Chạy xong"
+
+msgid "Anonymous"
+msgstr "Ẩn danh"
+
+msgid "Guest"
+msgstr "Khách"
+
+msgid "Show all of them"
+msgstr "Xem tất cả"
+
+msgid ""
+"Nothing submitted yet. Every submission is kept here with its result and "
+"program."
+msgstr ""
+"Chưa có bài nộp nào. Mỗi lần nộp được lưu ở đây cùng kết quả và chương "
+"trình."
+
+msgid "Help"
+msgstr "Trợ giúp"
+
+msgid "Why does it work?"
+msgstr "Vì sao chương trình chạy đúng?"
+
+msgid ""
+"The AI coach is not available, so compare your explanation with the idea of "
+"the model solution:"
+msgstr ""
+"Gia sư AI đang không dùng được, nên bạn hãy so lời giải thích của mình với ý"
+" tưởng của lời giải mẫu:"
+
+msgid ""
+"Explain it in one to three sentences, as if to a classmate. The AI coach "
+"tells you whether the main idea comes across."
+msgstr ""
+"Giải thích trong 1–3 câu như đang nói với bạn cùng lớp. Gia sư AI sẽ cho "
+"biết ý chính đã rõ chưa."
+
+msgid "Next exercise"
+msgstr "Bài tiếp theo"
+
+msgid "What does your program do, in one or two sentences? (optional)"
+msgstr "Chương trình của bạn làm gì, trong một hai câu? (không bắt buộc)"
+
+msgid "Help me find the mistake"
+msgstr "Giúp tôi tìm chỗ sai"
+
+msgid "Show me the idea"
+msgstr "Cho tôi xem ý tưởng"
+
+msgid "Show me the solution"
+msgstr "Cho tôi xem lời giải"
+
+msgid "Still to come:"
+msgstr "Bước tiếp theo:"
+
+msgid "It opens after you change your program and submit it again."
+msgstr "Bước này mở ra sau khi bạn sửa chương trình và nộp lại."
+
+msgid "Model solution"
+msgstr "Lời giải mẫu"
+
+msgid "Written in Python. Where does it differ from yours?"
+msgstr "Viết bằng Python. Nó khác bài của bạn ở chỗ nào?"
+
+msgid "Written in Python. Read it, close it, then write your own version."
+msgstr "Viết bằng Python. Hãy đọc hiểu, đóng lại, rồi tự viết bản của bạn."
+
 #, python-format
-msgid "%(seconds)s s per test"
-msgstr "%(seconds)s giây mỗi test"
+msgid "slowest test %(time)s ms"
+msgstr "test chậm nhất %(time)s ms"
+
+msgid ""
+"The program was saved, but nothing could run it just now. Submit it again in"
+" a few minutes."
+msgstr ""
+"Chương trình đã được lưu nhưng hiện chưa chấm được. Hãy nộp lại sau vài "
+"phút."
+
+msgid "Time"
+msgstr "Thời gian"
+
+msgid "Memory"
+msgstr "Bộ nhớ"
+
+msgid "Error"
+msgstr "Lỗi"
+
+msgid "Learner"
+msgstr "Người nộp"
+
+msgid "Tried"
+msgstr "Đã thử"
+
+msgid "Not tried yet"
+msgstr "Chưa làm"
+
+msgid "Language of the exercise"
+msgstr "Ngôn ngữ của đề bài"
+
+msgid "Memory limit"
+msgstr "Giới hạn bộ nhớ"
+
+msgid "Limits"
+msgstr "Giới hạn"
+
+msgid "Output"
+msgstr "Output"
+
+msgid "Copy"
+msgstr "Chép"
+
+msgid "Explanation"
+msgstr "Giải thích"
+
+msgid "All submissions"
+msgstr "Danh sách bài nộp"
+
+msgid "Best submissions"
+msgstr "Bài nộp tốt nhất"
+
+msgid "Your program"
+msgstr "Chương trình của bạn"
+
+msgid "Programming language"
+msgstr "Ngôn ngữ lập trình"
+
+msgid "Start over"
+msgstr "Viết lại từ đầu"
+
+msgid ""
+"Writing and running programs needs JavaScript. Turn it on for this site."
+msgstr ""
+"Viết và chạy chương trình cần có JavaScript. Hãy bật JavaScript cho trang "
+"web này."
+
+msgid "Use long long for large numbers: long holds only 32 bits here."
+msgstr "Với số lớn, hãy dùng long long: ở đây long chỉ có 32 bit."
+
+msgid "Try your own input"
+msgstr "Thử với input của bạn"
+
+msgid "Run the examples"
+msgstr "Chạy thử ví dụ"
+
+msgid ""
+"The fastest accepted submission of every learner. Times depend on the device"
+" the program ran on."
+msgstr ""
+"Bài nộp đúng chạy nhanh nhất của mỗi người. Thời gian còn tùy vào máy đã "
+"chạy chương trình."
+
+msgid "Nobody has solved this exercise yet."
+msgstr "Chưa ai giải được bài này."
+
+msgid "Be the first"
+msgstr "Hãy là người đầu tiên"
+
+msgid "Whose submissions"
+msgstr "Bài nộp của ai"
+
+msgid "Everyone"
+msgstr "Mọi người"
+
+msgid "Mine"
+msgstr "Của tôi"
+
+msgid "No submissions match these filters."
+msgstr "Không có bài nộp nào khớp với bộ lọc."
+
+msgid "Filter"
+msgstr "Lọc"
+
+msgid "Show"
+msgstr "Xem"
+
+msgid "Program"
+msgstr "Chương trình"
+
+msgid "Change it and submit again"
+msgstr "Sửa và nộp lại"
+
+msgid "Read the input, then print only what the exercise asks for."
+msgstr "Đọc input rồi chỉ in ra đúng thứ đề bài yêu cầu."
+
+msgid "Exercises tried"
+msgstr "Bài đã làm"
+
+msgid "Who sees your name"
+msgstr "Ai thấy tên của bạn"
+
+msgid ""
+"Everyone can see your username in the ranking and next to the results of "
+"your submissions. Only you can see your programs."
+msgstr ""
+"Mọi người thấy tên đăng nhập của bạn trong bảng xếp hạng và bên cạnh kết quả"
+" các bài nộp. Chỉ bạn xem được chương trình của mình."
+
+msgid "You are not in the ranking, and your submissions carry no name."
+msgstr ""
+"Bạn không có trong bảng xếp hạng, và các bài nộp của bạn không hiện tên."
+
+msgid ""
+"Changes the whole site. On an exercise you can also pick another language "
+"for the exercise alone."
+msgstr ""
+"Đổi ngôn ngữ của cả trang web. Ở trang làm bài, bạn còn chọn riêng được ngôn"
+" ngữ cho đề bài."

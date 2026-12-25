@@ -1,41 +1,27 @@
 from django import forms
-from django.utils.translation import gettext_lazy as _
+
+from apps.code_runner.languages import LANGUAGES
+
+MAX_SOURCE = 65_536
 
 
-class AccessibleForm(forms.Form):
-    """Associate server-side validation feedback with each rendered control."""
+class SubmitForm(forms.Form):
+    language = forms.ChoiceField(choices=[(code, code) for code in LANGUAGES])
+    source = forms.CharField(max_length=MAX_SOURCE, strip=False)
+    # What the learner's browser found out, unless an isolated runner does the work.
+    results = forms.CharField(required=False)
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        for field in self.fields.values():
-            field.error_messages['required'] = _('This field is required.')
-        if not self.is_bound:
-            return
-        for name in self.fields:
-            bound_field = self[name]
-            if bound_field.errors:
-                bound_field.field.widget.attrs.update({
-                    'aria-invalid': 'true',
-                    'aria-describedby': f'{bound_field.auto_id}_error',
-                })
+    def clean_source(self):
+        source = self.cleaned_data['source']
+        if not source.strip():
+            raise forms.ValidationError(self.fields['source'].error_messages['required'], code='required')
+        return source.replace('\r\n', '\n')
 
 
-class CodeForm(AccessibleForm):
-    source_code = forms.CharField(
-        label=_('Python code'),
-        widget=forms.Textarea(attrs={'rows': 12, 'spellcheck': 'false'}),
-    )
-    reasoning = forms.CharField(
-        label=_('Your idea in one or two sentences (optional)'),
-        required=False,
-        widget=forms.Textarea(attrs={'rows': 2}),
-    )
-    # Filled in by the page when Python runs in the learner's browser.
-    browser_results = forms.CharField(required=False, widget=forms.HiddenInput)
+class NoteForm(forms.Form):
+    """How the learner describes the program, for the coach."""
+    note = forms.CharField(required=False, max_length=1_000)
 
 
-class ExplainForm(AccessibleForm):
-    explanation = forms.CharField(
-        label=_('Your explanation'),
-        widget=forms.Textarea(attrs={'rows': 5}),
-    )
+class ExplanationForm(forms.Form):
+    text = forms.CharField(max_length=2_000)

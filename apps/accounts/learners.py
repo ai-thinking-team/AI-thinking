@@ -1,16 +1,13 @@
 """Whose work is whose.
 
-Learning records carry one text key, `browser_session_key`. Without an account
-it is the browser's session key; with one it is `user:<id>`, so the same work
-opens on every device. A session key never contains a colon.
+Submissions carry one text key, `learner`. Without an account it is the browser's session key;
+with one it is `user:<id>`, so the same work opens on every device. A session key never contains
+a colon.
 """
 import re
 
-from django.db import transaction
-from django.db.models import Exists, OuterRef
-from django.utils import timezone
-
-from apps.learning_core.models import LearnerAttempt, LearningSession
+from apps.coding_quiz.models import Submission
+from apps.learning_core.models import LearningSession
 
 
 ACCOUNT_PREFIX = 'user:'
@@ -36,42 +33,16 @@ def learner_key(request, *, create=False):
 
 
 def has_work(key):
-    return bool(key) and LearningSession.objects.filter(browser_session_key=key).exists()
+    return bool(key) and Submission.objects.filter(learner=key).exists()
 
 
-def _open_sessions(key):
-    return LearningSession.objects.filter(browser_session_key=key, active_slot=True).annotate(
-        attempted=Exists(LearnerAttempt.objects.filter(learning_session=OuterRef('pk'))),
-    )
-
-
-@transaction.atomic
 def adopt_browser_work(session_key, user):
-    """Move what a browser saved before logging in to the account.
-
-    An exercise can only be open once per learner. When both sides have it open,
-    one that was never answered gives way; otherwise the latest stays open and
-    the other is kept as an earlier try.
-    """
-    if not _SESSION_KEY.fullmatch(session_key or ''):
-        return
-    key = account_key(user.pk)
-    in_account = {session.activity_id: session for session in _open_sessions(key)}
-    for session in _open_sessions(session_key):
-        other = in_account.get(session.activity_id)
-        if other is None or session.activity_id is None:
-            continue
-        if not session.attempted:
-            session.delete()
-        elif not other.attempted:
-            other.delete()
-        else:
-            earlier = min(session, other, key=lambda item: item.updated_at)
-            LearningSession.objects.filter(pk=earlier.pk).update(
-                ended_at=timezone.now(), active_slot=None,
-            )
-    LearningSession.objects.filter(browser_session_key=session_key).update(browser_session_key=key)
+    """Move what a browser saved before logging in to the account."""
+    if _SESSION_KEY.fullmatch(session_key or ''):
+        Submission.objects.filter(learner=session_key).update(learner=account_key(user.pk))
 
 
 def forget_learner(key):
+    Submission.objects.filter(learner=key).delete()
+    # What the first version of Coding saved.
     LearningSession.objects.filter(browser_session_key=key).delete()

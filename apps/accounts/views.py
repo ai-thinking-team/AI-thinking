@@ -14,7 +14,7 @@ from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_http_methods, require_POST
 from django.views.generic import CreateView
 
-from apps.learning_core.models import LearnerAttempt
+from apps.coding_quiz.models import Submission
 
 from .forms import DeleteAccountForm, LoginForm, NewPasswordForm, SignUpForm
 from .learners import account_key, has_work, learner_key
@@ -71,12 +71,11 @@ def account(request):
         user.delete()
         messages.success(request, _('Your account and everything in it have been deleted.'))
         return redirect('accounts:login')
-    key = account_key(request.user.pk)
-    attempts = LearnerAttempt.objects.filter(learning_session__browser_session_key=key)
+    submissions = Submission.objects.filter(learner=account_key(request.user.pk))
     return render(request, 'accounts/account.html', {
         'form': form,
-        'exercise_count': attempts.values('activity').distinct().count(),
-        'attempt_count': attempts.count(),
+        'exercise_count': submissions.order_by().values('problem').distinct().count(),
+        'submission_count': submissions.count(),
         'in_ranking': not Profile.objects.filter(user=request.user, in_ranking=False).exists(),
         'data_is_temporary': settings.DATA_IS_TEMPORARY,
     })
