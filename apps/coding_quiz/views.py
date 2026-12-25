@@ -196,6 +196,7 @@ def _page_config(request, problem, own):
         programs.setdefault(submission.language, submission.source)
     config = {
         'id': problem.id,
+        'account': request.user.pk,
         'languages': {
             code: {
                 'name': language.name, 'mode': language.mode, 'seconds': language.seconds,

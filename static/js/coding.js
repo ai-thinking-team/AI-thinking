@@ -12,6 +12,7 @@
   const store = {
     get(name) { try { return localStorage.getItem(`trellis-${name}`); } catch { return null; } },
     set(name, value) { try { localStorage.setItem(`trellis-${name}`, value); } catch { /* not kept */ } },
+    remove(name) { try { localStorage.removeItem(`trellis-${name}`); } catch { /* nothing there */ } },
   };
   const element = (tag, content, properties = {}) => {
     const item = Object.assign(document.createElement(tag), properties);
@@ -81,9 +82,18 @@
 
   const judge = new Judge(config.judge);
   const prepared = new Set();
-  const draft = () => `draft-${config.id}-${picker.value}`;
+  // Every account has its own drafts, because learners share computers.
+  const draft = (account = config.account) => ['draft', account, config.id, picker.value].filter(Boolean).join('-');
+  // What was written before logging in moves to the account, unless it has a draft already.
+  const adoptDraft = () => {
+    const written = config.account && store.get(draft()) === null && store.get(draft(null));
+    if (!written) return;
+    store.set(draft(), written);
+    store.remove(draft(null));
+  };
   const open = () => {
     const language = languages[picker.value];
+    adoptDraft();
     editor.setOption('mode', language.mode);
     editor.setValue(store.get(draft()) ?? config.programs[picker.value] ?? language.template);
     editor.clearHistory();
@@ -190,6 +200,13 @@
     output.scrollIntoView({ block: 'nearest' });
   }));
 
+  // Only the complete output of a program that ended by itself can be right.
+  const brief = ({ errors, cases }) => (errors ? { errors } : {
+    cases: cases.map((item) => ({
+      ...item, log: item.log?.slice(0, 2000), output: item.status === 'ok' ? item.output : item.output?.slice(0, 2000),
+    })),
+  });
+
   // Sends a form and shows the parts of the page that the server sends back.
   const send = async (url, body) => {
     const response = await fetch(url, { method: 'POST', body }).catch(() => null);
@@ -210,7 +227,7 @@
       const body = new FormData(form);
       body.set('source', editor.getValue());
       if (config.hidden) {
-        body.set('results', JSON.stringify(await run([...config.samples.map(([input]) => input), ...config.hidden])));
+        body.set('results', JSON.stringify(brief(await run([...config.samples.map(([input]) => input), ...config.hidden]))));
       }
       say(element('p', text.saving));
       await send(form.action, body);

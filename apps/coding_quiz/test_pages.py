@@ -134,6 +134,7 @@ class ExercisePageTests(CodingTestCase):
         self.assertIsNone(self.client.get(self.url).context['config']['hidden'])
 
     def test_the_editor_gets_every_language_and_the_last_programs(self):
+        self.assertIsNone(self.client.get(self.url).context['config']['account'])
         key = self.log_in()
         old = add_submission(key, 'io02', language='c', source='old c')
         add_submission(key, 'io02', language='python', source='python')
@@ -143,6 +144,8 @@ class ExercisePageTests(CodingTestCase):
         config = self.client.get(self.url).context['config']
         self.assertEqual(set(config['languages']), set(LANGUAGES))
         self.assertEqual((config['latest'], config['programs']), ('c', {'c': 'new c', 'python': 'python'}))
+        # Names the drafts in the browser.
+        self.assertEqual(account_key(config['account']), key)
         self.assertNotIn('open', config)
         opened = self.client.get(self.url, {'from': old.pk}).context['config']
         self.assertEqual(opened['open'], {'language': 'c', 'source': 'old c'})
