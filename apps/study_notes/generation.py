@@ -198,7 +198,10 @@ def _question(value):
     if kind == 'short':
         if value.get('choices') not in (None, []):
             raise _Rejected('a short question must have no choices')
-        key_points = _text_list(value.get('key_points'), 'key_points', minimum=1, maximum=4, limit=400)
+        # Smaller models forget these; the model answer then is the one thing to check for.
+        key_points = _text_list(
+            value.get('key_points') or [question['answer']], 'key_points', minimum=1, maximum=4, limit=800,
+        )
         return question | {'choices': [], 'key_points': key_points}
     raise _Rejected('type must be "choice" or "short"')
 

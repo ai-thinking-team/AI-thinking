@@ -719,7 +719,7 @@ class GenerationTests(SimpleTestCase):
             ai_notes(questions=None), ai_notes(questions=[question, others[0]]),
             ai_notes(questions=[question | {'answer': 'Something else'}, others[1]]),
             ai_notes(questions=[question | {'choices': ['a', 'b', 'c'], 'answer': 'a'}, others[1]]),
-            ai_notes(questions=[question, others[0], others[1] | {'key_points': []}]),
+            ai_notes(questions=[question, others[0], others[1] | {'key_points': 'text'}]),
             ai_notes(points=['Tiến trình là chương trình đang chạy.', 'Luồng dùng chung bộ nhớ của tiến trình.'],
                      narration='Tiến trình là một chương trình đang được thực thi, còn luồng là đơn vị nhỏ hơn ở bên trong.'),
         ]
@@ -752,7 +752,7 @@ class GenerationTests(SimpleTestCase):
         for bad in (
             question | {'answer': 'Something else'}, question | {'choices': ['a', 'b', 'c'], 'answer': 'a'},
             question | {'choices': ['a', 'A', 'b', 'c'], 'answer': 'a'}, question | {'type': 'essay'},
-            others[1] | {'prompt': 'Another one?', 'key_points': []}, others[0], 'text',
+            others[1] | {'prompt': 'Another one?', 'key_points': ['x'] * 2}, others[0], 'text',
         ):
             with self.subTest(bad=str(bad)[:80]):
                 FakeProvider.replay(ai_notes(questions=[*others, bad]))
@@ -761,6 +761,15 @@ class GenerationTests(SimpleTestCase):
                 self.assertEqual(
                     [question['prompt'] for question in notes['questions']], [question['prompt'] for question in others],
                 )
+
+    def test_forgotten_key_points_are_replaced_by_the_answer(self):
+        *others, short = ai_notes()['questions']
+        for forgotten in ([], None):
+            with self.subTest(forgotten=forgotten):
+                FakeProvider.replay(ai_notes(questions=[*others, short | {'key_points': forgotten}]))
+                notes, source = self.write()
+                self.assertEqual((source, len(FakeProvider.calls)), ('ai', 1))
+                self.assertEqual(notes['questions'][-1]['key_points'], [short['answer']])
 
     def test_numbered_options_are_cleaned(self):
         question = ai_notes()['questions'][0]
