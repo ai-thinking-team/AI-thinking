@@ -1,3 +1,4 @@
+{% load i18n %}
 <section class="{% if focused %}subject-focused{% else %}panel subject-card{% endif %}">
   <div class="subject-card-head">
     <span class="chip">
@@ -8,8 +9,8 @@
         {% endif %}
       </svg>
     </span>
-    <h2>{{ entry.subject.name }}</h2>
-    <span class="subject-card-ratio">{% if entry.total %}{{ entry.mastered }}/{{ entry.total }}{% else %}Not started yet{% endif %}</span>
+    <h2>{% trans entry.subject.name %}</h2>
+    <span class="subject-card-ratio">{% if entry.total %}{{ entry.mastered }}/{{ entry.total }}{% else %}{% trans "Not started yet" %}{% endif %}</span>
   </div>
   {% if entry.total %}
     <div class="bar-track"><div class="bar-fill" style="width: {% widthratio entry.mastered entry.total 100 %}%"></div></div>
@@ -27,8 +28,8 @@
         </li>
       {% endfor %}
     </ul>
-    {% if not focused %}
-      <a class="show-more-link" href="?subject={{ entry.subject.slug }}">Show more →</a>
+    {% if entry.more_count > 0 %}
+      <a class="show-more-link" href="?subject={{ entry.subject.slug }}">{% blocktrans with count=entry.more_count %}Show {{ count }} more{% endblocktrans %} →</a>
     {% endif %}
   {% endif %}
 </section>

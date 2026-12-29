@@ -43,13 +43,14 @@ class CoreRouteTests(TestCase):
         self.assertContains(response, '1 mastered')
 
     def test_the_standalone_subject_page_shows_the_same_badges(self):
-        """core/home.html includes this partial, but /subjects/ serves it on
-        its own — a context missing there fails silently in the template."""
+        """/subjects/ shows the same cards as Home; a context missing there
+        fails silently in the template."""
         self._master_one_topic()
 
         response = self.client.get(reverse('core:subject_selection'))
 
         self.assertContains(response, '1 mastered')
+        self.assertContains(response, 'css/base.css')
 
 
 class SettingsTests(TestCase):

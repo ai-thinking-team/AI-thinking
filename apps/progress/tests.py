@@ -1,9 +1,11 @@
 import json
 
+from django.conf import settings
 from django.db import connection
 from django.test import Client, TestCase, override_settings
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
+from django.utils import translation
 
 from apps.coding_quiz.models import CodingExercise, CodingPlanEvidence
 from apps.learning_core.models import (
@@ -19,6 +21,7 @@ from apps.learning_core.models import (
     Topic,
     TransferAttempt,
 )
+from apps.learning_core.services import evaluate_mastery
 from apps.learning_core.state_machine import WorkflowState
 
 from .services import subject_progress_detail, subject_progress_summary
@@ -241,6 +244,67 @@ class TemplateCommentTests(TestCase):
         self.assertNotContains(response, '{#')
 
 
+class ProgressLanguageTests(TestCase):
+    def setUp(self):
+        # A request leaves its language active for whichever test runs next.
+        self.addCleanup(translation.activate, settings.LANGUAGE_CODE)
+        self.client.get(reverse('coding_quiz:exercise_detail', args=('double-numbers',)))
+        self.learning_session = LearningSession.objects.get(
+            browser_session_key=self.client.session.session_key,
+        )
+
+    def test_progress_pages_follow_the_chosen_language(self):
+        detail = reverse('progress:coding_session_detail', args=(self.learning_session.pk,))
+        for code, heading, state, empty in (
+            ('vi', 'Tiến độ học tập', 'Đang viết code', 'Chưa nộp bài lần nào.'),
+            ('ja', '学習の進み具合', 'コードを作成中', 'まだ提出がありません。'),
+        ):
+            with self.subTest(code=code):
+                self.client.post(reverse('set_language'), {'language': code, 'next': '/'})
+
+                dashboard = self.client.get(reverse('progress:dashboard'))
+                self.assertContains(dashboard, heading)
+                self.assertContains(dashboard, state)
+                self.assertNotContains(dashboard, 'Not started yet')
+                self.assertContains(self.client.get(detail), empty)
+
+    def test_stored_mastery_reason_is_translated_when_shown(self):
+        decision = evaluate_mastery(
+            original_passed=True, teach_back_clear=True, transfer_passed=False, transfer_unassisted=True,
+        )
+        ConceptMastery.objects.create(
+            learning_session=self.learning_session, concept=self.learning_session.activity.concept,
+            status=decision.status, reason=decision.reason, recommendation=decision.recommendation,
+        )
+        self.client.post(reverse('set_language'), {'language': 'vi', 'next': '/'})
+
+        response = self.client.get(
+            reverse('progress:coding_session_detail', args=(self.learning_session.pk,)),
+        )
+
+        self.assertContains(response, 'Bài thử thách tự làm chưa qua hết các test bắt buộc.')
+        self.assertNotContains(response, decision.reason)
+
+
+class TopicRowTests(TestCase):
+    def test_exercises_of_one_topic_are_told_apart_by_title(self):
+        for slug in ('double-numbers', 'square-numbers'):
+            self.client.get(reverse('coding_quiz:exercise_detail', args=(slug,)))
+
+        response = self.client.get(reverse('progress:dashboard'))
+
+        self.assertContains(response, 'Double every number')
+        self.assertContains(response, 'Square every number')
+
+    def test_show_more_appears_only_when_rows_are_hidden(self):
+        for slug in ('double-numbers', 'square-numbers', 'increment-numbers'):
+            self.client.get(reverse('coding_quiz:exercise_detail', args=(slug,)))
+        self.assertNotContains(self.client.get(reverse('progress:dashboard')), 'show-more-link')
+
+        self.client.get(reverse('coding_quiz:exercise_detail', args=('triple-numbers',)))
+        self.assertContains(self.client.get(reverse('progress:dashboard')), 'Show 1 more')
+
+
 class CodingSessionEvidenceTests(TestCase):
     """The Coding drill-down at progress:coding_session_detail. Its own
     class because these build real Coding evidence via coding_quiz views,
@@ -384,10 +448,11 @@ class CodingSessionEvidenceTests(TestCase):
         response = self.client.get(reverse('progress:coding_session_detail', args=(learning_session.pk,)))
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'Coach interactions')
+        self.assertContains(response, 'Help from the coach')
         self.assertContains(response, 'Which value changes during iteration?')
         self.assertContains(response, 'The current loop element changes.')
-        self.assertContains(response, 'Fallback code: AI_UNAVAILABLE')
+        # Internal codes mean nothing to a learner.
+        self.assertNotContains(response, 'AI_UNAVAILABLE')
         self.assertContains(response, 'Think about the loop variable value.')
         self.assertContains(response, 'Transfer test failed.')
         self.assertContains(response, 'Review loop value binding.')
@@ -504,5 +569,6 @@ class CodingSessionEvidenceTests(TestCase):
 
         self.assertContains(response, 'Why the original approach failed')
         self.assertContains(response, 'Each current item was unchanged.')
-        self.assertNotContains(response, 'Current attention:')
-        self.assertContains(response, 'Runner status:</strong> PASSED')
+        self.assertNotContains(response, 'Look at this again')
+        self.assertContains(response, 'Result:</strong> Passed')
+        self.assertNotContains(response, 'PASSED')

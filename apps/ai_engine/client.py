@@ -3,6 +3,7 @@ from typing import Protocol
 
 from django.conf import settings
 from django.utils.module_loading import import_string
+from django.utils.translation import gettext_lazy as _
 
 from .exceptions import AIEngineError, AIServiceUnavailable
 
@@ -38,23 +39,23 @@ def ai_provider_status(*, assistance_enabled=True):
     if not ai_provider_configured():
         return {
             'mode': 'CURATED_FALLBACK',
-            'label': 'Curated fallback ready',
-            'detail': 'No external API is required. Curated questions, hints, and rubrics remain available.',
+            'label': _('Prepared hints'),
+            'detail': _('The AI is off. Prepared questions and hints still guide you.'),
             'configured': False,
             'assistance_enabled': assistance_enabled,
         }
     if not assistance_enabled:
         return {
             'mode': 'CONFIGURED_LOCKED',
-            'label': 'Live AI configured; currently locked',
-            'detail': 'The workflow unlocks AI Coach assistance only after the Think-First gate.',
+            'label': _('AI coach locked'),
+            'detail': _('Try the exercise yourself first. The coach opens after your first submission.'),
             'configured': True,
             'assistance_enabled': False,
         }
     return {
         'mode': 'LIVE_PROVIDER',
-        'label': 'Live AI provider available',
-        'detail': 'Provider failures automatically fall back to curated responses.',
+        'label': _('AI coach is on'),
+        'detail': _('If the AI does not answer, you get a prepared hint instead.'),
         'configured': True,
         'assistance_enabled': True,
     }

@@ -1,17 +1,18 @@
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class WorkflowState(models.TextChoices):
-    TOPIC_SELECTED = 'TOPIC_SELECTED', 'Topic selected'
-    DIAGNOSTIC_QUIZ = 'DIAGNOSTIC_QUIZ', 'Diagnostic quiz'
-    FIRST_ATTEMPT = 'FIRST_ATTEMPT', 'First attempt'
-    RESPONSE_EVALUATION = 'RESPONSE_EVALUATION', 'Response evaluation'
-    DIAGNOSIS = 'DIAGNOSIS', 'Diagnosis'
-    GUIDED_REVISION = 'GUIDED_REVISION', 'Guided revision'
-    TEACH_BACK = 'TEACH_BACK', 'Teach-Back'
-    TRANSFER_TASK = 'TRANSFER_TASK', 'Transfer task'
-    MASTERED = 'MASTERED', 'Mastered'
-    NEEDS_REVIEW = 'NEEDS_REVIEW', 'Needs review'
+    TOPIC_SELECTED = 'TOPIC_SELECTED', _('Topic selected')
+    DIAGNOSTIC_QUIZ = 'DIAGNOSTIC_QUIZ', _('Diagnostic quiz')
+    FIRST_ATTEMPT = 'FIRST_ATTEMPT', _('First attempt')
+    RESPONSE_EVALUATION = 'RESPONSE_EVALUATION', _('Response evaluation')
+    DIAGNOSIS = 'DIAGNOSIS', _('Diagnosis')
+    GUIDED_REVISION = 'GUIDED_REVISION', _('Guided revision')
+    TEACH_BACK = 'TEACH_BACK', _('Teach-Back')
+    TRANSFER_TASK = 'TRANSFER_TASK', _('Transfer task')
+    MASTERED = 'MASTERED', _('Mastered')
+    NEEDS_REVIEW = 'NEEDS_REVIEW', _('Needs review')
 
 
 ALLOWED_TRANSITIONS = {

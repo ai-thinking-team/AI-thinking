@@ -7,9 +7,9 @@ from apps.progress.services import overall_progress_totals, subject_progress_sum
 def _progress_context(request):
     """Per-subject badges plus the overall totals bar.
 
-    core/home.html includes core/subject_selection.html, and that partial is
-    also served on its own at /subjects/ — so both entry points need this
-    context or the standalone page silently renders "Not started yet" for
+    core/home.html and core/subjects.html both include
+    core/subject_selection.html, so both entry points need this context or
+    the page silently renders "Not started yet" for
     every subject (Django swallows missing template variables).
     """
     progress_summary = subject_progress_summary(learner_key(request))
@@ -24,4 +24,4 @@ def home(request):
 
 
 def subject_selection(request):
-    return render(request, 'core/subject_selection.html', _progress_context(request))
+    return render(request, 'core/subjects.html', _progress_context(request))

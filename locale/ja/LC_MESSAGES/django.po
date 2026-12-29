@@ -5,7 +5,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 msgid "Mastered"
-msgstr "Mastered"
+msgstr "習得済み"
 
 msgid "Skip to main content"
 msgstr "本文へスキップ"
@@ -1228,3 +1228,237 @@ msgid ""
 "The AI is overloaded. Trying again in about {seconds} seconds. If you do not"
 " want to wait, sections it cannot write use the document’s own sentences."
 msgstr "AIが混み合っています。約{seconds}秒後にもう一度試します。待たない場合、AIが書けないセクションには資料の文をそのまま使います。"
+
+msgid "Prepared hints"
+msgstr "用意されたヒント"
+
+msgid "The AI is off. Prepared questions and hints still guide you."
+msgstr "AIは現在オフです。用意された質問とヒントは利用できます。"
+
+msgid "AI coach locked"
+msgstr "AIコーチはまだ使えません"
+
+msgid "Try the exercise yourself first. The coach opens after your first submission."
+msgstr "まず自分で解いてみましょう。最初の提出後にAIコーチが使えます。"
+
+msgid "AI coach is on"
+msgstr "AIコーチが利用できます"
+
+msgid "If the AI does not answer, you get a prepared hint instead."
+msgstr "AIが応答しない場合は、用意されたヒントが表示されます。"
+
+msgid "Not evaluated"
+msgstr "未採点"
+
+msgid "Hint"
+msgstr "ヒント"
+
+msgid "Diagnostic question"
+msgstr "考えるための質問"
+
+msgid "AI provider"
+msgstr "AI"
+
+msgid "Curated fallback"
+msgstr "用意された内容"
+
+msgid "Unconfirmed hypothesis"
+msgstr "未確認"
+
+msgid "Confirmed"
+msgstr "確認済み"
+
+msgid "Dismissed"
+msgstr "該当なし"
+
+msgid "Resolved"
+msgstr "解決済み"
+
+msgid "Repeated in transfer check"
+msgstr "チャレンジで再発"
+
+msgid "Topic selected"
+msgstr "課題を選択済み"
+
+msgid "Diagnostic quiz"
+msgstr "診断クイズ"
+
+msgid "First attempt"
+msgstr "コードを作成中"
+
+msgid "Response evaluation"
+msgstr "採点中"
+
+msgid "Diagnosis"
+msgstr "原因を調査中"
+
+msgid "Guided revision"
+msgstr "AIコーチと修正中"
+
+msgid "Teach-Back"
+msgstr "説明中"
+
+msgid "Transfer task"
+msgstr "解答済み・チャレンジ待ち"
+
+msgid "Explanation"
+msgstr "説明"
+
+msgid "Original issue"
+msgstr "最初の問題点"
+
+msgid "Why the original approach failed"
+msgstr "最初の方法がうまくいかなかった理由"
+
+msgid "Correction"
+msgstr "修正方法"
+
+msgid "Underlying concept"
+msgstr "元になる概念"
+
+msgid "How to prevent this error"
+msgstr "この間違いを防ぐ方法"
+
+msgid "Clear"
+msgstr "よく理解できています"
+
+msgid "Partly clear"
+msgstr "一部理解できています"
+
+msgid "One idea to correct"
+msgstr "直すべき考えが1つあります"
+
+msgid "Finished with a sample explanation"
+msgstr "説明例を見て完了"
+
+msgid "Show %(count)s more"
+msgstr "ほか%(count)s件を表示"
+
+msgid "Learning progress"
+msgstr "学習の進み具合"
+
+msgid "What you have done so far. Open a coding exercise to see every step you took."
+msgstr "これまでの学習内容です。コーディングの課題を開くと、取り組んだ手順をすべて見返せます。"
+
+msgid "All subjects"
+msgstr "すべての教科"
+
+msgid "Your work, step by step"
+msgstr "取り組みの記録"
+
+msgid "Back to Coding progress"
+msgstr "コーディングの進捗に戻る"
+
+msgid "Concept"
+msgstr "概念"
+
+msgid "Started"
+msgstr "開始"
+
+msgid "Finished"
+msgstr "終了"
+
+msgid "Return to exercise"
+msgstr "課題に戻る"
+
+msgid "Summary"
+msgstr "概要"
+
+msgid "Submissions"
+msgstr "提出回数"
+
+msgid "Confidence"
+msgstr "自信度"
+
+msgid "Hints used"
+msgstr "使ったヒント"
+
+msgid "Result"
+msgstr "結果"
+
+msgid "Reason"
+msgstr "理由"
+
+msgid "Recommended next step"
+msgstr "次におすすめのこと"
+
+msgid "Plan"
+msgstr "計画"
+
+msgid "Solution plan"
+msgstr "解き方の計画"
+
+msgid "Predicted output"
+msgstr "予想した出力"
+
+msgid "Your idea"
+msgstr "あなたの考え"
+
+msgid "Hints you opened"
+msgstr "開いたヒント"
+
+msgid "Level %(level)s"
+msgstr "レベル%(level)s"
+
+msgid "Nothing submitted yet."
+msgstr "まだ提出がありません。"
+
+msgid "Help from the coach"
+msgstr "コーチからのサポート"
+
+msgid "You have not needed the coach here."
+msgstr "この課題ではまだコーチを使っていません。"
+
+msgid "Feedback"
+msgstr "フィードバック"
+
+msgid "Follow-up question"
+msgstr "追加の質問"
+
+msgid "Nothing explained yet."
+msgstr "まだ説明がありません。"
+
+msgid "With help"
+msgstr "サポートあり"
+
+msgid "Not tried yet."
+msgstr "まだ挑戦していません。"
+
+msgid "Ideas to watch"
+msgstr "気をつけたい点"
+
+msgid "Look at this again"
+msgstr "もう一度確認"
+
+msgid "The original exercise has not passed all required tests."
+msgstr "元の課題が必要なテストにすべて合格していません。"
+
+msgid "Revise the original exercise and verify it with the isolated runner."
+msgstr "元の課題を修正し、もう一度提出して確認しましょう。"
+
+msgid "The Teach-Back did not demonstrate clear understanding."
+msgstr "説明からは十分な理解が確認できませんでした。"
+
+msgid "Explain the original error, its cause, and why the correction works."
+msgstr "最初の間違いとその原因、修正でうまくいく理由を説明しましょう。"
+
+msgid "The unassisted Transfer Check did not pass all required tests."
+msgstr "自力でのチャレンジが必要なテストにすべて合格していません。"
+
+msgid "Review the target concept and complete a new corrective exercise."
+msgstr "この概念を復習し、新しい課題に取り組みましょう。"
+
+msgid "The Transfer Check was completed with assistance."
+msgstr "チャレンジはサポートを使って完了しました。"
+
+msgid "Complete another Transfer Check without AI or hints."
+msgstr "AIやヒントを使わずに、別のチャレンジに取り組みましょう。"
+
+msgid "Review the confirmed misconception and complete a corrective exercise before retrying."
+msgstr "誤解していた点を復習し、練習課題を解いてから再挑戦しましょう。"
+
+msgid "The original exercise passed, the Teach-Back was clear, and the unassisted Transfer Check passed without repeating a confirmed misconception."
+msgstr "元の課題に合格し、説明も明確で、同じ間違いを繰り返さず自力でチャレンジに合格しました。"
+
+msgid "The runner returned an unrecognized result. Your work remains saved."
+msgstr "採点システムから不明な結果が返されました。あなたのコードは保存されています。"

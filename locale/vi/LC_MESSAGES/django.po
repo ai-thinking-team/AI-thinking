@@ -1331,3 +1331,237 @@ msgid ""
 msgstr ""
 "AI đang quá tải. Trang sẽ thử lại sau khoảng {seconds} giây. Nếu bạn không "
 "muốn chờ, phần nào AI không viết được sẽ dùng chính các câu trong tài liệu."
+
+msgid "Prepared hints"
+msgstr "Gợi ý soạn sẵn"
+
+msgid "The AI is off. Prepared questions and hints still guide you."
+msgstr "AI đang tắt. Bạn vẫn có câu hỏi và gợi ý soạn sẵn."
+
+msgid "AI coach locked"
+msgstr "Gia sư AI chưa mở"
+
+msgid "Try the exercise yourself first. The coach opens after your first submission."
+msgstr "Hãy tự làm trước. Gia sư AI sẽ mở sau lần nộp đầu tiên."
+
+msgid "AI coach is on"
+msgstr "Gia sư AI đang bật"
+
+msgid "If the AI does not answer, you get a prepared hint instead."
+msgstr "Nếu AI không trả lời, bạn sẽ nhận gợi ý soạn sẵn."
+
+msgid "Not evaluated"
+msgstr "Chưa được chấm"
+
+msgid "Hint"
+msgstr "Gợi ý"
+
+msgid "Diagnostic question"
+msgstr "Câu hỏi gợi mở"
+
+msgid "AI provider"
+msgstr "AI"
+
+msgid "Curated fallback"
+msgstr "Soạn sẵn"
+
+msgid "Unconfirmed hypothesis"
+msgstr "Chưa chắc chắn"
+
+msgid "Confirmed"
+msgstr "Đã xác nhận"
+
+msgid "Dismissed"
+msgstr "Đã loại bỏ"
+
+msgid "Resolved"
+msgstr "Đã khắc phục"
+
+msgid "Repeated in transfer check"
+msgstr "Lặp lại trong thử thách"
+
+msgid "Topic selected"
+msgstr "Đã chọn bài"
+
+msgid "Diagnostic quiz"
+msgstr "Kiểm tra đầu vào"
+
+msgid "First attempt"
+msgstr "Đang viết code"
+
+msgid "Response evaluation"
+msgstr "Đang chấm bài"
+
+msgid "Diagnosis"
+msgstr "Đang tìm lỗi"
+
+msgid "Guided revision"
+msgstr "Đang sửa cùng gia sư AI"
+
+msgid "Teach-Back"
+msgstr "Đang giải thích lại"
+
+msgid "Transfer task"
+msgstr "Đã giải xong, còn thử thách"
+
+msgid "Explanation"
+msgstr "Lời giải thích"
+
+msgid "Original issue"
+msgstr "Lỗi ban đầu"
+
+msgid "Why the original approach failed"
+msgstr "Vì sao cách làm ban đầu sai"
+
+msgid "Correction"
+msgstr "Cách sửa"
+
+msgid "Underlying concept"
+msgstr "Khái niệm cốt lõi"
+
+msgid "How to prevent this error"
+msgstr "Cách tránh lỗi này"
+
+msgid "Clear"
+msgstr "Rõ ràng"
+
+msgid "Partly clear"
+msgstr "Rõ một phần"
+
+msgid "One idea to correct"
+msgstr "Có một ý cần sửa"
+
+msgid "Finished with a sample explanation"
+msgstr "Hoàn thành với lời giải thích mẫu"
+
+msgid "Show %(count)s more"
+msgstr "Xem thêm %(count)s mục"
+
+msgid "Learning progress"
+msgstr "Tiến độ học tập"
+
+msgid "What you have done so far. Open a coding exercise to see every step you took."
+msgstr "Những gì bạn đã học đến nay. Mở một bài lập trình để xem lại từng bước bạn đã làm."
+
+msgid "All subjects"
+msgstr "Tất cả các môn"
+
+msgid "Your work, step by step"
+msgstr "Từng bước bạn đã làm"
+
+msgid "Back to Coding progress"
+msgstr "Quay lại tiến độ Lập trình"
+
+msgid "Concept"
+msgstr "Khái niệm"
+
+msgid "Started"
+msgstr "Bắt đầu"
+
+msgid "Finished"
+msgstr "Kết thúc"
+
+msgid "Return to exercise"
+msgstr "Quay lại bài tập"
+
+msgid "Summary"
+msgstr "Tóm tắt"
+
+msgid "Submissions"
+msgstr "Số lần nộp"
+
+msgid "Confidence"
+msgstr "Mức tự tin"
+
+msgid "Hints used"
+msgstr "Gợi ý đã dùng"
+
+msgid "Result"
+msgstr "Kết quả"
+
+msgid "Reason"
+msgstr "Lý do"
+
+msgid "Recommended next step"
+msgstr "Việc nên làm tiếp"
+
+msgid "Plan"
+msgstr "Kế hoạch"
+
+msgid "Solution plan"
+msgstr "Cách giải dự định"
+
+msgid "Predicted output"
+msgstr "Kết quả dự đoán"
+
+msgid "Your idea"
+msgstr "Ý tưởng của bạn"
+
+msgid "Hints you opened"
+msgstr "Gợi ý bạn đã mở"
+
+msgid "Level %(level)s"
+msgstr "Mức %(level)s"
+
+msgid "Nothing submitted yet."
+msgstr "Chưa nộp bài lần nào."
+
+msgid "Help from the coach"
+msgstr "Trợ giúp từ gia sư AI"
+
+msgid "You have not needed the coach here."
+msgstr "Bạn chưa cần gia sư AI ở bài này."
+
+msgid "Feedback"
+msgstr "Nhận xét"
+
+msgid "Follow-up question"
+msgstr "Câu hỏi thêm"
+
+msgid "Nothing explained yet."
+msgstr "Chưa có lời giải thích nào."
+
+msgid "With help"
+msgstr "Có trợ giúp"
+
+msgid "Not tried yet."
+msgstr "Chưa thử."
+
+msgid "Ideas to watch"
+msgstr "Điểm cần chú ý"
+
+msgid "Look at this again"
+msgstr "Cần xem lại"
+
+msgid "The original exercise has not passed all required tests."
+msgstr "Bài gốc chưa qua hết các test bắt buộc."
+
+msgid "Revise the original exercise and verify it with the isolated runner."
+msgstr "Hãy sửa lại bài gốc rồi nộp để kiểm tra."
+
+msgid "The Teach-Back did not demonstrate clear understanding."
+msgstr "Lời giải thích chưa cho thấy bạn hiểu rõ."
+
+msgid "Explain the original error, its cause, and why the correction works."
+msgstr "Hãy giải thích lỗi ban đầu, nguyên nhân và vì sao cách sửa lại đúng."
+
+msgid "The unassisted Transfer Check did not pass all required tests."
+msgstr "Bài thử thách tự làm chưa qua hết các test bắt buộc."
+
+msgid "Review the target concept and complete a new corrective exercise."
+msgstr "Hãy ôn lại khái niệm này rồi làm thêm một bài mới."
+
+msgid "The Transfer Check was completed with assistance."
+msgstr "Bài thử thách được làm khi có trợ giúp."
+
+msgid "Complete another Transfer Check without AI or hints."
+msgstr "Hãy làm một thử thách khác mà không dùng AI hay gợi ý."
+
+msgid "Review the confirmed misconception and complete a corrective exercise before retrying."
+msgstr "Hãy xem lại chỗ hiểu sai và làm một bài luyện trước khi thử lại."
+
+msgid "The original exercise passed, the Teach-Back was clear, and the unassisted Transfer Check passed without repeating a confirmed misconception."
+msgstr "Bạn đã giải đúng bài gốc, giải thích rõ ràng và tự vượt qua thử thách mà không lặp lại lỗi cũ."
+
+msgid "The runner returned an unrecognized result. Your work remains saved."
+msgstr "Hệ thống chấm trả về kết quả không xác định. Bài làm của bạn vẫn được lưu."

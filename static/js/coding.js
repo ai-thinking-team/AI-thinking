@@ -169,14 +169,6 @@ function runAndSubmit(textarea, editor) {
   });
 }
 
-// The server only knows UTC.
-function localTimes() {
-  const format = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'short', timeStyle: 'medium' });
-  document.querySelectorAll('time[data-local]').forEach((item) => {
-    item.textContent = format.format(new Date(item.dateTime));
-  });
-}
-
 // Without this script the submissions simply follow the problem.
 function problemTabs() {
   const tabs = [...document.querySelectorAll('.ide-tabs [role="tab"]')];
@@ -248,7 +240,6 @@ function problemTabs() {
   }
 
   runAndSubmit(textarea, editor);
-  localTimes();
   problemTabs();
   document.querySelector('[data-error-summary]')?.focus();
 
