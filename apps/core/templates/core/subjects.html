@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Learning areas" %} | Trellis{% endblock %}
+
+{% block content %}
+<h1>{% trans "Learning areas" %}</h1>
+{% include "core/subject_selection.html" %}
+{% endblock %}

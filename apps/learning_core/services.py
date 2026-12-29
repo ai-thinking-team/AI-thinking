@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
 from django.db import transaction
+from django.utils.translation import gettext_noop
 
 from .models import ConceptMastery, LearningSession
 from .state_machine import InvalidWorkflowTransition, WorkflowState, validate_transition
@@ -46,6 +47,7 @@ def mastery_requirements_met(*, original_passed, teach_back_clear, transfer_pass
 
 @dataclass(frozen=True)
 class MasteryDecision:
+    """Stored in English and translated where it is shown, hence gettext_noop below."""
     status: str
     reason: str
     recommendation: str
@@ -58,26 +60,26 @@ def evaluate_mastery(*, original_passed, teach_back_clear, transfer_passed,
     if not original_passed:
         return MasteryDecision(
             ConceptMastery.Status.NEEDS_REVIEW,
-            'The original exercise has not passed all required tests.',
-            'Revise the original exercise and verify it with the isolated runner.',
+            gettext_noop('The original exercise has not passed all required tests.'),
+            gettext_noop('Revise the original exercise and verify it with the isolated runner.'),
         )
     if not teach_back_clear:
         return MasteryDecision(
             ConceptMastery.Status.NEEDS_REVIEW,
-            'The Teach-Back did not demonstrate clear understanding.',
-            'Explain the original error, its cause, and why the correction works.',
+            gettext_noop('The Teach-Back did not demonstrate clear understanding.'),
+            gettext_noop('Explain the original error, its cause, and why the correction works.'),
         )
     if not transfer_passed:
         return MasteryDecision(
             ConceptMastery.Status.NEEDS_REVIEW,
-            'The unassisted Transfer Check did not pass all required tests.',
-            'Review the target concept and complete a new corrective exercise.',
+            gettext_noop('The unassisted Transfer Check did not pass all required tests.'),
+            gettext_noop('Review the target concept and complete a new corrective exercise.'),
         )
     if not transfer_unassisted:
         return MasteryDecision(
             ConceptMastery.Status.NEEDS_REVIEW,
-            'The Transfer Check was completed with assistance.',
-            'Complete another Transfer Check without AI or hints.',
+            gettext_noop('The Transfer Check was completed with assistance.'),
+            gettext_noop('Complete another Transfer Check without AI or hints.'),
         )
     if repeated_codes:
         readable_codes = ', '.join(repeated_codes)
@@ -88,7 +90,7 @@ def evaluate_mastery(*, original_passed, teach_back_clear, transfer_passed,
                 for code in repeated_codes
                 if recommendations.get(code, '').strip()
             ),
-            'Review the confirmed misconception and complete a corrective exercise before retrying.',
+            gettext_noop('Review the confirmed misconception and complete a corrective exercise before retrying.'),
         )
         return MasteryDecision(
             ConceptMastery.Status.NEEDS_REVIEW,
@@ -97,7 +99,7 @@ def evaluate_mastery(*, original_passed, teach_back_clear, transfer_passed,
         )
     return MasteryDecision(
         ConceptMastery.Status.MASTERED,
-        'The original exercise passed, the Teach-Back was clear, and the unassisted Transfer Check passed without repeating a confirmed misconception.',
+        gettext_noop('The original exercise passed, the Teach-Back was clear, and the unassisted Transfer Check passed without repeating a confirmed misconception.'),
         '',
     )
 

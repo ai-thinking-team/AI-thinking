@@ -185,5 +185,6 @@
 <script id="run-strings" type="application/json">{"loading": "{{ text_loading|escapejs }}", "running": "{{ text_running|escapejs }}", "unavailable": "{{ text_unavailable|escapejs }}", "exampleOk": "{{ text_example_ok|escapejs }}", "exampleWrong": "{{ text_example_wrong|escapejs }}", "input": "{{ text_input|escapejs }}", "expected": "{{ text_expected|escapejs }}", "result": "{{ text_result|escapejs }}", "printed": "{{ text_printed|escapejs }}", "timeout": "{{ text_timeout|escapejs }}", "missing": "{{ text_missing|escapejs }}", "submitting": "{{ text_submitting|escapejs }}"}</script>
 {{ run_config|json_script:"run-config" }}
 <script src="{% static 'vendor/codemirror/codemirror.min.js' %}"></script>
+<script src="{% static 'js/local-times.js' %}"></script>
 <script src="{% static 'js/coding.js' %}"></script>
 {% endblock %}

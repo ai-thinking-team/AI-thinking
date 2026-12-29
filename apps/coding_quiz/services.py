@@ -201,7 +201,7 @@ def execution_status_feedback(status):
     status_value = status.value if isinstance(status, ExecutionStatus) else str(status)
     label, guidance = EXECUTION_STATUS_FEEDBACK.get(
         status_value,
-        ('Not evaluated', 'The runner returned an unrecognized result. Your work remains saved.'),
+        (_('Not evaluated'), _('The runner returned an unrecognized result. Your work remains saved.')),
     )
     return {
         'status': status_value,

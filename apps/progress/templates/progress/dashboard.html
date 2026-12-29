@@ -1,33 +1,28 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Learning progress{% endblock %}
+{% block title %}{% trans "Learning progress" %} | Trellis{% endblock %}
 
 {% block navbar %}{% include "components/navbar.html" with subject_name="Progress" subject_icon="progress" %}{% endblock %}
 
 {% block content %}
-<h1>Learning progress</h1>
-<p>This page shows what you have done here with the evidence behind it, not only quiz scores.</p>
+<h1>{% trans "Learning progress" %}</h1>
+<p>{% trans "What you have done so far. Open a coding exercise to see every step you took." %}</p>
 
 {% if focused_subject %}
-  <a class="back-link" href="{% url 'progress:dashboard' %}">← All subjects</a>
+  <a class="back-link" href="{% url 'progress:dashboard' %}">← {% trans "All subjects" %}</a>
   {% include "progress/_subject_card.html" with entry=focused_subject topics=focused_subject.topics focused=True %}
-{% elif subjects %}
+{% else %}
   <div class="overall-summary style-plain stats-row">
-    <div class="stat"><div class="num">{{ overall_progress.mastered }}</div><div class="label">Mastered</div></div>
-    <div class="stat"><div class="num">{{ overall_progress.needs_review }}</div><div class="label">Needs review</div></div>
-    <div class="stat"><div class="num">{{ overall_progress.in_progress }}</div><div class="label">In progress</div></div>
+    <div class="stat"><div class="num">{{ overall_progress.mastered }}</div><div class="label">{% trans "Mastered" %}</div></div>
+    <div class="stat"><div class="num">{{ overall_progress.needs_review }}</div><div class="label">{% trans "Needs review" %}</div></div>
+    <div class="stat"><div class="num">{{ overall_progress.in_progress }}</div><div class="label">{% trans "In progress" %}</div></div>
   </div>
 
   <div class="progress-grid">
     {% for entry in subjects %}
       {% include "progress/_subject_card.html" with entry=entry topics=entry.preview_topics focused=False %}
     {% endfor %}
-  </div>
-{% else %}
-  <div class="empty-state">
-    <h2>No progress yet</h2>
-    <p>Once you start a topic in any subject, it'll show up here.</p>
-    <a class="button-link" href="{% url 'core:home' %}">Choose a subject →</a>
   </div>
 {% endif %}
 {% endblock %}

@@ -77,7 +77,7 @@ class TeachBackRubricTests(SimpleTestCase):
         with override_settings(AI_PROVIDER_CLASS=''):
             status = ai_provider_status(assistance_enabled=True)
         self.assertEqual(status['mode'], 'CURATED_FALLBACK')
-        self.assertIn('No external API is required', status['detail'])
+        self.assertIn('The AI is off', status['detail'])
 
     @override_settings(AI_PROVIDER_CLASS='apps.ai_engine.providers.gemini.GeminiProvider')
     def test_ai_status_distinguishes_configured_and_workflow_locked(self):
@@ -206,7 +206,7 @@ class CodingWorkflowBrowserTests(TestCase):
     def test_exercise_table_can_be_narrowed_to_one_topic(self):
         response = self.client.get(reverse('coding_quiz:home'))
 
-        self.assertContains(response, 'Curated fallback ready')
+        self.assertContains(response, 'Prepared hints')
         self.assertContains(response, 'Exercise list')
         self.assertContains(response, 'Python loops')
         self.assertContains(response, 'DSA: Graphs')

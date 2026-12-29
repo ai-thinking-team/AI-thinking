@@ -12,7 +12,9 @@ import json
 from dataclasses import dataclass
 
 from django.db.models import Prefetch
+from django.utils.translation import gettext_lazy as _
 
+from apps.coding_quiz.services import execution_status_feedback
 from apps.learning_core.models import (
     CoachInteraction,
     ConceptMastery,
@@ -25,14 +27,24 @@ from apps.learning_core.models import (
 
 
 TEACH_BACK_FIELD_LABELS = {
-    'explanation': 'Explanation',
+    'explanation': _('Explanation'),
     # Sessions recorded before the explanation became one answer.
-    'original_issue': 'Original issue',
-    'failure_reason': 'Why the original approach failed',
-    'correction': 'Correction',
-    'concept': 'Underlying concept',
-    'prevention': 'How to prevent this error',
+    'original_issue': _('Original issue'),
+    'failure_reason': _('Why the original approach failed'),
+    'correction': _('Correction'),
+    'concept': _('Underlying concept'),
+    'prevention': _('How to prevent this error'),
 }
+
+TEACH_BACK_RESULT_LABELS = {
+    'CLEAR_UNDERSTANDING': _('Clear'),
+    'PARTIAL_UNDERSTANDING': _('Partly clear'),
+    'MISCONCEPTION_REMAINS': _('One idea to correct'),
+    'ASSISTED_COMPLETION': _('Finished with a sample explanation'),
+}
+
+# Only these carry a message worth showing: Python's own error text.
+_ERROR_STATUSES = {'SYNTAX_ERROR', 'RUNTIME_ERROR'}
 
 
 def _ordered_prefetches():
@@ -130,11 +142,10 @@ def _unresolved_misconceptions(records):
 
 
 def _confidence_change(attempts):
-    if not attempts:
-        return 'No code attempt yet.'
+    # Empty when never asked: the current workflow does not ask for it.
     rated = [attempt.confidence for attempt in attempts if attempt.confidence]
     if not rated:
-        return 'Not asked'
+        return ''
     first, latest = rated[0], rated[-1]
     return f'{first}/5' if first == latest else f'{first}/5 → {latest}/5'
 
@@ -214,6 +225,17 @@ def _teach_back_fields(response):
     )
 
 
+def _with_result_labels(attempts):
+    """Give each attempt readable wording in place of the stored status code."""
+    for attempt in attempts:
+        evaluation = attempt.evaluation or {}
+        attempt.result_label = execution_status_feedback(evaluation.get('status'))['label']
+        attempt.error_message = (
+            evaluation.get('message', '') if evaluation.get('status') in _ERROR_STATUSES else ''
+        )
+    return attempts
+
+
 def coding_session_detail(session):
     """Project a fully prefetched session into labelled, privacy-safe evidence."""
     summary = coding_session_summary(session)
@@ -226,14 +248,17 @@ def coding_session_detail(session):
     return {
         'summary': summary,
         'plan': getattr(session, 'coding_plan', None),
-        'attempts': attempts,
+        'attempts': _with_result_labels(attempts),
         'interactions': interactions,
         'teach_back_attempts': tuple({
             'attempt': attempt,
             'response_fields': _teach_back_fields(attempt.response),
             'badge': _status_badge(attempt.evaluation),
+            'result_label': TEACH_BACK_RESULT_LABELS.get(attempt.evaluation, _('Not evaluated')),
+            # A clear explanation needs no advice; its label already says so.
+            'feedback': '' if attempt.evaluation == 'CLEAR_UNDERSTANDING' else attempt.feedback,
         } for attempt in teach_back_attempts),
-        'transfer_attempts': transfers,
+        'transfer_attempts': _with_result_labels(transfers),
         'misconceptions': misconceptions,
         'unresolved_misconceptions': summary.unresolved_misconceptions,
         'mastery_records': mastery_records,

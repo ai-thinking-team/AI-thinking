@@ -165,7 +165,8 @@ def subject_progress_detail(browser_session_key):
         if is_mastered:
             entry['mastered'] += 1
         entry['topics'].append({
-            'name': session.topic.name,
+            # Several exercises share one topic, so the topic name alone would repeat.
+            'name': session.activity.title if has_detail_page(session) else session.topic.name,
             'state_label': session.get_current_state_display(),
             'is_review_item': _is_review_item(session),
             'is_mastered': is_mastered,
