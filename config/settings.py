@@ -14,10 +14,11 @@ import os
 import sys
 from pathlib import Path
 
+import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
-from .environment import env_bool, env_csv, require_env
+from .environment import database_url, env_bool, env_csv, require_env
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -72,14 +73,13 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'apps.core.apps.CoreConfig',
+    'apps.accounts.apps.AccountsConfig',
     'apps.ai_engine.apps.AiEngineConfig',
     'apps.learning_core.apps.LearningCoreConfig',
     'apps.progress.apps.ProgressConfig',
-    'apps.math_quiz.apps.MathQuizConfig',
     'apps.coding_quiz.apps.CodingQuizConfig',
     'apps.code_runner.apps.CodeRunnerConfig',
-    'apps.lang_quiz.apps.LangQuizConfig',
-    'apps.other_quiz.apps.OtherQuizConfig',
+    'apps.study_notes.apps.StudyNotesConfig',
 ]
 
 MIDDLEWARE = [
@@ -123,8 +123,21 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
 DB_ENGINE = os.environ.get('DB_ENGINE', 'sqlite').strip().lower()
+DATABASE_URL = database_url()
 
-if DB_ENGINE == 'mysql':
+if DATABASE_URL:
+    # One address for everything, as hosted PostgreSQL services give it out. It wins over DB_ENGINE.
+    DATABASES = {
+        'default': dj_database_url.parse(
+            DATABASE_URL,
+            conn_max_age=int(os.environ.get('DB_CONN_MAX_AGE', '60')),
+            # Free databases sleep when idle, which drops open connections.
+            conn_health_checks=True,
+            # Those services put a connection pool in front, which cannot keep cursors open.
+            disable_server_side_cursors=True,
+        ),
+    }
+elif DB_ENGINE == 'mysql':
     if IS_PRODUCTION:
         for required_database_setting in ('DB_NAME', 'DB_USER', 'DB_PASSWORD', 'DB_HOST'):
             require_env(required_database_setting)
@@ -149,11 +162,30 @@ elif DB_ENGINE == 'sqlite':
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
             'NAME': BASE_DIR / 'db.sqlite3',
+            # Learners save at the same time: queue for the lock when a transaction starts.
+            # SQLite's default fails at once with "database is locked" when it upgrades later.
+            'OPTIONS': {'transaction_mode': 'IMMEDIATE', 'timeout': 20},
         }
     }
 else:
     raise ImproperlyConfigured('DB_ENGINE must be sqlite or mysql.')
 
+# Render's disk is emptied on every restart, and the SQLite file with it. Learners are told
+# before they trust it with an account.
+DATA_IS_TEMPORARY = running_on_render and not DATABASE_URL and DB_ENGINE == 'sqlite'
+
+
+# Accounts
+
+LOGIN_URL = 'accounts:login'
+LOGIN_REDIRECT_URL = 'core:home'
+LOGOUT_REDIRECT_URL = 'core:home'
+
+# The first one hashes new passwords; the second still reads those made before.
+PASSWORD_HASHERS = [
+    'apps.accounts.hashers.SmallServerArgon2Hasher',
+    'django.contrib.auth.hashers.PBKDF2PasswordHasher',
+]
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
@@ -220,6 +252,9 @@ STORAGES = {
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = 'DENY'
 SECURE_REFERRER_POLICY = 'same-origin'
+# Without an account, the session is what a learner's progress and documents
+# belong to, so it must outlive Django's default two weeks.
+SESSION_COOKIE_AGE = 365 * 24 * 60 * 60
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = 'Lax'
 CSRF_COOKIE_HTTPONLY = True
@@ -253,6 +288,11 @@ CODE_RUNNER_REQUIRED = env_bool('CODE_RUNNER_REQUIRED', IS_PRODUCTION)
 CODE_RUNNER_TIMEOUT_SECONDS = int(os.environ.get('CODE_RUNNER_TIMEOUT_SECONDS', '40'))
 CODE_RUNNER_AUTOSTART = env_bool('CODE_RUNNER_AUTOSTART', not IS_PRODUCTION)
 CODE_RUNNER_AUTOSTART_TIMEOUT_SECONDS = int(os.environ.get('CODE_RUNNER_AUTOSTART_TIMEOUT_SECONDS', '75'))
+# Python for the learner's own browser (Pyodide). It powers "Run" everywhere, and grading
+# where no isolated runner is configured. Must end with a slash.
+BROWSER_PYTHON_URL = os.environ.get(
+    'BROWSER_PYTHON_URL', 'https://cdn.jsdelivr.net/npm/pyodide@314.0.8/',
+)
 if IS_PRODUCTION and CODE_RUNNER_REQUIRED:
     CODE_RUNNER_URL = require_env('CODE_RUNNER_URL')
     CODE_RUNNER_AUTH_TOKEN = require_env('CODE_RUNNER_AUTH_TOKEN')
@@ -260,31 +300,41 @@ if IS_PRODUCTION and CODE_RUNNER_REQUIRED:
 # same as before (many tests override this to force a single provider —
 # see apps/ai_engine/tests.py, apps/coding_quiz/tests.py). Left
 # unset, it now points at FallbackProvider whenever *any* provider key is
-# configured — FallbackProvider itself builds the real DeepSeek -> Gemini
-# -> Groq chain from whichever keys are present (see
+# configured — FallbackProvider itself builds the real Claude -> DeepSeek
+# -> Gemini -> Groq chain from whichever keys are present (see
 # apps/ai_engine/providers/fallback.py), so a single failing provider (out
 # of quota, a deprecated model name, ...) no longer takes AI assistance
 # down entirely when another one is available.
 AI_PROVIDER_CLASS = os.environ.get('AI_PROVIDER_CLASS') or (
     'apps.ai_engine.providers.fallback.FallbackProvider'
     if (
-        os.environ.get('DEEPSEEK_API_KEY')
+        os.environ.get('ANTHROPIC_API_KEY')
+        or os.environ.get('DEEPSEEK_API_KEY')
         or os.environ.get('GEMINI_API_KEY')
         or os.environ.get('GROQ_API_KEY')
     )
     else ''
 )
 AI_CONTEXT_POLICY = 'privacy_minimized'
-# 'gemini-2.5-flash' (a pinned version) was retired for new callers —
-# 'gemini-flash-latest' is Google's unpinned alias to the current default
-# flash model, so it doesn't go stale the same way a pinned version does.
-GEMINI_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-flash-latest')
-GEMINI_TIMEOUT_SECONDS = int(os.environ.get('GEMINI_TIMEOUT_SECONDS', '20'))
-DEEPSEEK_MODEL = os.environ.get('DEEPSEEK_MODEL', 'deepseek-v4-flash')
+CLAUDE_MODEL = os.environ.get('CLAUDE_MODEL') or 'claude-opus-5-6'
+CLAUDE_TIMEOUT_SECONDS = int(os.environ.get('CLAUDE_TIMEOUT_SECONDS', '30'))
+# Google's '-latest' names always mean its current model, so they do not go stale. The light
+# model answers in seconds; the bigger ones are usually overloaded for users without a plan.
+GEMINI_MODEL = os.environ.get('GEMINI_MODEL') or 'gemini-flash-lite-latest'
+# Asked in this order, with the same key, when the model above does not answer. Google
+# overloads and limits each model separately, so several rarely fail together.
+GEMINI_BACKUP_MODELS = [
+    model.strip() for model in (
+        os.environ.get('GEMINI_BACKUP_MODELS')
+        or 'gemini-3.1-flash-lite,gemini-3.6-flash,gemini-4-hydrogen,gemini-flash-latest,gemma-4-26b-a4b-it'
+    ).split(',') if model.strip()
+]
+GEMINI_TIMEOUT_SECONDS = int(os.environ.get('GEMINI_TIMEOUT_SECONDS', '30'))
+DEEPSEEK_MODEL = os.environ.get('DEEPSEEK_MODEL', 'deepseek-flash')
 DEEPSEEK_BASE_URL = os.environ.get('DEEPSEEK_BASE_URL', 'https://api.deepseek.com')
-DEEPSEEK_TIMEOUT_SECONDS = int(os.environ.get('DEEPSEEK_TIMEOUT_SECONDS', '20'))
-GROQ_MODEL = os.environ.get('GROQ_MODEL', 'llama-3.3-70b-versatile')
-GROQ_TIMEOUT_SECONDS = int(os.environ.get('GROQ_TIMEOUT_SECONDS', '20'))
+DEEPSEEK_TIMEOUT_SECONDS = int(os.environ.get('DEEPSEEK_TIMEOUT_SECONDS', '30'))
+GROQ_MODEL = os.environ.get('GROQ_MODEL', 'openai/gpt-oss-120b')
+GROQ_TIMEOUT_SECONDS = int(os.environ.get('GROQ_TIMEOUT_SECONDS', '30'))
 
 if 'test' in sys.argv:
     AI_PROVIDER_CLASS = ''

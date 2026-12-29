@@ -23,10 +23,9 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('i18n/', include('django.conf.urls.i18n')),
     path('', include('apps.core.urls')),
-    path('math/', include('apps.math_quiz.urls')),
+    path('account/', include('apps.accounts.urls')),
     path('coding/', include('apps.coding_quiz.urls')),
-    path('languages/', include('apps.lang_quiz.urls')),
-    path('other-subjects/', include('apps.other_quiz.urls')),
+    path('study/', include('apps.study_notes.urls')),
     path('progress/', include('apps.progress.urls')),
 ]
 

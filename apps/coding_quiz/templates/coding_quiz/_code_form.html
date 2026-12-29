@@ -1,0 +1,17 @@
+{% load i18n %}
+<form method="post" data-busy data-code-form>
+  {% csrf_token %}
+  <input type="hidden" name="action" value="{{ action }}">
+  {{ form.browser_results }}
+  {% include "components/form_errors.html" with form=form %}
+  {% include "components/form_field.html" with field=form.source_code %}
+  <div class="ide-run" id="run-output" role="status" hidden></div>
+  <details class="ide-idea"{% if form.reasoning.value %} open{% endif %}>
+    <summary>{% trans "Note your idea (optional)" %}</summary>
+    {% include "components/form_field.html" with field=form.reasoning %}
+  </details>
+  <div class="ide-submit">
+    <button class="button-secondary" type="button" id="run-code" hidden>▶ {% trans "Run" %}</button>
+    <button type="submit">{{ submit_label }}</button>
+  </div>
+</form>

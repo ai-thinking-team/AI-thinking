@@ -8,6 +8,26 @@ When this file refers to the **AI Coach**, it means the learner-facing AI featur
 
 The project does not have a final product name yet. Do not invent or introduce a brand name in code, UI text, documentation, metadata, or generated assets unless the project team explicitly chooses one.
 
+### Current flow (December 2026)
+
+The learner now sees three steps: **write code → fix it with the AI coach → explain it**, plus an optional
+unassisted challenge. Where the sections below differ, this summary describes the application:
+
+- The separate plan, the confidence rating, and the written answer to the diagnostic question are gone.
+  Reasoning is an optional note. A submitted attempt is still required before the coach helps.
+- A hint opens only after the learner has changed the code and submitted again. After the full solution is
+  shown, the editor goes back to the starter code.
+- The Transfer Check is the optional challenge. An exercise counts as completed without it, but `MASTERED`
+  still requires it.
+- Without `CODE_RUNNER_URL`, Python runs in the learner's browser and Django compares the results.
+- The problem page shows the task, the function to write, and an input with its matching output. The example
+  is built from the public test itself (`apps/coding_quiz/statement.py`), so it always agrees with the grading.
+- A submission runs every test, not only up to the first failure. The number of passed tests is stored in
+  `LearnerAttempt.evaluation` (`passed_tests`, `total_tests`). Hidden tests show only pass or fail.
+  An endless loop stops the run; the remaining tests count as not passed.
+- "Your submissions" lists every submission of this browser for the exercise with its score, including those
+  from before "Start again".
+
 ## 2. Project context
 
 This is a gPBL 2026 web application built by Japanese and Vietnamese students using Python and Django.
@@ -35,7 +55,7 @@ The desired outcome is not merely working code. A learner should be able to:
 
 All implementations of the Programming module must preserve these rules:
 
-1. The learner must submit code, reasoning, and confidence before AI assistance is unlocked.
+1. The learner must submit code before AI assistance is unlocked.
 2. The AI Coach asks a diagnostic or guiding question before giving a direct hint.
 3. Help is unlocked progressively. The AI Coach provides no more help than the learner currently needs.
 4. The AI Coach must not rewrite the complete solution as its first response.
@@ -323,7 +343,7 @@ Do not claim completion when required tests fail or when a critical user flow ha
 At minimum, automated tests should verify:
 
 - AI assistance is unavailable before a complete first attempt;
-- an attempt without code, reasoning, or confidence is rejected;
+- an attempt without code is rejected;
 - hints unlock only in the allowed order;
 - every hint use is recorded;
 - a model response cannot directly set mastery;
@@ -341,9 +361,9 @@ At minimum, automated tests should verify:
 A new learner can:
 
 1. choose a Python exercise;
-2. submit code, reasoning, and confidence;
+2. submit code;
 3. receive test evidence without receiving the solution;
-4. answer a diagnostic question;
+4. read the coach's diagnostic question;
 5. unlock and use staged hints;
 6. revise and pass the original exercise;
 7. explain the error and correction;

@@ -1,5 +1,6 @@
 from django.shortcuts import render
 
+from apps.accounts.learners import learner_key
 from apps.progress.services import overall_progress_totals, subject_progress_summary
 
 
@@ -11,7 +12,7 @@ def _progress_context(request):
     context or the standalone page silently renders "Not started yet" for
     every subject (Django swallows missing template variables).
     """
-    progress_summary = subject_progress_summary(request.session.session_key)
+    progress_summary = subject_progress_summary(learner_key(request))
     return {
         'progress_summary': progress_summary,
         'overall_progress': overall_progress_totals(progress_summary),

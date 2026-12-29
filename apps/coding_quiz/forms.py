@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 
 class AccessibleForm(forms.Form):
@@ -7,7 +8,7 @@ class AccessibleForm(forms.Form):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for field in self.fields.values():
-            field.error_messages['required'] = 'This field is required.'
+            field.error_messages['required'] = _('This field is required.')
         if not self.is_bound:
             return
         for name in self.fields:
@@ -19,71 +20,22 @@ class AccessibleForm(forms.Form):
                 })
 
 
-class CodingPlanForm(AccessibleForm):
-    solution_plan = forms.CharField(
-        label='Describe your solution plan before writing code',
-        widget=forms.Textarea(attrs={'rows': 4}),
-    )
-    predicted_output = forms.CharField(
-        label='Predict the output for the public example',
-        widget=forms.Textarea(attrs={'rows': 3}),
-    )
-
-
-class CodingAttemptForm(AccessibleForm):
+class CodeForm(AccessibleForm):
     source_code = forms.CharField(
-        label='Python source code',
+        label=_('Python code'),
         widget=forms.Textarea(attrs={'rows': 12, 'spellcheck': 'false'}),
     )
     reasoning = forms.CharField(
-        label='Explain your plan and reasoning',
+        label=_('Your idea in one or two sentences (optional)'),
+        required=False,
+        widget=forms.Textarea(attrs={'rows': 2}),
+    )
+    # Filled in by the page when Python runs in the learner's browser.
+    browser_results = forms.CharField(required=False, widget=forms.HiddenInput)
+
+
+class ExplainForm(AccessibleForm):
+    explanation = forms.CharField(
+        label=_('Your explanation'),
         widget=forms.Textarea(attrs={'rows': 5}),
     )
-    confidence = forms.TypedChoiceField(
-        coerce=int,
-        choices=[
-            (1, '1 — I am guessing'),
-            (2, '2 — I am not sure'),
-            (3, '3 — I understand part of it'),
-            (4, '4 — I am fairly confident'),
-            (5, '5 — I can explain my solution'),
-        ],
-    )
-
-
-class DiagnosisForm(AccessibleForm):
-    diagnosis_answer = forms.CharField(
-        label='Your answer',
-        widget=forms.Textarea(attrs={'rows': 4}),
-    )
-
-
-class RevisionForm(CodingAttemptForm):
-    pass
-
-
-class TeachBackForm(AccessibleForm):
-    original_issue = forms.CharField(
-        label='What was wrong or uncertain in your first attempt?',
-        widget=forms.Textarea(attrs={'rows': 3}),
-    )
-    failure_reason = forms.CharField(
-        label='Why did the original approach work or fail?',
-        widget=forms.Textarea(attrs={'rows': 3}),
-    )
-    correction = forms.CharField(
-        label='What did you change, or what made the original solution correct?',
-        widget=forms.Textarea(attrs={'rows': 3}),
-    )
-    concept = forms.CharField(
-        label='What programming concept did you learn?',
-        widget=forms.Textarea(attrs={'rows': 3}),
-    )
-    prevention = forms.CharField(
-        label='How will you avoid a similar mistake next time?',
-        widget=forms.Textarea(attrs={'rows': 3}),
-    )
-
-
-class TransferAttemptForm(CodingAttemptForm):
-    pass

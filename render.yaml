@@ -20,6 +20,12 @@ services:
         generateValue: true
       - key: DB_ENGINE
         value: sqlite
+      - key: DATABASE_URL
+        sync: false
+      - key: DJANGO_SUPERUSER_USERNAME
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
       - key: EMAIL_ENABLED
         value: "false"
       - key: CODE_RUNNER_REQUIRED
@@ -28,6 +34,8 @@ services:
         value: "false"
       - key: CODE_RUNNER_TIMEOUT_SECONDS
         value: "40"
+      - key: ANTHROPIC_API_KEY
+        sync: false
       - key: GEMINI_API_KEY
         sync: false
       - key: DEEPSEEK_API_KEY

@@ -1,4 +1,5 @@
 import os
+import re
 
 from django.core.exceptions import ImproperlyConfigured
 
@@ -33,3 +34,17 @@ def require_env(name):
     if not value:
         raise ImproperlyConfigured(f'{name} is required in production.')
     return value
+
+
+def database_url():
+    """The PostgreSQL address in DATABASE_URL, or None when it is not set.
+
+    Providers show it inside a command (psql 'postgresql://...'), so only the address is taken.
+    """
+    value = os.environ.get('DATABASE_URL', '').strip()
+    if not value:
+        return None
+    match = re.search(r"postgres(?:ql)?://[^\s'\"]+", value)
+    if match is None:
+        raise ImproperlyConfigured('DATABASE_URL must be a postgresql:// address.')
+    return match.group()

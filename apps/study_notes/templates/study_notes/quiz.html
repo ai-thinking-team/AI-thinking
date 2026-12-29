@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Check your understanding" %}: {{ document.title }} | Trellis{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/study.css' %}">{% endblock %}
+{% block body_class %}st-page st-quiz-page{% endblock %}
+{% block navbar %}{% include "components/navbar.html" with subject_name="Study notes" subject_icon="study" %}{% endblock %}
+
+{% block content %}
+{% include "study_notes/_icons.html" %}
+{% csrf_token %}
+<header class="st-head">
+  <a class="st-back" href="{{ quiz_data.documentUrl }}">&larr; {% trans "Back to the summary" %}</a>
+  <h1>{% trans "Check your understanding" %}</h1>
+  <p class="st-sources" lang="{{ document.language }}">{{ document.title }}</p>
+</header>
+<noscript><p class="st-notice">{% trans "This page needs JavaScript to ask the questions." %}</p></noscript>
+<div id="quiz" class="st-quiz"></div>
+<p class="st-visually-hidden" id="quiz-live" role="status"></p>
+
+{{ quiz_data|json_script:"quiz-data" }}
+<script type="application/json" id="study-strings">{
+  "connectionError": "{% filter escapejs %}{% trans 'The connection was lost or the server took too long.' %}{% endfilter %}",
+  "position": "{% filter escapejs %}{% trans 'Question {number} of {total}' %}{% endfilter %}",
+  "fromMemory": "{% filter escapejs %}{% trans 'Answer from memory first, even if you are unsure. Trying to recall is what makes it stick.' %}{% endfilter %}",
+  "choiceKeys": "{% filter escapejs %}{% trans 'Tip: press {first}–{last} to choose.' %}{% endfilter %}",
+  "yourAnswer": "{% filter escapejs %}{% trans 'Your answer' %}{% endfilter %}",
+  "shortHint": "{% filter escapejs %}{% trans 'One or two sentences in your own words are enough.' %}{% endfilter %}",
+  "submit": "{% filter escapejs %}{% trans 'Check my answer' %}{% endfilter %}",
+  "checking": "{% filter escapejs %}{% trans 'Checking…' %}{% endfilter %}",
+  "empty": "{% filter escapejs %}{% trans 'Write an answer first. A rough one is fine.' %}{% endfilter %}",
+  "failed": "{% filter escapejs %}{% trans 'Your answer was not saved, but it is still here.' %}{% endfilter %}",
+  "tryAgain": "{% filter escapejs %}{% trans 'Try again' %}{% endfilter %}",
+  "correct": "{% filter escapejs %}{% trans 'Correct' %}{% endfilter %}",
+  "partly": "{% filter escapejs %}{% trans 'Partly right' %}{% endfilter %}",
+  "wrong": "{% filter escapejs %}{% trans 'Not right yet' %}{% endfilter %}",
+  "selfCheck": "{% filter escapejs %}{% trans 'Compare with the key points' %}{% endfilter %}",
+  "selfCheckHelp": "{% filter escapejs %}{% trans 'AI is not available to mark this one, so you decide: does your answer cover these points?' %}{% endfilter %}",
+  "gotIt": "{% filter escapejs %}{% trans 'Yes, I got it' %}{% endfilter %}",
+  "notYet": "{% filter escapejs %}{% trans 'Not yet' %}{% endfilter %}",
+  "rightChoice": "{% filter escapejs %}{% trans 'Right answer' %}{% endfilter %}",
+  "reference": "{% filter escapejs %}{% trans 'Model answer' %}{% endfilter %}",
+  "keyPoints": "{% filter escapejs %}{% trans 'Key points' %}{% endfilter %}",
+  "next": "{% filter escapejs %}{% trans 'Next question' %}{% endfilter %}",
+  "finish": "{% filter escapejs %}{% trans 'See the result' %}{% endfilter %}",
+  "result": "{% filter escapejs %}{% trans 'Your result' %}{% endfilter %}",
+  "score": "{% filter escapejs %}{% trans '{correct} of {total} right' %}{% endfilter %}",
+  "scorePartly": "{% filter escapejs %}{% trans '{correct} of {total} right, {partly} partly' %}{% endfilter %}",
+  "allRight": "{% filter escapejs %}{% trans 'You have the main theory. Come back in a few days and try once more to keep it.' %}{% endfilter %}",
+  "someWeak": "{% filter escapejs %}{% trans 'Start with the first part below: read it again, then retry the questions you missed.' %}{% endfilter %}",
+  "bySection": "{% filter escapejs %}{% trans 'Result by section' %}{% endfilter %}",
+  "weak": "{% filter escapejs %}{% trans 'Needs another read' %}{% endfilter %}",
+  "solid": "{% filter escapejs %}{% trans 'Solid' %}{% endfilter %}",
+  "readAgain": "{% filter escapejs %}{% trans 'Read this part again' %}{% endfilter %}",
+  "retryWrong": "{% filter escapejs %}{% trans 'Retry the wrong questions' %}{% endfilter %}",
+  "backToSummary": "{% filter escapejs %}{% trans 'Back to the summary' %}{% endfilter %}",
+  "nothingLeftTitle": "{% filter escapejs %}{% trans 'Nothing left to retry' %}{% endfilter %}",
+  "nothingLeft": "{% filter escapejs %}{% trans 'Every question has been answered correctly.' %}{% endfilter %}",
+  "noQuestionsTitle": "{% filter escapejs %}{% trans 'No questions yet' %}{% endfilter %}",
+  "noQuestions": "{% filter escapejs %}{% trans 'Questions are written together with each section of the summary.' %}{% endfilter %}",
+  "answerAll": "{% filter escapejs %}{% trans 'Answer all questions again' %}{% endfilter %}"
+}</script>
+<script src="{% static 'js/study-common.js' %}" defer></script>
+<script src="{% static 'js/study-quiz.js' %}" defer></script>
+{% endblock %}

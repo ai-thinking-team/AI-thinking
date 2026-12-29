@@ -1,0 +1,24 @@
+{% extends "accounts/_base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Create an account" %} | Trellis{% endblock %}
+
+{% block content %}
+<section class="ac-panel" aria-labelledby="page-title">
+  <h1 id="page-title">{% trans "Create an account" %}</h1>
+  <p class="ac-lead">{% trans "Your exercises, results and study notes are kept in your account, so you can continue on any device." %}</p>
+  {% if has_browser_work %}<p class="ac-note">{% trans "What you have already done in this browser will be saved in the new account." %}</p>{% endif %}
+  {% include "accounts/_temporary.html" %}
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% include "accounts/_form_errors.html" %}
+    {% include "accounts/_field.html" with field=form.username %}
+    {% include "accounts/_field.html" with field=form.password1 %}
+    {% include "accounts/_field.html" with field=form.password2 %}
+    {% include "accounts/_show_password.html" %}
+    <button type="submit">{% trans "Create an account" %}</button>
+  </form>
+  <p class="ac-switch">{% trans "Already have an account?" %} <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% trans "Log in" %}</a></p>
+  <p class="ac-help">{% trans "No email address is needed. Keep the password somewhere safe: only the person who runs this site can set a new one." %}</p>
+</section>
+{% endblock %}

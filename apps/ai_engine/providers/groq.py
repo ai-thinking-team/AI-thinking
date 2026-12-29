@@ -27,8 +27,8 @@ class GroqProvider:
 
     def __init__(self, *, api_key=None, model=None, timeout=None, opener=None):
         self.api_key = api_key or os.environ.get('GROQ_API_KEY', '')
-        self.model = model or getattr(settings, 'GROQ_MODEL', 'llama-3.3-70b-versatile')
-        self.timeout = timeout or getattr(settings, 'GROQ_TIMEOUT_SECONDS', 20)
+        self.model = model or getattr(settings, 'GROQ_MODEL', 'openai/gpt-oss-120b')
+        self.timeout = timeout or getattr(settings, 'GROQ_TIMEOUT_SECONDS', 30)
         self._opener = opener or urlopen
 
     def generate(self, *, system_prompt, user_prompt, response_schema=None):
@@ -41,6 +41,8 @@ class GroqProvider:
             'Return exactly one valid JSON object and no surrounding markdown or commentary. '
             f'The JSON object must follow this schema: {schema_json}'
         )
+        # Only these models accept the parameter; the others reject the request.
+        reasoning = {'reasoning_effort': 'low'} if self.model.startswith('openai/gpt-oss') else {}
         payload = json.dumps({
             'model': self.model,
             'messages': [
@@ -48,7 +50,9 @@ class GroqProvider:
                 {'role': 'user', 'content': user_prompt},
             ],
             'response_format': {'type': 'json_object'},
-            'max_tokens': 2048,
+            # Counts towards the tokens-per-minute limit even when it is not used.
+            'max_tokens': 3072,
+            **reasoning,
             'stream': False,
         }).encode('utf-8')
         request = Request(
@@ -66,7 +70,14 @@ class GroqProvider:
         try:
             with self._opener(request, timeout=self.timeout) as response:
                 raw_response = response.read(MAX_RESPONSE_BYTES + 1)
-        except (HTTPError, URLError, TimeoutError, OSError) as exc:
+        except HTTPError as exc:
+            wait = (exc.headers or {}).get('Retry-After', '')
+            raise AIServiceUnavailable(
+                'The Groq service is unavailable.',
+                status=exc.code,
+                retry_after=int(wait) if wait.isdecimal() else None,
+            ) from exc
+        except (URLError, TimeoutError, OSError) as exc:
             raise AIServiceUnavailable('The Groq service is unavailable.') from exc
 
         if len(raw_response) > MAX_RESPONSE_BYTES:
