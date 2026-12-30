@@ -20,7 +20,7 @@ from . import coach, exercise_list, problems, ranking, submissions
 from .forms import ExplanationForm, NoteForm, SubmitForm
 from .judging import judge
 from .models import Explanation, Submission
-from .statement import site_language, statement_language
+from .statement import site_language, written_in
 
 RANKING_PAGE_SIZE = 50
 HISTORY_SIZE = 50
@@ -85,13 +85,13 @@ def _exercise_list(request, group=''):
         return redirect('coding_quiz:exercise', random.choice(found).id)
 
     stats = exercise_list.acceptance_stats()
-    language = statement_language(request)
+    language = site_language()
     rows = [
         {
             'problem': problem,
             'title': problem.texts[language]['title'],
             'group': names[problem.group],
-            'type': problems.TYPES[problem.type][site_language()],
+            'type': problems.TYPES[problem.type][language],
             'level': LEVELS[problem.level],
             'stats': stats.get(problem.id),
             'status': exercise_list.status_of(best.get(problem.id)),
@@ -104,7 +104,7 @@ def _exercise_list(request, group=''):
     return render(request, 'coding_quiz/exercise_list.html', {
         'group': names.get(group),
         'groups': _groups(),
-        'types': [(type_id, labels[site_language()]) for type_id, labels in problems.TYPES.items()],
+        'types': [(type_id, labels[language]) for type_id, labels in problems.TYPES.items()],
         'levels': [(str(level), label) for level, label in LEVELS.items()],
         'page': page,
         'page_numbers': _pages(page),
@@ -118,7 +118,6 @@ def _exercise_list(request, group=''):
         ],
         'filters': filters,
         'order': order,
-        'statement_language': language,
         'has_work': bool(best),
         'filter_query': _query(**filters, order=order),
         'featured': [
@@ -148,24 +147,27 @@ def _own(request, problem):
 def _work(request, problem):
     """What the exercise page shows of the learner's own work: result, help and history."""
     learner = learner_key(request)
-    language = statement_language(request)
+    language = site_language()
     own = list(_own(request, problem)[:HISTORY_SIZE])
     latest = own[0] if own else None
     messages = coach.messages_for(learner, problem) if own else []
     step, step_is_open = coach.next_step(latest, messages)
     solved = bool(own) and _own(request, problem).filter(verdict=Submission.Verdict.ACCEPTED).exists()
+    explanation = Explanation.objects.filter(
+        submission__learner=learner, submission__problem=problem.id,
+    ).last() if solved else None
     return {
         'problem': problem,
         **_judged(latest, problem),
-        'coach_messages': messages,
+        'coach_messages': coach.in_language(messages, problem, language),
         'coach_step': step,
         'coach_step_is_open': step_is_open,
         'solved': solved,
         'show_solution': solved or any(message.step == coach.Step.SOLUTION for message in messages),
         'texts': problem.texts[language],
-        'explanation': Explanation.objects.filter(
-            submission__learner=learner, submission__problem=problem.id,
-        ).last() if solved else None,
+        'explanation': explanation,
+        # Empty when AI wrote it in another language; then the page says it in its own words.
+        'feedback': explanation.feedback if explanation and written_in(explanation.feedback) == language else '',
         'next_problem': exercise_list.next_problem(problem),
         'history': submissions.submission_rows(own, learner=learner, language=language),
         'history_is_cut': len(own) == HISTORY_SIZE,
@@ -252,21 +254,11 @@ def _page_config(request, problem, own):
 def exercise(request, problem_id):
     problem = _find(problem_id)
     work = _work(request, problem)
-    chosen = statement_language(request)
-    names = dict(settings.LANGUAGES)
     return render(request, 'coding_quiz/exercise.html', {
         **work,
-        'title': problem.texts[chosen]['title'],
         'group_name': dict(_groups())[problem.group],
         'type_name': problems.TYPES[problem.type][site_language()],
         'level': LEVELS[problem.level],
-        'statements': [
-            {
-                'language': language, 'name': names[language], 'shown': language == chosen,
-                'texts': problem.texts[language],
-            }
-            for language in problems.LANGUAGES
-        ],
         'samples': [
             {'number': number, 'input': given, 'output': expected}
             for number, (given, expected) in enumerate(problem.tests[:problem.samples], 1)
@@ -322,7 +314,7 @@ def ask_coach(request, problem_id):
     try:
         coach.give_help(
             learner=learner_key(request), problem=problem, submission=_own(request, problem).first(),
-            language=statement_language(request), note=form.cleaned_data['note'],
+            language=site_language(), note=form.cleaned_data['note'],
         )
     except coach.NotAvailable:
         # The page was out of date; the answer brings it up to date.
@@ -338,7 +330,7 @@ def explain(request, problem_id):
         return HttpResponse(status=400)
     try:
         coach.check_explanation(
-            problem=problem, language=statement_language(request), text=form.cleaned_data['text'],
+            problem=problem, language=site_language(), text=form.cleaned_data['text'],
             submission=_own(request, problem).filter(verdict=Submission.Verdict.ACCEPTED).first(),
         )
     except coach.NotAvailable:
@@ -369,7 +361,7 @@ def submission_list(request):
         'mine': '1' if mine else '', 'problem': problem.id if problem else '',
         'language': language, 'verdict': verdict,
     }
-    shown_in = statement_language(request)
+    shown_in = site_language()
     return render(request, 'coding_quiz/submissions.html', {
         'page': page,
         'page_numbers': _pages(page),
@@ -398,13 +390,13 @@ def submission_detail(request, submission_id):
     return render(request, 'coding_quiz/submission.html', {
         **_judged(submission, problem),
         'problem': problem,
-        'title': problem.texts[statement_language(request)]['title'] if problem else submission.problem,
+        'title': problem.texts[site_language()]['title'] if problem else submission.problem,
     })
 
 
 def best_submissions(request, problem_id):
     problem = _find(problem_id)
-    language = statement_language(request)
+    language = site_language()
     return render(request, 'coding_quiz/best.html', {
         'problem': problem,
         'title': problem.texts[language]['title'],

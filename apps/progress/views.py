@@ -4,17 +4,15 @@ from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
 
 from apps.accounts.learners import learner_key
-from apps.coding_quiz.statement import site_language, statement_language
+from apps.coding_quiz.statement import site_language
 
 from .dev_seed import clear_demo_progress, seed_demo_progress
 from .services import coding_progress
 
 
 def dashboard(request):
-    titles = statement_language(request)
     return render(request, 'progress/dashboard.html', {
-        'progress': coding_progress(learner_key(request), titles=titles, labels=site_language()),
-        'statement_language': titles,
+        'progress': coding_progress(learner_key(request), language=site_language()),
     })
 
 

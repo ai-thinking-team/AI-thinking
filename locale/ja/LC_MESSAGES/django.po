@@ -630,9 +630,6 @@ msgstr "挑戦中"
 msgid "Not tried yet"
 msgstr "未挑戦"
 
-msgid "Language of the exercise"
-msgstr "問題文の言語"
-
 msgid "Memory limit"
 msgstr "メモリ制限"
 
@@ -728,7 +725,13 @@ msgstr "ユーザー名は、ランキングと提出結果の横で全員に表
 msgid "You are not in the ranking, and your submissions carry no name."
 msgstr "ランキングには表示されず、提出にも名前は出ません。"
 
+msgid "Changes the whole site, including the exercises."
+msgstr "問題を含め、サイト全体の言語が変わります。"
+
+msgid "Your explanation shows the main idea:"
+msgstr "説明から、考え方の要点が伝わります："
+
 msgid ""
-"Changes the whole site. On an exercise you can also pick another language "
-"for the exercise alone."
-msgstr "サイト全体の言語が変わります。問題のページでは、問題文だけを別の言語で表示することもできます。"
+"Something is still missing. Compare your explanation with the idea of the "
+"model solution:"
+msgstr "まだ足りない点があります。自分の説明を解答例の考え方と比べてみましょう："

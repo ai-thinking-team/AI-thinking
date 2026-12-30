@@ -677,9 +677,6 @@ msgstr "Đã thử"
 msgid "Not tried yet"
 msgstr "Chưa làm"
 
-msgid "Language of the exercise"
-msgstr "Ngôn ngữ của đề bài"
-
 msgid "Memory limit"
 msgstr "Giới hạn bộ nhớ"
 
@@ -782,9 +779,15 @@ msgid "You are not in the ranking, and your submissions carry no name."
 msgstr ""
 "Bạn không có trong bảng xếp hạng, và các bài nộp của bạn không hiện tên."
 
+msgid "Changes the whole site, including the exercises."
+msgstr "Đổi ngôn ngữ của cả trang web, gồm cả các bài tập."
+
+msgid "Your explanation shows the main idea:"
+msgstr "Lời giải thích của bạn đã nêu được ý chính:"
+
 msgid ""
-"Changes the whole site. On an exercise you can also pick another language "
-"for the exercise alone."
+"Something is still missing. Compare your explanation with the idea of the "
+"model solution:"
 msgstr ""
-"Đổi ngôn ngữ của cả trang web. Ở trang làm bài, bạn còn chọn riêng được ngôn"
-" ngữ cho đề bài."
+"Vẫn còn thiếu một ý. Hãy so lời giải thích của mình với ý tưởng của lời giải"
+" mẫu:"

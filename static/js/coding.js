@@ -1,4 +1,4 @@
-// The exercise page: language of the exercise, code editor, Run and Submit, and the help that follows.
+// The exercise page: code editor, Run and Submit, and the help that follows.
 // judge.js runs the programs; the server compares what they print and keeps every submission.
 (() => {
   const config = JSON.parse(document.getElementById('config').textContent);
@@ -20,16 +20,6 @@
     return item;
   };
   const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_match, name) => values[name]);
-
-  // ---- Language of the exercise ----
-
-  const statementButtons = document.querySelectorAll('[data-statement-language]');
-  statementButtons.forEach((button) => button.addEventListener('click', () => {
-    document.cookie = `trellis_statement=${button.lang}; path=/; max-age=31536000; samesite=lax`;
-    document.querySelectorAll('[data-statement]').forEach((item) => { item.hidden = item.lang !== button.lang; });
-    statementButtons.forEach((item) => item.setAttribute('aria-pressed', item === button));
-    document.title = `${document.querySelector(`h1[lang="${button.lang}"]`).textContent} | Trellis`;
-  }));
 
   document.querySelectorAll('[data-copy]').forEach((button) => {
     if (!navigator.clipboard) return;

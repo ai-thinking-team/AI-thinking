@@ -14,8 +14,8 @@ the site judges programs like a contest judge does, and the AI coach only ever h
 
 ## 2. What a learner does
 
-1. **Choose an exercise.** Each is written in Vietnamese, English and Japanese, and its language can differ
-   from the language of the site.
+1. **Choose an exercise.** Each is written in Vietnamese, English and Japanese and has the language chosen in
+   Settings, like the rest of the site.
 2. **Write a program** in C++, C, Java, Python or JavaScript. It reads standard input and prints its answer.
    "Run the examples" and "Try your own input" save nothing.
 3. **Submit.** Every test runs and the submission is saved with its verdict:

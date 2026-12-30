@@ -15,6 +15,7 @@ from apps.ai_engine.client import generate_ai_response
 from apps.ai_engine.exceptions import AIEngineError, InvalidAIResponse
 
 from .models import CoachMessage, Explanation, Submission
+from .statement import written_in
 from .submissions import language_name
 
 Step = CoachMessage.Step
@@ -159,6 +160,29 @@ def _prepared_question(problem, submission):
     return _('Follow your program by hand with the first example it gets wrong: after which line does a value differ from what you expect?')
 
 
+def _prepared(step, problem, submission, language):
+    with translation.override(language):
+        return {
+            Step.QUESTION: lambda: _prepared_question(problem, submission),
+            Step.HINT: lambda: problem.texts[language]['hint'],
+            Step.IDEA: lambda: problem.texts[language]['idea'],
+            # The page shows the program itself.
+            Step.SOLUTION: str,
+        }[step]()
+
+
+def in_language(messages, problem, language):
+    """The messages as the page shows them. What AI wrote in another language gives way to the prepared text."""
+    shown = []
+    for message in messages:
+        from_ai = message.from_ai and written_in(message.text) == language
+        shown.append({
+            'step': message.get_step_display(), 'from_ai': from_ai,
+            'text': message.text if from_ai else _prepared(message.step, problem, message.submission, language),
+        })
+    return shown
+
+
 def give_help(*, learner, problem, submission, language, note=''):
     """Save and return the next step. Raises NotAvailable when the program has not changed since the last one."""
     messages = messages_for(learner, problem)
@@ -175,14 +199,7 @@ def give_help(*, learner, problem, submission, language, note=''):
             text = _ask(HINT_PROMPT, language, content, MESSAGE_SCHEMA, lambda answer: _plain(answer, 'message'))
     from_ai = text is not None
     if text is None:
-        with translation.override(language):
-            text = {
-                Step.QUESTION: lambda: _prepared_question(problem, submission),
-                Step.HINT: lambda: problem.texts[language]['hint'],
-                Step.IDEA: lambda: problem.texts[language]['idea'],
-                # The page shows the program itself.
-                Step.SOLUTION: str,
-            }[step]()
+        text = _prepared(step, problem, submission, language)
     try:
         with transaction.atomic():
             return CoachMessage.objects.create(

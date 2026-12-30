@@ -36,9 +36,8 @@ class CodingTestCase(TestCase):
         self.client.force_login(user)
         return account_key(user.pk)
 
-    def speak(self, language, statement=''):
+    def speak(self, language):
         self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = language
-        self.client.cookies['trellis_statement'] = statement
 
 
 class ExerciseListTests(CodingTestCase):
@@ -96,29 +95,37 @@ class ExerciseListTests(CodingTestCase):
         self.assertContains(page, 'href="?level=2&amp;order=name&amp;page=2"')
         self.assertContains(page, '<input type="hidden" name="order" value="name">', html=True)
 
-    def test_titles_can_have_another_language_than_the_menu(self):
-        self.speak('vi', 'ja')
+    def test_titles_have_the_language_of_the_menu(self):
+        self.speak('vi')
         page = self.client.get(reverse('coding_quiz:home'))
         self.assertContains(page, 'Danh sách bài')
-        self.assertContains(page, '<a href="/coding/exercises/io02/" lang="ja">2つの数の和</a>', html=True)
+        self.assertContains(page, '<a href="/coding/exercises/io02/">Tổng hai số</a>', html=True)
 
 
 class ExercisePageTests(CodingTestCase):
     url = reverse('coding_quiz:exercise', args=['io02'])
 
-    def test_all_three_languages_are_there_and_one_is_shown(self):
-        for site, cookie, shown in (('vi', '', 'vi'), ('ja', '', 'ja'), ('en', 'vi', 'vi'), ('vi', 'fr', 'vi')):
-            with self.subTest(site=site, cookie=cookie):
-                self.speak(site, cookie)
+    def test_everything_has_the_language_chosen_in_settings(self):
+        # What an earlier version stored for the exercises alone no longer counts.
+        self.client.cookies['trellis_statement'] = 'ja'
+        words = {
+            'en': ('Limits', 'Programming language', 'Submit', 'Compiling…'),
+            'vi': ('Giới hạn', 'Ngôn ngữ lập trình', 'Nộp bài', 'Đang biên dịch…'),
+            'ja': ('制約', 'プログラミング言語', '提出', 'コンパイルしています…'),
+        }
+        for language, (limits, picker, submit, compiling) in words.items():
+            with self.subTest(language=language):
+                self.speak(language)
                 page = self.client.get(self.url)
-                self.assertContains(page, f'<title>{SUM.texts[shown]["title"]} | Trellis</title>', html=True)
-                for language in problems.LANGUAGES:
-                    hidden = '' if language == shown else ' hidden'
-                    self.assertContains(
-                        page, f'<h1 lang="{language}" data-statement{hidden}>{SUM.texts[language]["title"]}</h1>', html=True,
-                    )
-                self.assertContains(page, '<h2>制約</h2>', html=True)
-                self.assertContains(page, '<h2>Giới hạn</h2>', html=True)
+                self.assertContains(page, f'<title>{SUM.texts[language]["title"]} | Trellis</title>', html=True)
+                self.assertContains(page, f'<h1>{SUM.texts[language]["title"]}</h1>', html=True)
+                self.assertContains(page, f'<h2>{limits}</h2>', html=True)
+                self.assertContains(page, f'<label for="language">{picker}</label>', html=True)
+                self.assertContains(page, f'<button type="submit" form="program" id="submit">{submit}</button>', html=True)
+                self.assertEqual(page.context['config']['text']['compiling'], compiling)
+                for other in set(words) - {language}:
+                    self.assertNotContains(page, SUM.texts[other]['title'])
+                    self.assertNotContains(page, words[other][0])
 
     def test_answers_stay_on_the_server(self):
         problem = problems.find('dp12')

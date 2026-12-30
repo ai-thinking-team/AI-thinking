@@ -4,11 +4,13 @@
     {% csrf_token %}
     <h3>{% trans "Why does it work?" %} <small>{% trans "optional" %}</small></h3>
     {% if explanation %}
-    <blockquote>{{ explanation.text|linebreaksbr }}</blockquote>
-    {% if explanation.understood is None %}
-    <p>{% trans "The AI coach is not available, so compare your explanation with the idea of the model solution:" %}</p>
+    <blockquote>{{ explanation.text|markup }}</blockquote>
+    {% if feedback %}
+    <p>{% if explanation.understood %}✓ {% endif %}{{ feedback|markup }}</p>
+    {% else %}
+    <p>{% if explanation.understood %}✓ {% trans "Your explanation shows the main idea:" %}{% elif explanation.understood is False %}{% trans "Something is still missing. Compare your explanation with the idea of the model solution:" %}{% else %}{% trans "The AI coach is not available, so compare your explanation with the idea of the model solution:" %}{% endif %}</p>
     <p>{{ texts.idea|markup }}</p>
-    {% else %}<p>{% if explanation.understood %}✓ {% endif %}{{ explanation.feedback|markup }}</p>{% endif %}
+    {% endif %}
     {% endif %}
     {% if explanation is None or explanation.understood is False %}
     <label for="explanation">{% trans "Explain it in one to three sentences, as if to a classmate. The AI coach tells you whether the main idea comes across." %}</label>
@@ -25,7 +27,7 @@
     <ol>
       {% for message in coach_messages %}
       <li>
-        <strong>{{ message.get_step_display }}</strong>{% if message.from_ai %} <small>AI</small>{% endif %}
+        <strong>{{ message.step }}</strong>{% if message.from_ai %} <small>AI</small>{% endif %}
         {% if message.text %}<p>{{ message.text|markup }}</p>{% endif %}
       </li>
       {% endfor %}

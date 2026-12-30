@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load coding i18n static %}
 
-{% block title %}{{ title }} | Trellis{% endblock %}
+{% block title %}{{ texts.title }} | Trellis{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'vendor/codemirror/codemirror.css' %}">
@@ -15,7 +15,7 @@
 {% block content %}
 <header class="ide-bar">
   <a class="back-link" href="{% url 'coding_quiz:group' problem.group %}">&larr; {{ group_name }}</a>
-  {% for statement in statements %}<h1 lang="{{ statement.language }}" data-statement{% if not statement.shown %} hidden{% endif %}>{{ statement.texts.title }}</h1>{% endfor %}
+  <h1>{{ texts.title }}</h1>
 </header>
 
 <div class="ide-split">
@@ -24,9 +24,6 @@
     <div role="tablist" aria-label="{% trans 'Exercise' %}">
       <button type="button" role="tab" id="tab-problem" aria-controls="panel-problem" aria-selected="true">{% trans "Problem" %}</button>
       <button type="button" role="tab" id="tab-history" aria-controls="history" aria-selected="false">{% trans "Your submissions" %}</button>
-    </div>
-    <div class="ide-languages" role="group" aria-label="{% trans 'Language of the exercise' %}">
-      {% for statement in statements %}<button type="button" lang="{{ statement.language }}" data-statement-language aria-pressed="{% if statement.shown %}true{% else %}false{% endif %}">{{ statement.name }}</button>{% endfor %}
     </div>
   </div>
   <div class="ide-pane-body">
@@ -39,15 +36,14 @@
         <div><dt>{% trans "Exercise type" %}</dt><dd><a href="{% url 'coding_quiz:home' %}?type={{ problem.type }}">{{ type_name }}</a></dd></div>
         {% if stats %}<div><dt><abbr title="{% trans 'Share of judged submissions that were accepted' %}">% AC</abbr></dt><dd>{{ stats.rate|floatformat:1 }}%</dd></div>{% endif %}
       </dl>
-      {% for statement in statements %}{% language statement.language %}
-      <article class="ide-statement" lang="{{ statement.language }}" data-statement{% if not statement.shown %} hidden{% endif %}>
-        <p>{{ statement.texts.text|markup }}</p>
+      <article class="ide-statement">
+        <p>{{ texts.text|markup }}</p>
         <h2>{% trans "Input" %}</h2>
-        <p>{{ statement.texts.input|markup }}</p>
+        <p>{{ texts.input|markup }}</p>
         <h2>{% trans "Limits" %}</h2>
         <p>{{ problem.limits }}</p>
         <h2>{% trans "Output" %}</h2>
-        <p>{{ statement.texts.output|markup }}</p>
+        <p>{{ texts.output|markup }}</p>
         {% for sample in samples %}
         <h2>{% trans "Example" %} {{ sample.number }}</h2>
         <div class="ide-sample">
@@ -55,12 +51,11 @@
           <figure><figcaption>{% trans "Output" %} <button type="button" data-copy hidden>{% trans "Copy" %}</button></figcaption><pre>{{ sample.output }}</pre></figure>
         </div>
         {% endfor %}
-        {% if statement.texts.note %}
+        {% if texts.note %}
         <h2>{% trans "Explanation" %}</h2>
-        <p>{{ statement.texts.note|markup }}</p>
+        <p>{{ texts.note|markup }}</p>
         {% endif %}
       </article>
-      {% endlanguage %}{% endfor %}
       <p class="ide-links"><a href="{% url 'coding_quiz:submissions' %}?problem={{ problem.id }}">{% trans "All submissions" %}</a> · <a href="{% url 'coding_quiz:best' problem.id %}">{% trans "Best submissions" %}</a></p>
     </div>
     {% include "coding_quiz/_history.html" %}

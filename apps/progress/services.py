@@ -2,21 +2,18 @@
 from apps.coding_quiz import exercise_list, problems
 
 
-def coding_progress(learner, *, titles, labels):
-    """Totals, one row per exercise group, and the exercises the learner has tried.
-
-    `titles` is the language of the exercise titles, `labels` that of the group names.
-    """
+def coding_progress(learner, *, language):
+    """Totals, one row per exercise group, and the exercises the learner has tried."""
     best = exercise_list.best_results(learner)
     groups, rows = [], []
     for group in problems.groups():
         tried = [(problem, best[problem.id]) for problem in group.problems if problem.id in best]
         groups.append({
-            'id': group.id, 'name': group.names[labels], 'total': len(group.problems),
+            'id': group.id, 'name': group.names[language], 'total': len(group.problems),
             'solved': sum(result['solved'] for _problem, result in tried),
         })
         rows += [
-            {'id': problem.id, 'title': problem.texts[titles]['title'], 'group': group.names[labels], **result}
+            {'id': problem.id, 'title': problem.texts[language]['title'], 'group': group.names[language], **result}
             for problem, result in tried
         ]
     # What still needs work comes first, then the latest.

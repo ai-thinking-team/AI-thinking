@@ -1,14 +1,17 @@
 import json
 from unittest.mock import patch
 
+from django.conf import settings
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import translation
 
 from apps.ai_engine.exceptions import AIServiceUnavailable
 
 from . import coach, problems
 from .demo import add_submission
 from .models import CoachMessage, Explanation, Submission
+from .statement import markup, written_in
 
 SUM = problems.find('io02')
 HINT, IDEA = SUM.texts['en']['hint'], SUM.texts['en']['idea']
@@ -22,6 +25,10 @@ class CoachTestCase(TestCase):
         # Starts the browser session that owns the submissions.
         self.client.session.save()
         self.learner = self.client.session.session_key
+        self.addCleanup(translation.activate, settings.LANGUAGE_CODE)
+
+    def speak(self, language):
+        self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = language
 
     def add(self, right=0, source='print(1)', **fields):
         return add_submission(self.learner, 'io02', right, source=source, **fields)
@@ -140,16 +147,39 @@ class AITests(CoachTestCase):
                 self.assertFalse(CoachMessage.objects.get().from_ai)
         Submission.objects.all().delete()
         self.add()
+        self.speak('ja')
         self.assertContains(self.ask([{}, {'message': '何を出力しますか？'}]), '何を出力しますか？')
 
-    def test_the_coach_speaks_the_language_of_the_exercise(self):
-        self.client.cookies['trellis_statement'] = 'ja'
+    def test_the_coach_speaks_the_language_of_the_site(self):
+        self.speak('ja')
         self.add()
         self.ask({'message': '何を出力しますか？'})
         self.assertIn('Japanese', self.ai.call_args.kwargs['system_prompt'])
         self.assertEqual(self.sent()['exercise']['title'], SUM.texts['ja']['title'])
         self.add(source='print(2)')
         self.assertContains(self.ask(), SUM.texts['ja']['hint'].split('`')[0])
+
+    def test_help_from_before_a_change_of_language_is_shown_in_the_new_one(self):
+        self.add()
+        self.ask({'message': 'What does `a` hold?'})
+        self.add(source='print(2)')
+        self.ask()
+        page_url = reverse('coding_quiz:exercise', args=['io02'])
+        self.assertContains(self.client.get(page_url), 'What does <code>a</code> hold?')
+        self.speak('vi')
+        page = self.client.get(page_url)
+        self.assertNotContains(page, 'hold?')
+        self.assertContains(page, 'chạy tay chương trình')
+        self.assertContains(page, markup(SUM.texts['vi']['hint']))
+        self.assertNotContains(page, '<small>AI</small>', html=True)
+
+    def test_the_language_of_a_sentence_is_told_by_its_letters(self):
+        for text, language in (
+            ('What does `a` hold after a café visit?', 'en'), ('', 'en'), ('Biến `a` giữ gì?', 'vi'),
+            ('Bie\u0302\u0301n a', 'vi'), ('`a` は何ですか？', 'ja'),
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(written_in(text), language)
 
     def test_what_the_ai_says_is_shown_as_text(self):
         self.add()
@@ -183,6 +213,22 @@ class ExplanationTests(CoachTestCase):
                 self.assertContains(response, 'compare your explanation with the idea')
                 self.assertContains(response, IDEA)
                 self.assertIsNone(Explanation.objects.last().understood)
+
+    def test_feedback_in_another_language_gives_way_to_the_idea(self):
+        self.add(99)
+        page_url = reverse('coding_quiz:exercise', args=['io02'])
+        for understood, said in ((False, 'Vẫn còn thiếu'), (True, '✓ Lời giải thích của bạn')):
+            with self.subTest(understood=understood):
+                self.speak('en')
+                question = '' if understood else 'Why?'
+                self.assertContains(self.explain(
+                    {'understood': understood, 'feedback': 'You add them.', 'question': question}, text='`a` + b',
+                ), 'You add them.')
+                self.speak('vi')
+                page = self.client.get(page_url)
+                self.assertNotContains(page, 'You add them.')
+                self.assertContains(page, said)
+                self.assertContains(page, '<blockquote><code>a</code> + b</blockquote>', html=True)
 
     def test_only_a_solved_exercise_is_explained(self):
         self.add(3)

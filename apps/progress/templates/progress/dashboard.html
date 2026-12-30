@@ -35,7 +35,7 @@
         <tbody>
           {% for row in progress.rows %}
           <tr>
-            <td><a href="{% url 'coding_quiz:exercise' row.id %}" lang="{{ statement_language }}">{{ row.title }}</a></td>
+            <td><a href="{% url 'coding_quiz:exercise' row.id %}">{{ row.title }}</a></td>
             <td class="oj-group">{{ row.group }}</td>
             <td class="oj-num">{{ row.points|floatformat:2 }}</td>
             <td>{% if row.solved %}{% trans "Solved" %}{% else %}{% trans "Not solved yet" %}{% endif %}</td>

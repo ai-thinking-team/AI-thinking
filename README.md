@@ -25,7 +25,7 @@ AIに聞けば、考えなくてもすぐ答えが返ってくる。その結果
 - **ランキング** — 1問1点、テストごとに部分点。アカウントを得点順に表示し、名前はいつでも隠せる
 - **進捗ページ** — 解けた問題、まだ解けていない問題、得点をグループ別に表示
 - **アカウント** — ユーザー名とパスワードだけで登録。提出した内容がどの端末からでも開ける。登録前にブラウザーで解いた分も引き継がれる
-- **多言語対応** — サイトも問題文も日本語・英語・ベトナム語。それぞれ別の言語にもできる
+- **多言語対応** — サイトも問題文も日本語・英語・ベトナム語。設定で一度選ぶだけ
 
 ### 技術的な工夫
 
@@ -124,7 +124,7 @@ Choose one of 136 exercises, read it in Vietnamese, English or Japanese, and sol
 - **Ranking** — One point per exercise, shared among its tests. Accounts are listed by points and can hide their name at any time
 - **Progress page** — Solved and unsolved exercises and points, by group
 - **Accounts** — Sign up with just a username and a password. Submissions open on every device, including those made in the browser before signing up
-- **Multilingual** — Site and exercises in Japanese, English and Vietnamese, each in a language of its own if you like
+- **Multilingual** — Site and exercises in Japanese, English and Vietnamese, chosen in one place: Settings
 
 ### Technical Highlights
 
@@ -304,7 +304,7 @@ Chọn một trong 136 bài, đọc đề bằng tiếng Việt, tiếng Anh ho�
 - **Xếp hạng** — Mỗi bài một điểm, chia đều cho các test. Tài khoản xếp theo điểm và có thể ẩn tên bất cứ lúc nào
 - **Trang tiến độ** — Bài đã giải, bài chưa giải được và điểm theo từng nhóm
 - **Tài khoản** — Đăng ký chỉ cần tên đăng nhập và mật khẩu. Bài nộp mở được trên mọi máy, kể cả những bài đã làm trước khi đăng ký
-- **Đa ngôn ngữ** — Trang web và đề bài đều có tiếng Nhật, tiếng Anh, tiếng Việt, và có thể chọn khác nhau
+- **Đa ngôn ngữ** — Trang web và đề bài đều có tiếng Nhật, tiếng Anh, tiếng Việt, chọn một lần trong Cài đặt
 
 ### Điểm kỹ thuật nổi bật
 

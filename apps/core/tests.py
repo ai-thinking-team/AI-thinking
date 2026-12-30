@@ -53,6 +53,8 @@ class SettingsTests(TestCase):
                     reverse('set_language'), {'language': code, 'next': exercises}, follow=True,
                 )
                 self.assertRedirects(response, exercises)
+                # The choice outlasts the browser session.
+                self.assertTrue(self.client.cookies[settings.LANGUAGE_COOKIE_NAME]['max-age'])
                 self.assertContains(response, f'<html lang="{code}">')
                 self.assertContains(response, not_started)
                 self.assertContains(response, nav_progress)
