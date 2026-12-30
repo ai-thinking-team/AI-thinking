@@ -1,33 +1,19 @@
+"""Example submissions for whoever develops the site."""
 from django.db import transaction
 
-from apps.learning_core.models import LearningSession, Subject, Topic
-from apps.learning_core.state_machine import WorkflowState
+from apps.coding_quiz.demo import add_submission
+from apps.coding_quiz.models import Submission
 
-DEMO_SUBJECTS = {
-    'coding': ('Coding', [
-        ('functions', 'Functions', WorkflowState.MASTERED),
-        ('recursion', 'Recursion', WorkflowState.NEEDS_REVIEW),
-        ('list-comprehensions', 'List comprehensions', WorkflowState.FIRST_ATTEMPT),
-        ('dictionaries', 'Dictionaries', WorkflowState.TEACH_BACK),
-        ('error-handling', 'Error handling', WorkflowState.TOPIC_SELECTED),
-    ]),
-}
+# How many tests of an exercise pass, oldest submission first.
+DEMO_RESULTS = {'io01': (99,), 'io02': (0, 99), 'if01': (3, 5), 'loop01': (99,), 'arr01': (2,)}
 
 
 @transaction.atomic
-def seed_demo_progress(browser_session_key):
-    for slug, (name, topics) in DEMO_SUBJECTS.items():
-        subject, _ = Subject.objects.get_or_create(slug=slug, defaults={'name': name})
-        for topic_slug, topic_name, state in topics:
-            topic, _ = Topic.objects.get_or_create(
-                subject=subject, slug=topic_slug, defaults={'name': topic_name},
-            )
-            LearningSession.objects.update_or_create(
-                browser_session_key=browser_session_key,
-                topic=topic,
-                defaults={'current_state': state},
-            )
+def seed_demo_progress(learner):
+    for problem_id, results in DEMO_RESULTS.items():
+        for right in results:
+            add_submission(learner, problem_id, right)
 
 
-def clear_demo_progress(browser_session_key):
-    LearningSession.objects.filter(browser_session_key=browser_session_key).delete()
+def clear_demo_progress(learner):
+    Submission.objects.filter(learner=learner).delete()

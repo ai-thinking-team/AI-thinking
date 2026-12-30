@@ -1,5 +1,8 @@
 # Kế hoạch hoàn thiện Coding vertical slice cho Codex
 
+> **August 2026.** This document is kept for its history. What the application does today is described in
+> [`CODING_WORKFLOW.md`](CODING_WORKFLOW.md) and [`README.md`](README.md).
+
 > Phạm vi: module Coding trong repository Django `AI-thinking-review`  
 > Trọng tâm: một learning loop Python hoàn chỉnh, có thể kiểm chứng và demo end-to-end  
 > Ngoài phạm vi: Math, Languages, Other Subjects và các tính năng nền tảng không cần thiết cho Coding demo

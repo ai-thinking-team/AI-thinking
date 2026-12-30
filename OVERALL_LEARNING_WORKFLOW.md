@@ -1,12 +1,13 @@
 # Overall Learning Workflow
 
+> **August 2026.** This document is kept for its history. What the application does today is described in
+> [`CODING_WORKFLOW.md`](CODING_WORKFLOW.md) and [`README.md`](README.md).
+
 ## 1. Purpose
 
 This document defines the learning process of the web application, for its learning area and for any added later:
 
 1. Programming
-
-The Study notes section supports exam revision and is not a learning area of its own: it condenses the learner's slides, asks recall questions, and points to the parts to read again.
 
 Every area must follow the same learning philosophy: learners think first, receive only the support they need, explain what they understand, and demonstrate that understanding on a new task.
 

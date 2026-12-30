@@ -10,8 +10,8 @@ class ClaudeProvider:
     """Claude through the official Anthropic SDK. Returns untrusted structured data like the
     other providers; the callers' validators check it."""
 
-    # Study notes and quizzes are long answers; within the usual 8 seconds Claude would lose
-    # to the next provider although it works.
+    # Claude thinks before it answers; within the usual 8 seconds it would lose to the next
+    # provider although it works.
     ask_next_after = 20
 
     def __init__(self, *, api_key=None, model=None, timeout=None, client=None):

@@ -1,4 +1,4 @@
-// Settings dialog on the home page. Preferences live in localStorage and are
+// Settings dialog in the navigation bar. Preferences live in localStorage and are
 // applied on every page by the inline script in templates/base.html.
 (() => {
   const dialog = document.getElementById('settings-dialog');
@@ -14,6 +14,11 @@
       const value = input.type === 'checkbox' ? (input.checked ? 'on' : 'off') : input.value;
       prefs.set(input.dataset.pref, value);
     });
+  });
+
+  // The exercises follow the new language too, until the learner picks another one on an exercise.
+  dialog.querySelector('form').addEventListener('submit', () => {
+    document.cookie = 'trellis_statement=; path=/; max-age=0; samesite=lax';
   });
 
   openButton.hidden = false;

@@ -28,12 +28,6 @@ services:
         sync: false
       - key: EMAIL_ENABLED
         value: "false"
-      - key: CODE_RUNNER_REQUIRED
-        value: "false"
-      - key: CODE_RUNNER_AUTOSTART
-        value: "false"
-      - key: CODE_RUNNER_TIMEOUT_SECONDS
-        value: "40"
       - key: ANTHROPIC_API_KEY
         sync: false
       - key: GEMINI_API_KEY

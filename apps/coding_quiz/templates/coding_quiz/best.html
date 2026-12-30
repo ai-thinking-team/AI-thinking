@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Best submissions" %}: {{ title }} | Trellis{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/coding.css' %}">{% endblock %}
+{% block body_class %}coding-list-page{% endblock %}
+{% block navbar %}{% include "components/navbar.html" with nav="submissions" %}{% endblock %}
+
+{% block content %}
+<header class="oj-title">
+  <h1>{% trans "Best submissions" %}: <a href="{% url 'coding_quiz:exercise' problem.id %}">{{ title }}</a></h1>
+  <a href="{% url 'coding_quiz:submissions' %}?problem={{ problem.id }}">{% trans "All submissions" %}</a>
+</header>
+<p class="oj-about">{% trans "The fastest accepted submission of every learner. Times depend on the device the program ran on." %}</p>
+{% if rows %}
+{% include "coding_quiz/_rows.html" with show="place who" %}
+{% else %}
+<div class="oj-table-wrap oj-nothing">
+  <p>{% trans "Nobody has solved this exercise yet." %}</p>
+  <p><a class="ide-button" href="{% url 'coding_quiz:exercise' problem.id %}">{% trans "Be the first" %}</a></p>
+</div>
+{% endif %}
+<script src="{% static 'js/local-times.js' %}"></script>
+{% endblock %}

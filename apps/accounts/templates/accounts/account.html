@@ -9,17 +9,22 @@
   {% include "accounts/_temporary.html" %}
   <h2>{% trans "Saved in this account" %}</h2>
   <dl class="ac-saved">
-    <div><dt>{% trans "Coding exercises tried" %}</dt><dd>{{ exercise_count }}</dd></div>
-    <div><dt>{% trans "Code submissions" %}</dt><dd>{{ attempt_count }}</dd></div>
-    <div><dt>{% trans "Study documents" %}</dt><dd>{{ document_count }}</dd></div>
+    <div><dt>{% trans "Exercises tried" %}</dt><dd>{{ exercise_count }}</dd></div>
+    <div><dt>{% trans "Submissions" %}</dt><dd>{{ submission_count }}</dd></div>
   </dl>
+  <h2 id="ranking">{% trans "Who sees your name" %}</h2>
+  <form class="ac-choice" method="post" action="{% url 'accounts:ranking' %}">
+    {% csrf_token %}
+    <p>{% if in_ranking %}{% trans "Everyone can see your username in the ranking and next to the results of your submissions. Only you can see your programs." %}{% else %}{% trans "You are not in the ranking, and your submissions carry no name." %}{% endif %}</p>
+    <button class="ac-quiet" type="submit" name="show" value="{% if in_ranking %}0{% else %}1{% endif %}">{% if in_ranking %}{% trans "Hide my username" %}{% else %}{% trans "Show my username" %}{% endif %}</button>
+  </form>
   <div class="ac-actions">
     <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit">{% trans "Log out" %}</button></form>
     <a class="ac-quiet" href="{% url 'accounts:password' %}">{% trans "Change password" %}</a>
   </div>
   <details class="ac-delete"{% if form.errors %} open{% endif %}>
     <summary>{% trans "Delete account" %}</summary>
-    <p>{% trans "This deletes the account with every exercise, result and study document in it. It cannot be undone." %}</p>
+    <p>{% trans "This deletes the account with all code and results in it. It cannot be undone." %}</p>
     <form method="post">
       {% csrf_token %}
       {% include "accounts/_field.html" with field=form.password %}

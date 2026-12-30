@@ -33,5 +33,4 @@ class TestSettingsIsolationTests(SimpleTestCase):
     def test_external_integrations_are_disabled(self):
         self.assertEqual(settings.AI_PROVIDER_CLASS, '')
         self.assertEqual(settings.CODE_RUNNER_URL, '')
-        self.assertEqual(settings.CODE_RUNNER_GATEWAY_CLASS, '')
         self.assertFalse(settings.CODE_RUNNER_AUTOSTART)

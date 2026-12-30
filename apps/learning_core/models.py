@@ -1,8 +1,23 @@
+"""Work that learners did in the first version of Coding.
+
+Nothing writes to these tables any more. They stay because deleting them would delete that work;
+an account that is deleted takes its records here along.
+"""
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
-from django.utils.translation import gettext_lazy as _
 
-from .state_machine import WorkflowState
+
+class WorkflowState(models.TextChoices):
+    TOPIC_SELECTED = 'TOPIC_SELECTED', 'Topic selected'
+    DIAGNOSTIC_QUIZ = 'DIAGNOSTIC_QUIZ', 'Diagnostic quiz'
+    FIRST_ATTEMPT = 'FIRST_ATTEMPT', 'First attempt'
+    RESPONSE_EVALUATION = 'RESPONSE_EVALUATION', 'Response evaluation'
+    DIAGNOSIS = 'DIAGNOSIS', 'Diagnosis'
+    GUIDED_REVISION = 'GUIDED_REVISION', 'Guided revision'
+    TEACH_BACK = 'TEACH_BACK', 'Teach-Back'
+    TRANSFER_TASK = 'TRANSFER_TASK', 'Transfer task'
+    MASTERED = 'MASTERED', 'Mastered'
+    NEEDS_REVIEW = 'NEEDS_REVIEW', 'Needs review'
 
 
 class Subject(models.Model):
@@ -117,12 +132,12 @@ class HintUsage(models.Model):
 
 class CoachInteraction(models.Model):
     class InteractionType(models.TextChoices):
-        DIAGNOSTIC = 'DIAGNOSTIC', _('Diagnostic question')
-        HINT = 'HINT', _('Hint')
+        DIAGNOSTIC = 'DIAGNOSTIC', 'Diagnostic question'
+        HINT = 'HINT', 'Hint'
 
     class Source(models.TextChoices):
-        AI = 'AI', _('AI provider')
-        CURATED_FALLBACK = 'CURATED_FALLBACK', _('Curated fallback')
+        AI = 'AI', 'AI provider'
+        CURATED_FALLBACK = 'CURATED_FALLBACK', 'Curated fallback'
 
     learning_session = models.ForeignKey(
         LearningSession,
@@ -154,11 +169,11 @@ class CoachLearnerResponse(models.Model):
 
 class MisconceptionRecord(models.Model):
     class Status(models.TextChoices):
-        HYPOTHESIS = 'HYPOTHESIS', _('Unconfirmed hypothesis')
-        CONFIRMED = 'CONFIRMED', _('Confirmed')
-        DISMISSED = 'DISMISSED', _('Dismissed')
-        RESOLVED = 'RESOLVED', _('Resolved')
-        REPEATED = 'REPEATED', _('Repeated in transfer check')
+        HYPOTHESIS = 'HYPOTHESIS', 'Unconfirmed hypothesis'
+        CONFIRMED = 'CONFIRMED', 'Confirmed'
+        DISMISSED = 'DISMISSED', 'Dismissed'
+        RESOLVED = 'RESOLVED', 'Resolved'
+        REPEATED = 'REPEATED', 'Repeated in transfer check'
 
     learning_session = models.ForeignKey(
         LearningSession,
@@ -220,8 +235,8 @@ class TransferAttempt(models.Model):
 
 class ConceptMastery(models.Model):
     class Status(models.TextChoices):
-        MASTERED = 'MASTERED', _('Mastered')
-        NEEDS_REVIEW = 'NEEDS_REVIEW', _('Needs review')
+        MASTERED = 'MASTERED', 'Mastered'
+        NEEDS_REVIEW = 'NEEDS_REVIEW', 'Needs review'
 
     learning_session = models.ForeignKey(
         LearningSession,

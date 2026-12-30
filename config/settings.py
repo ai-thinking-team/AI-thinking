@@ -79,7 +79,6 @@ INSTALLED_APPS = [
     'apps.progress.apps.ProgressConfig',
     'apps.coding_quiz.apps.CodingQuizConfig',
     'apps.code_runner.apps.CodeRunnerConfig',
-    'apps.study_notes.apps.StudyNotesConfig',
 ]
 
 MIDDLEWARE = [
@@ -178,8 +177,8 @@ DATA_IS_TEMPORARY = running_on_render and not DATABASE_URL and DB_ENGINE == 'sql
 # Accounts
 
 LOGIN_URL = 'accounts:login'
-LOGIN_REDIRECT_URL = 'core:home'
-LOGOUT_REDIRECT_URL = 'core:home'
+LOGIN_REDIRECT_URL = 'coding_quiz:home'
+LOGOUT_REDIRECT_URL = 'coding_quiz:home'
 
 # The first one hashes new passwords; the second still reads those made before.
 PASSWORD_HASHERS = [
@@ -252,8 +251,8 @@ STORAGES = {
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = 'DENY'
 SECURE_REFERRER_POLICY = 'same-origin'
-# Without an account, the session is what a learner's progress and documents
-# belong to, so it must outlive Django's default two weeks.
+# Without an account, the session is what a learner's progress
+# belongs to, so it must outlive Django's default two weeks.
 SESSION_COOKIE_AGE = 365 * 24 * 60 * 60
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = 'Lax'
@@ -279,26 +278,30 @@ if env_bool('DJANGO_TRUST_PROXY_HEADERS', running_on_render):
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-CODE_RUNNER_URL = os.environ.get(
-    'CODE_RUNNER_URL',
-    '' if IS_PRODUCTION else 'http://127.0.0.1:8765',
+# Optional: a server of your own that runs programs in containers (see runner_service). Without it
+# they run in the learner's browser.
+CODE_RUNNER_URL = os.environ.get('CODE_RUNNER_URL', '').strip()
+CODE_RUNNER_AUTH_TOKEN = (
+    require_env('CODE_RUNNER_AUTH_TOKEN') if IS_PRODUCTION and CODE_RUNNER_URL
+    else os.environ.get('CODE_RUNNER_AUTH_TOKEN', '')
 )
-CODE_RUNNER_AUTH_TOKEN = os.environ.get('CODE_RUNNER_AUTH_TOKEN', '')
-CODE_RUNNER_REQUIRED = env_bool('CODE_RUNNER_REQUIRED', IS_PRODUCTION)
-CODE_RUNNER_TIMEOUT_SECONDS = int(os.environ.get('CODE_RUNNER_TIMEOUT_SECONDS', '40'))
+CODE_RUNNER_TIMEOUT_SECONDS = int(os.environ.get('CODE_RUNNER_TIMEOUT_SECONDS', '120'))
 CODE_RUNNER_AUTOSTART = env_bool('CODE_RUNNER_AUTOSTART', not IS_PRODUCTION)
 CODE_RUNNER_AUTOSTART_TIMEOUT_SECONDS = int(os.environ.get('CODE_RUNNER_AUTOSTART_TIMEOUT_SECONDS', '75'))
-# Python for the learner's own browser (Pyodide). It powers "Run" everywhere, and grading
-# where no isolated runner is configured. Must end with a slash.
-BROWSER_PYTHON_URL = os.environ.get(
-    'BROWSER_PYTHON_URL', 'https://cdn.jsdelivr.net/npm/pyodide@314.0.8/',
-)
-if IS_PRODUCTION and CODE_RUNNER_REQUIRED:
-    CODE_RUNNER_URL = require_env('CODE_RUNNER_URL')
-    CODE_RUNNER_AUTH_TOKEN = require_env('CODE_RUNNER_AUTH_TOKEN')
+# What runs programs in the learner's own browser: Clang for C and C++, a Java compiler with its runtime,
+# and Python (Pyodide). It powers "Run" everywhere, and grading where no isolated runner is configured.
+# Every address must end with a slash.
+BROWSER_TOOLS = {
+    'c': os.environ.get('BROWSER_C_URL')
+    or 'https://cdn.jsdelivr.net/npm/@yowasp/clang@22.0.0-git20695-13/',
+    'java': os.environ.get('BROWSER_JAVA_URL')
+    or 'https://cdn.jsdelivr.net/npm/@live-codes/java-wasm@0.1.0/',
+    'python': os.environ.get('BROWSER_PYTHON_URL')
+    or 'https://cdn.jsdelivr.net/npm/pyodide@314.0.8/',
+}
 # An explicit AI_PROVIDER_CLASS still names exactly one provider class,
 # same as before (many tests override this to force a single provider —
-# see apps/ai_engine/tests.py, apps/coding_quiz/tests.py). Left
+# see apps/ai_engine/tests.py). Left
 # unset, it now points at FallbackProvider whenever *any* provider key is
 # configured — FallbackProvider itself builds the real Claude -> DeepSeek
 # -> Gemini -> Groq chain from whichever keys are present (see
@@ -339,7 +342,6 @@ GROQ_TIMEOUT_SECONDS = int(os.environ.get('GROQ_TIMEOUT_SECONDS', '30'))
 if 'test' in sys.argv:
     AI_PROVIDER_CLASS = ''
     CODE_RUNNER_URL = ''
-    CODE_RUNNER_GATEWAY_CLASS = ''
     CODE_RUNNER_AUTOSTART = False
 
 

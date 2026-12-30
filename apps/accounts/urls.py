@@ -7,6 +7,7 @@ app_name = 'accounts'
 
 urlpatterns = [
     path('', views.account, name='account'),
+    path('ranking/', views.ranking_choice, name='ranking'),
     path('login/', views.LogInView.as_view(), name='login'),
     path('signup/', views.SignUpView.as_view(), name='signup'),
     path('logout/', LogoutView.as_view(), name='logout'),

@@ -11,14 +11,14 @@ from django.utils.decorators import method_decorator
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.debug import sensitive_post_parameters
-from django.views.decorators.http import require_http_methods
+from django.views.decorators.http import require_http_methods, require_POST
 from django.views.generic import CreateView
 
-from apps.learning_core.models import LearnerAttempt
-from apps.study_notes.models import StudyDocument
+from apps.coding_quiz.models import Submission
 
 from .forms import DeleteAccountForm, LoginForm, NewPasswordForm, SignUpForm
 from .learners import account_key, has_work, learner_key
+from .models import Profile
 
 
 def _entry_context(request):
@@ -71,15 +71,23 @@ def account(request):
         user.delete()
         messages.success(request, _('Your account and everything in it have been deleted.'))
         return redirect('accounts:login')
-    key = account_key(request.user)
-    attempts = LearnerAttempt.objects.filter(learning_session__browser_session_key=key)
+    submissions = Submission.objects.filter(learner=account_key(request.user.pk))
     return render(request, 'accounts/account.html', {
         'form': form,
-        'exercise_count': attempts.values('activity').distinct().count(),
-        'attempt_count': attempts.count(),
-        'document_count': StudyDocument.objects.filter(browser_session_key=key).count(),
+        'exercise_count': submissions.order_by().values('problem').distinct().count(),
+        'submission_count': submissions.count(),
+        'in_ranking': not Profile.objects.filter(user=request.user, in_ranking=False).exists(),
         'data_is_temporary': settings.DATA_IS_TEMPORARY,
     })
+
+
+@login_required
+@require_POST
+def ranking_choice(request):
+    Profile.objects.update_or_create(
+        user=request.user, defaults={'in_ranking': request.POST.get('show') == '1'},
+    )
+    return redirect('accounts:account')
 
 
 @method_decorator(never_cache, name='dispatch')

@@ -1,54 +1,76 @@
-# Local Coding Runner
+# Isolated runner
 
-This service is separate from Django. Django sends only Python source code and curated test-case IDs over HTTP.
+Optional. Without it, programs run in the learner's own browser, which costs nothing and needs no server, but a
+learner who knows how can forge a result. This service runs them on a computer of yours instead, so use it
+when results must be trusted. It needs Docker; Render's free web services do not offer that.
 
-## Start the local demo
+```text
+website ── POST /execute {language, source, inputs, seconds} ──> server.py ──> one container per program (harness.py)
+        <── {"errors": "…"} or {"cases": [{status, time, memory, output, log, error}, …]} ──
+```
 
-1. On Windows Home, run PowerShell as Administrator and execute `powershell -ExecutionPolicy Bypass -File runner_service/enable_wsl_features.ps1`, then restart Windows.
-2. Install and start Docker Desktop with the WSL 2 Linux-container backend.
-3. In the project PowerShell, build and start the runner:
+The runner never sees the right outputs; the website compares them (`apps/coding_quiz/judging.py`).
 
-   ```powershell
-   cd path\to\AI-thinking
-   powershell -ExecutionPolicy Bypass -File .\runner_service\start.ps1
-   ```
+## Start it
 
-   Keep this terminal open. For a restart without rebuilding the image, use
-   `powershell -ExecutionPolicy Bypass -File .\runner_service\start.ps1 -SkipBuild`.
-4. Development settings already use `CODE_RUNNER_URL=http://127.0.0.1:8765` by default. If you
-   override it in `.env`, use that same URL and restart Django.
-5. From a second PowerShell, verify the complete local setup:
+Windows, in a second PowerShell (Docker Desktop with the WSL 2 backend must be installed; on Windows Home
+run `enable_wsl_features.ps1` as Administrator first and restart):
 
-   ```powershell
-   .\venv\Scripts\python.exe manage.py check_local_demo
-   ```
+```powershell
+powershell -ExecutionPolicy Bypass -File .\runner_service\start.ps1
+```
 
-   The command checks Django, all 210 Coding catalog entries and `http://127.0.0.1:8765/health`
-   without sending learner code to the runner.
+The first start builds the image, which takes a few minutes and about 800 MB. Later, `-SkipBuild` skips that.
 
-`start.ps1` finds Docker Desktop in the standard Windows installation locations and waits up to
-60 seconds for the daemon. If it still reports that Docker CLI or Docker Desktop is unavailable,
-install Docker Desktop with the WSL 2 Linux-container backend and confirm `docker info` works in a
-new PowerShell. Container creation allows 30 seconds and execution transport allows 10 seconds;
-learner code itself remains limited to 2 seconds. If the Django page reports `RUNNER_ERROR`, inspect the
-runner terminal: the HTTP response includes Docker's diagnostic message (for example, an image-not-found
-or Docker-Desktop-not-running error).
+Mac or Linux:
 
-The auto-start feature can still launch the runner on the first code submission in local development
-and allows up to 75 seconds for Docker startup/build. The explicit two-terminal workflow above is
-easier to diagnose and reproduce. The runner is always separate from Django and learner code never
-runs inside the Django process.
+```bash
+docker build -t ai-thinking-code-runner:local runner_service
+python -m runner_service.server
+```
 
-The executor container is removed after every request and runs with no network, a read-only root filesystem, a non-root user, all Linux capabilities dropped, a 128 MB memory limit, one CPU, a PID limit, and layered execution timeouts.
+Then put its address into `.env` and restart Django:
 
-The runner service separates container creation (30 seconds), execution transport (10 seconds),
-and cleanup (5 seconds) by default. Override them with `-ContainerCreateTimeoutSeconds`,
-`-ContainerStartTimeoutSeconds`, and `-ContainerCleanupTimeoutSeconds`. These are infrastructure
-guards; only the harness's 2-second result is reported as a learner-code `TIMEOUT`.
+```env
+CODE_RUNNER_URL=http://127.0.0.1:8765
+```
 
-Evaluation statuses distinguish `OUTPUT_MISMATCH` for a failed public expected/actual check from
-`LOGIC_ERROR` for a missing required function or a hidden boundary failure. Hidden failures never
-return expected or actual values. Syntax, runtime, timeout, unavailable-runner, and passing results
-remain `SYNTAX_ERROR`, `RUNTIME_ERROR`, `TIMEOUT`, `RUNNER_ERROR`, `NOT_EXECUTED`, and `PASSED`
-respectively. `RUNNER_ERROR` means the infrastructure failed before a student result was
-received; it is never presented as a learner-code timeout.
+`http://127.0.0.1:8765/health` answers `{"status": "ok"}`. In development, Django also starts the service by
+itself when a program is submitted, unless `CODE_RUNNER_AUTOSTART=false`; build the image beforehand. When the
+service gives no result, the submission is saved as "not judged" (IE) and does not count; the terminal of
+the service names the reason.
+
+## Limits of a program
+
+Each submission gets a new container that is removed afterwards: no network, read-only files except a small
+`/tmp`, an ordinary user without any privileges, one CPU, 768 MB and 128 processes. Inside it, `harness.py`
+allows every test the time of its language (`apps/code_runner/languages.py`), 256 MB, a 64 MB stack and 64 KB of
+output, and the compiler 20 seconds.
+
+| Language | Compiler or interpreter in the image (Ubuntu 24.04) |
+|---|---|
+| C, C++ | GCC 13, `-std=gnu17` and `-std=gnu++17`, `-O2` |
+| Java | OpenJDK 21 |
+| Python | Python 3.12 |
+| JavaScript | Node.js 18 |
+
+## Settings of the service
+
+| Variable | Default | |
+|---|---|---|
+| `RUNNER_HOST`, `RUNNER_PORT` | `127.0.0.1`, `8765` | where it listens |
+| `RUNNER_AUTH_TOKEN` | empty | the website sends it as `CODE_RUNNER_AUTH_TOKEN`; required when other computers can reach the service |
+| `RUNNER_PARALLEL` | `2` | programs at the same time; the others wait |
+| `RUNNER_IMAGE`, `DOCKER_BIN` | `ai-thinking-code-runner:local`, `docker` | |
+
+Whoever can use Docker controls the computer. Give the service a machine without other secrets, and keep it
+behind HTTPS and the token when the website is somewhere else.
+
+## Tests
+
+```bash
+python manage.py test runner_service
+```
+
+The tests of `harness.py` run on Linux with the program `time`; each language is skipped where its compiler is
+not installed. The service itself is tested without Docker.

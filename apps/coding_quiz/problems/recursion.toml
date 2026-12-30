@@ -1,0 +1,331 @@
+[group]
+vi = "Đệ quy và quay lui"
+en = "Recursion and backtracking"
+ja = "再帰とバックトラック"
+
+[[problem]]
+id = "rec01"
+level = 2
+type = "generate"
+limits = "1 ≤ n ≤ 10"
+samples = [["2", "3\nA B\nA C\nB C"], ["1", "1\nA C"]]
+tests = ["3", "4", "5", "7", "8", "10"]
+solution = '''
+moves = []
+
+def move(count, source, target, spare):
+    if count:
+        move(count - 1, source, spare, target)
+        moves.append(f"{source} {target}")
+        move(count - 1, spare, target, source)
+
+move(int(input()), "A", "C", "B")
+print(len(moves))
+print(*moves, sep="\n")
+'''
+vi.title = "Tháp Hà Nội"
+vi.text = "Có ba cọc A, B, C. Trên cọc A có n đĩa, đĩa to ở dưới, đĩa nhỏ ở trên. Mỗi bước chuyển một đĩa trên cùng sang cọc khác và không bao giờ đặt đĩa to lên đĩa nhỏ. Hãy chuyển cả tháp sang cọc C với ít bước nhất."
+vi.input = "Một số nguyên n."
+vi.output = "Dòng đầu in số bước. Mỗi dòng tiếp theo in một bước theo dạng `cọc_đi cọc_đến`."
+vi.hint = "Trước khi đĩa to nhất có thể sang cọc C, n − 1 đĩa còn lại phải đang nằm ở đâu?"
+vi.idea = "Chuyển n − 1 đĩa từ A sang B, chuyển đĩa to nhất từ A sang C, rồi chuyển n − 1 đĩa từ B sang C. Chuyển n − 1 đĩa chính là bài toán cũ với tháp nhỏ hơn, nên hàm tự gọi lại chính nó."
+en.title = "Tower of Hanoi"
+en.text = "There are three poles A, B and C. Pole A holds n discs, the large ones below the small ones. Each step moves the top disc of one pole to another, and a larger disc may never lie on a smaller one. Move the whole tower to pole C in as few steps as possible."
+en.input = "One whole number n."
+en.output = "Print the number of steps on the first line, then one step per line as `from to`."
+en.hint = "Before the largest disc can move to C, where must the other n − 1 discs be?"
+en.idea = "Move n − 1 discs from A to B, the largest disc from A to C, then the n − 1 discs from B to C. Moving n − 1 discs is the same task with a smaller tower, so the function calls itself."
+ja.title = "ハノイの塔"
+ja.text = "3本の棒 A、B、C があります。A には n 枚の円盤が、大きいものを下にして積まれています。1手で、ある棒のいちばん上の円盤を別の棒へ移します。小さい円盤の上に大きい円盤を置いてはいけません。最少の手数で全部を C へ移してください。"
+ja.input = "整数 n が与えられます。"
+ja.output = "1行目に手数、続いて1行に1手ずつ `元の棒 移す先の棒` の形で出力してください。"
+ja.hint = "いちばん大きい円盤を C へ移す前に、残りの n − 1 枚はどこになければなりませんか？"
+ja.idea = "n − 1 枚を A から B へ、最大の円盤を A から C へ、そして n − 1 枚を B から C へ移します。n − 1 枚を移すのは小さい塔の同じ問題なので、関数が自分自身を呼び出します。"
+
+[[problem]]
+id = "rec02"
+level = 2
+type = "generate"
+limits = "1 ≤ n ≤ 10"
+samples = [["2", "00\n01\n10\n11"]]
+tests = ["1", "3", "4", "5", "6", "8", "10"]
+solution = '''
+n = int(input())
+
+def build(text):
+    if len(text) == n:
+        print(text)
+        return
+    build(text + "0")
+    build(text + "1")
+
+build("")
+'''
+vi.title = "Mọi trạng thái công tắc"
+vi.text = "Một bảng điện có n công tắc, mỗi công tắc tắt (0) hoặc bật (1). Hãy liệt kê mọi trạng thái của bảng điện theo thứ tự từ điển."
+vi.input = "Một số nguyên n."
+vi.output = "Mỗi dòng là một xâu n chữ số `0` hoặc `1`, từ `00…0` đến `11…1`."
+vi.hint = "Khi đã chọn xong vài công tắc đầu, phần còn lại có phải là cùng một bài toán nhỏ hơn không?"
+vi.idea = "Viết hàm nhận phần đã chọn. Nếu đủ n chữ số thì in ra, ngược lại gọi lại hàm với `0` thêm vào cuối, rồi với `1` thêm vào cuối."
+en.title = "All switch settings"
+en.text = "A panel has n switches, each off (0) or on (1). List all settings of the panel in dictionary order."
+en.input = "One whole number n."
+en.output = "One text of n digits `0` or `1` per line, from `00…0` to `11…1`."
+en.hint = "Once the first few switches are chosen, is the rest the same task on a smaller scale?"
+en.idea = "Write a function that receives the part chosen so far. If it has n digits, print it; otherwise call the function again with `0` added and then with `1` added."
+ja.title = "スイッチの全パターン"
+ja.text = "パネルに n 個のスイッチがあり、それぞれオフ（0）かオン（1）です。すべての状態を辞書順に列挙してください。"
+ja.input = "整数 n が与えられます。"
+ja.output = "`0` と `1` からなる n 文字の文字列を、`00…0` から `11…1` まで1行に1つずつ出力してください。"
+ja.hint = "最初のいくつかのスイッチを決めたあと、残りは同じ問題の小さいものになっていませんか？"
+ja.idea = "決めた部分を受け取る関数を書きます。n 文字になったら出力し、そうでなければ末尾に `0` を付けて、次に `1` を付けて自分自身を呼び出します。"
+
+[[problem]]
+id = "rec03"
+level = 2
+type = "generate"
+limits = "1 ≤ n ≤ 6"
+samples = [["3", "1 2 3\n1 3 2\n2 1 3\n2 3 1\n3 1 2\n3 2 1"]]
+tests = ["1", "2", "4", "5", "6"]
+min_tests = 6
+solution = '''
+n = int(input())
+used = [False] * (n + 1)
+
+def place(row):
+    if len(row) == n:
+        print(*row)
+        return
+    for person in range(1, n + 1):
+        if not used[person]:
+            used[person] = True
+            place(row + [person])
+            used[person] = False
+
+place([])
+'''
+vi.title = "Xếp hàng chụp ảnh"
+vi.text = "Có n bạn, đánh số từ 1 đến n, xếp thành một hàng để chụp ảnh. Hãy liệt kê mọi cách xếp theo thứ tự từ điển."
+vi.input = "Một số nguyên n."
+vi.output = "Mỗi dòng là một cách xếp: n số cách nhau một dấu cách."
+vi.hint = "Khi quay lại để thử người khác vào cùng một vị trí, bạn đã trả người trước về trạng thái chưa dùng chưa?"
+vi.idea = "Quay lui: ở mỗi vị trí, thử lần lượt các bạn chưa được xếp, đánh dấu đã dùng, gọi hàm cho vị trí tiếp theo, rồi bỏ đánh dấu khi quay lại."
+en.title = "Lining up for a photo"
+en.text = "n friends, numbered from 1 to n, line up for a photo. List all possible orders in dictionary order."
+en.input = "One whole number n."
+en.output = "One order per line: n numbers separated by spaces."
+en.hint = "When you come back to try someone else in the same place, have you marked the previous person as free again?"
+en.idea = "Backtracking: at every place try each person who is not in the line yet, mark that person as used, call the function for the next place, and unmark the person on the way back."
+ja.title = "写真の並び順"
+ja.text = "1から n までの番号の付いた n 人の友だちが、写真のために1列に並びます。すべての並び方を辞書順に列挙してください。"
+ja.input = "整数 n が与えられます。"
+ja.output = "1行に1つの並び方を、n 個の数を空白区切りにして出力してください。"
+ja.hint = "同じ場所に別の人を試すために戻ったとき、前の人を「未使用」に戻しましたか？"
+ja.idea = "バックトラックを使います。各場所で、まだ並んでいない人を順に試し、使用中の印を付けて次の場所の関数を呼び、戻ってきたら印を消します。"
+
+[[problem]]
+id = "rec04"
+level = 2
+type = "generate"
+limits = "1 ≤ k ≤ n ≤ 10"
+samples = [["4 2", "1 2\n1 3\n1 4\n2 3\n2 4\n3 4"]]
+tests = ["1 1", "5 5", "5 1", "5 3", "6 4", "8 3", "10 5"]
+solution = '''
+n, k = map(int, input().split())
+
+def choose(chosen, start):
+    if len(chosen) == k:
+        print(*chosen)
+        return
+    for person in range(start, n + 1):
+        choose(chosen + [person], person + 1)
+
+choose([], 1)
+'''
+vi.title = "Chọn đội thi"
+vi.text = "Câu lạc bộ có n thành viên đánh số từ 1 đến n. Hãy liệt kê mọi cách chọn một đội gồm k người."
+vi.input = "Một dòng chứa hai số nguyên n và k."
+vi.output = "Mỗi dòng là một đội: k số tăng dần, cách nhau một dấu cách. Các đội được in theo thứ tự từ điển."
+vi.hint = "Đội `1 2` và đội `2 1` có khác nhau không? Làm sao để mỗi đội chỉ được sinh ra một lần?"
+vi.idea = "Luôn chọn người có số lớn hơn người vừa chọn. Hàm nhận danh sách đã chọn và số nhỏ nhất được phép chọn tiếp, nhờ đó mỗi đội xuất hiện đúng một lần."
+en.title = "Choosing a team"
+en.text = "A club has n members numbered from 1 to n. List all ways to choose a team of k people."
+en.input = "One line with two whole numbers n and k."
+en.output = "One team per line: k increasing numbers separated by spaces. Print the teams in dictionary order."
+en.hint = "Are the teams `1 2` and `2 1` different? How do you make sure every team is produced only once?"
+en.idea = "Always pick someone with a larger number than the last one picked. The function receives the chosen members and the smallest number allowed next, so every team appears exactly once."
+ja.title = "チームを選ぶ"
+ja.text = "クラブには1から n までの番号の付いた n 人の部員がいます。k 人のチームの選び方をすべて列挙してください。"
+ja.input = "整数 n と k が1行に与えられます。"
+ja.output = "1行に1チームずつ、k 個の数を小さい順に空白区切りで出力してください。チームは辞書順に並べます。"
+ja.hint = "チーム `1 2` と `2 1` は別のチームですか？同じチームを1回だけ出力するにはどうしますか？"
+ja.idea = "直前に選んだ人より大きい番号だけを次に選びます。関数に、選んだ人の一覧と次に選べる最小の番号を渡せば、どのチームも1回だけ現れます。"
+
+[[problem]]
+id = "rec05"
+level = 2
+type = "optimum"
+limits = "1 ≤ n ≤ 15; 1 ≤ aᵢ ≤ 10⁶"
+samples = [["5\n8 3 5 9 2", "1"], ["2\n10 4", "6"]]
+tests = ["1\n7", "4\n1 1 1 1", "3\n1 2 3", "6\n10 10 9 9 2 2", "5\n100 1 1 1 1"]
+generate = '''
+add(12, numbers(12, 1, 1000))
+add(15, numbers(15, 1, 10**6))
+'''
+solution = '''
+n = int(input())
+a = list(map(int, input().split()))
+total = sum(a)
+sums = {0}
+for x in a:
+    sums |= {s + x for s in sums}
+print(min(abs(total - 2 * s) for s in sums))
+'''
+vi.title = "Chia đồ lên hai xe"
+vi.text = "Cần chuyển nhà với n thùng đồ, thùng thứ i nặng aᵢ kg. Hãy chia các thùng lên hai xe sao cho chênh lệch khối lượng giữa hai xe nhỏ nhất. Một xe có thể để trống."
+vi.input = "Dòng đầu chứa số nguyên n. Dòng thứ hai chứa khối lượng của n thùng."
+vi.output = "Chênh lệch nhỏ nhất."
+vi.note = "Ví dụ 1: 8 + 5 = 13 và 3 + 9 + 2 = 14."
+vi.hint = "Mỗi thùng có mấy lựa chọn? Vậy với 15 thùng có tất cả bao nhiêu cách chia?"
+vi.idea = "Mỗi thùng lên xe thứ nhất hoặc xe thứ hai, nên có nhiều nhất 2¹⁵ = 32768 cách. Dùng đệ quy thử cả hai lựa chọn cho từng thùng và nhớ chênh lệch nhỏ nhất. Luôn đặt thùng nặng lên xe nhẹ hơn không phải lúc nào cũng đúng."
+en.title = "Loading two vans"
+en.text = "For moving house, n boxes must be taken, box i weighing aᵢ kg. Split them between two vans so that the difference between the two loads is as small as possible. A van may stay empty."
+en.input = "The first line has the whole number n, the second line the weights of the n boxes."
+en.output = "The smallest difference."
+en.note = "Example 1: 8 + 5 = 13 and 3 + 9 + 2 = 14."
+en.hint = "How many choices does each box have? So how many ways are there for 15 boxes?"
+en.idea = "Every box goes into the first or the second van, so there are at most 2¹⁵ = 32768 ways. Try both choices for every box with recursion and remember the smallest difference. Always giving the next heavy box to the lighter van is not always right."
+ja.title = "2台の車に分ける"
+ja.text = "引っ越しで n 個の箱を運びます。i 番目の箱の重さは aᵢ kg です。2台の車の荷物の重さの差ができるだけ小さくなるように分けてください。空の車があってもかまいません。"
+ja.input = "1行目に整数 n、2行目に n 個の箱の重さが与えられます。"
+ja.output = "最小の差を出力してください。"
+ja.note = "例1: 8 + 5 = 13 と 3 + 9 + 2 = 14 です。"
+ja.hint = "1つの箱には選択肢がいくつありますか？では、15個なら全部で何通りですか？"
+ja.idea = "どの箱も1台目か2台目に載るので、多くても 2¹⁵ = 32768 通りです。再帰で箱ごとに両方を試し、最小の差を覚えます。重い箱を軽いほうの車に載せていく方法は、いつも正しいとは限りません。"
+
+[[problem]]
+id = "rec06"
+level = 2
+type = "generate"
+limits = "1 ≤ n ≤ 7"
+samples = [["3", "((()))\n(()())\n(())()\n()(())\n()()()"]]
+tests = ["1", "2", "4", "5", "6", "7"]
+min_tests = 7
+solution = '''
+n = int(input())
+
+def build(text, opened, closed):
+    if closed == n:
+        print(text)
+        return
+    if opened < n:
+        build(text + "(", opened + 1, closed)
+    if closed < opened:
+        build(text + ")", opened, closed + 1)
+
+build("", 0, 0)
+'''
+vi.title = "Dãy ngoặc đúng"
+vi.text = "Một dãy ngoặc là đúng nếu mỗi dấu `(` có một dấu `)` đóng lại sau nó. Hãy liệt kê mọi dãy ngoặc đúng gồm n cặp ngoặc theo thứ tự từ điển, trong đó `(` đứng trước `)`."
+vi.input = "Một số nguyên n."
+vi.output = "Mỗi dòng một dãy ngoặc đúng."
+vi.hint = "Tại một thời điểm, khi nào bạn được thêm dấu `)`? Khi nào bạn được thêm dấu `(`?"
+vi.idea = "Xây dãy từng kí tự và đếm số ngoặc mở, ngoặc đóng. Được thêm `(` khi còn chưa đủ n dấu mở, được thêm `)` khi số dấu đóng ít hơn số dấu mở. Thử `(` trước để đúng thứ tự."
+en.title = "Balanced brackets"
+en.text = "Brackets are balanced if every `(` has a `)` that closes it later. List all balanced texts made of n pairs of brackets in dictionary order, where `(` comes before `)`."
+en.input = "One whole number n."
+en.output = "One balanced text per line."
+en.hint = "At any moment, when may you add a `)`? And when may you add a `(`?"
+en.idea = "Build the text character by character and count opened and closed brackets. You may add `(` while fewer than n are open, and `)` while fewer are closed than opened. Try `(` first to get the right order."
+ja.title = "正しいかっこの列"
+ja.text = "どの `(` にも、後ろに対応する `)` があるかっこの列を「正しい」と呼びます。n 組のかっこからなる正しい列を、`(` が `)` より前という辞書順ですべて列挙してください。"
+ja.input = "整数 n が与えられます。"
+ja.output = "正しいかっこの列を1行に1つずつ出力してください。"
+ja.hint = "途中のある時点で、`)` を足してよいのはどんなときですか？`(` を足してよいのはどんなときですか？"
+ja.idea = "1文字ずつ列をつくり、開いた数と閉じた数を数えます。開いた数が n 未満なら `(` を、閉じた数が開いた数より少なければ `)` を足せます。`(` を先に試せば正しい順番になります。"
+
+[[problem]]
+id = "rec07"
+level = 3
+type = "counting"
+limits = "1 ≤ n ≤ 8"
+samples = [["4", "2"], ["3", "0"]]
+tests = ["1", "2", "5", "6", "7", "8"]
+solution = '''
+n = int(input())
+columns, up, down = set(), set(), set()
+
+def place(row):
+    if row == n:
+        return 1
+    count = 0
+    for column in range(n):
+        if column in columns or row + column in up or row - column in down:
+            continue
+        columns.add(column), up.add(row + column), down.add(row - column)
+        count += place(row + 1)
+        columns.remove(column), up.remove(row + column), down.remove(row - column)
+    return count
+
+print(place(0))
+'''
+vi.title = "Xếp hậu"
+vi.text = "Quân hậu trên bàn cờ ăn được mọi ô cùng hàng, cùng cột và cùng đường chéo. Hỏi có bao nhiêu cách đặt n quân hậu lên bàn cờ n × n sao cho không quân nào ăn được quân nào?"
+vi.input = "Một số nguyên n."
+vi.output = "Số cách đặt."
+vi.hint = "Mỗi hàng chỉ có đúng một quân hậu. Hai ô nằm trên cùng một đường chéo có điểm gì chung về chỉ số hàng và cột?"
+vi.idea = "Quay lui theo từng hàng: thử mọi cột chưa bị ăn. Các ô cùng đường chéo có cùng giá trị hàng + cột hoặc hàng − cột, nên chỉ cần ba mảng đánh dấu cột và hai loại đường chéo. Nhớ bỏ đánh dấu khi quay lại."
+en.title = "Queens on a board"
+en.text = "A queen on a chessboard attacks every square in its row, its column and its diagonals. In how many ways can you place n queens on an n × n board so that none attacks another?"
+en.input = "One whole number n."
+en.output = "The number of ways."
+en.hint = "Every row holds exactly one queen. What do two squares on the same diagonal have in common in their row and column numbers?"
+en.idea = "Backtrack row by row and try every column that is not attacked. Squares on one diagonal share the value row + column or row − column, so three sets of marks are enough: columns and both kinds of diagonals. Remove the marks on the way back."
+ja.title = "クイーンの配置"
+ja.text = "チェスのクイーンは、同じ行、同じ列、同じ斜めの線の上のすべてのマスを攻撃できます。n × n の盤に n 個のクイーンを、互いに攻撃し合わないように置く方法は何通りありますか？"
+ja.input = "整数 n が与えられます。"
+ja.output = "置き方の数を出力してください。"
+ja.hint = "どの行にもクイーンはちょうど1個です。同じ斜めの線にある2マスは、行と列の番号にどんな共通点がありますか？"
+ja.idea = "1行ずつバックトラックし、攻撃されていない列を試します。同じ斜めの線では 行 + 列 または 行 − 列 が等しいので、列と2種類の斜めの線の3つの印で足ります。戻るときに印を消します。"
+
+[[problem]]
+id = "rec08"
+level = 2
+type = "counting"
+limits = "1 ≤ n, m ≤ 20; 1 ≤ r ≤ n; 1 ≤ c ≤ m"
+samples = [["3 5 1 1\n..#..\n.##..\n.#...", "4"], ["2 2 1 2\n.#\n#.", "0"]]
+tests = ["1 1 1 1\n.", "1 1 1 1\n#", "3 3 2 2\n...\n...\n...", "3 3 2 2\n#.#\n.#.\n#.#", "4 4 4 4\n.###\n..##\n#..#\n##..", "2 6 1 6\n......\n.####."]
+generate = '''
+add([20, 20, 10, 10], *["." * 20 for _ in range(20)])
+add([20, 20, 1, 1], *["." + word(19, "...#") for _ in range(20)])
+'''
+solution = '''
+n, m, r, c = map(int, input().split())
+grid = [list(input()) for _ in range(n)]
+
+def paint(i, j):
+    if not (0 <= i < n and 0 <= j < m) or grid[i][j] != ".":
+        return 0
+    grid[i][j] = "#"
+    return 1 + paint(i - 1, j) + paint(i + 1, j) + paint(i, j - 1) + paint(i, j + 1)
+
+print(paint(r - 1, c - 1))
+'''
+vi.title = "Đổ màu"
+vi.text = "Trong phần mềm vẽ, công cụ đổ màu tô ô được bấm và mọi ô trống nối với nó qua cạnh chung. Trên bảng n × m, `.` là ô trống và `#` là nét vẽ. Khi bấm vào hàng r, cột c, có bao nhiêu ô được tô?"
+vi.input = "Dòng đầu chứa bốn số nguyên n, m, r và c (tính từ 1). Mỗi dòng trong n dòng tiếp theo là một xâu m kí tự."
+vi.output = "Số ô được tô, bằng 0 nếu bấm vào nét vẽ."
+vi.hint = "Làm sao để hàm không quay lại ô vừa tô và gọi nhau mãi không dừng?"
+vi.idea = "Hàm tô(i, j): nếu ô nằm ngoài bảng hoặc không trống thì trả về 0. Ngược lại đánh dấu ô rồi trả về 1 cộng với kết quả của bốn ô kề. Phải đánh dấu trước khi gọi tiếp."
+en.title = "Paint bucket"
+en.text = "In a drawing program the paint bucket colours the clicked cell and every empty cell connected to it through shared sides. On an n × m grid `.` is empty and `#` belongs to a line. How many cells are painted by a click at row r, column c?"
+en.input = "The first line has four whole numbers n, m, r and c (counted from 1). Each of the next n lines is a text of m characters."
+en.output = "The number of painted cells, 0 if the click hits a line."
+en.hint = "How do you keep the function from going back to a cell it has just painted, for ever and ever?"
+en.idea = "paint(i, j) returns 0 if the cell is outside the grid or not empty. Otherwise it marks the cell and returns 1 plus the results of the four neighbours. Mark the cell before the next calls."
+ja.title = "塗りつぶし"
+ja.text = "お絵かきソフトの塗りつぶしは、クリックしたマスと、辺でつながっている空きマスをすべて塗ります。n × m の表で `.` は空き、`#` は線です。r 行 c 列をクリックすると何マス塗られますか？"
+ja.input = "1行目に整数 n、m、r、c（1から数える）、続く n 行にそれぞれ m 文字の文字列が与えられます。"
+ja.output = "塗られるマスの数を出力してください。線をクリックした場合は 0 です。"
+ja.hint = "いま塗ったマスに戻って、呼び出しが終わらなくなるのをどうやって防ぎますか？"
+ja.idea = "paint(i, j) は、マスが表の外か空きでなければ0を返します。そうでなければ印を付け、1に上下左右の4マスの結果を足して返します。次を呼ぶ前に印を付けます。"

@@ -1,0 +1,9 @@
+{% load i18n %}<div role="tabpanel" id="history" data-part aria-labelledby="tab-history">
+{% if history %}
+  {% include "coding_quiz/_save_note.html" with show=True %}
+  {% include "coding_quiz/_rows.html" with rows=history %}
+  {% if history_is_cut %}<p class="ide-small"><a href="{% url 'coding_quiz:submissions' %}?mine=1&amp;problem={{ problem.id }}">{% trans "Show all of them" %}</a></p>{% endif %}
+{% else %}
+  <p>{% trans "Nothing submitted yet. Every submission is kept here with its result and program." %}</p>
+{% endif %}
+</div>

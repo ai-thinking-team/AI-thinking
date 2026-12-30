@@ -24,6 +24,8 @@
 .ac-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
 .ac-actions > * { flex: 1 1 9rem; }
 .ac-panel .ac-actions button { margin: 0; }
+.ac-panel .ac-choice button { width: auto; margin: 0; background: transparent; }
+.ac-choice p { margin-bottom: .75rem; }
 .ac-quiet { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .45rem .8rem; border: 1px solid var(--color-border); border-radius: .5rem; color: var(--color-fg); font-size: .95rem; font-weight: 600; text-align: center; text-decoration: none; }
 .ac-quiet:hover, .ac-quiet:focus-visible { border-color: var(--color-primary); color: var(--color-primary); text-decoration: none; }
 .ac-delete { margin-top: 1.5rem; }
