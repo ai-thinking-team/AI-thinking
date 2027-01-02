@@ -1,0 +1,1391 @@
+[group]
+vi = "Thuật toán ứng dụng: tuần 10–15"
+en = "Applied algorithms: weeks 10–15"
+ja = "応用アルゴリズム 第10〜15週"
+
+[[problem]]
+id = "ttb01"
+level = 3
+type = "search"
+limits = "2 ≤ k ≤ 8"
+samples = [["T5 T2 30 06:05:27 atm6\nT1 T5 20 10:13:45 atm1\nT4 T5 10 20:43:08 atm1\nT1 T2 40 10:13:45 atm1\nT2 T1 60 11:13:40 atm1\n#\n?inspect_cycle T1 3\n?inspect_cycle T4 2\n?inspect_cycle T1 2\n#", "1\n0\n1"]]
+tests = [
+    "A B 5 08:00:00 atm1\nA B 7 09:00:00 atm2\n#\n?inspect_cycle A 2\n?inspect_cycle B 2\n#",
+    "A B 5 08:00:00 atm1\nB A 7 09:00:00 atm2\n#\n?inspect_cycle A 2\n?inspect_cycle A 3\n?inspect_cycle A 4\n?inspect_cycle C 2\n#",
+    "A B 1 08:00:00 x\nB C 1 08:00:01 x\nC D 1 08:00:02 x\nD B 1 08:00:03 x\n#\n?inspect_cycle A 3\n?inspect_cycle B 3\n?inspect_cycle A 4\n?inspect_cycle D 3\n#",
+    "A B 1 08:00:00 x\nA C 1 08:00:01 x\nB D 1 08:00:02 x\nC D 1 08:00:03 x\nD E 1 08:00:04 x\nE A 1 08:00:05 x\nC B 1 08:00:06 x\n#\n?inspect_cycle A 4\n?inspect_cycle A 5\n?inspect_cycle A 3\n?inspect_cycle D 5\n?inspect_cycle C 4\n#",
+]
+generate = '''
+def case(accounts, transfers, longest, queries):
+    names = [f"T{k:04d}" for k in random.sample(range(10000), accounts)]
+    lines = []
+    for _ in range(transfers):
+        a, b = random.sample(names, 2)
+        h, m, s = random.randint(0, 23), random.randint(0, 59), random.randint(0, 59)
+        lines.append(f"{a} {b} {random.randint(1, 500)} {h:02d}:{m:02d}:{s:02d} atm{random.randint(1, 9)}")
+    asked = [f"?inspect_cycle {random.choice(names)} {random.randint(2, longest)}" for _ in range(queries)]
+    add(*lines, "#", *asked, "#")
+case(5, 8, 5, 10)
+case(8, 14, 7, 15)
+case(12, 20, 8, 20)
+case(20, 32, 8, 25)
+case(30, 50, 8, 30)
+'''
+solution = '''
+sent = {}
+while (line := input()) != "#":
+    source, target = line.split()[:2]
+    sent.setdefault(source, set()).add(target)
+
+def go(account, count):
+    if count == k:
+        return start in sent.get(account, ())
+    for other in sent.get(account, ()):
+        if other not in path:
+            path.add(other)
+            if go(other, count + 1):
+                return True
+            path.remove(other)
+    return False
+
+while (line := input()) != "#":
+    _, start, k = line.split()
+    k = int(k)
+    path = {start}
+    print(1 if go(start, 1) else 0)
+'''
+vi.title = "Chu trình giao dịch độ dài k"
+vi.text = "Mỗi giao dịch ghi tài khoản gửi, tài khoản nhận, số tiền, thời điểm và mã máy ATM. Chu trình giao dịch độ dài k bắt đầu từ tài khoản A gồm k tài khoản khác nhau, đứng đầu là A: mỗi tài khoản từng chuyển tiền cho tài khoản kế tiếp, và tài khoản cuối từng chuyển tiền cho A. Với mỗi truy vấn, hãy cho biết có chu trình như vậy không. Có không quá 30 tài khoản và không ai tự chuyển tiền cho mình."
+vi.input = "Mỗi dòng đầu là một giao dịch: `<gửi> <nhận> <số tiền> <HH:MM:SS> <ATM>`. Sau đó là dòng `#`. Tiếp theo, mỗi dòng là một truy vấn `?inspect_cycle <A> <k>`. Cuối cùng là dòng `#`."
+vi.output = "Với mỗi truy vấn, in `1` nếu có chu trình, `0` nếu không."
+vi.note = "Ví dụ: T1 → T5 → T2 → T1 có độ dài 3. T4 chỉ chuyển cho T5, mà T5 không chuyển lại cho T4. T1 → T2 → T1 có độ dài 2."
+vi.hint = "Coi mỗi tài khoản là một đỉnh, mỗi giao dịch là một mũi tên. Khi đường đi đã có đủ k tài khoản, còn phải kiểm tra điều gì?"
+vi.idea = "Duyệt theo chiều sâu có quay lui từ A, mang theo số tài khoản trên đường đi. Chỉ đi đến tài khoản chưa nằm trên đường; đánh dấu khi đi vào, bỏ dấu khi lùi lại để nhánh khác còn dùng được. Khi đủ k tài khoản, kiểm tra tài khoản cuối có chuyển tiền cho A không. Nhớ đánh dấu A ngay từ đầu. Tài khoản chưa từng giao dịch thì đáp án là 0."
+en.title = "Transfer cycles of length k"
+en.text = "A transfer names the sending account, the receiving account, the amount, the time and the cash machine. A cycle of length k from account A consists of k different accounts, the first of which is A: each account once sent money to the next one, and the last account once sent money to A. For every query, tell whether there is such a cycle. There are at most 30 accounts, and nobody sends money to themselves."
+en.input = "Each of the first lines is a transfer: `<from> <to> <amount> <HH:MM:SS> <ATM>`. Then comes a line `#`. Each of the next lines is a query `?inspect_cycle <A> <k>`. The last line is `#`."
+en.output = "For every query, print `1` if there is a cycle and `0` if not."
+en.note = "Example: T1 → T5 → T2 → T1 has the length 3. T4 sent money only to T5, and T5 never sent any to T4. T1 → T2 → T1 has the length 2."
+en.hint = "See every account as a node and every transfer as an arrow. When the path has k accounts, what is left to check?"
+en.idea = "Use depth-first search with backtracking from A and keep count of the accounts on the path. Go only to accounts that are not on the path; mark an account when you enter it and remove the mark when you go back, so that other branches can use it. With k accounts on the path, check whether the last one sent money to A. Mark A right at the start. For an account without any transfer the answer is 0."
+ja.title = "長さ k の取引サイクル"
+ja.text = "1件の取引には、送金元の口座、送金先の口座、金額、時刻、ATMの番号が書かれています。口座 A から始まる長さ k のサイクルとは、A を先頭とする k 個の異なる口座の並びで、どの口座も次の口座へ送金したことがあり、最後の口座が A へ送金したことがあるものです。問い合わせごとに、そのようなサイクルがあるか調べてください。口座は30個以下で、自分自身への送金はありません。"
+ja.input = "最初の各行は取引 `<送金元> <送金先> <金額> <HH:MM:SS> <ATM>` です。次に `#` の行があります。続く各行は問い合わせ `?inspect_cycle <A> <k>` です。最後の行は `#` です。"
+ja.output = "問い合わせごとに、サイクルがあれば `1`、なければ `0` を出力してください。"
+ja.note = "例: T1 → T5 → T2 → T1 は長さ3です。T4 は T5 にだけ送金し、T5 は T4 に送金していません。T1 → T2 → T1 は長さ2です。"
+ja.hint = "口座を頂点、取引を矢印と考えます。経路の口座が k 個になったら、あとは何を確かめますか？"
+ja.idea = "A から深さ優先探索とバックトラックを行い、経路上の口座の数を持っておきます。経路にない口座だけに進み、入るときに印を付け、戻るときに印を消して別の枝でも使えるようにします。k 個になったら、最後の口座が A に送金したかを確かめます。A には最初から印を付けます。取引のない口座の答えは0です。"
+
+[[problem]]
+id = "ttb02"
+level = 3
+type = "counting"
+limits = "1 ≤ n ≤ 500; 0 ≤ m ≤ 1000"
+samples = [["9 12\n1 3\n1 8\n1 9\n2 3\n2 4\n2 6\n3 5\n4 6\n4 7\n5 6\n5 7\n8 9", "2 1"]]
+tests = ["1 0", "2 1\n1 2", "3 3\n1 2\n2 3\n3 1", "4 4\n1 2\n2 3\n3 4\n4 2", "6 4\n1 2\n2 3\n4 5\n5 6", "5 6\n1 2\n2 3\n3 1\n3 4\n4 5\n5 3", "5 4\n3 1\n3 2\n3 4\n3 5"]
+generate = '''
+def case(n, m):
+    edges = set()
+    while len(edges) < m:
+        edges.add(tuple(sorted(random.sample(range(1, n + 1), 2))))
+    add([n, m], *random.sample(sorted(edges), m))
+case(10, 12)
+case(60, 70)
+case(500, 600)
+case(500, 1000)
+add([500, 499], *[[i, i + 1] for i in range(1, 500)])
+'''
+solution = '''
+n, m = map(int, input().split())
+near = [[] for _ in range(n + 1)]
+for _ in range(m):
+    u, v = map(int, input().split())
+    near[u].append(v)
+    near[v].append(u)
+number, low = [0] * (n + 1), [0] * (n + 1)
+joints = set()
+visited = bridges = 0
+
+def go(v, parent):
+    global visited, bridges
+    visited += 1
+    number[v] = low[v] = visited
+    children = 0
+    for u in near[v]:
+        if u == parent:
+            continue
+        if number[u]:
+            low[v] = min(low[v], number[u])
+            continue
+        go(u, v)
+        children += 1
+        low[v] = min(low[v], low[u])
+        if low[u] > number[v]:
+            bridges += 1
+        if parent and low[u] >= number[v]:
+            joints.add(v)
+    if not parent and children > 1:
+        joints.add(v)
+
+for v in range(1, n + 1):
+    if not number[v]:
+        go(v, 0)
+print(len(joints), bridges)
+'''
+vi.title = "Đếm đỉnh khớp và cạnh cầu"
+vi.text = "Cho đồ thị vô hướng có n đỉnh và m cạnh; hai đỉnh có không quá một cạnh nối trực tiếp, và không cạnh nào nối một đỉnh với chính nó. Một đỉnh là khớp nếu bỏ nó (cùng các cạnh của nó) thì số thành phần liên thông tăng lên. Một cạnh là cầu nếu bỏ nó thì số thành phần liên thông tăng lên. Hãy đếm số đỉnh khớp và số cầu."
+vi.input = "Dòng 1: hai số n và m. Mỗi dòng trong m dòng tiếp theo chứa hai đỉnh u và v của một cạnh."
+vi.output = "Hai số trên một dòng: số đỉnh khớp và số cầu."
+vi.note = "Ví dụ: đỉnh khớp là 1 và 3; cầu là cạnh nối 1 với 3."
+vi.hint = "Duyệt theo chiều sâu và đánh số thứ tự thăm. Nếu từ phần bên dưới đỉnh u không có đường vòng nào lên phía trên, điều gì xảy ra khi cắt cạnh dẫn vào u?"
+vi.idea = "Gọi Num là thứ tự thăm, Low(u) là số thứ tự nhỏ nhất mà cây con của u với tới được bằng cạnh ngược. Với u là con của v: nếu Low(u) > Num(v) thì cạnh nối v với u là cầu; nếu v không phải gốc và Low(u) ≥ Num(v) thì v là khớp. Gốc là khớp khi có từ 2 con trở lên. Gặp cạnh ngược thì cập nhật bằng Num, không phải Low. Đồ thị có thể không liên thông nên phải bắt đầu từ mọi đỉnh chưa thăm."
+en.title = "Articulation points and bridges"
+en.text = "Given an undirected graph with n nodes and m edges; two nodes have at most one edge between them, and no edge joins a node to itself. A node is an articulation point if removing it (with its edges) increases the number of connected components. An edge is a bridge if removing it increases that number. Count the articulation points and the bridges."
+en.input = "Line 1: the two numbers n and m. Each of the next m lines has the two nodes u and v of an edge."
+en.output = "Two numbers on one line: the number of articulation points and the number of bridges."
+en.note = "Example: the articulation points are 1 and 3; the bridge is the edge between 1 and 3."
+en.hint = "Walk depth-first and number the nodes as you visit them. If no edge leads from the part below node u back to above it, what happens when you cut the edge into u?"
+en.idea = "Let Num be the order of the visits and Low(u) the smallest number that the subtree of u can reach with a back edge. For a child u of v: if Low(u) > Num(v), the edge between v and u is a bridge; if v is not the root and Low(u) ≥ Num(v), then v is an articulation point. The root is one if it has at least 2 children. For a back edge update with Num, not with Low. The graph may have several components, so start from every node not visited yet."
+ja.title = "関節点と橋の数"
+ja.text = "n 個の頂点と m 本の辺からなる無向グラフがあります。2つの頂点を直接結ぶ辺は1本以下で、自分自身へ戻る辺はありません。取り除くと連結成分の数が増える頂点を関節点（頂点の辺もいっしょに取り除きます）、取り除くと連結成分の数が増える辺を橋といいます。関節点と橋の数を求めてください。"
+ja.input = "1行目に n と m、続く m 行に辺の両端の頂点 u と v が与えられます。"
+ja.output = "関節点の数と橋の数を1行に出力してください。"
+ja.note = "例: 関節点は1と3、橋は1と3を結ぶ辺です。"
+ja.hint = "深さ優先探索で、訪れた順に番号を付けます。頂点 u より下の部分から上へ戻る道がないとき、u に入る辺を切るとどうなりますか？"
+ja.idea = "Num を訪れた順番、Low(u) を u の部分木から後退辺で届く最小の番号とします。v の子 u について、Low(u) > Num(v) なら v と u を結ぶ辺は橋です。v が根でなく Low(u) ≥ Num(v) なら、v は関節点です。根は子が2つ以上あるときに関節点になります。後退辺では Low ではなく Num で更新します。グラフはつながっていないことがあるので、まだ訪れていないすべての頂点から始めます。"
+
+[[problem]]
+id = "ttb03"
+level = 3
+type = "counting"
+limits = "1 ≤ n ≤ 500; 0 ≤ m ≤ 1000"
+samples = [["7 8\n1 2\n2 3\n3 1\n3 4\n4 5\n5 6\n6 4\n6 7", "3"]]
+tests = ["1 0", "3 0", "2 2\n1 2\n2 1", "3 3\n1 2\n1 3\n3 2", "4 4\n1 2\n2 3\n3 4\n4 1", "5 5\n1 2\n2 1\n3 4\n4 3\n2 3", "4 5\n4 3\n3 2\n2 1\n4 1\n1 2"]
+generate = '''
+def case(n, m):
+    edges = set()
+    while len(edges) < m:
+        edges.add(tuple(random.sample(range(1, n + 1), 2)))
+    add([n, m], *random.sample(sorted(edges), m))
+case(10, 15)
+case(100, 150)
+case(500, 700)
+case(500, 1000)
+add([500, 500], *[[i, i % 500 + 1] for i in range(1, 501)])
+'''
+solution = '''
+n, m = map(int, input().split())
+near = [[] for _ in range(n + 1)]
+for _ in range(m):
+    u, v = map(int, input().split())
+    near[u].append(v)
+number, low = [0] * (n + 1), [0] * (n + 1)
+stack, waiting = [], [False] * (n + 1)
+visited = components = 0
+
+def go(v):
+    global visited, components
+    visited += 1
+    number[v] = low[v] = visited
+    stack.append(v)
+    waiting[v] = True
+    for u in near[v]:
+        if not number[u]:
+            go(u)
+            low[v] = min(low[v], low[u])
+        elif waiting[u]:
+            low[v] = min(low[v], number[u])
+    if low[v] == number[v]:
+        components += 1
+        while True:
+            u = stack.pop()
+            waiting[u] = False
+            if u == v:
+                break
+
+for v in range(1, n + 1):
+    if not number[v]:
+        go(v)
+print(components)
+'''
+vi.title = "Đếm thành phần liên thông mạnh"
+vi.text = "Cho đồ thị có hướng gồm n đỉnh và m cung. Hai đỉnh thuộc cùng một thành phần liên thông mạnh nếu từ mỗi đỉnh đều đi được đến đỉnh kia. Hãy đếm số thành phần liên thông mạnh."
+vi.input = "Dòng 1: hai số n và m. Mỗi dòng trong m dòng tiếp theo chứa hai số u và v: có cung đi từ u đến v."
+vi.output = "Số thành phần liên thông mạnh."
+vi.note = "Ví dụ: các thành phần là {1, 2, 3}, {4, 5, 6} và {7}."
+vi.hint = "Trong một thành phần, đỉnh nào được thăm đầu tiên? Từ các đỉnh còn lại có đường quay về nó không?"
+vi.idea = "Thuật toán Tarjan: duyệt theo chiều sâu, thăm đỉnh nào thì đẩy vào ngăn xếp. Low(v) là số thứ tự nhỏ nhất với tới được, chỉ tính các đỉnh còn trong ngăn xếp. Duyệt xong v mà Low(v) = Num(v) thì v là đỉnh đầu tiên của một thành phần: lấy khỏi ngăn xếp cho tới khi gặp v. Với đồ thị có hướng, không được bỏ qua cung quay về đỉnh cha."
+en.title = "Strongly connected components"
+en.text = "Given a directed graph with n nodes and m arrows. Two nodes belong to the same strongly connected component if each of them can be reached from the other. Count the strongly connected components."
+en.input = "Line 1: the two numbers n and m. Each of the next m lines has two numbers u and v: there is an arrow from u to v."
+en.output = "The number of strongly connected components."
+en.note = "Example: the components are {1, 2, 3}, {4, 5, 6} and {7}."
+en.hint = "Which node of a component is visited first? Is there a way back to it from the others?"
+en.idea = "Tarjan's algorithm: walk depth-first and push every visited node onto a stack. Low(v) is the smallest number that can be reached, looking only at nodes still on the stack. If Low(v) = Num(v) when v is finished, v is the first node of a component: pop nodes until you get v. In a directed graph, do not skip the arrow back to the parent."
+ja.title = "強連結成分の数"
+ja.text = "n 個の頂点と m 本の矢印からなる有向グラフがあります。互いに行き来できる2つの頂点は、同じ強連結成分に入ります。強連結成分の数を求めてください。"
+ja.input = "1行目に n と m が与えられます。続く m 行に u と v が与えられ、u から v への矢印があることを表します。"
+ja.output = "強連結成分の数を出力してください。"
+ja.note = "例: 成分は {1, 2, 3}、{4, 5, 6}、{7} です。"
+ja.hint = "1つの成分の中で、最初に訪れるのはどの頂点ですか？ほかの頂点からそこへ戻る道はありますか？"
+ja.idea = "タージャンのアルゴリズムを使います。深さ優先探索で、訪れた頂点をスタックに積みます。Low(v) は届く範囲で最小の番号で、まだスタックにある頂点だけを見ます。v を調べ終えて Low(v) = Num(v) なら、v は成分の最初の頂点なので、v が出るまでスタックから取り出します。有向グラフでは、親へ戻る矢印を無視してはいけません。"
+
+[[problem]]
+id = "ttb04"
+level = 2
+type = "optimum"
+limits = "1 ≤ n ≤ 1000; 0 ≤ w ≤ 10⁶"
+samples = [["6\n1 2 3\n1 3 2\n2 4 4\n2 5 1\n3 6 6", "15"]]
+tests = ["1", "2\n1 2 7", "4\n1 2 5\n1 3 5\n1 4 5", "5\n1 2 1\n2 3 10\n2 4 10\n4 5 1", "3\n1 2 0\n2 3 0"]
+generate = '''
+def case(n, size, back):
+    names = random.sample(range(1, n + 1), n)
+    add(n, *[[names[i], names[random.randint(max(0, i - back), i - 1)], random.randint(0, size)] for i in range(1, n)])
+case(10, 9, 10)
+case(200, 100, 5)
+case(1000, 1000, 1000)
+case(1000, 10**6, 1)
+'''
+solution = '''
+n = int(input())
+near = [[] for _ in range(n + 1)]
+for _ in range(n - 1):
+    u, v, w = map(int, input().split())
+    near[u].append((v, w))
+    near[v].append((u, w))
+
+def farthest(start):
+    distance = {start: 0}
+    todo = [start]
+    while todo:
+        u = todo.pop()
+        for v, w in near[u]:
+            if v not in distance:
+                distance[v] = distance[u] + w
+                todo.append(v)
+    return max((length, node) for node, length in distance.items())
+
+print(farthest(farthest(1)[1])[0])
+'''
+vi.title = "Đường đi dài nhất trên cây"
+vi.text = "Cho cây có n đỉnh; mỗi cạnh nối hai đỉnh và có độ dài w. Hãy tìm độ dài của đường đi dài nhất giữa hai đỉnh bất kì."
+vi.input = "Dòng 1: số n. Mỗi dòng trong n − 1 dòng tiếp theo chứa ba số u, v, w: cạnh nối u với v có độ dài w."
+vi.output = "Độ dài đường đi dài nhất."
+vi.note = "Ví dụ: đường 4 – 2 – 1 – 3 – 6 dài 4 + 3 + 2 + 6 = 15."
+vi.hint = "Từ đỉnh 1, hãy tìm đỉnh xa nhất. Đỉnh đó có thể nằm ở giữa đường dài nhất không?"
+vi.idea = "Duyệt từ một đỉnh bất kì để tìm đỉnh xa nhất x, rồi duyệt từ x để tìm đỉnh xa nhất y. Khoảng cách từ x đến y là đáp án. Trên cây chỉ có một đường giữa hai đỉnh nên cộng dồn độ dài khi duyệt là đúng. Cách này chỉ đúng với cây có độ dài không âm. Nên dùng ngăn xếp hoặc hàng đợi thay cho đệ quy, vì cây có thể là một đường thẳng dài."
+en.title = "The longest path in a tree"
+en.text = "Given a tree with n nodes; every edge joins two nodes and has a length w. Find the length of the longest path between any two nodes."
+en.input = "Line 1: the number n. Each of the next n − 1 lines has three numbers u, v, w: the edge between u and v has the length w."
+en.output = "The length of the longest path."
+en.note = "Example: the path 4 – 2 – 1 – 3 – 6 has the length 4 + 3 + 2 + 6 = 15."
+en.hint = "Find the node farthest from node 1. Can it lie in the middle of the longest path?"
+en.idea = "Walk from any node to find the farthest node x, then walk from x to find the farthest node y. The distance from x to y is the answer. A tree has only one path between two nodes, so adding up the lengths on the way is right. This only works for trees without negative lengths. Use a stack or a queue rather than recursion, because the tree can be one long line."
+ja.title = "木の最も長い経路"
+ja.text = "n 個の頂点からなる木があります。それぞれの辺は2つの頂点を結び、長さ w を持ちます。2つの頂点を結ぶ経路のうち、最も長いものの長さを求めてください。"
+ja.input = "1行目に n が与えられます。続く n − 1 行に3つの数 u、v、w が与えられ、u と v を結ぶ辺の長さが w であることを表します。"
+ja.output = "最も長い経路の長さを出力してください。"
+ja.note = "例: 経路 4 – 2 – 1 – 3 – 6 の長さは 4 + 3 + 2 + 6 = 15 です。"
+ja.hint = "頂点1から最も遠い頂点を探します。その頂点が、最も長い経路の途中にあることはありますか？"
+ja.idea = "好きな頂点から探索して最も遠い頂点 x を見つけ、次に x から最も遠い頂点 y を見つけます。x から y までの距離が答えです。木では2つの頂点を結ぶ経路が1本だけなので、進みながら長さを足せば正しい距離になります。負の長さがない木でだけ使える方法です。木が長い一本道になることもあるので、再帰よりスタックかキューが安全です。"
+
+[[problem]]
+id = "ttb05"
+level = 3
+type = "math"
+limits = "1 ≤ n ≤ 1000; 0 ≤ w ≤ 10⁶"
+samples = [["6\n1 2 3\n1 3 2\n2 4 4\n2 5 1\n3 6 6", "24 24 28 40 28 52"]]
+tests = ["1", "2\n1 2 7", "4\n1 2 5\n1 3 5\n1 4 5", "5\n5 4 1\n4 3 1\n3 2 1\n2 1 1", "4\n3 1 2\n3 2 4\n3 4 8"]
+generate = '''
+def case(n, size, back):
+    names = random.sample(range(1, n + 1), n)
+    add(n, *[[names[i], names[random.randint(max(0, i - back), i - 1)], random.randint(0, size)] for i in range(1, n)])
+case(10, 9, 10)
+case(200, 100, 5)
+case(1000, 1000, 1000)
+case(700, 10**6, 1)
+'''
+solution = '''
+n = int(input())
+near = [[] for _ in range(n + 1)]
+for _ in range(n - 1):
+    u, v, w = map(int, input().split())
+    near[u].append((v, w))
+    near[v].append((u, w))
+parent = [(0, 0)] * (n + 1)
+order = [1]
+for u in order:
+    for v, w in near[u]:
+        if v != parent[u][0]:
+            parent[v] = (u, w)
+            order.append(v)
+size = [1] * (n + 1)
+total = [0] * (n + 1)
+for v in reversed(order[1:]):
+    u, w = parent[v]
+    size[u] += size[v]
+    total[1] += w * size[v]
+for v in order[1:]:
+    u, w = parent[v]
+    total[v] = total[u] + w * (n - 2 * size[v])
+print(*total[1:])
+'''
+vi.title = "Tổng khoảng cách đến mọi đỉnh trên cây"
+vi.text = "Cho cây có n đỉnh; mỗi cạnh nối hai đỉnh và có độ dài w. Với mỗi đỉnh, hãy tính tổng khoảng cách từ mọi đỉnh khác đến nó."
+vi.input = "Dòng 1: số n. Mỗi dòng trong n − 1 dòng tiếp theo chứa ba số u, v, w: cạnh nối u với v có độ dài w."
+vi.output = "Một dòng gồm n số: tổng của đỉnh 1, đỉnh 2, …, đỉnh n."
+vi.note = "Ví dụ, đỉnh 1: khoảng cách từ các đỉnh 2 đến 6 là 3, 2, 7, 4, 8, tổng bằng 24."
+vi.hint = "Đã biết tổng của đỉnh u. Khi dời sang đỉnh kề v, những đỉnh nào gần hơn, những đỉnh nào xa hơn, và mỗi đỉnh thay đổi bao nhiêu?"
+vi.idea = "Lấy đỉnh 1 làm gốc. Pha 1, từ dưới lên: đếm số đỉnh N(v) trong cây con của v; cạnh dài w phía trên v được N(v) đỉnh đi qua để đến gốc, nhờ đó tính được tổng của đỉnh 1. Pha 2, từ trên xuống: dời từ u sang con v thì N(v) đỉnh gần thêm w, n − N(v) đỉnh xa thêm w, nên f(v) = f(u) + w × (n − 2 × N(v)). Tính riêng từng đỉnh sẽ chậm hơn n lần."
+en.title = "The sum of distances in a tree"
+en.text = "Given a tree with n nodes; every edge joins two nodes and has a length w. For every node, compute the sum of the distances from all other nodes to it."
+en.input = "Line 1: the number n. Each of the next n − 1 lines has three numbers u, v, w: the edge between u and v has the length w."
+en.output = "One line with n numbers: the sums of node 1, node 2, …, node n."
+en.note = "Example, node 1: the distances from the nodes 2 to 6 are 3, 2, 7, 4, 8, which add up to 24."
+en.hint = "Suppose you know the sum of node u. If you move to its neighbour v, which nodes come closer, which get farther away, and by how much?"
+en.idea = "Take node 1 as the root. Phase 1, from the bottom up: count the nodes N(v) in the subtree of v; N(v) nodes pass the edge of length w above v on their way to the root, which gives the sum of node 1. Phase 2, from the top down: moving from u to its child v brings N(v) nodes closer by w and the other n − N(v) nodes farther by w, so f(v) = f(u) + w × (n − 2 × N(v)). Computing every node on its own is n times slower."
+ja.title = "木のすべての頂点からの距離の和"
+ja.text = "n 個の頂点からなる木があります。それぞれの辺は2つの頂点を結び、長さ w を持ちます。頂点ごとに、ほかのすべての頂点からその頂点までの距離の和を求めてください。"
+ja.input = "1行目に n が与えられます。続く n − 1 行に3つの数 u、v、w が与えられ、u と v を結ぶ辺の長さが w であることを表します。"
+ja.output = "頂点1、頂点2、…、頂点 n の和を、n 個の数として1行に出力してください。"
+ja.note = "例の頂点1: 頂点2から6までの距離は 3、2、7、4、8 で、和は24です。"
+ja.hint = "頂点 u の和が分かっているとします。隣の頂点 v に移ると、どの頂点が近くなり、どの頂点が遠くなりますか？それぞれどれだけ変わりますか？"
+ja.idea = "頂点1を根とします。第1段階は下から上へ、v の部分木の頂点の数 N(v) を数えます。v の上の長さ w の辺は、根へ向かう N(v) 個の頂点が通るので、ここから頂点1の和が求まります。第2段階は上から下へ、u から子の v へ移ると N(v) 個が w だけ近く、n − N(v) 個が w だけ遠くなるので、f(v) = f(u) + w × (n − 2 × N(v)) です。頂点ごとに計算し直すと n 倍遅くなります。"
+
+[[problem]]
+id = "ttb06"
+level = 3
+type = "optimum"
+limits = "1 ≤ n ≤ 1000; 1 ≤ wᵢ ≤ 10⁶"
+samples = [["13\n8 6 9 1 9 2 10 2 4 3 2 5 7\n1 2\n1 12\n1 13\n2 3\n2 4\n3 7\n3 8\n3 9\n4 5\n4 6\n5 10\n5 11", "45"]]
+tests = ["1\n5", "2\n3 8\n1 2", "3\n5 9 5\n1 2\n2 3", "3\n5 11 5\n1 2\n2 3", "4\n10 1 1 10\n1 2\n2 3\n3 4", "5\n9 2 2 2 2\n1 2\n1 3\n1 4\n1 5"]
+generate = '''
+def case(n, size, back):
+    names = random.sample(range(1, n + 1), n)
+    add(n, numbers(n, 1, size), *[[names[i], names[random.randint(max(0, i - back), i - 1)]] for i in range(1, n)])
+case(10, 9, 10)
+case(200, 100, 5)
+case(1000, 1000, 1000)
+case(1000, 10**6, 3)
+'''
+solution = '''
+n = int(input())
+taken = [0] + list(map(int, input().split()))
+skipped = [0] * (n + 1)
+near = [[] for _ in range(n + 1)]
+for _ in range(n - 1):
+    u, v = map(int, input().split())
+    near[u].append(v)
+    near[v].append(u)
+parent = [0] * (n + 1)
+order = [1]
+for u in order:
+    for v in near[u]:
+        if v != parent[u]:
+            parent[v] = u
+            order.append(v)
+for v in reversed(order):
+    u = parent[v]
+    taken[u] += skipped[v]
+    skipped[u] += max(taken[v], skipped[v])
+print(max(taken[1], skipped[1]))
+'''
+vi.title = "Tập đỉnh không kề nhau có tổng lớn nhất"
+vi.text = "Cho cây có n đỉnh; đỉnh i có trọng số wᵢ. Hãy chọn một số đỉnh sao cho không có hai đỉnh được chọn nào nối trực tiếp với nhau và tổng trọng số lớn nhất."
+vi.input = "Dòng 1: số n. Dòng 2: n trọng số wᵢ. Mỗi dòng trong n − 1 dòng tiếp theo chứa hai đỉnh của một cạnh."
+vi.output = "Tổng trọng số lớn nhất."
+vi.note = "Ví dụ: chọn các đỉnh 2, 5, 6, 7, 8, 9, 12, 13. Luôn chọn đỉnh nặng nhất còn chọn được chỉ cho 35."
+vi.hint = "Nếu chọn một đỉnh, các con của nó phải thế nào? Nếu không chọn, mỗi con có những khả năng nào?"
+vi.idea = "Quy hoạch động trên cây. Với mỗi đỉnh giữ hai số: tổng lớn nhất trong cây con khi chọn đỉnh đó, và khi không chọn. Chọn: trọng số của đỉnh cộng với giá trị `không chọn` của mọi con. Không chọn: với mỗi con, lấy số lớn hơn trong hai giá trị của con. Tính con trước, cha sau. Đáp án là số lớn hơn trong hai giá trị của gốc."
+en.title = "The heaviest set without neighbours"
+en.text = "Given a tree with n nodes; node i has the weight wᵢ. Choose some nodes so that no two chosen nodes are joined by an edge and the total weight is as large as possible."
+en.input = "Line 1: the number n. Line 2: the n weights wᵢ. Each of the next n − 1 lines has the two nodes of an edge."
+en.output = "The largest total weight."
+en.note = "Example: take the nodes 2, 5, 6, 7, 8, 9, 12, 13. Always taking the heaviest node that is still allowed gives only 35."
+en.hint = "If you take a node, what does this mean for its children? If you do not, what are the choices for each child?"
+en.idea = "Dynamic programming on a tree. For every node keep two numbers: the largest total in its subtree with the node and without it. With the node: its weight plus the `without` values of all children. Without it: for each child the larger of its two values. Compute children before their parents. The answer is the larger value of the root."
+ja.title = "隣り合わない頂点の重みの和の最大値"
+ja.text = "n 個の頂点からなる木があり、頂点 i の重みは wᵢ です。選んだ頂点どうしが辺で直接つながらないように、重みの和が最大になるように頂点を選んでください。"
+ja.input = "1行目に n、2行目に n 個の重み wᵢ が与えられます。続く n − 1 行に辺の両端の頂点が与えられます。"
+ja.output = "重みの和の最大値を出力してください。"
+ja.note = "例: 頂点 2、5、6、7、8、9、12、13 を選びます。選べる中で最も重い頂点を取り続けると、35にしかなりません。"
+ja.hint = "ある頂点を選ぶと、その子はどうなりますか？選ばないとき、それぞれの子にはどんな可能性がありますか？"
+ja.idea = "木の上の動的計画法です。頂点ごとに、その頂点を選ぶ場合と選ばない場合の、部分木の中の最大の和を持ちます。選ぶ場合は、自分の重みに、すべての子の「選ばない」値を足します。選ばない場合は、子ごとに2つの値の大きいほうを足します。子を先に、親をあとに計算します。根の2つの値の大きいほうが答えです。"
+
+[[problem]]
+id = "ttb07"
+level = 3
+type = "counting"
+limits = "2 ≤ n ≤ 1000"
+samples = [["5\n2 4\n4 5\n2 1\n5 3", "3"]]
+tests = ["2\n1 2", "3\n1 2\n1 3", "4\n1 2\n1 3\n1 4", "7\n1 2\n1 3\n2 4\n2 5\n3 6\n3 7"]
+generate = '''
+def case(n, back):
+    names = random.sample(range(1, n + 1), n)
+    add(n, *[[names[i], names[random.randint(max(0, i - back), i - 1)]] for i in range(1, n)])
+case(10, 10)
+case(200, 200)
+case(1000, 1)
+add(15, *[[1, i] for i in range(2, 16)])
+add(1000, *[[500, i] for i in range(1, 1001) if i != 500])
+add(1000, *[[i, 1 + i % 3 if i > 3 else i - 1] for i in range(2, 1001)])
+'''
+solution = '''
+n = int(input())
+degree = [0] * (n + 1)
+for _ in range(n - 1):
+    for node in map(int, input().split()):
+        degree[node] += 1
+print(sum(pow(2, d - 1, 10000) - 1 for d in degree[1:]) % 10000)
+'''
+vi.title = "Chia cạnh của cây thành hai cây con"
+vi.text = "Cho cây có n đỉnh. Hãy đếm số cách chia tập cạnh thành hai phần, mỗi phần có ít nhất một cạnh, sao cho các cạnh của mỗi phần tạo thành một cây con liên thông. Hai phần không phân biệt thứ tự. Vì đáp án có thể rất lớn, hãy in phần dư khi chia cho 10000."
+vi.input = "Dòng 1: số n. Mỗi dòng trong n − 1 dòng tiếp theo chứa hai đỉnh của một cạnh."
+vi.output = "Số cách chia, lấy phần dư khi chia cho 10000."
+vi.note = "Ví dụ: cây là đường 1 – 2 – 4 – 5 – 3; có thể chia tại đỉnh 2, 4 hoặc 5."
+vi.hint = "Hai phần có thể có chung bao nhiêu đỉnh? Nếu chung hai đỉnh thì giữa chúng có mấy đường đi?"
+vi.idea = "Hai phần chung đúng một đỉnh. Tại đỉnh có bậc d, chia d cạnh kề thành hai nhóm khác rỗng, mỗi nhóm kéo theo cả nhánh của nó: có (2 mũ d − 2) / 2 = 2 mũ (d − 1) − 1 cách. Cộng trên mọi đỉnh. Chỉ cần đếm bậc, không cần duyệt cây. Lấy phần dư khi tính lũy thừa; sau khi trừ 1, cộng thêm 10000 để không bị âm."
+en.title = "Splitting a tree into two subtrees"
+en.text = "Given a tree with n nodes, count the ways to split its edges into two parts with at least one edge each, so that the edges of each part form a connected subtree. The order of the two parts does not matter. The answer can be very large, so print its remainder when divided by 10000."
+en.input = "Line 1: the number n. Each of the next n − 1 lines has the two nodes of an edge."
+en.output = "The number of ways, as the remainder when divided by 10000."
+en.note = "Example: the tree is the line 1 – 2 – 4 – 5 – 3; it can be split at node 2, 4 or 5."
+en.hint = "How many nodes can the two parts share? If they shared two nodes, how many paths would there be between them?"
+en.idea = "The two parts share exactly one node. At a node with d edges, split these edges into two groups that are not empty; each group takes its branches along. There are (2 to the power d − 2) / 2 = 2 to the power (d − 1), minus 1, ways. Add this up over all nodes. You only need to count edges, not to walk through the tree. Take remainders while computing the powers, and add 10000 after subtracting 1 so that nothing becomes negative."
+ja.title = "木の辺を2つの部分木に分ける"
+ja.text = "n 個の頂点からなる木があります。辺を2つの部分に分けます。どちらも1本以上の辺を持ち、それぞれの辺がつながった部分木になるようにします。2つの部分の順番は区別しません。分け方の数を求めてください。とても大きくなることがあるので、10000で割った余りを出力してください。"
+ja.input = "1行目に n、続く n − 1 行に辺の両端の頂点が与えられます。"
+ja.output = "分け方の数を10000で割った余りを出力してください。"
+ja.note = "例: 木は一本道 1 – 2 – 4 – 5 – 3 で、頂点2、4、5のどこかで分けられます。"
+ja.hint = "2つの部分が共有できる頂点はいくつですか？もし2つ共有したら、その間の経路は何本になりますか？"
+ja.idea = "2つの部分はちょうど1つの頂点を共有します。辺が d 本ある頂点では、その d 本を空でない2組に分け、それぞれの枝をまるごと付けます。分け方は (2の d 乗 − 2) ÷ 2 = 2の (d − 1) 乗 − 1 通りです。これをすべての頂点で足します。辺の本数を数えるだけで、木をたどる必要はありません。べき乗は余りを取りながら計算し、1を引いたあとは10000を足して負にならないようにします。"
+
+[[problem]]
+id = "ttb08"
+level = 2
+type = "generate"
+limits = "1 ≤ n ≤ 1000; 1 ≤ L ≤ 100"
+samples = [["15 9\n1 3 5 4 8 -1 2 -1 -1 -1 -1 -1 -1 1 6", "8 0 1 3\n9 0 2 6 13"]]
+tests = ["1 5\n5", "3 10\n1 2 3", "3 3\n1 2 3", "2 7\n3 4", "3 6\n2 -1 4", "7 100\n1 2 3 4 5 6 7"]
+generate = '''
+def case(n, size, chance, limit):
+    a = [random.randint(1, size)]
+    for i in range(1, n):
+        a.append(random.randint(1, size) if a[(i - 1) // 2] > 0 and random.random() < chance else -1)
+    add([n, limit], a)
+case(31, 9, 0.8, 20)
+case(255, 9, 0.9, 30)
+case(1000, 20, 0.95, 75)
+case(1000, 9, 0.75, 45)
+'''
+solution = '''
+n, limit = map(int, input().split())
+a = list(map(int, input().split()))
+
+def go(i, total, path):
+    total += a[i]
+    path = path + [i]
+    children = [c for c in (2 * i + 1, 2 * i + 2) if c < n and a[c] != -1]
+    if not children and total <= limit:
+        print(total, *path)
+    for child in children:
+        go(child, total, path)
+
+go(0, 0, [])
+'''
+vi.title = "Đường từ gốc đến lá có tổng không quá L"
+vi.text = "Cây nhị phân được lưu trong một mảng n số, đánh số từ 0. Gốc ở vị trí 0; hai con của nút i ở vị trí 2i + 1 và 2i + 2. Mỗi nút có giá trị dương; số −1 nghĩa là không có nút. Lá là nút không có con. Hãy liệt kê mọi đường từ gốc đến lá có tổng giá trị không quá L, theo thứ tự từ trái sang phải. Dữ liệu đảm bảo có ít nhất một đường."
+vi.input = "Dòng 1: hai số n và L. Dòng 2: n số của mảng."
+vi.output = "Mỗi đường trên một dòng: tổng giá trị, rồi vị trí của các nút từ gốc đến lá."
+vi.note = "Ví dụ: 1 + 3 + 4 = 8 và 1 + 5 + 2 + 1 = 9. Lá ở vị trí 4 có tổng 12 và lá ở vị trí 14 có tổng 14, đều vượt 9."
+vi.hint = "Khi đứng ở một nút, làm sao biết nó là lá? Có mấy lí do khiến một con không tồn tại?"
+vi.idea = "Duyệt theo chiều sâu từ gốc, mang theo tổng và danh sách vị trí trên đường. Một con không tồn tại khi vị trí của nó từ n trở lên hoặc có giá trị −1; phải kiểm tra điều kiện đầu trước để không đọc ra ngoài mảng. Cả hai con không tồn tại thì nút là lá: in nếu tổng không quá L. Thăm con trái trước để đúng thứ tự. Khi lùi lại thì bỏ nút khỏi danh sách."
+en.title = "Paths from root to leaf with a sum of at most L"
+en.text = "A binary tree is stored in an array of n numbers with positions that start at 0. The root is at position 0; the children of node i are at the positions 2i + 1 and 2i + 2. Every node has a positive value; the number −1 means that there is no node. A leaf is a node without children. List all paths from the root to a leaf whose values add up to at most L, from left to right. There is always at least one."
+en.input = "Line 1: the two numbers n and L. Line 2: the n numbers of the array."
+en.output = "One path per line: the sum of its values, then the positions of its nodes from the root to the leaf."
+en.note = "Example: 1 + 3 + 4 = 8 and 1 + 5 + 2 + 1 = 9. The leaf at position 4 has the sum 12 and the leaf at position 14 the sum 14, both more than 9."
+en.hint = "When you stand at a node, how do you know that it is a leaf? For which two reasons can a child be missing?"
+en.idea = "Walk depth-first from the root and carry along the sum and the list of positions. A child is missing if its position is n or more, or if its value is −1; check the first condition first so that you do not read outside the array. If both children are missing, the node is a leaf: print the path if the sum is at most L. Visit the left child first to get the right order. Remove a node from the list when you go back."
+ja.title = "和が L 以下の根から葉への経路"
+ja.text = "二分木が n 個の数の配列に入っていて、位置は0から数えます。根は位置0、節点 i の子は位置 2i + 1 と 2i + 2 です。節点の値は正の数で、−1 は節点がないことを表します。子のない節点を葉といいます。根から葉までの経路のうち、値の和が L 以下のものを、左から右の順にすべて出力してください。そのような経路は必ず1つ以上あります。"
+ja.input = "1行目に n と L、2行目に配列の n 個の数が与えられます。"
+ja.output = "1行に1つの経路を、値の和、根から葉までの節点の位置の順に出力してください。"
+ja.note = "例: 1 + 3 + 4 = 8、1 + 5 + 2 + 1 = 9 です。位置4の葉の和は12、位置14の葉の和は14で、どちらも9を超えます。"
+ja.hint = "ある節点が葉であることは、どうすれば分かりますか？子がない理由は2通りあります。"
+ja.idea = "根から深さ優先探索をし、和と位置の列を持って進みます。子の位置が n 以上か、値が −1 なら、その子はありません。配列の外を読まないように、位置の条件を先に調べます。両方の子がなければ葉なので、和が L 以下なら出力します。左の子から先に進むと、正しい順番になります。戻るときは、節点を列から外します。"
+
+[[problem]]
+id = "ttb09"
+level = 3
+type = "optimum"
+limits = "2 ≤ n ≤ 50; 0 ≤ m ≤ 300; 1 ≤ c ≤ 10⁶"
+samples = [["6 10 1 6\n1 2 6\n1 3 3\n1 4 5\n2 6 3\n2 3 1\n3 6 7\n3 5 9\n4 3 1\n4 5 2\n5 6 5", "10"]]
+tests = ["2 0 1 2", "2 1 1 2\n1 2 7", "2 1 1 2\n2 1 7", "2 3 1 2\n1 2 3\n1 2 4\n2 1 9", "4 5 1 4\n1 2 1000000\n1 3 1000000\n2 3 1\n2 4 1000000\n3 4 1000000", "4 5 1 4\n1 2 1\n1 3 1\n2 3 1\n2 4 1\n3 4 1", "6 7 1 6\n1 2 1\n1 3 1\n2 4 1\n2 5 1\n3 4 1\n4 6 1\n5 6 1"]
+generate = '''
+def case(n, m, size):
+    s, t = random.sample(range(1, n + 1), 2)
+    add([n, m, s, t], *[[*random.sample(range(1, n + 1), 2), random.randint(1, size)] for _ in range(m)])
+case(6, 15, 10)
+case(15, 50, 100)
+case(50, 200, 1000)
+case(50, 300, 10**6)
+'''
+solution = '''
+n, m, s, t = map(int, input().split())
+ends, room = [], []
+near = [[] for _ in range(n + 1)]
+for _ in range(m):
+    u, v, c = map(int, input().split())
+    near[u].append(len(ends))
+    ends.append(v)
+    room.append(c)
+    near[v].append(len(ends))
+    ends.append(u)
+    room.append(0)
+flow = 0
+while True:
+    used = {s: None}
+    queue = [s]
+    for u in queue:
+        for edge in near[u]:
+            if room[edge] and ends[edge] not in used:
+                used[ends[edge]] = edge
+                queue.append(ends[edge])
+    if t not in used:
+        break
+    path = []
+    v = t
+    while v != s:
+        path.append(used[v])
+        v = ends[used[v] ^ 1]
+    extra = min(room[edge] for edge in path)
+    for edge in path:
+        room[edge] -= extra
+        room[edge ^ 1] += extra
+    flow += extra
+print(flow)
+'''
+vi.title = "Luồng cực đại"
+vi.text = "Một mạng ống nước có n điểm nối và m ống một chiều. Ống đi từ u đến v cho tối đa c lít nước mỗi giây. Nước vào ở điểm s và ra ở điểm t; ở mọi điểm khác, lượng nước vào bằng lượng nước ra. Hỏi mỗi giây đưa được nhiều nhất bao nhiêu lít nước từ s đến t? Giữa hai điểm có thể có nhiều ống."
+vi.input = "Dòng 1: bốn số n, m, s, t. Mỗi dòng trong m dòng tiếp theo chứa ba số u, v, c của một ống."
+vi.output = "Giá trị luồng cực đại từ s đến t."
+vi.note = "Ví dụ: các ống đi ra khỏi nhóm điểm 1, 2, 4 chỉ cho tổng cộng 3 + 3 + 1 + 1 + 2 = 10 lít, nên không thể nhiều hơn 10."
+vi.hint = "Sau khi đã cho nước chảy theo một đường, có khi cần đổi ý và rút bớt nước khỏi một ống. Bạn ghi lại khả năng đó bằng cách nào?"
+vi.idea = "Edmonds–Karp: với mỗi ống lưu lượng còn chứa thêm được và một cung ngược ghi lượng có thể rút lại (ban đầu là 0). Lặp lại: tìm đường từ s đến t bằng duyệt theo chiều rộng, chỉ qua cung còn sức chứa. Lấy b là số nhỏ nhất trên đường; trừ b ở cung đi, cộng b ở cung ngược, cộng b vào đáp án. Không còn đường thì luồng đã lớn nhất, và bằng lát cắt nhỏ nhất."
+en.title = "Maximum flow"
+en.text = "A network of water pipes has n joints and m one-way pipes. The pipe from u to v carries at most c litres per second. Water enters at joint s and leaves at joint t; at every other joint, as much water leaves as comes in. How many litres per second can go from s to t at most? There may be several pipes between two joints."
+en.input = "Line 1: the four numbers n, m, s, t. Each of the next m lines has the three numbers u, v, c of a pipe."
+en.output = "The maximum flow from s to t."
+en.note = "Example: the pipes that leave the group of joints 1, 2, 4 carry only 3 + 3 + 1 + 1 + 2 = 10 litres, so more than 10 is impossible."
+en.hint = "After sending water along a path, you may have to change your mind and take some water out of a pipe again. How do you write down this possibility?"
+en.idea = "Edmonds–Karp: for every pipe keep the room that is left, and a reverse edge with the amount that can be taken back (0 at first). Repeat: find a path from s to t with breadth-first search, using only edges with room. Let b be the smallest room on the path; subtract b along the path, add b to the reverse edges and add b to the answer. When there is no path left, the flow is as large as possible, and equals the smallest cut."
+ja.title = "最大流"
+ja.text = "水道管の網に n 個の接続点と m 本の一方通行の管があります。u から v への管には、毎秒 c リットルまで流せます。水は点 s から入り、点 t から出ます。ほかの点では、入る量と出る量が等しくなります。s から t へ毎秒最大で何リットル流せますか？2つの点の間に管が何本かあることもあります。"
+ja.input = "1行目に4つの数 n、m、s、t が与えられます。続く m 行に管の3つの数 u、v、c が与えられます。"
+ja.output = "s から t への最大流の値を出力してください。"
+ja.note = "例: 点1、2、4の組から出ていく管には、合わせて 3 + 3 + 1 + 1 + 2 = 10 リットルしか流せないので、10より多くはできません。"
+ja.hint = "ある経路に水を流したあとで、考え直して管の水を減らしたいことがあります。その可能性をどう記録しますか？"
+ja.idea = "エドモンズ・カープ法です。管ごとに、残りの容量と、戻せる量を表す逆向きの辺（最初は0）を持ちます。残りのある辺だけを使い、幅優先探索で s から t への経路を探します。経路の残りの最小値を b とし、経路の辺から b を引き、逆向きの辺に b を足し、答えに b を足します。経路がなくなったら最大で、その値は最小カットと等しくなります。"
+
+[[problem]]
+id = "ttb10"
+level = 3
+type = "optimum"
+limits = "1 ≤ n ≤ 30; 0 ≤ w(x, y) ≤ 1000"
+samples = [["3\n3 5 4\n2 4 1\n6 5 2", "14\n1 3\n2 2\n3 1"]]
+tests = ["1\n7", "2\n1 2\n3 5", "2\n9 8\n8 1", "3\n10 9 8\n9 7 5\n8 5 1", "4\n0 0 0 1\n0 0 1 0\n0 1 0 0\n1 0 0 0"]
+generate = '''
+# With w = left + right only for the chosen pairs and less for all others, the choice is the only best one.
+def case(n, size):
+    left, right = numbers(n, size, 5 * size), numbers(n, size, 5 * size)
+    chosen = random.sample(range(n), n)
+    add(n, *[
+        [left[x] + right[y] - (0 if chosen[x] == y else random.randint(1, size)) for y in range(n)]
+        for x in range(n)
+    ])
+case(5, 5)
+case(10, 10)
+case(20, 100)
+case(30, 20)
+case(30, 100)
+'''
+solution = '''
+n = int(input())
+w = [list(map(int, input().split())) for _ in range(n)]
+left, right = [max(row) for row in w], [0] * n
+owner = [None] * n
+
+def find(x):
+    people.add(x)
+    for y in range(n):
+        if y not in jobs and left[x] + right[y] == w[x][y]:
+            jobs.add(y)
+            if owner[y] is None or find(owner[y]):
+                owner[y] = x
+                return True
+    return False
+
+for x in range(n):
+    people, jobs = set(), set()
+    while not find(x):
+        change = min(left[p] + right[y] - w[p][y] for p in people for y in range(n) if y not in jobs)
+        for p in people:
+            left[p] -= change
+        for y in jobs:
+            right[y] += change
+        people, jobs = set(), set()
+print(sum(w[owner[y]][y] for y in range(n)))
+for x in range(n):
+    print(x + 1, owner.index(x) + 1)
+'''
+vi.title = "Phân công trọng số lớn nhất"
+vi.text = "Có n người và n việc; w(x, y) là hiệu quả khi người x làm việc y. Mỗi người làm đúng một việc, mỗi việc do đúng một người làm. Hãy tìm cách phân công có tổng hiệu quả lớn nhất. Dữ liệu đảm bảo chỉ có một cách tốt nhất."
+vi.input = "Dòng 1: số n. Mỗi dòng trong n dòng tiếp theo chứa n số: hàng x, cột y là w(x, y)."
+vi.output = "Dòng 1: tổng lớn nhất. Dòng thứ x trong n dòng tiếp theo: người x và việc của người đó, đều đếm từ 1."
+vi.note = "Ví dụ: 4 + 4 + 6 = 14."
+vi.hint = "Nếu hai người cùng hợp nhất với một việc, ai nên nhường? Cần so sánh điều gì?"
+vi.idea = "Thuật toán Hungary: gán cho mỗi người nhãn bằng hiệu quả lớn nhất của họ, mỗi việc nhãn 0; tổng hai nhãn luôn không nhỏ hơn w(x, y). Chỉ ghép người với việc khi tổng nhãn đúng bằng w(x, y). Lần lượt ghép từng người; nếu việc đã có người thì thử chuyển người đó sang việc khác. Khi bế tắc, lấy chênh lệch nhỏ nhất giữa các người đã xét và các việc chưa xét, trừ vào nhãn của những người đó, cộng vào nhãn của các việc đã xét, rồi thử lại. Ghép đủ mọi người thì cách đó là tốt nhất."
+en.title = "The best assignment"
+en.text = "There are n people and n jobs; w(x, y) tells how well person x does job y. Every person does exactly one job, and every job is done by exactly one person. Find the assignment with the largest total. There is always exactly one best assignment."
+en.input = "Line 1: the number n. Each of the next n lines has n numbers: row x, column y is w(x, y)."
+en.output = "Line 1: the largest total. Line x of the next n lines: person x and the job of this person, both counted from 1."
+en.note = "Example: 4 + 4 + 6 = 14."
+en.hint = "If two people are best at the same job, who should give way? What do you have to compare?"
+en.idea = "The Hungarian algorithm: give every person a label, which is their largest value, and every job the label 0; the two labels together are never less than w(x, y). Pair a person with a job only if the labels add up to exactly w(x, y). Place the people one after another; if a job is taken, try to move its owner to another job. When you are stuck, take the smallest difference between the people looked at and the jobs not looked at, subtract it from the labels of those people, add it to the labels of the jobs looked at, and try again. Once everybody has a job, the assignment is the best one."
+ja.title = "重みが最大の割り当て"
+ja.text = "n 人と n 個の仕事があり、w(x, y) は人 x が仕事 y をするときの成果です。1人がちょうど1つの仕事をし、1つの仕事はちょうど1人がします。成果の合計が最大になる割り当てを求めてください。最もよい割り当ては必ず1つだけです。"
+ja.input = "1行目に n、続く n 行に n 個ずつ数が与えられ、x 行 y 列が w(x, y) です。"
+ja.output = "1行目に合計の最大値を出力してください。続く n 行の x 行目に、人 x とその人の仕事の番号を、どちらも1から数えて出力してください。"
+ja.note = "例: 4 + 4 + 6 = 14 です。"
+ja.hint = "2人の最も得意な仕事が同じとき、どちらが譲るべきですか？何を比べればよいですか？"
+ja.idea = "ハンガリー法です。人にはその人の最大の成果を、仕事には0をラベルとして付けます。2つのラベルの和は、いつも w(x, y) 以上です。和がちょうど w(x, y) になる組だけを使います。1人ずつ割り当て、仕事が埋まっていれば、担当者を別の仕事に移せるか試します。行き詰まったら、調べた人とまだ調べていない仕事の間の最小の差を求め、調べた人のラベルから引き、調べた仕事のラベルに足して、もう一度試します。全員に割り当てられたら、それが最適です。"
+
+[[problem]]
+id = "ttb11"
+level = 3
+type = "math"
+limits = "3 ≤ n ≤ 1000; −1000 ≤ x, y ≤ 1000"
+samples = [["6\n4 5\n5 3\n5 6\n2 5\n8 7\n3 7", "4\n5 3\n8 7\n3 7\n2 5"]]
+tests = ["3\n0 0\n1 0\n0 1", "4\n1 1\n0 0\n2 0\n0 2", "9\n0 0\n1 0\n2 0\n0 1\n1 1\n2 1\n0 2\n1 2\n2 2", "5\n0 0\n-1 1\n1 1\n0 2\n0 1", "6\n-3 -3\n3 -3\n0 -3\n3 3\n-3 3\n-3 0"]
+generate = '''
+def case(n, size):
+    points = set()
+    while len(points) < n:
+        points.add((random.randint(-size, size), random.randint(-size, size)))
+    add(n, *map(list, random.sample(sorted(points), n)))
+case(20, 4)
+case(100, 30)
+case(500, 1000)
+case(1000, 1000)
+add(60, *random.sample(sorted([[x, x * x] for x in range(-30, 30)]), 60))
+'''
+solution = '''
+def cross(o, a, b):
+    return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+def half(points):
+    chain = []
+    for p in points:
+        while len(chain) > 1 and cross(chain[-2], chain[-1], p) <= 0:
+            chain.pop()
+        chain.append(p)
+    return chain[:-1]
+
+points = sorted(tuple(map(int, input().split())) for _ in range(int(input())))
+hull = half(points) + half(points[::-1])
+first = hull.index(min(hull, key=lambda p: (p[1], p[0])))
+print(len(hull))
+for x, y in hull[first:] + hull[:first]:
+    print(x, y)
+'''
+vi.title = "Bao lồi"
+vi.text = "Cho n điểm khác nhau trên mặt phẳng, không phải tất cả đều thẳng hàng; mỗi điểm có tọa độ nguyên (x, y). Hãy tìm đa giác lồi nhỏ nhất chứa mọi điểm. Chỉ tính các điểm ở góc của đa giác, không tính điểm nằm giữa một cạnh."
+vi.input = "Dòng 1: số n. Mỗi dòng trong n dòng tiếp theo chứa tọa độ x và y của một điểm."
+vi.output = "Dòng 1: số đỉnh của đa giác. Các dòng tiếp theo: tọa độ từng đỉnh theo chiều ngược kim đồng hồ, bắt đầu từ đỉnh thấp nhất (y nhỏ nhất); nếu có hai đỉnh thấp nhất thì bắt đầu từ đỉnh bên trái."
+vi.note = "Ví dụ: hai điểm (4, 5) và (5, 6) nằm bên trong."
+vi.hint = "Đi dọc theo biên ngược chiều kim đồng hồ, bạn luôn rẽ về phía nào? Điều gì cho thấy một đỉnh đã chọn là sai?"
+vi.idea = "Thuật toán Graham: điểm thấp nhất chắc chắn là một đỉnh. Sắp các điểm khác theo góc quanh nó; cùng góc thì điểm gần đứng trước. Duyệt lần lượt với một ngăn xếp: nếu đi từ hai đỉnh cuối đến điểm mới mà rẽ phải hoặc đi thẳng thì bỏ đỉnh cuối, rồi kiểm tra lại. Xác định hướng rẽ bằng tích có hướng, toàn số nguyên, nên không có sai số như khi tính góc bằng số thực."
+en.title = "The convex hull"
+en.text = "Given n different points in the plane, not all on one line; every point has whole coordinates (x, y). Find the smallest convex polygon that contains all points. Only the corners of the polygon count, not points in the middle of a side."
+en.input = "Line 1: the number n. Each of the next n lines has the coordinates x and y of a point."
+en.output = "Line 1: the number of corners. Next lines: the coordinates of the corners, counterclockwise, starting with the lowest one (smallest y); if there are two lowest corners, start with the left one."
+en.note = "Example: the points (4, 5) and (5, 6) lie inside."
+en.hint = "If you walk along the border counterclockwise, to which side do you always turn? What tells you that a corner chosen earlier was wrong?"
+en.idea = "Graham's algorithm: the lowest point is certainly a corner. Sort the other points by their angle around it; for equal angles the nearer point comes first. Go through them with a stack: if the way from the last two corners to the new point turns right or goes straight, remove the last corner and check again. Find the direction with the cross product: it uses only whole numbers, so there are no rounding errors as with angles."
+ja.title = "凸包"
+ja.text = "平面上に n 個の異なる点があり、すべてが一直線上にあることはありません。どの点も座標 (x, y) は整数です。すべての点を含む最小の凸多角形を求めてください。数えるのは多角形の角の点だけで、辺の途中にある点は含めません。"
+ja.input = "1行目に n、続く n 行に点の座標 x と y が与えられます。"
+ja.output = "1行目に頂点の数を出力してください。続けて頂点の座標を、最も低い頂点（y が最小）から反時計回りに1行ずつ出力してください。最も低い頂点が2つあるときは、左のほうから始めます。"
+ja.note = "例: 点 (4, 5) と (5, 6) は内側にあります。"
+ja.hint = "境界を反時計回りに歩くと、いつもどちらに曲がりますか？前に選んだ頂点が誤りだったことは、何で分かりますか？"
+ja.idea = "グラハムの方法です。最も低い点は必ず頂点になります。ほかの点を、その点のまわりの角度の順に並べます。角度が同じなら近い点を先にします。スタックを使って順に見て、最後の2つの頂点から新しい点へ右に曲がるか真っすぐなら、最後の頂点を捨ててもう一度調べます。向きは外積で調べます。整数だけで計算できるので、角度を実数で求めるときのような誤差がありません。"
+
+[[problem]]
+id = "ttb12"
+level = 3
+type = "math"
+limits = "3 ≤ n ≤ 200; 1 ≤ K ≤ 1000; −1000 ≤ x, y ≤ 1000"
+samples = [["4\n5 6\n3 7\n2 5\n5 3\n4\n8 7\n4 5\n3 7\n0 0", "0\n1\n1\n0"]]
+tests = [
+    "3\n0 0\n4 0\n0 4\n6\n1 1\n2 2\n3 3\n0 0\n4 0\n-1 0",
+    "4\n0 0\n4 0\n0 4\n1 1\n3\n1 1\n0 0\n5 5",
+    "4\n0 0\n2 0\n4 0\n0 4\n2\n1 1\n2 0",
+    "4\n0 0\n2 2\n2 0\n0 2\n6\n1 1\n2 1\n0 1\n3 1\n0 3\n-1 -1",
+]
+generate = '''
+def corners(size):
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    points = sorted({(random.randint(-size, size), random.randint(-size, size)) for _ in range(size * 4)})
+    hull = []
+    for row in (points, points[::-1]):
+        chain = []
+        for p in row:
+            while len(chain) > 1 and cross(chain[-2], chain[-1], p) <= 0:
+                chain.pop()
+            chain.append(p)
+        hull += chain[:-1]
+    return hull
+
+def case(points, count, size):
+    asked = random.sample(points, min(len(points), count // 5))
+    for _ in range(count // 5):
+        (a, b), (c, d) = random.sample(points, 2)
+        asked.append(((a + c) // 2, (b + d) // 2))
+    while len(asked) < count:
+        asked.append((random.randint(-size, size), random.randint(-size, size)))
+    add(len(points), *map(list, random.sample(points, len(points))), count, *map(list, random.sample(asked, count)))
+case(corners(5), 50, 6)
+case(corners(30), 200, 32)
+case(corners(900), 1000, 1000)
+case(corners(50) + [(0, 0)], 50, 50)
+case([(x, x * x - 500) for x in range(-38, 39)], 500, 1000)
+'''
+solution = '''
+def cross(o, a, b):
+    return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+def half(points):
+    chain = []
+    for p in points:
+        while len(chain) > 1 and cross(chain[-2], chain[-1], p) <= 0:
+            chain.pop()
+        chain.append(p)
+    return chain[:-1]
+
+n = int(input())
+points = sorted(tuple(map(int, input().split())) for _ in range(n))
+hull = half(points) + half(points[::-1])
+for _ in range(int(input())):
+    t = tuple(map(int, input().split()))
+    inside = len(hull) == n and all(cross(hull[i - 1], hull[i], t) >= 0 for i in range(n))
+    print(1 if inside else 0)
+'''
+vi.title = "Điểm nằm trong đa giác lồi"
+vi.text = "Cho n điểm khác nhau theo thứ tự bất kì, không phải tất cả đều thẳng hàng, và K điểm cần hỏi; mọi tọa độ x, y là số nguyên. Nếu mọi điểm trong n điểm đều là góc của đa giác lồi nhỏ nhất chứa chúng, ta nói chúng tạo thành một đa giác lồi. Với mỗi điểm cần hỏi, in 1 nếu n điểm tạo thành một đa giác lồi và điểm đó nằm bên trong hoặc trên cạnh của đa giác; ngược lại in 0."
+vi.input = "Dòng 1: số n. Mỗi dòng trong n dòng tiếp theo chứa tọa độ x và y của một điểm. Dòng kế tiếp: số K. Mỗi dòng trong K dòng cuối chứa tọa độ x và y của một điểm cần hỏi."
+vi.output = "Với mỗi điểm cần hỏi, in `1` hoặc `0` trên một dòng."
+vi.note = "Ví dụ: (4, 5) nằm bên trong, (3, 7) là một góc; (8, 7) và (0, 0) nằm ngoài."
+vi.hint = "Nếu đi vòng quanh đa giác ngược chiều kim đồng hồ, một điểm bên trong luôn nằm ở phía nào của từng cạnh?"
+vi.idea = "Dựng bao lồi như bài ttb11. Nếu bao lồi có ít hơn n đỉnh thì mọi đáp án là 0. Ngược lại, điểm nằm trong khi tích có hướng với mọi cạnh đều không âm: mỗi truy vấn mất n bước. Nhanh hơn: nối đỉnh đầu với các đỉnh khác thành các hình quạt, tìm nhị phân hình quạt chứa điểm rồi chỉ kiểm tra một cạnh. Đừng ghi đè kết quả `là đa giác lồi` khi trả lời từng truy vấn, nếu không các câu sau sẽ sai."
+en.title = "Points in a convex polygon"
+en.text = "Given n different points in any order, not all on one line, and K points to ask about; all coordinates x, y are whole numbers. If every one of the n points is a corner of the smallest convex polygon around them, we say that they form a convex polygon. For every point asked about, print 1 if the n points form a convex polygon and the point lies inside it or on its border; otherwise print 0."
+en.input = "Line 1: the number n. Each of the next n lines has the coordinates x and y of a point. The next line has the number K. Each of the last K lines has the coordinates x and y of a point asked about."
+en.output = "For every point asked about, print `1` or `0` on its own line."
+en.note = "Example: (4, 5) lies inside and (3, 7) is a corner; (8, 7) and (0, 0) lie outside."
+en.hint = "If you walk around the polygon counterclockwise, on which side of every edge is a point inside it?"
+en.idea = "Build the convex hull as in exercise ttb11. If it has fewer than n corners, every answer is 0. Otherwise a point is inside if the cross products with all edges are not negative: n steps per question. Faster: join the first corner to all others, which gives a fan of triangles, find the right triangle by binary search and check only one edge. Do not overwrite the result `is convex` while you answer a question, or the later answers will be wrong."
+ja.title = "凸多角形の内側の点"
+ja.text = "順番がばらばらの n 個の異なる点と、調べたい K 個の点があります。座標 x、y はすべて整数で、n 個の点がすべて一直線上にあることはありません。n 個の点がすべて、それらを含む最小の凸多角形の角になっているとき、凸多角形をつくるといいます。調べたい点ごとに、n 個の点が凸多角形をつくり、その点が多角形の内側か辺の上にあれば1を、そうでなければ0を出力してください。"
+ja.input = "1行目に n、続く n 行に点の座標 x と y が与えられます。次の行に K、最後の K 行に調べたい点の座標 x と y が与えられます。"
+ja.output = "調べたい点ごとに、`1` または `0` を1行に出力してください。"
+ja.note = "例: (4, 5) は内側、(3, 7) は角の点です。(8, 7) と (0, 0) は外側です。"
+ja.hint = "多角形のまわりを反時計回りに進むとき、内側の点はそれぞれの辺のどちら側にありますか？"
+ja.idea = "問題 ttb11 と同じように凸包を求めます。頂点が n 個より少なければ、答えはすべて0です。そうでなければ、すべての辺との外積が0以上の点が内側なので、1回の質問は n 回の計算で済みます。もっと速くするには、最初の頂点とほかの頂点を結んで扇形に分け、二分探索で扇形を見つけて1つの辺だけを調べます。質問に答えるときに「凸である」という結果を上書きすると、あとの答えが誤りになるので注意します。"
+
+[[problem]]
+id = "ttb13"
+level = 2
+type = "search"
+limits = "1 ≤ |P| ≤ 1000; 1 ≤ |T| ≤ 5000"
+samples = [["abababca\naaabababcacababababca", "2\n3 14"], ["acba\nabacbacacbac", "2\n3 8"]]
+tests = ["a\na", "a\nb", "abc\nab", "abab\nabababab", "aaa\naaaaaa", "to be\nto be or not to be", "aab\naaaaaaab"]
+generate = '''
+def case(size, letters, pattern, times):
+    text = [random.choice(letters) for _ in range(size)]
+    for _ in range(times):
+        start = random.randint(0, size - len(pattern))
+        text[start:start + len(pattern)] = pattern
+    add(pattern, "x" + "".join(text) + "x")
+case(200, "ab", "abba", 5)
+case(2000, "abc ", "a b c a", 30)
+case(4990, "ab", "ab" * 400, 3)
+case(4990, "a", "a" * 999 + "b", 2)
+'''
+solution = '''
+p, t = input(), input()
+back = [0] * (len(p) + 1)
+k = 0
+for q in range(1, len(p)):
+    while k and p[k] != p[q]:
+        k = back[k]
+    if p[k] == p[q]:
+        k += 1
+    back[q + 1] = k
+found = []
+k = 0
+for i, letter in enumerate(t):
+    while k and (k == len(p) or p[k] != letter):
+        k = back[k]
+    if p[k] == letter:
+        k += 1
+    if k == len(p):
+        found.append(i + 2 - len(p))
+        k = back[k]
+print(len(found))
+print(*found)
+'''
+vi.title = "Đếm số lần xuất hiện của mẫu"
+vi.text = "Cho mẫu P và văn bản T; cả hai có thể chứa dấu cách. Hãy tìm mọi vị trí mà P xuất hiện trong T, kể cả khi các lần xuất hiện chồng lên nhau. Gọi |P| và |T| là độ dài của P và T."
+vi.input = "Dòng 1: mẫu P. Dòng 2: văn bản T."
+vi.output = "Dòng 1: số lần xuất hiện. Dòng 2: các vị trí bắt đầu (đếm từ 1) theo thứ tự tăng dần. Nếu P không xuất hiện thì chỉ cần in 0."
+vi.note = "Ví dụ 1: hai lần xuất hiện bắt đầu ở vị trí 3 và 14."
+vi.hint = "Đã khớp được 6 kí tự `ababab` thì gặp lệch. Phần cuối nào của đoạn vừa khớp vẫn dùng lại được làm phần đầu của mẫu?"
+vi.idea = "KMP: với mỗi độ dài q, tính trước độ dài lớn nhất của phần đầu mẫu đồng thời là phần cuối của q kí tự đầu (ngắn hơn q). Khi đọc văn bản, nếu lệch thì lùi số kí tự đang khớp về giá trị này, không lùi vị trí trong văn bản. Khi khớp trọn mẫu, cũng lùi về giá trị đó thay vì 0, để không mất các lần chồng nhau. Cách khác: Rabin–Karp so mã băm của từng đoạn; Boyer–Moore so từ phải sang trái. Đọc cả dòng vì xâu có thể có dấu cách."
+en.title = "Where a pattern occurs"
+en.text = "Given a pattern P and a text T; both may contain spaces. Find all positions at which P occurs in T, even if the occurrences overlap. Let |P| and |T| be the lengths of P and T."
+en.input = "Line 1: the pattern P. Line 2: the text T."
+en.output = "Line 1: the number of occurrences. Line 2: the positions where they start (counting from 1), in increasing order. If P does not occur, printing 0 is enough."
+en.note = "Example 1: the two occurrences start at the positions 3 and 14."
+en.hint = "You have matched the 6 letters `ababab`, and the next one is wrong. Which end of the matched part can still serve as the start of the pattern?"
+en.idea = "KMP: for every length q, compute first how long a start of the pattern can be that is also an end of its first q letters (and shorter than q). While reading the text, a wrong letter moves the number of matched letters back to this value; the position in the text never moves back. After a full match also go back to this value, not to 0, or overlapping occurrences get lost. Other ways: Rabin–Karp compares hash values of the parts, and Boyer–Moore compares from right to left. Read whole lines, because there can be spaces."
+ja.title = "パターンが現れる位置"
+ja.text = "パターン P と文章 T があり、どちらにも空白が含まれることがあります。P が T に現れる位置を、重なって現れる場合も含めてすべて求めてください。|P| と |T| は P と T の長さを表します。"
+ja.input = "1行目にパターン P、2行目に文章 T が与えられます。"
+ja.output = "1行目に現れる回数、2行目に始まりの位置（1から数える）を小さい順に出力してください。P が現れないときは0だけを出力すればかまいません。"
+ja.note = "例1: 位置3と14から始まる2か所に現れます。"
+ja.hint = "`ababab` の6文字まで一致し、次の文字が違いました。一致した部分の末尾のうち、パターンの先頭としてまた使えるのはどこですか？"
+ja.idea = "KMP法です。長さ q ごとに、最初の q 文字の末尾にもなっているパターンの先頭部分（q より短いもの）の最大の長さを、先に求めます。文章を読んで文字が違ったら、一致している文字数をこの値に戻します。文章の位置は戻しません。全部一致したときも、0ではなくこの値に戻します。そうしないと、重なって現れるものを見落とします。ほかに、部分のハッシュ値を比べるラビン・カープ法、右から左へ比べるボイヤー・ムーア法があります。空白があるので、行ごとに読みます。"
+
+[[problem]]
+id = "ttb14"
+level = 2
+type = "search"
+limits = "1 ≤ a, b ≤ 200; 1 ≤ c ≤ 200"
+samples = [["6 8 4", "4"], ["2 9 5", "4"], ["2 4 3", "-1"]]
+tests = ["3 5 4", "1 1 1", "5 5 3", "3 7 9", "200 199 100", "199 200 1", "7 11 2", "120 75 45", "150 200 125", "13 200 7"]
+solution = '''
+a, b, c = map(int, input().split())
+steps = {(0, 0): 0}
+queue = [(0, 0)]
+answer = -1
+for x, y in queue:
+    if c in (x, y):
+        answer = steps[x, y]
+        break
+    right, left = min(x, b - y), min(y, a - x)
+    for state in ((a, y), (x, b), (0, y), (x, 0), (x - right, y + right), (x + left, y - left)):
+        if state not in steps:
+            steps[state] = steps[x, y] + 1
+            queue.append(state)
+print(answer)
+'''
+vi.title = "Đong nước bằng hai bình"
+vi.text = "Có hai bình rỗng, bình 1 chứa được a lít, bình 2 chứa được b lít. Mỗi bước làm một thao tác: đổ đầy một bình; đổ hết nước của một bình; hoặc rót từ bình này sang bình kia cho đến khi bình kia đầy hoặc bình này hết. Hãy tìm số bước ít nhất để một trong hai bình có đúng c lít."
+vi.input = "Một dòng chứa ba số a, b và c."
+vi.output = "Số bước ít nhất, hoặc `-1` nếu không thể."
+vi.note = "Ví dụ 1: đổ đầy bình 1 (6, 0), rót sang bình 2 (0, 6), đổ đầy bình 1 (6, 6), rót sang bình 2 (4, 8). Ví dụ 3: lượng nước luôn là số chẵn nên không thể có 3 lít."
+vi.hint = "Điều gì mô tả đầy đủ tình trạng sau mỗi bước? Từ một tình trạng đi được đến mấy tình trạng khác?"
+vi.idea = "Mỗi tình trạng là một cặp (nước trong bình 1, nước trong bình 2). Coi mỗi cặp là một đỉnh, mỗi thao tác là một cạnh, rồi duyệt theo chiều rộng từ (0, 0). Lần đầu gặp một cặp có số c cho số bước ít nhất. Lượng rót từ bình 1 sang bình 2 là số nhỏ hơn giữa nước trong bình 1 và chỗ trống của bình 2. Có nhiều nhất (a + 1) × (b + 1) cặp; duyệt hết mà không gặp thì in −1."
+en.title = "Measuring water with two jugs"
+en.text = "There are two empty jugs; jug 1 holds a litres and jug 2 holds b litres. One step is one of these actions: fill a jug; empty a jug; or pour from one jug into the other until the other is full or the first is empty. Find the smallest number of steps after which one of the jugs has exactly c litres."
+en.input = "One line with the three numbers a, b and c."
+en.output = "The smallest number of steps, or `-1` if it is impossible."
+en.note = "Example 1: fill jug 1 (6, 0), pour into jug 2 (0, 6), fill jug 1 (6, 6), pour into jug 2 (4, 8). Example 3: the amounts are always even, so 3 litres are impossible."
+en.hint = "What describes the situation completely after each step? How many other situations can you reach from it?"
+en.idea = "A situation is a pair (water in jug 1, water in jug 2). See every pair as a node and every action as an edge, and run a breadth-first search from (0, 0). The first pair that contains c gives the smallest number of steps. The amount poured from jug 1 to jug 2 is the smaller of the water in jug 1 and the free space in jug 2. There are at most (a + 1) × (b + 1) pairs; if none of them contains c, print −1."
+ja.title = "2つの容器で水を量る"
+ja.text = "空の容器が2つあり、容器1には a リットル、容器2には b リットル入ります。1回の操作では、容器を1つ満たす、容器を1つ空にする、一方からもう一方へ、移す先がいっぱいになるか移す元が空になるまで注ぐ、のどれかを行います。どちらかの容器の水がちょうど c リットルになるまでの最小の操作回数を求めてください。"
+ja.input = "1行に3つの数 a、b、c が与えられます。"
+ja.output = "最小の操作回数を出力してください。できないときは `-1` を出力してください。"
+ja.note = "例1: 容器1を満たし (6, 0)、容器2に注ぎ (0, 6)、容器1を満たし (6, 6)、容器2に注ぐと (4, 8) になります。例3: 水の量はいつも偶数なので、3リットルにはできません。"
+ja.hint = "操作のあとの状態は、何があれば完全に表せますか？1つの状態からいくつの状態に進めますか？"
+ja.idea = "状態は（容器1の水、容器2の水）の組です。組を頂点、操作を辺と考え、(0, 0) から幅優先探索をします。c を含む組に初めて着いたときの回数が最小です。容器1から2へ注ぐ量は、容器1の水と容器2の空きの小さいほうです。組は多くても (a + 1) × (b + 1) 個で、すべて調べても見つからなければ −1 を出力します。"
+
+[[problem]]
+id = "ttb15"
+level = 2
+type = "optimum"
+limits = "2 ≤ N ≤ 500; 0 ≤ M ≤ 1000; 1 ≤ d ≤ 1000; 1 ≤ t ≤ 5"
+samples = [["4 5\n0 1 3 2 2\n1 2 2 3 1\n2 3 4 1 1\n0 2 5 5 1\n3 0 1 4 1\n0 3", "16"]]
+tests = ["2 0\n0 1", "2 1\n1 0 5 1 1\n0 1", "2 1\n1 0 5 3 2\n0 1", "3 2\n0 1 5 1 1\n1 2 5 1 1\n2 2", "3 3\n0 1 10 5 1\n0 2 10 1 1\n2 1 10 1 2\n0 1", "2 2\n0 1 7 3 1\n0 1 10 2 1\n0 1"]
+generate = '''
+def case(n, m, far=False):
+    roads = [[*random.sample(range(n), 2), random.randint(1, 1000), random.randint(1, 5), random.randint(1, 2)] for _ in range(m)]
+    if far:
+        roads = [[i, i + 1, random.randint(1, 50), 1, 2] for i in range(n - 1)] + roads[n - 1:]
+    add([n, m], *random.sample(roads, m), [0, n - 1] if far else random.sample(range(n), 2))
+case(10, 25)
+case(100, 300)
+case(500, 1000, True)
+case(400, 1000)
+case(300, 250)
+'''
+solution = '''
+import heapq
+
+n, m = map(int, input().split())
+near = [[] for _ in range(n)]
+for _ in range(m):
+    u, v, d, t, kind = map(int, input().split())
+    near[u].append((v, d * t))
+    if kind == 2:
+        near[v].append((u, d * t))
+start, goal = map(int, input().split())
+time = {start: 0}
+waiting = [(0, start)]
+while waiting:
+    now, u = heapq.heappop(waiting)
+    if now > time[u]:
+        continue
+    for v, w in near[u]:
+        if v not in time or now + w < time[v]:
+            time[v] = now + w
+            heapq.heappush(waiting, (now + w, v))
+print(time.get(goal, -1))
+'''
+vi.title = "Thời gian giao hàng ngắn nhất"
+vi.text = "Thành phố có N địa điểm, đánh số từ 0 đến N − 1, và M con đường. Mỗi con đường nối từ u đến v, dài d km, có mức giao thông t (1 là thông thoáng, 5 là tắc nghẽn) và loại đường: 1 là một chiều từ u đến v, 2 là hai chiều. Đi hết con đường mất d × t phút. Hãy tìm thời gian ngắn nhất để đi từ S đến T."
+vi.input = "Dòng 1: hai số N và M. Mỗi dòng trong M dòng tiếp theo chứa năm số: u, v, d, t và loại đường. Dòng cuối: hai số S và T."
+vi.output = "Số phút ít nhất, hoặc `-1` nếu không đến được."
+vi.note = "Ví dụ: đi 0 → 1 → 2 → 3 mất 6 + 6 + 4 = 16 phút. Con đường đi thẳng từ 0 đến 2 mất tới 25 phút."
+vi.hint = "Trong các địa điểm đã biết một cách đến, địa điểm nào chắc chắn không còn cách đến nhanh hơn?"
+vi.idea = "Thuật toán Dijkstra với trọng số d × t. Mỗi lần lấy ra địa điểm có thời gian nhỏ nhất trong hàng đợi ưu tiên; không con đường nào có thời gian âm nên thời gian đó đã chốt. Từ đó cập nhật các địa điểm kề. Bản ghi cũ có thời gian lớn hơn giá trị hiện tại thì bỏ qua. Đường hai chiều thì thêm cả chiều ngược lại. Duyệt theo chiều rộng không dùng được vì các đường có thời gian khác nhau."
+en.title = "The fastest delivery"
+en.text = "A city has N places, numbered from 0 to N − 1, and M roads. A road leads from u to v, is d km long, has a traffic level t (1 means free, 5 means jammed) and a kind: 1 is one-way from u to v, 2 is two-way. Driving along the road takes d × t minutes. Find the shortest time from S to T."
+en.input = "Line 1: the two numbers N and M. Each of the next M lines has five numbers: u, v, d, t and the kind of the road. Last line: the two numbers S and T."
+en.output = "The smallest number of minutes, or `-1` if T cannot be reached."
+en.note = "Example: 0 → 1 → 2 → 3 takes 6 + 6 + 4 = 16 minutes. The direct road from 0 to 2 alone takes 25."
+en.hint = "Among the places to which you already know a way, for which one is it certain that there is no faster way?"
+en.idea = "Dijkstra's algorithm with the weights d × t. Again and again take the place with the smallest time from a priority queue; no road has a negative time, so this time is final. Then update its neighbours. Skip old entries whose time is larger than the current one. For a two-way road add the other direction too. Breadth-first search does not work here because the roads take different times."
+ja.title = "最も速い配達"
+ja.text = "町に N 個の地点（0から N − 1 までの番号）と M 本の道があります。道は u から v へ続き、長さは d km、混雑の度合いは t（1はすいている、5は渋滞）です。道の種類は、1が u から v への一方通行、2が両方向です。この道を通るには d × t 分かかります。S から T までの最短の時間を求めてください。"
+ja.input = "1行目に N と M、続く M 行に5つの数 u、v、d、t、道の種類が与えられます。最後の行に S と T が与えられます。"
+ja.output = "最短の時間（分）を出力してください。着けないときは `-1` を出力してください。"
+ja.note = "例: 0 → 1 → 2 → 3 と進むと 6 + 6 + 4 = 16 分です。0から2への直通の道だけで25分かかります。"
+ja.hint = "行き方が1つ以上分かっている地点のうち、これ以上速い行き方が絶対にないのはどの地点ですか？"
+ja.idea = "d × t を重みとするダイクストラ法です。優先度付きキューから、時間が最も小さい地点を取り出します。時間が負の道はないので、この時間は確定です。そこから隣の地点を更新します。今の値より大きい古い記録は無視します。両方向の道では、逆向きも加えます。道によって時間が違うので、幅優先探索は使えません。"
+
+[[problem]]
+id = "ttb16"
+level = 3
+type = "optimum"
+limits = "1 ≤ S < P ≤ 400; −10⁴ ≤ x, y ≤ 10⁴"
+samples = [["2 4\n0 1\n2 3\n0 6\n1 7", "8"]]
+tests = ["1 2\n0 0\n3 4", "1 4\n0 0\n0 1\n0 3\n0 7", "2 4\n0 0\n0 1\n0 3\n0 7", "3 4\n0 0\n0 1\n0 3\n0 7", "1 5\n0 0\n10 0\n0 10\n10 10\n5 5", "2 3\n-10000 -10000\n10000 10000\n-10000 10000", "1 2\n-10000 -10000\n10000 10000"]
+generate = '''
+def case(channels, n, size):
+    points = set()
+    while len(points) < n:
+        points.add((random.randint(-size, size), random.randint(-size, size)))
+    add([channels, n], *map(list, random.sample(sorted(points), n)))
+case(3, 20, 10)
+case(1, 150, 1000)
+case(20, 200, 10**4)
+case(100, 400, 10**4)
+'''
+solution = '''
+channels, n = map(int, input().split())
+points = [tuple(map(int, input().split())) for _ in range(n)]
+x, y = points.pop()
+best = [(x - a) ** 2 + (y - b) ** 2 for a, b in points]
+edges = []
+while points:
+    k = best.index(min(best))
+    edges.append(best.pop(k))
+    x, y = points.pop(k)
+    best = [min(old, (x - a) ** 2 + (y - b) ** 2) for old, (a, b) in zip(best, points)]
+edges.sort()
+print(edges[n - channels - 1])
+'''
+vi.title = "Liên lạc giữa các đồn biên phòng"
+vi.text = "Có P đồn biên phòng và S kênh vệ tinh. Khoảng cách giữa hai đồn được tính bằng bình phương hiệu hai tọa độ x cộng bình phương hiệu hai tọa độ y (không lấy căn). Hai đồn liên lạc trực tiếp được nếu cả hai đều có kênh vệ tinh, hoặc nếu khoảng cách giữa chúng không quá D. Mọi đồn dùng chung một giá trị D. Hãy chọn S đồn để đặt kênh vệ tinh sao cho mọi đồn liên lạc được với nhau, trực tiếp hoặc qua các đồn khác, với D nhỏ nhất."
+vi.input = "Dòng 1: hai số S và P. Mỗi dòng trong P dòng tiếp theo chứa tọa độ x và y của một đồn."
+vi.output = "Giá trị D nhỏ nhất."
+vi.note = "Ví dụ: cây khung nhỏ nhất có các cạnh 2, 8 và 13. Hai kênh vệ tinh thay cho cạnh 13, nên D = 8."
+vi.hint = "Nếu chỉ dùng vô tuyến, D nhỏ nhất là cạnh nào của cây khung nhỏ nhất? S kênh vệ tinh thay được mấy cạnh?"
+vi.idea = "Cây khung nhỏ nhất nối mọi đồn bằng các cạnh ngắn nhất có thể. Bỏ S − 1 cạnh dài nhất thì cây tách thành S mảnh; đặt một kênh vệ tinh ở mỗi mảnh là mọi đồn lại liên lạc được. Đáp án là cạnh dài nhất còn lại, tức cạnh thứ P − S khi sắp tăng dần. Mọi cặp đồn đều có cạnh, nên dùng thuật toán Prim với khoảng P × P bước."
+en.title = "Border posts that stay in touch"
+en.text = "There are P border posts and S satellite channels. The distance between two posts is the square of the difference of their x plus the square of the difference of their y (without a root). Two posts can talk directly if both have a satellite channel, or if the distance between them is at most D. All posts use the same D. Choose S posts for the satellite channels so that all posts can talk to each other, directly or through other posts, with the smallest D."
+en.input = "Line 1: the two numbers S and P. Each of the next P lines has the coordinates x and y of a post."
+en.output = "The smallest D."
+en.note = "Example: the minimum spanning tree has the edges 2, 8 and 13. Two satellite channels replace the edge 13, so D = 8."
+en.hint = "With radio only, which edge of the minimum spanning tree is the smallest D? How many edges can S satellite channels replace?"
+en.idea = "The minimum spanning tree joins all posts with the shortest edges possible. Without its S − 1 longest edges it falls into S pieces; with one satellite channel in each piece all posts can talk again. The answer is the longest edge that is left, which is edge number P − S in increasing order. Every two posts have an edge, so use Prim's algorithm with about P × P steps."
+ja.title = "国境の基地の通信"
+ja.text = "国境に P 個の基地があり、衛星回線が S 本あります。2つの基地の距離は、x の差の2乗と y の差の2乗の和とします（平方根は取りません）。2つの基地は、どちらにも衛星回線があるか、距離が D 以下なら、直接通信できます。D の値はすべての基地で同じです。衛星回線を置く S 個の基地をうまく選び、すべての基地が直接またはほかの基地を通して通信できるようにするとき、最小の D を求めてください。"
+ja.input = "1行目に S と P、続く P 行に基地の座標 x と y が与えられます。"
+ja.output = "D の最小値を出力してください。"
+ja.note = "例: 最小全域木の辺は2、8、13です。衛星回線2本が辺13の代わりになるので、D = 8 です。"
+ja.hint = "無線だけを使うとき、最小の D は最小全域木のどの辺ですか？S 本の衛星回線は、辺を何本分代わりにできますか？"
+ja.idea = "最小全域木は、できるだけ短い辺ですべての基地をつなぎます。長いほうから S − 1 本の辺を外すと S 個の部分に分かれますが、それぞれに衛星回線を1本ずつ置けば、また全体で通信できます。答えは残った辺のうち最も長いもので、小さい順に P − S 番目の辺です。どの2つの基地の間にも辺があるので、約 P × P 回で済むプリム法を使います。"
+
+[[problem]]
+id = "ttb17"
+level = 3
+type = "optimum"
+limits = "1 ≤ n ≤ 300; 0 ≤ m ≤ 300; −1000 ≤ x, y ≤ 1000"
+samples = [["4\n0 0\n0 2\n3 0\n3 2\n1\n1 4", "8"]]
+tests = ["1\n5 5\n0", "2\n0 0\n3 4\n0", "2\n0 0\n3 4\n1\n2 1", "4\n0 0\n0 1\n5 0\n5 1\n0", "5\n0 0\n1 0\n2 0\n3 0\n4 0\n2\n1 5\n2 4", "3\n-1000 -1000\n1000 1000\n-1000 1000\n0"]
+generate = '''
+def case(n, m, size):
+    points = set()
+    while len(points) < n:
+        points.add((random.randint(-size, size), random.randint(-size, size)))
+    add(n, *map(list, random.sample(sorted(points), n)), m, *[random.sample(range(1, n + 1), 2) for _ in range(m)])
+case(20, 5, 10)
+case(100, 30, 100)
+case(300, 0, 1000)
+case(300, 100, 1000)
+case(250, 300, 1000)
+'''
+solution = '''
+n = int(input())
+points = [tuple(map(int, input().split())) for _ in range(n)]
+group = list(range(n))
+
+def find(v):
+    while group[v] != v:
+        group[v] = group[group[v]]
+        v = group[v]
+    return v
+
+for _ in range(int(input())):
+    a, b = map(int, input().split())
+    group[find(a - 1)] = find(b - 1)
+pairs = sorted(
+    ((points[i][0] - points[j][0]) ** 2 + (points[i][1] - points[j][1]) ** 2, i, j)
+    for i in range(n) for j in range(i)
+)
+total = 0
+for cost, i, j in pairs:
+    i, j = find(i), find(j)
+    if i != j:
+        group[i] = j
+        total += cost
+print(total)
+'''
+vi.title = "Xây thêm đường hầm nối các tòa nhà"
+vi.text = "Khu đô thị có n tòa nhà, đánh số từ 1. Chi phí xây hầm nối hai tòa là bình phương hiệu hai tọa độ x cộng bình phương hiệu hai tọa độ y. Đã có sẵn m đường hầm. Hãy tìm tổng chi phí nhỏ nhất để xây thêm hầm sao cho từ mỗi tòa nhà đi được đến mọi tòa nhà khác bằng đường hầm."
+vi.input = "Dòng 1: số n. Mỗi dòng trong n dòng tiếp theo chứa tọa độ x và y của một tòa nhà. Dòng kế tiếp: số m. Mỗi dòng trong m dòng cuối chứa số thứ tự của hai tòa đã được nối."
+vi.output = "Tổng chi phí nhỏ nhất; in 0 nếu không cần xây thêm."
+vi.note = "Ví dụ: đã có hầm nối 1 với 4; xây thêm hầm nối 1 với 2 (chi phí 4) và 3 với 4 (chi phí 4)."
+vi.hint = "Các hầm có sẵn không tốn tiền. Nên xử lí chúng trước hay sau khi xét các hầm mới?"
+vi.idea = "Kruskal với các nhóm tòa nhà đã nối nhau. Trước hết, gộp nhóm theo các hầm có sẵn mà không tính chi phí. Sau đó sắp mọi cặp tòa theo chi phí tăng dần; cặp nào thuộc hai nhóm khác nhau thì xây hầm, cộng chi phí và gộp hai nhóm. Cấu trúc các tập rời nhau (DSU) cho biết rất nhanh hai tòa có cùng nhóm không."
+en.title = "More tunnels between buildings"
+en.text = "A district has n buildings, numbered from 1. A tunnel between two buildings costs the square of the difference of their x plus the square of the difference of their y. There are already m tunnels. Find the smallest total cost of new tunnels so that every building can be reached from every other one through tunnels."
+en.input = "Line 1: the number n. Each of the next n lines has the coordinates x and y of a building. The next line has the number m. Each of the last m lines has the numbers of two buildings already joined."
+en.output = "The smallest total cost; print 0 if no new tunnel is needed."
+en.note = "Example: 1 and 4 are already joined; build the tunnels from 1 to 2 (cost 4) and from 3 to 4 (cost 4)."
+en.hint = "The old tunnels cost nothing. Should you handle them before or after you look at new ones?"
+en.idea = "Kruskal's algorithm with groups of joined buildings. First merge the groups along the old tunnels without adding any cost. Then sort all pairs of buildings by their cost; if a pair belongs to two different groups, build the tunnel, add its cost and merge the groups. A disjoint set union (DSU) tells very quickly whether two buildings are in the same group."
+ja.title = "建物をつなぐ地下道の追加"
+ja.text = "町に n 棟の建物があり、1から番号が付いています。2棟を地下道で結ぶ費用は、x の差の2乗と y の差の2乗の和です。すでに m 本の地下道があります。どの建物からもほかのすべての建物へ地下道で行けるように、新しい地下道を作ります。費用の合計の最小値を求めてください。"
+ja.input = "1行目に n、続く n 行に建物の座標 x と y が与えられます。次の行に m、最後の m 行にすでに結ばれている2棟の番号が与えられます。"
+ja.output = "費用の合計の最小値を出力してください。新しく作る必要がなければ0を出力してください。"
+ja.note = "例: 1と4はすでに結ばれています。1と2（費用4）、3と4（費用4）を結びます。"
+ja.hint = "すでにある地下道に費用はかかりません。新しい地下道を考える前と後、どちらで処理するとよいですか？"
+ja.idea = "つながった建物のグループを使うクラスカル法です。最初に、すでにある地下道でグループをまとめます。費用は足しません。次に、すべての2棟の組を費用の小さい順に並べ、違うグループの組なら地下道を作って費用を足し、グループをまとめます。同じグループかどうかは、互いに素な集合のデータ構造（DSU）ですぐに分かります。"
+
+[[problem]]
+id = "ttb18"
+level = 2
+type = "counting"
+limits = "1 ≤ n ≤ 10; 0 ≤ m ≤ 45"
+samples = [["3 2\n2 3\n1 2", "1 1"], ["4 4\n1 2\n2 3\n3 1\n3 4", "2 2"]]
+tests = ["1 0", "5 0", "2 1\n1 2", "5 5\n1 2\n2 3\n3 4\n4 5\n5 1", "6 3\n1 2\n3 4\n5 6", "10 9\n1 2\n1 3\n1 4\n1 5\n1 6\n1 7\n1 8\n1 9\n1 10"]
+generate = '''
+def case(n, m):
+    edges = [[u, v] for u in range(1, n + 1) for v in range(1, n + 1) if u < v]
+    add([n, m], *[random.sample(edge, 2) for edge in random.sample(edges, m)])
+case(7, 9)
+case(10, 12)
+case(10, 20)
+case(10, 45)
+'''
+solution = '''
+from itertools import combinations
+
+n, m = map(int, input().split())
+edges = [tuple(map(int, input().split())) for _ in range(m)]
+size = count = 0
+while not count:
+    for chosen in combinations(range(1, n + 1), size):
+        if all(u in chosen or v in chosen for u, v in edges):
+            count += 1
+    size += 1
+print(size - 1, count)
+'''
+vi.title = "Tập phủ đỉnh nhỏ nhất"
+vi.text = "Cho đồ thị vô hướng có n đỉnh và m cạnh; hai đỉnh có không quá một cạnh nối, và không cạnh nào nối một đỉnh với chính nó. Một tập đỉnh là tập phủ nếu mỗi cạnh có ít nhất một đầu thuộc tập. Hãy tìm số đỉnh ít nhất của một tập phủ và số tập phủ có đúng ngần ấy đỉnh."
+vi.input = "Dòng 1: hai số n và m. Mỗi dòng trong m dòng tiếp theo chứa hai đỉnh của một cạnh."
+vi.output = "Hai số trên một dòng: số đỉnh ít nhất và số tập phủ nhỏ nhất."
+vi.note = "Ví dụ 2: {1, 3} và {2, 3}. Tập {1, 2, 3} cũng phủ mọi cạnh nhưng có 3 đỉnh. Nếu không có cạnh nào, tập rỗng đã đủ: in `0 1`."
+vi.hint = "Với 10 đỉnh có bao nhiêu tập đỉnh khác nhau? Kiểm tra một tập tốn bao nhiêu bước?"
+vi.idea = "Bài này là NP-khó, nhưng n ≤ 10 nên chỉ có 1024 tập, có thể thử hết. Biểu diễn mỗi tập bằng một số nguyên từ 0 đến 2 mũ n − 1: bit i bằng 1 nếu chọn đỉnh i + 1. Với mỗi tập, kiểm tra mọi cạnh. Nếu tìm được tập nhỏ hơn kỉ lục, đặt lại bộ đếm về 1; nếu bằng kỉ lục, tăng bộ đếm thêm 1."
+en.title = "The smallest vertex cover"
+en.text = "Given an undirected graph with n nodes and m edges; two nodes have at most one edge between them, and no edge joins a node to itself. A set of nodes is a cover if every edge has at least one end in the set. Find the smallest number of nodes in a cover and how many covers have exactly this many nodes."
+en.input = "Line 1: the two numbers n and m. Each of the next m lines has the two nodes of an edge."
+en.output = "Two numbers on one line: the smallest number of nodes and the number of smallest covers."
+en.note = "Example 2: {1, 3} and {2, 3}. The set {1, 2, 3} covers all edges too, but has 3 nodes. Without any edges the empty set is enough: print `0 1`."
+en.hint = "How many different sets are there for 10 nodes? How many steps does it take to check one set?"
+en.idea = "This problem is NP-hard, but with n ≤ 10 there are only 1024 sets, so you can try them all. Write every set as a whole number from 0 to 2 to the power n, minus 1: bit i is 1 if node i + 1 is chosen. For each set check all edges. If a set is smaller than the best one so far, set the counter back to 1; if it is equal, add 1."
+ja.title = "最小の頂点被覆"
+ja.text = "n 個の頂点と m 本の辺からなる無向グラフがあります。2つの頂点を結ぶ辺は1本以下で、自分自身へ戻る辺はありません。どの辺も少なくとも一方の端が集合に入っているとき、その頂点の集合を被覆といいます。被覆の頂点の数の最小値と、ちょうどその数の頂点からなる被覆の個数を求めてください。"
+ja.input = "1行目に n と m、続く m 行に辺の両端の頂点が与えられます。"
+ja.output = "頂点の数の最小値と、最小の被覆の個数を1行に出力してください。"
+ja.note = "例2: {1, 3} と {2, 3} です。{1, 2, 3} もすべての辺を覆いますが、頂点が3個あります。辺がなければ空の集合で足りるので、`0 1` を出力します。"
+ja.hint = "頂点が10個のとき、集合は何通りありますか？1つの集合を調べるには何回の計算が必要ですか？"
+ja.idea = "これはNP困難な問題ですが、n ≤ 10 なら集合は1024通りしかないので、すべて試せます。集合を0から2の n 乗 − 1 までの整数で表し、頂点 i + 1 を選ぶならビット i を1にします。集合ごとにすべての辺を調べます。今までの最小より小さければ数を1に戻し、同じなら1を足します。"
+
+[[problem]]
+id = "ttb19"
+level = 2
+type = "optimum"
+limits = "1 ≤ n ≤ 20; 1 ≤ aᵢ ≤ 1000; 0 ≤ M ≤ 10⁵"
+samples = [["5\n208 750 114 184 538\n897", "33"]]
+tests = ["1\n5\n4", "1\n5\n5", "3\n1 2 3\n100", "4\n10 10 10 10\n25", "3\n7 8 9\n0", "5\n400 300 300 250 250\n800", "20\n1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000\n9999", "20\n2 4 6 8 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40\n211"]
+generate = '''
+add(10, numbers(10, 100, 1000), 2345)
+add(12, numbers(12, 500, 1000), 3999)
+add(20, numbers(20, 1, 1000), 5000)
+add(20, [7 * x for x in numbers(20, 50, 140)], 6005)
+'''
+solution = '''
+input()
+numbers = list(map(int, input().split()))
+limit = int(input())
+sums = {0}
+for x in numbers:
+    sums |= {s + x for s in sums if s + x <= limit}
+print(limit - max(sums))
+'''
+vi.title = "Chọn các số có tổng gần M nhất"
+vi.text = "Cho n số nguyên dương a₁, a₂, …, aₙ và số M. Hãy chọn một số trong các số đó (có thể không chọn số nào) sao cho tổng không vượt quá M và càng gần M càng tốt. Mỗi số aᵢ được chọn nhiều nhất một lần."
+vi.input = "Dòng 1: số n. Dòng 2: n số nguyên. Dòng 3: số M."
+vi.output = "Hiệu giữa M và tổng tốt nhất."
+vi.note = "Ví dụ: 750 + 114 = 864 và 897 − 864 = 33."
+vi.hint = "Với từng số, chỉ có hai khả năng. Khi nào có thể bỏ ngay một khả năng mà không cần thử?"
+vi.idea = "Quay lui: với từng số, thử chọn rồi thử bỏ; nhiều nhất là 2²⁰, khoảng một triệu cách. Nhánh cận: không chọn số làm tổng vượt M; khi hiệu đã bằng 0 thì dừng hẳn. Sắp các số giảm dần để tổng vượt M sớm và cắt được nhiều nhánh hơn. Cách khác: lần lượt với từng số, giữ tập mọi tổng đạt được không quá M; vì M ≤ 10⁵ nên tập này không lớn."
+en.title = "A sum as close to M as possible"
+en.text = "Given n positive whole numbers a₁, a₂, …, aₙ and a number M. Choose some of them (or none) so that their sum is at most M and as close to M as possible. Every number aᵢ can be chosen at most once."
+en.input = "Line 1: the number n. Line 2: n whole numbers. Line 3: the number M."
+en.output = "The difference between M and the best sum."
+en.note = "Example: 750 + 114 = 864, and 897 − 864 = 33."
+en.hint = "For every number there are only two choices. When can you drop one of them at once?"
+en.idea = "Backtracking: for every number, try to take it, then try to leave it; that is at most 2²⁰, about a million, ways. Branch and bound: never take a number that makes the sum larger than M, and stop completely when the difference is 0. Sort the numbers from large to small, so that the sum passes M early and more branches are cut. Another way: number by number, keep the set of all sums that can be reached and are at most M; since M ≤ 10⁵, this set stays small."
+ja.title = "和をできるだけ M に近づける"
+ja.text = "n 個の正の整数 a₁、a₂、…、aₙ と数 M があります。いくつかの数を選び（1つも選ばなくてもよい）、和が M を超えず、できるだけ M に近くなるようにしてください。どの数 aᵢ も1回しか選べません。"
+ja.input = "1行目に n、2行目に n 個の整数、3行目に M が与えられます。"
+ja.output = "M と最もよい和の差を出力してください。"
+ja.note = "例: 750 + 114 = 864 で、897 − 864 = 33 です。"
+ja.hint = "どの数にも選択肢は2つしかありません。試さずにすぐ捨ててよいのは、どんなときですか？"
+ja.idea = "バックトラックで、数ごとに、選ぶ場合と選ばない場合を試します。多くても 2²⁰、約100万通りです。分枝限定法として、和が M を超える数は選ばず、差が0になったらすべて終わります。大きい順に並べると早く M を超えるので、多くの枝を切れます。別の方法として、数を1つずつ加えながら、作れる M 以下の和の集合を持つこともできます。M ≤ 10⁵ なので、集合は大きくなりません。"
+
+[[problem]]
+id = "ttb20"
+level = 3
+type = "optimum"
+limits = "2 ≤ n ≤ 12; 1 ≤ m ≤ 30; 1 ≤ w ≤ 200; 1 ≤ K < n"
+samples = [["10 16 10\n1 2 1\n1 4 3\n1 5 7\n2 3 6\n2 4 10\n3 4 5\n3 7 2\n4 5 6\n4 7 4\n5 6 15\n6 7 9\n6 8 10\n6 9 2\n7 10 1\n8 9 3\n9 10 6\n3\n2 5 8", "7\n1 2\n7 10\n1 4\n8 9\n4 7\n4 5\n9 10\n24"]]
+tests = [
+    "2 1 1\n1 2 5\n1\n2",
+    "4 4 1\n1 2 3\n2 3 4\n3 4 5\n4 1 20\n1\n4",
+    "4 3 2\n1 2 5\n1 3 6\n1 4 7\n2\n3 4",
+    "4 6 1\n1 2 10\n2 3 11\n3 1 12\n4 1 5\n4 2 6\n4 3 7\n2\n2 3",
+]
+generate = '''
+def best_sets(n, edges, needed):
+    """The cheapest edge sets that join all needed nodes."""
+    found = {}
+    others = [v for v in range(1, n + 1) if v not in needed]
+    for mask in range(2 ** len(others)):
+        nodes = set(needed) | {v for k, v in enumerate(others) if mask >> k & 1}
+        group = {v: v for v in nodes}
+        tree, cost = [], 0
+        for u, v, w in sorted(edges, key=lambda e: e[2]):
+            if u in nodes and v in nodes and group[u] != group[v]:
+                old, new = group[u], group[v]
+                group = {x: new if g == old else g for x, g in group.items()}
+                tree.append((u, v))
+                cost += w
+        if len(tree) == len(nodes) - 1:
+            found.setdefault(cost, set()).add(tuple(tree))
+    return found[min(found)]
+
+def case(n, m, wanted):
+    while True:
+        names = random.sample(range(1, n + 1), n)
+        pairs = {tuple(sorted((names[i], names[random.randint(0, i - 1)]))) for i in range(1, n)}
+        while len(pairs) < m:
+            pairs.add(tuple(sorted(random.sample(names, 2))))
+        weights = random.sample(range(1, 201), m)
+        edges = [[*random.sample(pair, 2), w] for pair, w in zip(sorted(pairs), weights)]
+        random.shuffle(edges)
+        source, *targets = random.sample(names, wanted + 1)
+        if len(best_sets(n, edges, [source] + targets)) == 1:
+            return add([n, m, source], *edges, wanted, targets)
+case(6, 9, 2)
+case(8, 14, 3)
+case(10, 20, 4)
+case(11, 30, 3)
+case(12, 25, 5)
+case(12, 30, 11)
+'''
+solution = '''
+n, m, source = map(int, input().split())
+edges = sorted((tuple(map(int, input().split())) for _ in range(m)), key=lambda edge: edge[2])
+input()
+needed = {source, *map(int, input().split())}
+others = [v for v in range(1, n + 1) if v not in needed]
+best = None
+for mask in range(2 ** len(others)):
+    nodes = needed | {v for k, v in enumerate(others) if mask >> k & 1}
+    group = {v: {v} for v in nodes}
+    tree, cost = [], 0
+    for u, v, w in edges:
+        if u in nodes and v in nodes and group[u] is not group[v]:
+            group[u] |= group[v]
+            for x in group[v]:
+                group[x] = group[u]
+            tree.append((u, v))
+            cost += w
+    if len(tree) == len(nodes) - 1 and (best is None or cost < best[0]):
+        best = cost, tree
+cost, tree = best
+print(len(tree))
+for u, v in tree:
+    print(u, v)
+print(cost)
+'''
+vi.title = "Kết nối truyền dữ liệu (cây Steiner)"
+vi.text = "Mạng có n nút và m đường truyền hai chiều; đường nối u với v có chi phí w. Nút s cần gửi dữ liệu đến K nút nhận. Hãy chọn một số đường truyền sao cho s nối được với mọi nút nhận, có thể đi qua các nút khác, với tổng chi phí nhỏ nhất. Dữ liệu đảm bảo mạng liên thông và chỉ có một cách chọn tốt nhất."
+vi.input = "Dòng 1: ba số n, m, s. Mỗi dòng trong m dòng tiếp theo chứa ba số u, v, w. Dòng kế tiếp: số K. Dòng cuối: K nút nhận."
+vi.output = "Dòng 1: số đường truyền đã chọn. Mỗi dòng tiếp theo: hai nút u và v của một đường, viết đúng như trong dữ liệu vào; các đường xếp theo chi phí tăng dần, chi phí bằng nhau thì theo thứ tự trong dữ liệu vào. Dòng cuối: tổng chi phí."
+vi.note = "Ví dụ: 1 + 1 + 3 + 3 + 4 + 6 + 6 = 24. Các nút 1, 4, 7 và 9 không cần nhận dữ liệu nhưng giúp nối rẻ hơn."
+vi.hint = "Nếu biết trước những nút trung gian nào được dùng, phần còn lại là bài toán quen thuộc nào?"
+vi.idea = "Với n ≤ 12, thử mọi tập nút trung gian: với mỗi tập, lấy s, các nút nhận và các nút của tập, tìm cây khung nhỏ nhất bằng Kruskal, rồi giữ kết quả rẻ nhất. Bài toán này là NP-khó, nên khi n lớn phải dùng cách gần đúng: nối dần nút cần nối gần nhất vào cây bằng đường đi ngắn nhất, dựng lại cây khung nhỏ nhất trên các nút đã dùng, bỏ các lá không cần thiết, và thử với nhiều nút bắt đầu. Cách gần đúng có thể bỏ sót lời giải rẻ nhất, nên ở bài này nó không qua được mọi test."
+en.title = "Connecting receivers (Steiner tree)"
+en.text = "A network has n nodes and m two-way links; the link between u and v costs w. Node s has to send data to K receivers. Choose some links so that s is connected to all receivers, possibly through other nodes, with the smallest total cost. The network is connected, and there is always exactly one best choice."
+en.input = "Line 1: the three numbers n, m, s. Each of the next m lines has three numbers u, v, w. The next line has the number K. Last line: the K receivers."
+en.output = "Line 1: the number of links chosen. Each of the next lines: the two nodes u and v of a link, written as in the input; the links are ordered by increasing cost, and links of equal cost by their order in the input. Last line: the total cost."
+en.note = "Example: 1 + 1 + 3 + 3 + 4 + 6 + 6 = 24. The nodes 1, 4, 7 and 9 do not need the data but make the connection cheaper."
+en.hint = "If you knew which nodes in between are used, which well-known problem would remain?"
+en.idea = "With n ≤ 12 you can try every set of nodes in between: for each set take s, the receivers and the nodes of the set, find the minimum spanning tree with Kruskal's algorithm, and keep the cheapest result. The problem is NP-hard, so for large n you need an approximation: again and again join the nearest missing node to the tree by a shortest path, build the minimum spanning tree of the nodes used, remove leaves that are not needed, and try several starting nodes. An approximation can miss the cheapest choice, so it does not pass every test here."
+ja.title = "データを送る網の接続（シュタイナー木）"
+ja.text = "n 個の節点と m 本の両方向の回線からなる網があり、u と v を結ぶ回線の費用は w です。節点 s から K 個の受信点にデータを送ります。s がすべての受信点とつながるように回線を選び、費用の合計を最小にしてください。ほかの節点を通ってもかまいません。網は全体がつながっていて、最もよい選び方は必ず1つだけです。"
+ja.input = "1行目に n、m、s、続く m 行に3つの数 u、v、w が与えられます。次の行に K、最後の行に K 個の受信点が与えられます。"
+ja.output = "1行目に選んだ回線の数を出力してください。続けて、回線ごとに2つの節点 u と v を入力と同じ書き方で1行ずつ出力してください。回線は費用の小さい順、費用が同じなら入力の順に並べます。最後の行に費用の合計を出力してください。"
+ja.note = "例: 1 + 1 + 3 + 3 + 4 + 6 + 6 = 24 です。節点1、4、7、9は受信点ではありませんが、通ると安くなります。"
+ja.hint = "途中で使う節点が先に分かっていれば、残りはどんなよく知られた問題になりますか？"
+ja.idea = "n ≤ 12 なので、途中で使う節点の集合をすべて試せます。集合ごとに、s、受信点、集合の節点についてクラスカル法で最小全域木を求め、最も安いものを残します。この問題はNP困難なので、n が大きいときは近似を使います。まだつながっていない最も近い点を最短経路で木につなぐことを繰り返し、使った節点で最小全域木を作り直し、不要な葉を取り除きます。これをいくつかの始点で試します。近似では最も安い選び方を見逃すことがあるので、この問題のすべてのテストには通りません。"
+
+[[problem]]
+id = "ttb21"
+level = 3
+type = "optimum"
+limits = "2 ≤ n ≤ 10; 1 ≤ m ≤ 20; 1 ≤ w ≤ 1000"
+samples = [["6 12\n1 2 5\n2 3 2\n3 4 11\n4 5 10\n5 6 1\n1 6 12\n1 5 7\n2 6 8\n2 4 6\n3 5 9\n3 6 3\n4 1 4", "6\n3 4 5 1 6 2"]]
+tests = [
+    "3 2\n1 2 5\n2 3 7",
+    "4 3\n1 2 1\n1 3 5\n1 4 9",
+    "5 3\n1 2 10\n2 3 20\n4 5 25",
+    "4 4\n1 2 9\n2 3 10\n3 1 8\n3 4 1",
+]
+generate = '''
+def heaviest(n, edges):
+    """All heaviest simple paths, each in both directions."""
+    near = {v: [] for v in range(1, n + 1)}
+    for u, v, w in edges:
+        near[u].append((v, w))
+        near[v].append((u, w))
+    best, found = 0, []
+    def go(path, weight):
+        nonlocal best, found
+        if weight > best:
+            best, found = weight, []
+        if weight == best:
+            found.append(path)
+        for v, w in near[path[-1]]:
+            if v not in path:
+                go(path + [v], weight + w)
+    for v in near:
+        go([v], 0)
+    return found, {v: max([w for _, w in near[v]], default=0) for v in near}
+
+def case(n, m, size):
+    pairs = [(u, v) for u in range(1, n + 1) for v in range(u + 1, n + 1)]
+    while True:
+        edges = [[*random.sample(pair, 2), random.randint(1, size)] for pair in random.sample(pairs, m)]
+        found, top = heaviest(n, edges)
+        if len(found) == 2 and top[found[0][0]] != top[found[0][-1]]:
+            return add([n, m], *edges)
+case(5, 7, 20)
+case(7, 10, 50)
+case(8, 15, 100)
+case(9, 16, 100)
+case(10, 14, 500)
+case(10, 20, 1000)
+'''
+solution = '''
+n, m = map(int, input().split())
+near = [[] for _ in range(n + 1)]
+for _ in range(m):
+    u, v, w = map(int, input().split())
+    near[u].append((w, v))
+    near[v].append((w, u))
+best = -1
+path = []
+visited = [False] * (n + 1)
+
+def go(u, weight):
+    global best, answer
+    visited[u] = True
+    path.append(u)
+    if weight > best:
+        best, answer = weight, path[:]
+    for w, v in near[u]:
+        if not visited[v]:
+            go(v, weight + w)
+    path.pop()
+    visited[u] = False
+
+for start in range(1, n + 1):
+    go(start, 0)
+if max(near[answer[0]]) < max(near[answer[-1]]):
+    answer.reverse()
+print(len(answer))
+print(*answer)
+'''
+vi.title = "Đường đi đơn có trọng số lớn nhất"
+vi.text = "Cho đồ thị vô hướng có n đỉnh và m cạnh; cạnh nối u với v có trọng số w. Đường đi đơn không đi qua đỉnh nào hai lần, được bắt đầu và kết thúc ở bất kì đỉnh nào. Hãy tìm đường đi đơn có tổng trọng số lớn nhất. Dữ liệu đảm bảo chỉ có một đường như vậy. Đường đó đọc được theo hai chiều: với mỗi đầu đường, xét cạnh nặng nhất của đồ thị chạm vào đỉnh đó, rồi bắt đầu từ đầu có cạnh nặng hơn (hai cạnh này luôn khác trọng số)."
+vi.input = "Dòng 1: hai số n và m. Mỗi dòng trong m dòng tiếp theo chứa ba số u, v, w."
+vi.output = "Dòng 1: số đỉnh trên đường. Dòng 2: các đỉnh theo thứ tự đi qua."
+vi.note = "Ví dụ: 11 + 10 + 7 + 12 + 8 = 48. Hai đầu đường là 3 và 2; cạnh nặng nhất chạm vào 3 là 11, chạm vào 2 là 8, nên bắt đầu từ 3."
+vi.hint = "Cách hai lần duyệt ở bài ttb04 chỉ đúng trên cây. Với ít đỉnh như thế này, có thể thử hết mọi đường đi đơn bằng cách nào?"
+vi.idea = "Duyệt theo chiều sâu có quay lui từ từng đỉnh: đánh dấu đỉnh khi đi vào, bỏ dấu khi lùi lại, và mỗi khi tổng lớn hơn kỉ lục thì lưu đường hiện tại. Cuối cùng so hai đầu đường để chọn chiều in. Bài toán này là NP-khó, nên với đồ thị lớn người ta thử cạnh nặng trước, chia thời gian cho nhiều đỉnh xuất phát và dừng khi hết giờ với đường tốt nhất tìm được."
+en.title = "The heaviest simple path"
+en.text = "Given an undirected graph with n nodes and m edges; the edge between u and v has the weight w. A simple path visits no node twice and may start and end anywhere. Find the simple path with the largest total weight. There is always exactly one. It can be read in two directions: for each end of the path, look at the heaviest edge of the graph that touches this node, and start at the end whose edge is heavier (these two edges never have the same weight)."
+en.input = "Line 1: the two numbers n and m. Each of the next m lines has three numbers u, v, w."
+en.output = "Line 1: the number of nodes on the path. Line 2: the nodes in the order of the path."
+en.note = "Example: 11 + 10 + 7 + 12 + 8 = 48. The ends of the path are 3 and 2; the heaviest edge that touches 3 is 11 and the heaviest that touches 2 is 8, so the path starts at 3."
+en.hint = "Walking twice as in exercise ttb04 only works on trees. With so few nodes, how can you try every simple path?"
+en.idea = "Use depth-first search with backtracking from every node: mark a node when you enter it, remove the mark when you go back, and store the path whenever its weight beats the best one. At the end compare the two ends to choose the direction. The problem is NP-hard, so for large graphs people try heavy edges first, share the time between many starting nodes, and stop when the time is over with the best path found."
+ja.title = "重みが最大の単純な経路"
+ja.text = "n 個の頂点と m 本の辺からなる無向グラフがあり、u と v を結ぶ辺の重みは w です。単純な経路は同じ頂点を2回通らず、どの頂点から始めてどこで終わってもかまいません。重みの合計が最大の単純な経路を求めてください。そのような経路は必ず1つだけです。経路は2つの向きに読めるので、両端の頂点それぞれについて、グラフの中でその頂点につながる最も重い辺を調べ、その辺が重いほうの端から始めてください（この2つの辺の重みは必ず異なります）。"
+ja.input = "1行目に n と m、続く m 行に3つの数 u、v、w が与えられます。"
+ja.output = "1行目に経路の頂点の数、2行目に通る順に頂点を出力してください。"
+ja.note = "例: 11 + 10 + 7 + 12 + 8 = 48 です。経路の端は3と2です。3につながる最も重い辺は11、2につながる最も重い辺は8なので、3から始めます。"
+ja.hint = "問題 ttb04 の2回の探索は、木でしか使えません。頂点がこれだけ少ないとき、単純な経路をすべて試すにはどうしますか？"
+ja.idea = "すべての頂点から、深さ優先探索とバックトラックを行います。頂点に入るとき印を付け、戻るとき印を消し、重みが今までの最大を超えるたびに経路を保存します。最後に両端を比べて向きを決めます。この問題はNP困難なので、大きなグラフでは、重い辺から試し、時間を多くの始点に分け、時間切れになったら見つかった最もよい経路を答えます。"

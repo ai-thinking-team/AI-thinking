@@ -17,7 +17,7 @@ AIに聞けば、考えなくてもすぐ答えが返ってくる。その結果
 ### 主な機能
 
 **コーディング**
-136問から選ぶ。問題文は日本語・英語・ベトナム語から選べて、C++・C・Java・Python・JavaScriptのどれでも提出できる → 提出するたびに全テストを実行し、判定（AC・WA・TLEなど）と得点を履歴に保存 → 間違えたら、AIコーチが「質問 → ヒント → 考え方 → 解答例」の順に助ける。次の段階は、コードを直して再提出するまで開かない → 解けたら、なぜ正しいのかを自分の言葉で説明
+183問から選ぶ。問題文は日本語・英語・ベトナム語から選べて、C++・C・Java・Python・JavaScriptのどれでも提出できる → 提出するたびに全テストを実行し、判定（AC・WA・TLEなど）と得点を履歴に保存 → 間違えたら、AIコーチが「質問 → ヒント → 考え方 → 解答例」の順に助ける。次の段階は、コードを直して再提出するまで開かない → 解けたら、なぜ正しいのかを自分の言葉で説明
 
 <img src="static/img/screenshots/coding.png" alt="問題を解く画面" width="800">
 
@@ -116,7 +116,7 @@ Design a learning experience that lets students think, judge, and grow for thems
 ### Main Features
 
 **Coding**
-Choose one of 136 exercises, read it in Vietnamese, English or Japanese, and solve it in C++, C, Java, Python or JavaScript → every submission runs all tests and is kept with its verdict (AC, WA, TLE, …) and points → if it fails, the AI coach helps in the order question → hint → idea → solution, and the next step only opens after you change the program and submit it again → once it is right, explain in your own words why it works
+Choose one of 183 exercises, read it in Vietnamese, English or Japanese, and solve it in C++, C, Java, Python or JavaScript → every submission runs all tests and is kept with its verdict (AC, WA, TLE, …) and points → if it fails, the AI coach helps in the order question → hint → idea → solution, and the next step only opens after you change the program and submit it again → once it is right, explain in your own words why it works
 
 <img src="static/img/screenshots/coding.png" alt="Solving an exercise" width="800">
 
@@ -296,7 +296,7 @@ Trong thời đại AI được sử dụng như một điều hiển nhiên, h�
 ### Tính năng chính
 
 **Lập trình (Coding)**
-Chọn một trong 136 bài, đọc đề bằng tiếng Việt, tiếng Anh hoặc tiếng Nhật, rồi giải bằng C++, C, Java, Python hoặc JavaScript → mỗi lần nộp, hệ thống chạy hết các test và lưu lại kết quả (AC, WA, TLE…) cùng điểm → nếu sai, gia sư AI giúp theo thứ tự câu hỏi → gợi ý → ý tưởng → lời giải; bước sau chỉ mở khi bạn đã sửa chương trình và nộp lại → khi đúng, giải thích bằng lời của mình vì sao chương trình chạy đúng
+Chọn một trong 183 bài, đọc đề bằng tiếng Việt, tiếng Anh hoặc tiếng Nhật, rồi giải bằng C++, C, Java, Python hoặc JavaScript → mỗi lần nộp, hệ thống chạy hết các test và lưu lại kết quả (AC, WA, TLE…) cùng điểm → nếu sai, gia sư AI giúp theo thứ tự câu hỏi → gợi ý → ý tưởng → lời giải; bước sau chỉ mở khi bạn đã sửa chương trình và nộp lại → khi đúng, giải thích bằng lời của mình vì sao chương trình chạy đúng
 
 <img src="static/img/screenshots/coding.png" alt="Trang làm bài" width="800">
 

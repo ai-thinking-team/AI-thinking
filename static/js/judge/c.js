@@ -42,8 +42,9 @@ void __cxa_free_exception(void *) {}
 `;
 
 const COMPILERS = { c: ['clang', '-std=gnu17', 'main.c'], cpp: ['clang++', '-std=gnu++17', 'main.cpp'] };
+// -flto: otherwise Clang writes every zero of a large global array into main.o, and never finishes.
 const OPTIONS = [
-  '-O2', '-w', '-Iinclude', '-DONLINE_JUDGE', '-D_WASI_EMULATED_PROCESS_CLOCKS',
+  '-O2', '-flto', '-w', '-Iinclude', '-DONLINE_JUDGE', '-D_WASI_EMULATED_PROCESS_CLOCKS',
   '-ferror-limit=5', '-fshow-overloads=best', '-ftemplate-backtrace-limit=1',
 ];
 
