@@ -1,7 +1,1403 @@
 [group]
-vi = "Thuật toán ứng dụng: tuần 10–15"
-en = "Applied algorithms: weeks 10–15"
-ja = "応用アルゴリズム 第10〜15週"
+vi = "Ôn thi thuật toán ứng dụng"
+en = "Applied algorithms: exam practice"
+ja = "応用アルゴリズム 試験対策"
+
+[[problem]]
+id = "tta01"
+level = 1
+type = "math"
+limits = "0 ≤ a, b ≤ 10¹⁹"
+samples = [["3 5", "8"], ["10000000000000000000 10000000000000000000", "20000000000000000000"]]
+tests = ["0 0", "9 1", "5 15", "9999999999999999999 1", "0 10000000000000000000", "9223372036854775807 1", "8446744073709551616 10000000000000000000", "9999999999999999999 9999999999999999999"]
+solution = '''
+a, b = map(int, input().split())
+print(a + b)
+'''
+vi.title = "Tổng hai số nguyên lớn"
+vi.text = "Cho hai số nguyên không âm a và b. Hãy tính a + b. Chú ý: tổng có thể lên tới 2 × 10¹⁹, lớn hơn mọi số nguyên 64 bit."
+vi.input = "Một dòng chứa hai số nguyên a và b."
+vi.output = "Giá trị a + b."
+vi.note = "Ví dụ 2: số nguyên 64 bit không dấu chỉ chứa được tới khoảng 1,8 × 10¹⁹, nên cộng thẳng sẽ ra một số sai."
+vi.hint = "Nếu chưa cộng chữ số hàng đơn vị của hai số, phần còn lại có vừa 64 bit không?"
+vi.idea = "Tách chữ số hàng đơn vị: a = 10 × a₁ + a₂ và b = 10 × b₁ + b₂. Chữ số cuối của tổng là (a₂ + b₂) mod 10, phần đứng trước là a₁ + b₁ cộng với số nhớ. In phần trước rồi in liền chữ số cuối. Nếu phần trước bằng 0 thì chỉ in chữ số cuối."
+en.title = "The sum of two big numbers"
+en.text = "Given two non-negative whole numbers a and b, compute a + b. Careful: the sum can reach 2 × 10¹⁹, which is more than any 64-bit integer holds."
+en.input = "One line with the two whole numbers a and b."
+en.output = "The value of a + b."
+en.note = "Example 2: an unsigned 64-bit integer only holds values up to about 1.8 × 10¹⁹, so adding directly gives a wrong number."
+en.hint = "If you leave the last digit of both numbers aside, does the sum of the rest fit into 64 bits?"
+en.idea = "Split off the last digit: a = 10 × a₁ + a₂ and b = 10 × b₁ + b₂. The last digit of the sum is (a₂ + b₂) mod 10, and the part before it is a₁ + b₁ plus the carry. Print that part and the last digit right after it. If the part is 0, print only the last digit."
+ja.title = "大きな2つの整数の和"
+ja.text = "0以上の2つの整数 a と b の和 a + b を求めてください。和は最大で 2 × 10¹⁹ になり、64ビットの整数には入りません。"
+ja.input = "1行に2つの整数 a と b が与えられます。"
+ja.output = "a + b の値を出力してください。"
+ja.note = "例2: 符号なし64ビット整数で表せるのは約 1.8 × 10¹⁹ までなので、そのまま足すと誤った値になります。"
+ja.hint = "2つの数の一の位をいったん除くと、残りの和は64ビットに入りますか？"
+ja.idea = "一の位を分けて a = 10 × a₁ + a₂、b = 10 × b₁ + b₂ とします。和の一の位は (a₂ + b₂) mod 10、その前の部分は a₁ + b₁ に繰り上がりを足したものです。前の部分に続けて一の位を出力します。前の部分が0なら一の位だけを出力します。"
+
+[[problem]]
+id = "tta02"
+level = 1
+type = "structure"
+limits = "1 ≤ n, q ≤ 1000; −10⁹ ≤ aᵢ ≤ 10⁹; 1 ≤ i ≤ j ≤ n"
+samples = [["5\n1 2 3 4 5\n3\n1 5\n2 4\n3 3", "15\n9\n3"]]
+tests = ["1\n-7\n1\n1 1", "3\n1000000000 1000000000 1000000000\n2\n1 3\n2 3", "4\n5 -5 5 -5\n4\n1 4\n1 3\n2 2\n2 4"]
+generate = '''
+def case(n, q, size):
+    add(n, numbers(n, -size, size), q, *[sorted(numbers(2, 1, n)) for _ in range(q)])
+case(8, 10, 9)
+case(50, 50, 100)
+case(300, 300, 10**4)
+case(1000, 1000, 10**9)
+'''
+solution = '''
+n = int(input())
+total = [0]
+for x in map(int, input().split()):
+    total.append(total[-1] + x)
+for _ in range(int(input())):
+    i, j = map(int, input().split())
+    print(total[j] - total[i - 1])
+'''
+vi.title = "Tổng các đoạn con"
+vi.text = "Cho dãy số a₁, a₂, …, aₙ và q truy vấn. Mỗi truy vấn cho hai vị trí i và j. Hãy tính tổng aᵢ + aᵢ₊₁ + … + aⱼ."
+vi.input = "Dòng 1: số nguyên n. Dòng 2: n số nguyên của dãy. Dòng 3: số nguyên q. Mỗi dòng trong q dòng tiếp theo chứa hai số i và j."
+vi.output = "Với mỗi truy vấn, in tổng trên một dòng."
+vi.note = "Ví dụ: 1 + 2 + 3 + 4 + 5 = 15; 2 + 3 + 4 = 9; đoạn từ 3 đến 3 chỉ có số 3."
+vi.hint = "Nếu biết tổng của 4 số đầu và tổng của số đầu tiên, bạn có suy ra được a₂ + a₃ + a₄ không?"
+vi.idea = "Tính trước S(k) = tổng của k số đầu, với S(0) = 0 và S(k) = S(k − 1) + aₖ. Tổng từ i đến j bằng S(j) − S(i − 1), nên mỗi truy vấn chỉ cần một phép trừ. Tổng có thể vượt 32 bit."
+en.title = "Sums of a range"
+en.text = "Given a list a₁, a₂, …, aₙ and q queries. Each query has two positions i and j. Compute aᵢ + aᵢ₊₁ + … + aⱼ."
+en.input = "Line 1: the whole number n. Line 2: the n whole numbers of the list. Line 3: the whole number q. Each of the next q lines has two numbers i and j."
+en.output = "For every query, print the sum on its own line."
+en.note = "Example: 1 + 2 + 3 + 4 + 5 = 15; 2 + 3 + 4 = 9; the range from 3 to 3 has only the number 3."
+en.hint = "If you know the sum of the first 4 numbers and the first number alone, can you tell a₂ + a₃ + a₄?"
+en.idea = "First compute S(k), the sum of the first k numbers, with S(0) = 0 and S(k) = S(k − 1) + aₖ. The sum from i to j is S(j) − S(i − 1), so a query takes one subtraction. The sums can need more than 32 bits."
+ja.title = "区間の和"
+ja.text = "数列 a₁、a₂、…、aₙ と q 個の問い合わせがあります。各問い合わせの位置 i と j について、aᵢ + aᵢ₊₁ + … + aⱼ を求めてください。"
+ja.input = "1行目に整数 n、2行目に n 個の整数、3行目に整数 q が与えられます。続く q 行に2つの数 i と j が与えられます。"
+ja.output = "問い合わせごとに、和を1行に出力してください。"
+ja.note = "例: 1 + 2 + 3 + 4 + 5 = 15、2 + 3 + 4 = 9、3番目から3番目までは3だけです。"
+ja.hint = "最初の4個の和と最初の1個の値が分かれば、a₂ + a₃ + a₄ は求められますか？"
+ja.idea = "最初の k 個の和 S(k) を、S(0) = 0、S(k) = S(k − 1) + aₖ として先に計算します。i から j までの和は S(j) − S(i − 1) なので、1回の引き算で答えられます。和は32ビットを超えることがあります。"
+
+[[problem]]
+id = "tta03"
+level = 2
+type = "structure"
+limits = "1 ≤ n, m ≤ 50; 1 ≤ q ≤ 500; −10⁶ ≤ aᵢⱼ ≤ 10⁶; 1 ≤ a ≤ c ≤ n; 1 ≤ b ≤ d ≤ m"
+samples = [["3 4\n1 2 3 4\n5 6 7 8\n9 10 11 12\n3\n1 1 3 4\n2 2 3 3\n1 3 2 4", "78\n34\n22"]]
+tests = ["1 1\n-5\n1\n1 1 1 1", "1 4\n1 -2 3 -4\n3\n1 1 1 4\n1 2 1 3\n1 4 1 4", "4 1\n7\n8\n9\n10\n2\n1 1 4 1\n2 1 3 1"]
+generate = '''
+def case(n, m, q, size):
+    queries = []
+    for _ in range(q):
+        (a, c), (b, d) = sorted(numbers(2, 1, n)), sorted(numbers(2, 1, m))
+        queries.append([a, b, c, d])
+    add([n, m], *[numbers(m, -size, size) for _ in range(n)], q, *queries)
+case(3, 5, 10, 9)
+case(10, 20, 50, 100)
+case(50, 10, 200, 1000)
+case(50, 50, 500, 1000)
+case(20, 20, 50, 10**6)
+'''
+solution = '''
+n, m = map(int, input().split())
+total = [[0] * (m + 1) for _ in range(n + 1)]
+for i in range(1, n + 1):
+    row = list(map(int, input().split()))
+    for j in range(1, m + 1):
+        total[i][j] = total[i - 1][j] + total[i][j - 1] - total[i - 1][j - 1] + row[j - 1]
+for _ in range(int(input())):
+    a, b, c, d = map(int, input().split())
+    print(total[c][d] - total[a - 1][d] - total[c][b - 1] + total[a - 1][b - 1])
+'''
+vi.title = "Tổng trên hình chữ nhật con"
+vi.text = "Cho bảng số có n hàng và m cột; aᵢⱼ là số ở hàng i, cột j. Mỗi truy vấn gồm bốn số a, b, c, d. Hãy tính tổng các ô từ hàng a đến hàng c và từ cột b đến cột d."
+vi.input = "Dòng 1: hai số n và m. Mỗi dòng trong n dòng tiếp theo chứa m số nguyên. Dòng kế tiếp: số truy vấn q. Mỗi dòng trong q dòng cuối chứa bốn số a, b, c, d."
+vi.output = "Với mỗi truy vấn, in tổng trên một dòng."
+vi.note = "Ví dụ, truy vấn 2: hàng 2 đến 3, cột 2 đến 3: 6 + 7 + 10 + 11 = 34."
+vi.hint = "Lấy tổng hình chữ nhật lớn tính từ góc trên bên trái, rồi trừ phần phía trên và phần bên trái. Ô nào đã bị trừ hai lần?"
+vi.idea = "Gọi S(i, j) là tổng các ô từ góc (1, 1) đến (i, j): S(i, j) = S(i − 1, j) + S(i, j − 1) − S(i − 1, j − 1) + aᵢⱼ. Đáp án của truy vấn là S(c, d) − S(a − 1, d) − S(c, b − 1) + S(a − 1, b − 1). Phần góc bị trừ hai lần nên phải cộng lại."
+en.title = "The sum of a rectangle"
+en.text = "Given a table with n rows and m columns; aᵢⱼ is the number in row i and column j. A query has four numbers a, b, c, d. Compute the sum of the cells from row a to row c and from column b to column d."
+en.input = "Line 1: the two numbers n and m. Each of the next n lines has m whole numbers. The next line has the number of queries q. Each of the last q lines has the four numbers a, b, c, d."
+en.output = "For every query, print the sum on its own line."
+en.note = "Example, query 2: rows 2 to 3 and columns 2 to 3: 6 + 7 + 10 + 11 = 34."
+en.hint = "Take the sum of the big rectangle from the top left corner, then remove the part above and the part to the left. Which cells were removed twice?"
+en.idea = "Let S(i, j) be the sum of the cells from the corner (1, 1) to (i, j): S(i, j) = S(i − 1, j) + S(i, j − 1) − S(i − 1, j − 1) + aᵢⱼ. A query is S(c, d) − S(a − 1, d) − S(c, b − 1) + S(a − 1, b − 1). The corner part was subtracted twice, so it is added back."
+ja.title = "長方形の範囲の和"
+ja.text = "n 行 m 列の表があり、i 行 j 列の数を aᵢⱼ とします。問い合わせごとに4つの数 a、b、c、d が与えられます。a 行目から c 行目、b 列目から d 列目までのマスの和を求めてください。"
+ja.input = "1行目に n と m、続く n 行に m 個ずつ整数が与えられます。次の行に問い合わせの数 q、最後の q 行に4つの数 a、b、c、d が与えられます。"
+ja.output = "問い合わせごとに、和を1行に出力してください。"
+ja.note = "例の2番目: 2〜3行目、2〜3列目なので 6 + 7 + 10 + 11 = 34 です。"
+ja.hint = "左上の角から始まる大きな長方形の和から、上の部分と左の部分を引きます。2回引かれたのはどのマスですか？"
+ja.idea = "S(i, j) を (1, 1) から (i, j) までの和とすると、S(i, j) = S(i − 1, j) + S(i, j − 1) − S(i − 1, j − 1) + aᵢⱼ です。答えは S(c, d) − S(a − 1, d) − S(c, b − 1) + S(a − 1, b − 1) です。左上の部分は2回引かれるので、1回足して戻します。"
+
+[[problem]]
+id = "tta04"
+level = 2
+type = "counting"
+limits = "1 ≤ n ≤ 1000; −10⁹ ≤ aᵢ, Q ≤ 10⁹; a₁ < a₂ < … < aₙ"
+samples = [["6 10\n1 3 4 6 7 9", "3"]]
+tests = ["1 4\n2", "2 5\n2 3", "3 4\n1 2 3", "5 100\n1 2 3 4 5", "6 0\n-5 -3 -1 1 3 5", "4 -1000000000\n-1000000000 -500000000 -499999999 0"]
+generate = '''
+def case(n, size, target):
+    add([n, target], sorted(random.sample(range(-size, size + 1), n)))
+case(100, 100, 7)
+case(1000, 700, -12)
+case(1000, 10**6, 0)
+'''
+solution = '''
+n, target = map(int, input().split())
+a = list(map(int, input().split()))
+count = 0
+left, right = 0, n - 1
+while left < right:
+    total = a[left] + a[right]
+    if total == target:
+        count += 1
+    if total <= target:
+        left += 1
+    if total >= target:
+        right -= 1
+print(count)
+'''
+vi.title = "Đếm cặp có tổng bằng Q"
+vi.text = "Cho dãy a₁, a₂, …, aₙ tăng dần, các số đôi một khác nhau, và số Q. Hãy đếm số cặp vị trí i < j có aᵢ + aⱼ = Q."
+vi.input = "Dòng 1: hai số nguyên n và Q. Dòng 2: n số nguyên của dãy."
+vi.output = "Số cặp."
+vi.note = "Ví dụ: 1 + 9, 3 + 7 và 4 + 6."
+vi.hint = "Lấy số nhỏ nhất cộng số lớn nhất. Nếu tổng nhỏ hơn Q, số nhỏ nhất còn ghép được với số nào khác không?"
+vi.idea = "Đặt một con trỏ ở đầu dãy, một ở cuối dãy. Tổng bằng Q: đếm một cặp và dịch cả hai. Tổng nhỏ hơn Q: dịch con trỏ trái sang phải. Tổng lớn hơn Q: dịch con trỏ phải sang trái. Mỗi bước loại một số nên chỉ cần n bước."
+en.title = "Counting pairs with the sum Q"
+en.text = "Given an increasing list a₁, a₂, …, aₙ of different numbers and a number Q, count the pairs of positions i < j with aᵢ + aⱼ = Q."
+en.input = "Line 1: the two whole numbers n and Q. Line 2: the n whole numbers of the list."
+en.output = "The number of pairs."
+en.note = "Example: 1 + 9, 3 + 7 and 4 + 6."
+en.hint = "Add the smallest and the largest number. If the sum is less than Q, can the smallest number belong to any pair?"
+en.idea = "Put one pointer at the start and one at the end. If the sum is Q, count a pair and move both. If it is less than Q, move the left pointer to the right; if it is more, move the right pointer to the left. Every step rules out a number, so n steps are enough."
+ja.title = "和が Q になる組の数"
+ja.text = "すべて異なる数が小さい順に並んだ数列 a₁、a₂、…、aₙ と数 Q があります。aᵢ + aⱼ = Q となる位置 i < j の組の数を求めてください。"
+ja.input = "1行目に2つの整数 n と Q、2行目に n 個の整数が与えられます。"
+ja.output = "組の数を出力してください。"
+ja.note = "例: 1 + 9、3 + 7、4 + 6 の3組です。"
+ja.hint = "最小の数と最大の数を足します。和が Q より小さいとき、最小の数はほかの数と組になれますか？"
+ja.idea = "先頭と末尾に1つずつ印を置きます。和が Q なら1組と数えて両方を動かします。Q より小さければ左の印を右へ、大きければ右の印を左へ動かします。1回ごとに1つの数が候補から外れるので、n 回で終わります。"
+
+[[problem]]
+id = "tta05"
+level = 2
+type = "optimum"
+limits = "1 ≤ n ≤ 1000; 0 ≤ aᵢ ≤ 10⁶; 0 ≤ Q ≤ 10⁹"
+samples = [["7 10\n3 1 4 1 5 9 2", "4"]]
+tests = ["1 5\n5", "1 4\n5", "3 1\n2 3 4", "5 0\n0 0 1 0 0", "5 100\n1 2 3 4 5", "6 7\n7 1 2 3 1 7"]
+generate = '''
+add([100, 150], numbers(100, 0, 20))
+add([1000, 5000], numbers(1000, 0, 100))
+add([1000, 10**8], numbers(1000, 0, 10**6))
+'''
+solution = '''
+n, limit = map(int, input().split())
+a = list(map(int, input().split()))
+best = total = left = 0
+for right in range(n):
+    total += a[right]
+    while total > limit:
+        total -= a[left]
+        left += 1
+    best = max(best, right - left + 1)
+print(best)
+'''
+vi.title = "Đoạn con dài nhất có tổng không quá Q"
+vi.text = "Cho dãy số không âm a₁, a₂, …, aₙ và số Q. Hãy tìm độ dài của đoạn liên tiếp dài nhất có tổng không vượt quá Q. Nếu không có đoạn nào, đáp án là 0."
+vi.input = "Dòng 1: hai số nguyên n và Q. Dòng 2: n số nguyên của dãy."
+vi.output = "Độ dài lớn nhất."
+vi.note = "Ví dụ: 3 + 1 + 4 + 1 = 9, không quá 10. Không có đoạn 5 số nào đạt."
+vi.hint = "Khi thêm một số ở bên phải làm tổng vượt Q, bạn nên bỏ bớt số ở đầu nào của đoạn?"
+vi.idea = "Cho đầu phải chạy từ trái sang phải và cộng dần vào tổng. Chừng nào tổng còn lớn hơn Q thì bỏ số ở đầu trái. Khi đó ta có đoạn dài nhất kết thúc tại đầu phải. Vì các số không âm nên đầu trái không bao giờ phải lùi lại."
+en.title = "The longest range with a sum of at most Q"
+en.text = "Given a list of non-negative numbers a₁, a₂, …, aₙ and a number Q, find the length of the longest range of neighbours whose sum is at most Q. If there is none, the answer is 0."
+en.input = "Line 1: the two whole numbers n and Q. Line 2: the n whole numbers of the list."
+en.output = "The largest length."
+en.note = "Example: 3 + 1 + 4 + 1 = 9, which is at most 10. No range of 5 numbers works."
+en.hint = "When a new number on the right makes the sum larger than Q, from which end should you remove numbers?"
+en.idea = "Move the right end from left to right and add each number to the sum. While the sum is larger than Q, remove the number at the left end. What remains is the longest range that ends at the right end. Since no number is negative, the left end never has to move back."
+ja.title = "和が Q 以下の最も長い区間"
+ja.text = "0以上の数の列 a₁、a₂、…、aₙ と数 Q があります。和が Q 以下になる連続した区間のうち、最も長いものの長さを求めてください。そのような区間がなければ答えは0です。"
+ja.input = "1行目に2つの整数 n と Q、2行目に n 個の整数が与えられます。"
+ja.output = "最大の長さを出力してください。"
+ja.note = "例: 3 + 1 + 4 + 1 = 9 は10以下です。長さ5の区間で条件を満たすものはありません。"
+ja.hint = "右に数を加えて和が Q を超えたとき、どちらの端の数を外せばよいですか？"
+ja.idea = "右端を左から右へ動かし、和に足していきます。和が Q を超えている間は左端の数を外します。残ったものが、その右端で終わる最も長い区間です。負の数がないので、左端が戻ることはありません。"
+
+[[problem]]
+id = "tta06"
+level = 3
+type = "structure"
+limits = "1 ≤ n, q ≤ 1000; 0 ≤ aᵢ ≤ 10⁹; 0 ≤ i ≤ j < n"
+samples = [["16\n2 4 6 1 6 8 7 3 3 5 8 9 1 2 6 4\n3\n4 14\n0 3\n5 9", "12\n3\n7"]]
+tests = ["1\n5\n1\n0 0", "4\n7 7 7 7\n3\n0 3\n1 2\n3 3", "5\n5 4 3 2 1\n3\n0 4\n0 2\n1 1", "5\n1 2 3 4 5\n3\n0 4\n2 4\n4 4"]
+generate = '''
+def case(n, q, size):
+    add(n, numbers(n, 0, size), q, *[sorted(numbers(2, 0, n - 1)) for _ in range(q)])
+case(10, 20, 3)
+case(100, 100, 20)
+case(500, 500, 10**6)
+case(1000, 1000, 10**9)
+'''
+solution = '''
+n = int(input())
+a = list(map(int, input().split()))
+
+def better(x, y):
+    return x if (a[x], x) < (a[y], y) else y
+
+best = [list(range(n))]
+length = 1
+while 2 * length <= n:
+    last = best[-1]
+    best.append([better(last[i], last[i + length]) for i in range(n - 2 * length + 1)])
+    length *= 2
+for _ in range(int(input())):
+    i, j = map(int, input().split())
+    k = (j - i + 1).bit_length() - 1
+    print(better(best[k][i], best[k][j - 2 ** k + 1]))
+'''
+vi.title = "Vị trí nhỏ nhất trên đoạn (RMQ)"
+vi.text = "Cho dãy n số, đánh số vị trí từ 0: a₀, a₁, …; dãy không thay đổi. Mỗi truy vấn cho hai vị trí i và j. Hãy tìm vị trí của số nhỏ nhất trong đoạn aᵢ, …, aⱼ. Nếu có nhiều số nhỏ nhất, lấy vị trí nhỏ nhất."
+vi.input = "Dòng 1: số nguyên n. Dòng 2: n số nguyên. Dòng 3: số truy vấn q. Mỗi dòng trong q dòng tiếp theo chứa hai số i và j."
+vi.output = "Với mỗi truy vấn, in vị trí tìm được trên một dòng."
+vi.note = "Ví dụ, truy vấn 1: trong các vị trí từ 4 đến 14, số nhỏ nhất là 1 ở vị trí 12. Truy vấn 3: số 3 nằm ở vị trí 7 và 8, ta lấy 7."
+vi.hint = "Nếu đã biết số nhỏ nhất của mọi đoạn dài 8, bạn trả lời cho một đoạn dài 11 bằng mấy đoạn dài 8? Hai đoạn chồng lên nhau có sao không?"
+vi.idea = "Bảng thưa (sparse table): tính trước vị trí nhỏ nhất của mọi đoạn dài 1, 2, 4, 8, …; mỗi đoạn dài 2ᵏ ghép từ hai nửa dài 2ᵏ⁻¹. Với truy vấn, chọn lũy thừa 2 lớn nhất không vượt quá độ dài đoạn, rồi so hai đoạn như vậy: một đoạn bắt đầu ở i, một đoạn kết thúc ở j. Chúng có thể chồng lên nhau nhưng phủ kín đoạn cần hỏi."
+en.title = "The smallest in a range (RMQ)"
+en.text = "Given a list of n numbers with positions that start at 0: a₀, a₁, …; the list never changes. Each query has two positions i and j. Find the position of the smallest number among aᵢ, …, aⱼ. If it occurs more than once, take the smallest position."
+en.input = "Line 1: the whole number n. Line 2: n whole numbers. Line 3: the number of queries q. Each of the next q lines has two numbers i and j."
+en.output = "For every query, print the position on its own line."
+en.note = "Example, query 1: among the positions 4 to 14 the smallest number is 1 at position 12. Query 3: the number 3 is at the positions 7 and 8, so the answer is 7."
+en.hint = "If you know the smallest number of every range of length 8, how many of them do you need for a range of length 11? Does it matter if they overlap?"
+en.idea = "Sparse table: first compute the position of the smallest number for all ranges of length 1, 2, 4, 8, …; a range of length 2ᵏ is made of two halves of length 2ᵏ⁻¹. For a query, take the largest power of 2 that is not longer than the range and compare two such ranges: one that starts at i and one that ends at j. They may overlap, but together they cover everything."
+ja.title = "区間の最小値の位置（RMQ）"
+ja.text = "n 個の数の列 a₀、a₁、… があり、位置は0から数えます。列は変わりません。問い合わせごとに位置 i と j が与えられるので、aᵢ、…、aⱼ の中で最も小さい数の位置を求めてください。複数あれば最も小さい位置を答えます。"
+ja.input = "1行目に整数 n、2行目に n 個の整数、3行目に問い合わせの数 q が与えられます。続く q 行に2つの数 i と j が与えられます。"
+ja.output = "問い合わせごとに、位置を1行に出力してください。"
+ja.note = "例の1番目: 位置4から14の中で最小の数は位置12の1です。3番目: 3は位置7と8にあるので、7を答えます。"
+ja.hint = "長さ8の区間すべての最小値が分かっているとき、長さ11の区間にはそれがいくつ必要ですか？重なっても問題ありませんか？"
+ja.idea = "スパーステーブルを使います。長さ 1、2、4、8、… のすべての区間について、最小値の位置を先に求めます。長さ 2ᵏ の区間は長さ 2ᵏ⁻¹ の2つから作れます。問い合わせでは、区間の長さを超えない最大の2のべき乗を選び、i から始まる区間と j で終わる区間を比べます。重なっても、全体を覆えていれば正しい答えになります。"
+
+[[problem]]
+id = "tta07"
+level = 3
+type = "structure"
+limits = "1 ≤ n, m ≤ 1000; −10⁹ ≤ aᵢ, v ≤ 10⁹; 1 ≤ i ≤ j ≤ n"
+samples = [["8\n5 3 7 6 9 2 8 4\n5\nget-max 1 4\nget-max 2 8\nupdate 5 1\nget-max 2 8\nget-max 5 6", "7\n9\n8\n2"]]
+tests = ["1\n-4\n3\nget-max 1 1\nupdate 1 -9\nget-max 1 1", "3\n-1 -2 -3\n4\nget-max 2 3\nupdate 3 0\nget-max 1 3\nget-max 1 2", "4\n9 9 9 9\n4\nupdate 1 1\nupdate 2 2\nget-max 1 2\nget-max 1 4"]
+generate = '''
+def case(n, m, size):
+    lines = ["get-max 1 " + str(n)]
+    while len(lines) < m:
+        if random.random() < 0.5:
+            lines.append(f"update {random.randint(1, n)} {random.randint(-size, size)}")
+        else:
+            i, j = sorted(numbers(2, 1, n))
+            lines.append(f"get-max {i} {j}")
+    add(n, numbers(n, -size, size), m, *lines)
+case(5, 15, 9)
+case(33, 60, 50)
+case(300, 300, 1000)
+case(1000, 800, 10**9)
+'''
+solution = '''
+n = int(input())
+size = 1
+while size < n:
+    size *= 2
+tree = [-10**18] * (2 * size)
+tree[size:size + n] = map(int, input().split())
+for node in range(size - 1, 0, -1):
+    tree[node] = max(tree[2 * node], tree[2 * node + 1])
+for _ in range(int(input())):
+    command, x, y = input().split()
+    if command == "update":
+        node = size + int(x) - 1
+        tree[node] = int(y)
+        while node > 1:
+            node //= 2
+            tree[node] = max(tree[2 * node], tree[2 * node + 1])
+    else:
+        left, right = size + int(x) - 1, size + int(y)
+        best = -10**18
+        while left < right:
+            if left % 2:
+                best = max(best, tree[left])
+                left += 1
+            if right % 2:
+                right -= 1
+                best = max(best, tree[right])
+            left //= 2
+            right //= 2
+        print(best)
+'''
+vi.title = "Cập nhật và lấy max trên đoạn"
+vi.text = "Cho dãy a₁, a₂, …, aₙ. Hãy thực hiện m thao tác theo thứ tự. `update i v`: gán aᵢ = v. `get-max i j`: in số lớn nhất trong đoạn từ vị trí i đến vị trí j."
+vi.input = "Dòng 1: số nguyên n. Dòng 2: n số nguyên. Dòng 3: số nguyên m. Mỗi dòng trong m dòng tiếp theo là một thao tác."
+vi.output = "Với mỗi thao tác get-max, in kết quả trên một dòng."
+vi.note = "Ví dụ: sau khi gán a₅ = 1, số lớn nhất từ vị trí 2 đến 8 không còn là 9 mà là 8."
+vi.hint = "Nếu chia dãy thành hai nửa và nhớ số lớn nhất của mỗi nửa, khi một số thay đổi bạn phải tính lại nửa nào?"
+vi.idea = "Cây phân đoạn: mỗi nút giữ số lớn nhất của một đoạn, hai con của nó giữ hai nửa. Khi gán, sửa lá rồi tính lại các nút từ lá lên gốc. Khi hỏi, chỉ ghép những nút nằm trọn trong đoạn cần hỏi. Mỗi thao tác đi qua khoảng log n tầng. Dãy có thể toàn số âm nên giá trị ban đầu phải rất nhỏ, không phải 0."
+en.title = "Updates and the largest in a range"
+en.text = "Given a list a₁, a₂, …, aₙ, carry out m commands in order. `update i v`: set aᵢ = v. `get-max i j`: print the largest number from position i to position j."
+en.input = "Line 1: the whole number n. Line 2: n whole numbers. Line 3: the whole number m. Each of the next m lines is a command."
+en.output = "For every get-max command, print the result on its own line."
+en.note = "Example: after a₅ = 1, the largest number from position 2 to 8 is no longer 9 but 8."
+en.hint = "If you split the list into two halves and remember the largest number of each, which half do you compute again when one number changes?"
+en.idea = "Segment tree: every node keeps the largest number of a range, and its two children keep the two halves. For an update, change the leaf and compute the nodes above it again, up to the root. For a question, combine only nodes that lie completely inside the range. Each command passes about log n levels. All numbers can be negative, so start from a very small value, not from 0."
+ja.title = "値の更新と区間の最大値"
+ja.text = "数列 a₁、a₂、…、aₙ に対して、m 個の操作を順に行います。`update i v` は aᵢ = v とします。`get-max i j` は位置 i から j までの最大の数を出力します。"
+ja.input = "1行目に整数 n、2行目に n 個の整数、3行目に整数 m が与えられます。続く m 行に操作が1つずつ与えられます。"
+ja.output = "get-max の操作ごとに、結果を1行に出力してください。"
+ja.note = "例: a₅ = 1 としたあと、位置2から8までの最大の数は9ではなく8になります。"
+ja.hint = "列を半分に分け、それぞれの最大の数を覚えておくとします。1つの数が変わったとき、計算し直すのはどちら側ですか？"
+ja.idea = "セグメント木を使います。各節点が区間の最大の数を持ち、2つの子がその半分ずつを持ちます。更新では葉を変え、根に向かって上の節点を計算し直します。質問では、区間に完全に含まれる節点だけを組み合わせます。どちらも約 log n 段で済みます。すべて負の数のこともあるので、初期値は0ではなく十分小さい値にします。"
+
+[[problem]]
+id = "tta08"
+level = 3
+type = "optimum"
+limits = "1 ≤ n ≤ 5; 1 ≤ K ≤ n; 1 ≤ d(i, j) ≤ 1000 (i ≠ j)"
+samples = [["3 2\n0 8 5 1 10 5 9\n9 0 5 6 6 2 8\n2 2 0 3 8 7 2\n5 3 4 0 3 2 7\n9 6 8 7 0 9 10\n3 8 10 6 5 0 2\n3 4 4 5 2 2 0", "25"]]
+tests = ["1 1\n0 3 9\n4 0 5\n7 2 0"]
+generate = '''
+def case(n, k, size):
+    points = 2 * n + 1
+    add([n, k], *[[0 if i == j else random.randint(1, size) for j in range(points)] for i in range(points)])
+case(2, 1, 10)
+case(2, 2, 10)
+case(3, 1, 100)
+case(3, 3, 100)
+case(4, 2, 20)
+case(4, 4, 1000)
+case(5, 2, 100)
+case(5, 3, 1000)
+'''
+solution = '''
+n, seats = map(int, input().split())
+points = 2 * n + 1
+d = [list(map(int, input().split())) for _ in range(points)]
+shortest = min(d[i][j] for i in range(points) for j in range(points) if i != j)
+best = float("inf")
+visited = [False] * points
+
+def go(place, done, load, length):
+    global best
+    if done == 2 * n:
+        best = min(best, length + d[place][0])
+        return
+    if length + shortest * (points - done) >= best:
+        return
+    for v in range(1, points):
+        if visited[v]:
+            continue
+        if v <= n and load < seats:
+            change = 1
+        elif v > n and visited[v - n]:
+            change = -1
+        else:
+            continue
+        visited[v] = True
+        go(v, done + 1, load + change, length + d[place][v])
+        visited[v] = False
+
+go(0, 0, 0, 0)
+print(best)
+'''
+vi.title = "Lộ trình xe buýt đón trả khách (CBUS)"
+vi.text = "Xe buýt xuất phát từ điểm 0, phục vụ n khách rồi quay về điểm 0. Khách i lên xe ở điểm i và xuống ở điểm i + n. Xe có K chỗ nên lúc nào trên xe cũng có không quá K khách. Khoảng cách từ điểm i đến điểm j là d(i, j), có thể khác d(j, i). Mỗi điểm từ 1 đến 2n được ghé đúng một lần. Hãy tìm độ dài của lộ trình ngắn nhất."
+vi.input = "Dòng 1: hai số n và K. Mỗi dòng trong 2n + 1 dòng tiếp theo chứa 2n + 1 số: hàng i, cột j (đánh số từ 0) là d(i, j)."
+vi.output = "Độ dài lộ trình ngắn nhất."
+vi.note = "Ví dụ: 3 khách, xe 2 chỗ. Lộ trình ngắn nhất dài 25."
+vi.hint = "Đang ở một điểm, xe được đi tiếp đến những điểm nào? Khi nào được đón khách, khi nào được trả khách?"
+vi.idea = "Quay lui: lần lượt chọn điểm kế tiếp. Chỉ đến điểm đón khi xe còn chỗ, chỉ đến điểm trả khi khách đó đang trên xe. Khi lùi lại thì bỏ đánh dấu. Nhánh cận: nếu còn r chặng thì quãng đường còn lại ít nhất bằng r nhân với khoảng cách nhỏ nhất; nếu cộng vào đã không tốt hơn kỉ lục thì dừng nhánh đó."
+en.title = "The route of a small bus (CBUS)"
+en.text = "A bus starts at point 0, serves n passengers and returns to point 0. Passenger i gets on at point i and off at point i + n. The bus has K seats, so it never carries more than K passengers. The distance from point i to point j is d(i, j), which may differ from d(j, i). Every point from 1 to 2n is visited exactly once. Find the length of the shortest route."
+en.input = "Line 1: the two numbers n and K. Each of the next 2n + 1 lines has 2n + 1 numbers: row i, column j (counting from 0) is d(i, j)."
+en.output = "The length of the shortest route."
+en.note = "Example: 3 passengers and 2 seats. The shortest route has the length 25."
+en.hint = "From where the bus is, which points may come next? When may it pick somebody up, and when may it drop somebody off?"
+en.idea = "Backtracking: choose the next point again and again. Go to a pick-up point only if a seat is free, and to a drop-off point only if that passenger is on the bus. Remove the mark when you go back. Branch and bound: with r legs left, the rest of the route is at least r times the smallest distance; if that cannot beat the best route so far, give up this branch."
+ja.title = "バスの送迎ルート（CBUS）"
+ja.text = "バスは地点0を出発し、n 人の客を運んで地点0に戻ります。客 i は地点 i で乗り、地点 i + n で降ります。座席は K 席なので、同時に乗れるのは K 人までです。地点 i から j までの距離は d(i, j) で、d(j, i) と異なることがあります。地点1から 2n までをちょうど1回ずつ通ります。最も短いルートの長さを求めてください。"
+ja.input = "1行目に n と K が与えられます。続く 2n + 1 行に 2n + 1 個ずつ数が与えられ、i 行 j 列（0から数える）が d(i, j) です。"
+ja.output = "最も短いルートの長さを出力してください。"
+ja.note = "例: 客は3人、座席は2席で、最も短いルートの長さは25です。"
+ja.hint = "今いる地点から、次に行ってよいのはどこですか？客を乗せられるのはいつ、降ろせるのはいつですか？"
+ja.idea = "バックトラックで次の地点を1つずつ選びます。乗車地点は席が空いているとき、降車地点はその客が乗っているときだけ行けます。戻るときは印を消します。さらに分枝限定法を使います。残りが r 区間なら、残りの距離は少なくとも r × 最小の距離です。それを足しても今までの最短より良くならなければ、その枝を打ち切ります。"
+
+[[problem]]
+id = "tta09"
+level = 3
+type = "search"
+limits = "1 ≤ H, W ≤ 10; 1 ≤ n ≤ 6; 1 ≤ hᵢ, wᵢ ≤ 10"
+samples = [["7 5\n4\n1 5\n6 2\n2 2\n4 3", "1"], ["3 3\n2\n2 2\n2 2", "0"]]
+tests = ["1 1\n1\n1 1", "1 1\n1\n1 2", "2 5\n1\n5 2", "4 4\n4\n2 2\n2 2\n2 2\n2 2", "5 5\n4\n2 3\n3 2\n2 3\n3 2", "5 5\n5\n2 3\n3 2\n2 3\n3 2\n1 1", "4 4\n3\n3 3\n1 4\n1 4", "6 6\n4\n4 2\n4 2\n4 2\n4 2", "10 10\n4\n5 5\n5 5\n5 5\n5 5", "5 5\n3\n3 3\n3 3\n1 1", "10 10\n6\n10 2\n8 3\n5 4\n3 4\n2 5\n1 5"]
+solution = '''
+H, W = map(int, input().split())
+pieces = [tuple(map(int, input().split())) for _ in range(int(input()))]
+used = [[False] * W for _ in range(H)]
+
+def put(k):
+    if k == len(pieces):
+        return True
+    h, w = pieces[k]
+    for height, width in {(h, w), (w, h)}:
+        for top in range(H - height + 1):
+            for left in range(W - width + 1):
+                rows = used[top:top + height]
+                if any(any(row[left:left + width]) for row in rows):
+                    continue
+                for row in rows:
+                    row[left:left + width] = [True] * width
+                if put(k + 1):
+                    return True
+                for row in rows:
+                    row[left:left + width] = [False] * width
+    return False
+
+fits = sum(h * w for h, w in pieces) <= H * W
+print(1 if fits and put(0) else 0)
+'''
+vi.title = "Cắt vật liệu 2D"
+vi.text = "Một tấm phôi hình chữ nhật cao H và rộng W. Cần cắt ra n miếng hình chữ nhật, miếng thứ i cao hᵢ và rộng wᵢ. Mỗi miếng được xoay 90°, cạnh song song với cạnh tấm phôi; các miếng không chồng lên nhau và nằm trọn trong tấm phôi. Hỏi có cắt được đủ n miếng không?"
+vi.input = "Dòng 1: hai số H và W. Dòng 2: số n. Mỗi dòng trong n dòng tiếp theo chứa hai số hᵢ và wᵢ."
+vi.output = "In `1` nếu cắt được, `0` nếu không."
+vi.note = "Ví dụ 2: hai miếng có tổng diện tích 8, nhỏ hơn 9, nhưng vẫn không đặt được vào tấm 3 × 3."
+vi.hint = "Hãy chia tấm phôi thành các ô đơn vị. Một miếng cần những ô nào còn trống để đặt được?"
+vi.idea = "Nếu tổng diện tích lớn hơn tấm phôi thì in 0 ngay. Ngược lại, quay lui: với từng miếng, thử không xoay và xoay, thử mọi vị trí góc trên bên trái mà miếng còn nằm trong phôi. Nếu các ô đều trống thì đánh dấu, đặt tiếp miếng sau, rồi gỡ dấu khi lùi lại. Tìm được một cách thì dừng. Nhớ dùng kích thước sau khi xoay."
+en.title = "Cutting pieces from a sheet"
+en.text = "A rectangular sheet has the height H and the width W. Cut n rectangular pieces from it; piece i has the height hᵢ and the width wᵢ. A piece may be turned by 90°, and its sides are parallel to those of the sheet. Pieces must not overlap and must lie completely on the sheet. Can all n pieces be cut?"
+en.input = "Line 1: the two numbers H and W. Line 2: the number n. Each of the next n lines has the two numbers hᵢ and wᵢ."
+en.output = "Print `1` if it is possible and `0` if not."
+en.note = "Example 2: the two pieces have an area of 8, less than 9, but still do not fit on the 3 × 3 sheet."
+en.hint = "Divide the sheet into unit squares. Which squares must be free to place a piece?"
+en.idea = "If the total area is larger than the sheet, print 0 at once. Otherwise use backtracking: for each piece try both directions and every position of its top left corner where it stays on the sheet. If all its squares are free, mark them, place the next piece, and remove the marks when you go back. Stop at the first way that works. Remember to use the size after turning."
+ja.title = "板からの切り出し"
+ja.text = "高さ H、幅 W の長方形の板から、n 個の長方形を切り出します。i 番目の大きさは高さ hᵢ、幅 wᵢ です。90度回転してもよく、辺は板の辺と平行にします。長方形どうしは重ならず、板からはみ出してはいけません。n 個すべてを切り出せるか調べてください。"
+ja.input = "1行目に H と W、2行目に n が与えられます。続く n 行に hᵢ と wᵢ が与えられます。"
+ja.output = "切り出せるなら `1`、切り出せないなら `0` を出力してください。"
+ja.note = "例2: 2個の面積の合計は8で9より小さいですが、3 × 3 の板には置けません。"
+ja.hint = "板を1マスずつに分けて考えます。長方形を置くには、どのマスが空いている必要がありますか？"
+ja.idea = "面積の合計が板より大きければ、すぐ0を出力します。そうでなければバックトラックします。長方形ごとに、回転しない場合とする場合、板に収まる左上の位置をすべて試します。マスがすべて空いていれば印を付けて次へ進み、戻るときに印を消します。1通り見つかれば終わりです。回転後の大きさを使うことに注意します。"
+
+[[problem]]
+id = "tta10"
+level = 3
+type = "optimum"
+limits = "1 ≤ n ≤ 7; 1 ≤ K ≤ 3; 1 ≤ Q ≤ 100; 1 ≤ dᵢ ≤ 100; 1 ≤ c(i, j) ≤ 1000 (i ≠ j)"
+samples = [["4 2 15\n7 7 11 2\n0 12 12 11 14\n14 0 11 14 14\n14 10 0 11 12\n10 14 12 0 13\n10 13 14 11 0", "70"]]
+tests = ["1 1 5\n5\n0 3\n4 0", "2 1 10\n6 6\n0 1 2\n1 0 3\n2 3 0", "1 3 9\n10\n0 1\n1 0", "3 3 10\n6 6 6\n0 10 20 30\n10 0 1 1\n20 1 0 1\n30 1 1 0", "3 3 100\n6 6 6\n0 10 20 30\n10 0 50 50\n20 50 0 50\n30 50 50 0"]
+generate = '''
+def case(n, trucks, capacity, size):
+    need = numbers(n, 1, capacity // 2)
+    add([n, trucks, capacity], need, *[[0 if i == j else random.randint(1, size) for j in range(n + 1)] for i in range(n + 1)])
+case(5, 2, 30, 20)
+case(6, 3, 20, 100)
+case(7, 2, 100, 100)
+case(7, 3, 50, 1000)
+'''
+solution = '''
+n, trucks, capacity = map(int, input().split())
+need = [0] + list(map(int, input().split()))
+c = [list(map(int, input().split())) for _ in range(n + 1)]
+shortest = min(c[i][j] for i in range(n + 1) for j in range(n + 1) if i != j)
+best = float("inf")
+visited = [False] * (n + 1)
+
+def go(truck, first, place, load, left, length):
+    global best
+    if length + shortest * (left + 1) >= best:
+        return
+    if left == 0:
+        best = min(best, length + c[place][0])
+        return
+    for v in range(1, n + 1):
+        if visited[v]:
+            continue
+        visited[v] = True
+        if load + need[v] <= capacity:
+            go(truck, first or v, v, load + need[v], left - 1, length + c[place][v])
+        if place and truck < trucks and v > first and need[v] <= capacity:
+            go(truck + 1, v, v, need[v], left - 1, length + c[place][0] + c[0][v])
+        visited[v] = False
+
+go(1, 0, 0, 0, n, 0)
+print(-1 if best == float("inf") else best)
+'''
+vi.title = "Lộ trình xe tải giao hàng (CVRP)"
+vi.text = "Có K xe tải giống nhau chở hàng từ kho (điểm 0) đến n điểm giao 1, 2, …, n rồi quay về kho. Điểm i cần dᵢ thùng hàng; mỗi xe chở tối đa Q thùng. Mỗi điểm được đúng một xe ghé, đúng một lần. Không cần dùng hết K xe. Khoảng cách từ điểm i đến điểm j là c(i, j), có thể khác c(j, i). Hãy tìm tổng quãng đường nhỏ nhất."
+vi.input = "Dòng 1: ba số n, K và Q. Dòng 2: n số d₁, …, dₙ. Mỗi dòng trong n + 1 dòng tiếp theo chứa n + 1 số: hàng i, cột j (đánh số từ 0) là c(i, j)."
+vi.output = "Tổng quãng đường nhỏ nhất, hoặc `-1` nếu không giao được hết hàng."
+vi.note = "Ví dụ: tổng hàng là 27 thùng nên phải dùng cả 2 xe, mỗi xe chở tối đa 15 thùng."
+vi.hint = "Khi xe đang đứng ở một điểm giao, có hai việc có thể làm tiếp. Đó là những việc nào?"
+vi.idea = "Quay lui: từ điểm hiện tại, hoặc xe đó đi tiếp đến một điểm chưa giao (nếu còn đủ chỗ), hoặc xe về kho và xe sau bắt đầu. Các xe giống nhau, nên bắt điểm đầu tiên của xe sau có số lớn hơn điểm đầu tiên của xe trước để không thử lại cùng một cách. Nhánh cận: số chặng còn lại nhân với khoảng cách nhỏ nhất là cận dưới; không thể tốt hơn kỉ lục thì dừng nhánh."
+en.title = "Delivery routes for trucks (CVRP)"
+en.text = "K equal trucks carry goods from a store (point 0) to n customers 1, 2, …, n and return to the store. Customer i needs dᵢ boxes, and a truck carries at most Q boxes. Every customer is visited by exactly one truck, exactly once. Not all K trucks have to be used. The distance from point i to point j is c(i, j), which may differ from c(j, i). Find the smallest total distance."
+en.input = "Line 1: the three numbers n, K and Q. Line 2: the n numbers d₁, …, dₙ. Each of the next n + 1 lines has n + 1 numbers: row i, column j (counting from 0) is c(i, j)."
+en.output = "The smallest total distance, or `-1` if not everything can be delivered."
+en.note = "Example: there are 27 boxes, so both trucks are needed, with at most 15 boxes each."
+en.hint = "When a truck stands at a customer, there are two kinds of things that can happen next. Which ones?"
+en.idea = "Backtracking: from the current point, either the truck goes on to a customer not visited yet (if there is room), or it returns to the store and the next truck starts. The trucks are equal, so let the first customer of a truck have a larger number than the first customer of the truck before; then no plan is tried twice. Branch and bound: the number of legs left times the smallest distance is a lower bound; give up a branch that cannot beat the best plan."
+ja.title = "トラックの配送ルート（CVRP）"
+ja.text = "同じ型のトラック K 台が、倉庫（地点0）から n か所の配送先 1、2、…、n へ荷物を運び、倉庫に戻ります。配送先 i には dᵢ 箱が必要で、1台に積めるのは Q 箱までです。どの配送先にも、ちょうど1台がちょうど1回行きます。K 台すべてを使わなくてもかまいません。地点 i から j までの距離は c(i, j) で、c(j, i) と異なることがあります。距離の合計の最小値を求めてください。"
+ja.input = "1行目に n、K、Q、2行目に n 個の数 d₁、…、dₙ が与えられます。続く n + 1 行に n + 1 個ずつ数が与えられ、i 行 j 列（0から数える）が c(i, j) です。"
+ja.output = "距離の合計の最小値を出力してください。すべてを配送できないときは `-1` を出力してください。"
+ja.note = "例: 荷物は全部で27箱なので、2台とも必要です。1台に積めるのは15箱までです。"
+ja.hint = "トラックがある配送先にいるとき、次にできることは2種類あります。何ですか？"
+ja.idea = "バックトラックします。今の地点から、まだ行っていない配送先へ進む（空きがある場合）か、倉庫に戻って次のトラックが出発するかのどちらかです。トラックは区別しないので、次のトラックの最初の配送先は、前のトラックの最初の配送先より番号を大きくし、同じ計画を2度調べないようにします。残りの区間の数 × 最小の距離を下限とし、今の最良を超えられない枝は打ち切ります。"
+
+[[problem]]
+id = "tta11"
+level = 1
+type = "optimum"
+limits = "1 ≤ x ≤ 10000"
+samples = [["34", "6\n25 5 1 1 1 1"], ["289", "10\n100 100 25 25 25 10 1 1 1 1"]]
+tests = ["1", "4", "5", "30", "49", "100", "140", "9999", "10000"]
+solution = '''
+x = int(input())
+used = []
+for coin in (100, 25, 10, 5, 1):
+    used += [coin] * (x // coin)
+    x %= coin
+print(len(used))
+print(*used)
+'''
+vi.title = "Đổi tiền – thuật toán người thu ngân"
+vi.text = "Có các đồng tiền mệnh giá 1, 5, 10, 25 và 100 xu, mỗi loại không giới hạn số lượng. Hãy đổi số tiền x xu thành ít đồng nhất."
+vi.input = "Một số nguyên x."
+vi.output = "Dòng 1: số đồng ít nhất. Dòng 2: mệnh giá các đồng đã dùng, từ lớn đến nhỏ."
+vi.note = "Ví dụ 1: 34 = 25 + 5 + 1 + 1 + 1 + 1."
+vi.hint = "Nếu còn phải trả 30 xu, dùng ba đồng 10 xu có phải là cách ít đồng nhất không?"
+vi.idea = "Mỗi bước trả đồng lớn nhất không vượt quá số tiền còn lại. Với bộ mệnh giá này, cách tham lam luôn cho ít đồng nhất. Với bộ khác thì không chắc: với 1, 5, 7 và số tiền 10, tham lam dùng 7 + 1 + 1 + 1, trong khi 5 + 5 chỉ cần 2 đồng (xem bài tta23)."
+en.title = "Giving change like a cashier"
+en.text = "There are coins of 1, 5, 10, 25 and 100 cents, as many as you like of each. Change x cents into as few coins as possible."
+en.input = "One whole number x."
+en.output = "Line 1: the smallest number of coins. Line 2: the values of the coins used, from large to small."
+en.note = "Example 1: 34 = 25 + 5 + 1 + 1 + 1 + 1."
+en.hint = "If 30 cents are left to pay, are three coins of 10 cents the best way?"
+en.idea = "In every step, pay the largest coin that is not more than the rest. With these coins, the greedy way always needs the fewest coins. With other coins it may not: with 1, 5, 7 and the amount 10, it pays 7 + 1 + 1 + 1, although 5 + 5 needs only 2 coins (see exercise tta23)."
+ja.title = "レジ係のおつり"
+ja.text = "1、5、10、25、100セントの硬貨が、それぞれ何枚でもあります。x セントをできるだけ少ない枚数の硬貨で払ってください。"
+ja.input = "整数 x が与えられます。"
+ja.output = "1行目に最小の枚数、2行目に使った硬貨の額を大きい順に出力してください。"
+ja.note = "例1: 34 = 25 + 5 + 1 + 1 + 1 + 1 です。"
+ja.hint = "残りが30セントのとき、10セント硬貨3枚がいちばん少ない払い方ですか？"
+ja.idea = "毎回、残りの額を超えない最大の硬貨で払います。この硬貨の組では、貪欲法で必ず最小の枚数になります。ほかの組では限りません。1、5、7の硬貨で10を払うとき、貪欲法は 7 + 1 + 1 + 1 ですが、5 + 5 なら2枚です（問題 tta23 を参照）。"
+
+[[problem]]
+id = "tta12"
+level = 2
+type = "optimum"
+limits = "1 ≤ n ≤ 50; 1 ≤ b ≤ 1000; 1 ≤ cᵢ ≤ 10⁴; 1 ≤ wᵢ ≤ 1000"
+samples = [["4 11\n9 10 18 27\n4 5 6 10", "27 19 27 27 28"], ["3 19\n20 16 8\n14 6 10", "20 24 24 24 24"]]
+tests = ["1 5\n10\n6", "1 5\n10\n5", "2 10\n100 1\n11 2", "3 10\n10 9 8\n10 5 4"]
+generate = '''
+def case(n, capacity, most, heaviest):
+    while True:
+        c = random.sample(range(1, most + 1), n)
+        w = random.sample(range(1, heaviest + 1), n)
+        if len({(x * 10**9) // y for x, y in zip(c, w)}) == n:
+            return add([n, capacity], c, w)
+case(5, 30, 50, 20)
+case(8, 60, 60, 40)
+case(20, 200, 500, 100)
+case(50, 1000, 10**4, 300)
+case(50, 300, 10**4, 1000)
+'''
+solution = '''
+n, capacity = map(int, input().split())
+value = list(map(int, input().split()))
+weight = list(map(int, input().split()))
+
+def greedy(key):
+    left, total = capacity, 0
+    for i in sorted(range(n), key=key):
+        if weight[i] <= left:
+            left -= weight[i]
+            total += value[i]
+    return total
+
+results = [
+    greedy(lambda i: -value[i]),
+    greedy(lambda i: weight[i]),
+    greedy(lambda i: -value[i] / weight[i]),
+]
+best = [0] * (capacity + 1)
+for v, w in zip(value, weight):
+    for c in range(capacity, w - 1, -1):
+        best[c] = max(best[c], best[c - w] + v)
+print(*results, max(results), best[capacity])
+'''
+vi.title = "Cái túi – bốn cách tham lam"
+vi.text = "Có n đồ vật; đồ vật i có giá trị cᵢ và trọng lượng wᵢ. Chọn một số đồ vật cho vào túi có sức chứa b, mỗi đồ vật lấy hoặc không. Mỗi cách tham lam xét các đồ vật theo một thứ tự, còn vừa thì cho vào túi. Cách 1: giá trị giảm dần. Cách 2: trọng lượng tăng dần. Cách 3: tỉ số giá trị chia trọng lượng giảm dần. Cách 4: kết quả tốt nhất của ba cách trên. Hãy so sánh chúng với giá trị tối ưu. Dữ liệu đảm bảo các giá trị khác nhau, các trọng lượng khác nhau và các tỉ số khác nhau."
+vi.input = "Dòng 1: hai số n và b. Dòng 2: n giá trị cᵢ. Dòng 3: n trọng lượng wᵢ."
+vi.output = "Năm số trên một dòng: kết quả của cách 1, 2, 3, 4 và giá trị tối ưu."
+vi.note = "Ví dụ 1: cả bốn cách đều không đạt được 28, là giá trị khi chọn đồ vật 2 và 3 (10 + 18, nặng 5 + 6 = 11)."
+vi.hint = "Viết một hàm nhận thứ tự các đồ vật và trả về tổng giá trị. Ba cách đầu chỉ khác nhau ở điều gì?"
+vi.idea = "Ba cách đầu dùng chung một vòng lặp, chỉ khác cách sắp xếp. Tham lam nhanh nhưng có thể sai. Để có giá trị tối ưu, dùng quy hoạch động: best(s) là giá trị lớn nhất với sức chứa s; với mỗi đồ vật, duyệt s từ lớn đến nhỏ và lấy max của best(s) và best(s − wᵢ) + cᵢ. Duyệt giảm dần để mỗi đồ vật chỉ được lấy một lần."
+en.title = "The knapsack: four greedy ways"
+en.text = "There are n items; item i has the value cᵢ and the weight wᵢ. Put some of them into a bag that holds the weight b; each item is taken or not. Each greedy way looks at the items in some order and takes an item whenever it still fits. Way 1: from the largest value. Way 2: from the smallest weight. Way 3: from the largest ratio of value to weight. Way 4: the best result of the other three. Compare them with the best value possible. All values are different, and so are all weights and all ratios."
+en.input = "Line 1: the two numbers n and b. Line 2: the n values cᵢ. Line 3: the n weights wᵢ."
+en.output = "Five numbers on one line: the results of way 1, 2, 3, 4 and the best value possible."
+en.note = "Example 1: none of the four ways reaches 28, the value of the items 2 and 3 (10 + 18, weight 5 + 6 = 11)."
+en.hint = "Write a function that gets the order of the items and returns the total value. In what do the first three ways differ?"
+en.idea = "The first three ways share one loop and differ only in the sorting. Greedy is fast but can be wrong. For the best value use dynamic programming: best(s) is the largest value for the capacity s; for each item go through s from large to small and take the larger of best(s) and best(s − wᵢ) + cᵢ. Going down makes sure that an item is taken only once."
+ja.title = "ナップサック問題と4つの貪欲法"
+ja.text = "n 個の品物があり、品物 i の価値は cᵢ、重さは wᵢ です。重さの合計が b 以下になるように、いくつかを袋に入れます。それぞれの品物は入れるか入れないかのどちらかです。貪欲法では、ある順番で品物を見て、まだ入るなら入れます。方法1は価値の大きい順、方法2は重さの小さい順、方法3は価値 ÷ 重さの大きい順、方法4はこの3つのうち最もよい結果です。これらを最適な価値と比べてください。価値、重さ、比はそれぞれすべて異なります。"
+ja.input = "1行目に n と b、2行目に n 個の価値 cᵢ、3行目に n 個の重さ wᵢ が与えられます。"
+ja.output = "方法1、2、3、4の結果と最適な価値の5つの数を1行に出力してください。"
+ja.note = "例1: 品物2と3を選ぶと価値は 10 + 18 = 28、重さは 5 + 6 = 11 です。4つの方法はどれも28に届きません。"
+ja.hint = "品物の順番を受け取り、価値の合計を返す関数を書いてみましょう。最初の3つの方法は何が違いますか？"
+ja.idea = "最初の3つは同じ繰り返しで、並べ替え方だけが違います。貪欲法は速いですが、最適とは限りません。最適な価値は動的計画法で求めます。best(s) を容量 s での最大の価値とし、品物ごとに s を大きいほうから見て、best(s) と best(s − wᵢ) + cᵢ の大きいほうを取ります。大きいほうから見るので、同じ品物を2回使いません。"
+
+[[problem]]
+id = "tta13"
+level = 2
+type = "optimum"
+limits = "1 ≤ n ≤ 1000; 0 ≤ sᵢ < fᵢ ≤ 10⁶"
+samples = [["11\n1 4\n3 5\n0 6\n5 7\n3 9\n5 9\n6 10\n8 11\n8 12\n2 14\n12 16", "4"]]
+tests = ["1\n0 1", "3\n0 10\n1 2\n3 4", "3\n0 5\n4 7\n6 11", "4\n1 2\n2 3\n3 4\n4 5", "4\n0 9\n0 9\n0 9\n0 9", "5\n0 3\n3 6\n2 4\n5 8\n7 9"]
+generate = '''
+def case(n, size, length):
+    jobs = []
+    for start in numbers(n, 0, size - length):
+        jobs.append([start, start + random.randint(1, length)])
+    add(n, *jobs)
+case(50, 100, 20)
+case(500, 1000, 50)
+case(1000, 10**6, 10**4)
+'''
+solution = '''
+jobs = [tuple(map(int, input().split())) for _ in range(int(input()))]
+count = last = 0
+for start, end in sorted(jobs, key=lambda job: job[1]):
+    if start >= last:
+        count += 1
+        last = end
+print(count)
+'''
+vi.title = "Chọn nhiều việc nhất không chồng nhau"
+vi.text = "Có n công việc; việc i bắt đầu lúc sᵢ và kết thúc lúc fᵢ. Hai việc làm được cùng nhau nếu không chồng thời gian; việc này kết thúc đúng lúc việc kia bắt đầu vẫn được. Hãy chọn nhiều việc nhất."
+vi.input = "Dòng 1: số n. Mỗi dòng trong n dòng tiếp theo chứa hai số sᵢ và fᵢ."
+vi.output = "Số việc nhiều nhất."
+vi.note = "Ví dụ: chọn các việc 1–4, 5–7, 8–11 và 12–16."
+vi.hint = "Việc đầu tiên nên chọn là việc bắt đầu sớm nhất, việc ngắn nhất hay việc kết thúc sớm nhất? Hãy thử tìm phản ví dụ cho từng cách."
+vi.idea = "Sắp xếp theo thời điểm kết thúc tăng dần. Duyệt lần lượt, chọn một việc nếu nó bắt đầu không sớm hơn lúc việc vừa chọn kết thúc. Kết thúc sớm nhất thì chừa lại nhiều thời gian nhất cho các việc sau; nếu thay việc đầu tiên của một lời giải tối ưu bằng việc này, lời giải vẫn hợp lệ."
+en.title = "As many jobs as possible"
+en.text = "There are n jobs; job i starts at the time sᵢ and ends at fᵢ. Two jobs can both be done if their times do not overlap; one may start exactly when the other ends. Choose as many jobs as possible."
+en.input = "Line 1: the number n. Each of the next n lines has the two numbers sᵢ and fᵢ."
+en.output = "The largest number of jobs."
+en.note = "Example: take the jobs 1–4, 5–7, 8–11 and 12–16."
+en.hint = "Should the first job be the one that starts first, the shortest one or the one that ends first? Look for a counterexample to each."
+en.idea = "Sort the jobs by their end. Go through them and take a job if it does not start before the last chosen one ends. The job that ends first leaves the most time for the others; if you replace the first job of a best solution by it, the solution stays valid."
+ja.title = "重ならない仕事をできるだけ多く"
+ja.text = "n 個の仕事があり、仕事 i は時刻 sᵢ に始まり fᵢ に終わります。時間が重ならなければ両方できます。一方が終わる時刻にもう一方が始まってもかまいません。できるだけ多くの仕事を選んでください。"
+ja.input = "1行目に n、続く n 行に sᵢ と fᵢ が与えられます。"
+ja.output = "選べる仕事の数の最大値を出力してください。"
+ja.note = "例: 1–4、5–7、8–11、12–16 の4つを選びます。"
+ja.hint = "最初に選ぶのは、始まりが最も早い仕事、最も短い仕事、終わりが最も早い仕事のどれですか？それぞれ反例を探してみましょう。"
+ja.idea = "終わる時刻の早い順に並べます。順に見て、直前に選んだ仕事が終わる時刻以降に始まるなら選びます。最も早く終わる仕事を選ぶと、残りの時間が最も長くなります。最適な選び方の最初の仕事をこれに取り換えても、正しい選び方のままです。"
+
+[[problem]]
+id = "tta14"
+level = 1
+type = "sorting"
+limits = "1 ≤ n ≤ 1000; −10⁹ ≤ aᵢ ≤ 10⁹"
+samples = [["8\n5 2 4 7 1 3 2 6", "1 2 2 3 4 5 6 7"]]
+tests = ["1\n-3", "2\n2 1", "3\n1 2 3", "7\n7 6 5 4 3 2 1", "5\n0 0 -1 0 0"]
+generate = '''
+add(99, numbers(99, -50, 50))
+add(1000, list(range(1000, 0, -1)))
+add(1000, numbers(1000, -10**9, 10**9))
+'''
+solution = '''
+def merge_sort(a):
+    if len(a) <= 1:
+        return a
+    middle = len(a) // 2
+    left, right = merge_sort(a[:middle]), merge_sort(a[middle:])
+    merged = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+    return merged + left[i:] + right[j:]
+
+input()
+print(*merge_sort(list(map(int, input().split()))))
+'''
+vi.title = "Sắp xếp trộn (merge sort)"
+vi.text = "Cho dãy a₁, a₂, …, aₙ. Hãy sắp xếp dãy tăng dần. Hãy tự viết sắp xếp trộn thay vì gọi hàm có sẵn."
+vi.input = "Dòng 1: số nguyên n. Dòng 2: n số nguyên."
+vi.output = "Dãy sau khi sắp xếp, trên một dòng."
+vi.hint = "Nếu có hai dãy đã sắp xếp, làm sao ghép chúng thành một dãy đã sắp xếp mà chỉ nhìn số đầu của mỗi dãy?"
+vi.idea = "Chia để trị: tách dãy làm hai nửa, sắp xếp từng nửa bằng đệ quy, rồi trộn. Khi trộn, mỗi bước lấy số nhỏ hơn trong hai số đầu. Dãy có một số thì đã được sắp xếp. Có khoảng log n tầng, mỗi tầng trộn tổng cộng n số, nên tốn khoảng n × log n bước."
+en.title = "Merge sort"
+en.text = "Given a list a₁, a₂, …, aₙ, put it in increasing order. Write merge sort yourself instead of calling a ready-made function."
+en.input = "Line 1: the whole number n. Line 2: n whole numbers."
+en.output = "The sorted list on one line."
+en.hint = "If you have two sorted lists, how do you join them into one sorted list by looking only at the first number of each?"
+en.idea = "Divide and conquer: split the list into two halves, sort each half by recursion, then merge them. While merging, always take the smaller of the two first numbers. A list of one number is already sorted. There are about log n levels, and each merges n numbers in total, so about n × log n steps."
+ja.title = "マージソート"
+ja.text = "数列 a₁、a₂、…、aₙ を小さい順に並べ替えてください。用意された関数を使わずに、マージソートを自分で書いてみましょう。"
+ja.input = "1行目に整数 n、2行目に n 個の整数が与えられます。"
+ja.output = "並べ替えた数列を1行に出力してください。"
+ja.hint = "並べ替え済みの列が2つあります。それぞれの先頭だけを見て、並んだ1つの列にまとめるにはどうしますか？"
+ja.idea = "分割統治法です。列を半分に分け、それぞれを再帰で並べ替えてから、1つにまとめます。まとめるときは、2つの先頭のうち小さいほうを取ります。1個だけの列は、すでに並んでいます。段の数は約 log n で、各段で合計 n 個をまとめるので、約 n × log n 回で済みます。"
+
+[[problem]]
+id = "tta15"
+level = 2
+type = "optimum"
+limits = "1 ≤ n ≤ 1000; −10⁶ ≤ aᵢ ≤ 10⁶"
+samples = [["7\n-16 7 -3 0 -1 5 -4", "8"]]
+tests = ["1\n-5", "3\n-3 -1 -2", "4\n1 2 3 4", "5\n5 -10 6 -1 2", "6\n-2 1 -3 4 -1 2", "8\n4 -5 3 3 -1 3 -9 7"]
+generate = '''
+add(100, numbers(100, -50, 50))
+add(1000, numbers(1000, -10**6, 10**6))
+'''
+solution = '''
+def best_sum(low, high):
+    if low == high:
+        return a[low]
+    middle = (low + high) // 2
+    left = right = -10**18
+    total = 0
+    for k in range(middle, low - 1, -1):
+        total += a[k]
+        left = max(left, total)
+    total = 0
+    for k in range(middle + 1, high + 1):
+        total += a[k]
+        right = max(right, total)
+    return max(left + right, best_sum(low, middle), best_sum(middle + 1, high))
+
+n = int(input())
+a = list(map(int, input().split()))
+print(best_sum(0, n - 1))
+'''
+vi.title = "Đoạn con có tổng lớn nhất – chia để trị"
+vi.text = "Cho dãy a₁, a₂, …, aₙ. Hãy tìm đoạn liên tiếp gồm ít nhất một số có tổng lớn nhất. Hãy thử làm bằng chia để trị."
+vi.input = "Dòng 1: số nguyên n. Dòng 2: n số nguyên."
+vi.output = "Tổng lớn nhất."
+vi.note = "Ví dụ: 7 − 3 + 0 − 1 + 5 = 8."
+vi.hint = "Cắt dãy ở giữa. So với chỗ cắt, đoạn tốt nhất có thể nằm ở những đâu?"
+vi.idea = "Đoạn tốt nhất nằm hẳn bên trái, nằm hẳn bên phải, hoặc vắt qua chỗ cắt. Hai trường hợp đầu gọi đệ quy. Trường hợp vắt qua: lấy tổng lớn nhất kết thúc ngay trước chỗ cắt cộng với tổng lớn nhất bắt đầu ngay sau chỗ cắt, mỗi phần một vòng lặp. Đáp án là số lớn nhất trong ba trường hợp. Bài tta22 giải bằng quy hoạch động, nhanh hơn."
+en.title = "The largest sum of a range: divide and conquer"
+en.text = "Given a list a₁, a₂, …, aₙ, find the range of at least one number in a row with the largest sum. Try to use divide and conquer."
+en.input = "Line 1: the whole number n. Line 2: n whole numbers."
+en.output = "The largest sum."
+en.note = "Example: 7 − 3 + 0 − 1 + 5 = 8."
+en.hint = "Cut the list in the middle. Where can the best range lie, seen from the cut?"
+en.idea = "The best range lies completely on the left, completely on the right, or across the cut. The first two cases are recursive calls. Across the cut: take the largest sum that ends just before the cut plus the largest sum that starts just after it, one loop each. The answer is the largest of the three. Exercise tta22 solves it faster with dynamic programming."
+ja.title = "和が最大の区間（分割統治法）"
+ja.text = "数列 a₁、a₂、…、aₙ から、1個以上の連続した区間のうち、和が最大のものを求めてください。分割統治法で解いてみましょう。"
+ja.input = "1行目に整数 n、2行目に n 個の整数が与えられます。"
+ja.output = "和の最大値を出力してください。"
+ja.note = "例: 7 − 3 + 0 − 1 + 5 = 8 です。"
+ja.hint = "列を真ん中で切ります。最もよい区間は、切れ目に対してどこにある可能性がありますか？"
+ja.idea = "最もよい区間は、左側だけ、右側だけ、切れ目をまたぐもののどれかです。最初の2つは再帰で求めます。またぐ場合は、切れ目の直前で終わる最大の和と、直後から始まる最大の和を、それぞれ1回の繰り返しで求めて足します。3つのうち最大のものが答えです。問題 tta22 では、動的計画法でもっと速く解きます。"
+
+[[problem]]
+id = "tta16"
+level = 1
+type = "search"
+limits = "1 ≤ n, q ≤ 1000; −10⁹ ≤ aᵢ, x ≤ 10⁹; a₁ < a₂ < … < aₙ"
+samples = [["6\n1 3 5 7 9 11\n3\n7\n4\n11", "YES\nNO\nYES"]]
+tests = ["1\n5\n2\n5\n6", "2\n-3 3\n3\n-3\n0\n3", "5\n2 4 6 8 10\n5\n1\n2\n6\n10\n11", "4\n-1000000000 0 1 1000000000\n4\n-1000000000\n1000000000\n2\n-1"]
+generate = '''
+def case(n, q, size):
+    a = sorted(random.sample(range(-size, size + 1), n))
+    add(n, a, q, *[random.choice(a) if random.random() < 0.5 else random.randint(-size, size) for _ in range(q)])
+case(10, 20, 15)
+case(99, 100, 100)
+case(500, 500, 10**5)
+case(1000, 1000, 10**9)
+'''
+solution = '''
+n = int(input())
+a = list(map(int, input().split()))
+for _ in range(int(input())):
+    x = int(input())
+    low, high = 0, n - 1
+    found = False
+    while low <= high and not found:
+        middle = (low + high) // 2
+        if a[middle] == x:
+            found = True
+        elif x < a[middle]:
+            high = middle - 1
+        else:
+            low = middle + 1
+    print("YES" if found else "NO")
+'''
+vi.title = "Tìm kiếm nhị phân: có hay không"
+vi.text = "Cho dãy a₁, a₂, …, aₙ tăng dần và q số x. Với mỗi số x, hãy cho biết dãy có chứa x không."
+vi.input = "Dòng 1: số nguyên n. Dòng 2: n số nguyên tăng dần. Dòng 3: số nguyên q. Mỗi dòng trong q dòng tiếp theo chứa một số x."
+vi.output = "Với mỗi số x, in `YES` hoặc `NO` trên một dòng."
+vi.hint = "So x với số ở giữa dãy. Nếu x nhỏ hơn, nửa nào chắc chắn không chứa x?"
+vi.idea = "Giữ đoạn có thể chứa x. So x với số ở giữa: bằng thì có; x nhỏ hơn thì chỉ giữ nửa trái; x lớn hơn thì chỉ giữ nửa phải. Đoạn rỗng nghĩa là không có. Mỗi bước bỏ một nửa nên 1000 số chỉ cần khoảng 10 bước."
+en.title = "Binary search: is it there?"
+en.text = "Given an increasing list a₁, a₂, …, aₙ and q numbers x. For each x, tell whether the list contains it."
+en.input = "Line 1: the whole number n. Line 2: n whole numbers in increasing order. Line 3: the whole number q. Each of the next q lines has a number x."
+en.output = "For every x, print `YES` or `NO` on its own line."
+en.hint = "Compare x with the number in the middle. If x is smaller, which half cannot contain it?"
+en.idea = "Keep the range that can contain x. Compare x with the number in the middle: if they are equal, it is there; if x is smaller, keep the left half; if it is larger, keep the right half. An empty range means that it is not there. Each step drops one half, so about 10 steps are enough for 1000 numbers."
+ja.title = "二分探索：あるかないか"
+ja.text = "小さい順に並んだ数列 a₁、a₂、…、aₙ と、q 個の数 x があります。それぞれの x が数列に含まれるか調べてください。"
+ja.input = "1行目に整数 n、2行目に小さい順の n 個の整数、3行目に整数 q が与えられます。続く q 行に数 x が1つずつ与えられます。"
+ja.output = "x ごとに、`YES` または `NO` を1行に出力してください。"
+ja.hint = "x を真ん中の数と比べます。x のほうが小さいとき、x が絶対にないのはどちらの半分ですか？"
+ja.idea = "x がある可能性のある範囲を持っておきます。真ん中の数と比べて、等しければ見つかりました。x が小さければ左半分、大きければ右半分だけを残します。範囲が空になったら、含まれていません。毎回半分になるので、1000個でも約10回で済みます。"
+
+[[problem]]
+id = "tta17"
+level = 2
+type = "search"
+limits = "1 ≤ n, q ≤ 1000; −10⁹ ≤ aᵢ, x ≤ 10⁹"
+samples = [["6\n1 3 3 5 8 9\n4\n3\n4\n9\n10", "1\n3\n5\n-1"]]
+tests = ["1\n5\n3\n4\n5\n6", "4\n7 7 7 7\n3\n6\n7\n8", "5\n1 2 2 2 3\n4\n0\n2\n3\n4", "3\n-5 0 5\n4\n-6\n-4\n1\n1000000000"]
+generate = '''
+def case(n, q, size):
+    a = sorted(numbers(n, -size, size))
+    add(n, a, q, *[random.randint(-size - 2, size + 2) for _ in range(q)])
+case(10, 20, 6)
+case(100, 100, 30)
+case(500, 500, 10**4)
+case(1000, 1000, 10**8)
+'''
+solution = '''
+n = int(input())
+a = list(map(int, input().split()))
+for _ in range(int(input())):
+    x = int(input())
+    low, high = 0, n - 1
+    while low < high:
+        middle = (low + high) // 2
+        if a[middle] >= x:
+            high = middle
+        else:
+            low = middle + 1
+    print(low if a[low] >= x else -1)
+'''
+vi.title = "Vị trí đầu tiên có giá trị từ x trở lên"
+vi.text = "Cho dãy n số không giảm, đánh số vị trí từ 0: a₀, a₁, …; các số có thể bằng nhau. Với mỗi số x trong q số, hãy tìm vị trí i nhỏ nhất có aᵢ ≥ x."
+vi.input = "Dòng 1: số nguyên n. Dòng 2: n số nguyên không giảm. Dòng 3: số nguyên q. Mỗi dòng trong q dòng tiếp theo chứa một số x."
+vi.output = "Với mỗi số x, in vị trí tìm được, hoặc `-1` nếu không có."
+vi.note = "Ví dụ: với x = 3, vị trí 1 và 2 đều có số 3, ta lấy 1. Với x = 4, số đầu tiên đủ lớn là 5 ở vị trí 3."
+vi.hint = "Viết `đúng` hoặc `sai` cho câu hỏi aᵢ ≥ x ở từng vị trí. Dãy đúng sai đó có dạng gì?"
+vi.idea = "Các câu trả lời có dạng sai, …, sai, đúng, …, đúng. Cần tìm chữ đúng đầu tiên. Giữ đoạn luôn chứa đáp án: nếu vị trí giữa đúng thì đáp án ở giữa hoặc bên trái, nên không được bỏ vị trí giữa; nếu sai thì đáp án ở bên phải. Còn một vị trí thì kiểm tra lại nó. Cách này dùng được cho mọi điều kiện có dạng sai rồi đúng."
+en.title = "The first position with at least x"
+en.text = "Given a list of n numbers in non-decreasing order, with positions that start at 0: a₀, a₁, …; numbers may be equal. For each of q numbers x, find the smallest position i with aᵢ ≥ x."
+en.input = "Line 1: the whole number n. Line 2: n whole numbers in non-decreasing order. Line 3: the whole number q. Each of the next q lines has a number x."
+en.output = "For every x, print the position, or `-1` if there is none."
+en.note = "Example: for x = 3 both positions 1 and 2 have the number 3, so the answer is 1. For x = 4 the first number that is large enough is 5 at position 3."
+en.hint = "Write `true` or `false` for the question aᵢ ≥ x at every position. What does this row look like?"
+en.idea = "The answers look like false, …, false, true, …, true, and you need the first true. Keep a range that always contains the answer: if the middle is true, the answer is the middle or to its left, so do not drop the middle; if it is false, the answer is to the right. When one position is left, check it. This works for every condition that goes from false to true."
+ja.title = "x 以上になる最初の位置"
+ja.text = "小さい順に並んだ n 個の数 a₀、a₁、… があり、位置は0から数えます。同じ数があってもかまいません。q 個の数 x のそれぞれについて、aᵢ ≥ x となる最小の位置 i を求めてください。"
+ja.input = "1行目に整数 n、2行目に小さい順の n 個の整数、3行目に整数 q が与えられます。続く q 行に数 x が1つずつ与えられます。"
+ja.output = "x ごとに位置を出力してください。なければ `-1` を出力してください。"
+ja.note = "例: x = 3 のとき、位置1と2がどちらも3なので、1を答えます。x = 4 のとき、最初に4以上になるのは位置3の5です。"
+ja.hint = "各位置で aᵢ ≥ x が正しいかどうかを並べて書くと、どのような形になりますか？"
+ja.idea = "結果は「偽、…、偽、真、…、真」の形になり、最初の真を探します。答えを必ず含む範囲を持っておきます。真ん中が真なら答えは真ん中かその左なので、真ん中を捨ててはいけません。偽なら答えは右側です。1つだけ残ったら、それを確かめます。偽から真に変わる条件なら、いつでもこの方法が使えます。"
+
+[[problem]]
+id = "tta18"
+level = 2
+type = "search"
+limits = "0 ≤ x ≤ 10⁶"
+samples = [["2", "1.414214"], ["0.25", "0.500000"]]
+tests = ["0", "1", "0.01", "0.5", "3", "10", "1000000", "999999.5", "123.456"]
+solution = '''
+x = float(input())
+low, high = 0.0, max(1.0, x)
+for _ in range(100):
+    middle = (low + high) / 2
+    if middle * middle >= x:
+        high = middle
+    else:
+        low = middle
+print(f"{high:.6f}")
+'''
+vi.title = "Căn bậc hai bằng tìm nhị phân"
+vi.text = "Cho số thực x. Hãy tính căn bậc hai của x bằng cách tìm nhị phân trên số thực, không dùng hàm căn có sẵn."
+vi.input = "Một số thực x."
+vi.output = "Căn bậc hai của x với đúng 6 chữ số sau dấu chấm."
+vi.hint = "Căn của 0.25 là 0.5, lớn hơn chính nó. Vậy nên bắt đầu tìm trong khoảng nào để luôn chứa đáp án?"
+vi.idea = "Căn luôn nằm từ 0 đến max(1, x). Lấy số ở giữa: nếu bình phương của nó từ x trở lên thì giữ nửa dưới, ngược lại giữ nửa trên. Với số thực, khoảng không bao giờ thu về một điểm, nên lặp cố định 100 lần hoặc dừng khi khoảng đủ nhỏ, chẳng hạn 10⁻¹⁰."
+en.title = "The square root by binary search"
+en.text = "Given a real number x, compute its square root with binary search on real numbers, without a ready-made function."
+en.input = "One real number x."
+en.output = "The square root of x with exactly 6 digits after the point."
+en.hint = "The square root of 0.25 is 0.5, larger than the number itself. Which range always contains the answer?"
+en.idea = "The square root is always between 0 and max(1, x). Take the middle: if its square is at least x, keep the lower half, otherwise the upper half. With real numbers the range never shrinks to one point, so repeat exactly 100 times or stop when the range is small enough, such as 10⁻¹⁰."
+ja.title = "二分探索で求める平方根"
+ja.text = "実数 x の平方根を求めてください。用意された関数を使わずに、実数の二分探索で計算しましょう。"
+ja.input = "実数 x が与えられます。"
+ja.output = "x の平方根を、小数点以下ちょうど6桁で出力してください。"
+ja.hint = "0.25の平方根は0.5で、もとの数より大きくなります。答えを必ず含む範囲はどこからどこまでですか？"
+ja.idea = "平方根は必ず0から max(1, x) の間にあります。真ん中の数の2乗が x 以上なら下半分、そうでなければ上半分を残します。実数では範囲が1点になることはないので、ちょうど100回繰り返すか、範囲が 10⁻¹⁰ のように十分小さくなったら終わります。"
+
+[[problem]]
+id = "tta19"
+level = 2
+type = "math"
+limits = "0 ≤ x, n ≤ 10¹⁸; 1 ≤ m ≤ 2 × 10⁹"
+samples = [["2 10 1000", "24"], ["3 200 1000000007", "136318165"]]
+tests = ["5 0 7", "5 0 1", "0 5 13", "7 1 10", "1000000000000000000 1000000000000000000 1999999973", "2 1000000000000000000 1000000007", "999999999999999999 999999999999999999 1000000000", "10 18 2000000000", "1999999999 3 2000000000"]
+solution = '''
+x, n, m = map(int, input().split())
+result = 1 % m
+x %= m
+while n:
+    if n % 2:
+        result = result * x % m
+    x = x * x % m
+    n //= 2
+print(result)
+'''
+vi.title = "Lũy thừa nhanh theo modulo"
+vi.text = "Cho ba số nguyên x, n, m. Hãy tính phần dư của xⁿ khi chia cho m. Quy ước x⁰ = 1."
+vi.input = "Một dòng chứa ba số nguyên x, n và m."
+vi.output = "Phần dư của xⁿ khi chia cho m."
+vi.note = "Ví dụ 1: 2¹⁰ = 1024, chia cho 1000 dư 24."
+vi.hint = "Nếu đã biết x⁵, cần bao nhiêu phép nhân nữa để có x¹⁰?"
+vi.idea = "Nếu n chẵn, xⁿ là bình phương của x mũ n/2; nếu n lẻ, tách ra một thừa số x. Mỗi bước số mũ giảm còn một nửa, nên n = 10¹⁸ chỉ cần khoảng 60 bước. Lấy phần dư sau mỗi phép nhân để số không quá lớn, và lấy phần dư của x trước khi bắt đầu. Khi m = 1, đáp án là 0."
+en.title = "Fast powers modulo m"
+en.text = "Given three whole numbers x, n, m, compute the remainder of xⁿ when divided by m. We agree that x⁰ = 1."
+en.input = "One line with the three whole numbers x, n and m."
+en.output = "The remainder of xⁿ when divided by m."
+en.note = "Example 1: 2¹⁰ = 1024, and 1024 divided by 1000 leaves 24."
+en.hint = "If you already know x⁵, how many more multiplications do you need for x¹⁰?"
+en.idea = "If n is even, xⁿ is the square of x to the power n/2; if n is odd, split off one factor x. Every step halves the exponent, so n = 10¹⁸ takes only about 60 steps. Take the remainder after every multiplication to keep the numbers small, and the remainder of x before you start. For m = 1 the answer is 0."
+ja.title = "繰り返し二乗法（m で割った余り）"
+ja.text = "3つの整数 x、n、m があります。xⁿ を m で割った余りを求めてください。x⁰ = 1 とします。"
+ja.input = "1行に3つの整数 x、n、m が与えられます。"
+ja.output = "xⁿ を m で割った余りを出力してください。"
+ja.note = "例1: 2¹⁰ = 1024 を1000で割った余りは24です。"
+ja.hint = "x⁵ が分かっているとき、x¹⁰ を求めるにはあと何回かけ算をすればよいですか？"
+ja.idea = "n が偶数なら xⁿ は x の n/2 乗の2乗、奇数なら x を1つ分けます。毎回指数が半分になるので、n = 10¹⁸ でも約60回で済みます。かけ算のたびに余りを取って数を小さく保ち、始める前に x の余りも取ります。m = 1 のときの答えは0です。"
+
+[[problem]]
+id = "tta20"
+level = 2
+type = "search"
+limits = "1 ≤ n ≤ 90; 1 ≤ i ≤ |Gₙ|"
+samples = [["5 3", "B"], ["8 13", "B"]]
+tests = ["1 1", "2 1", "3 1", "3 2", "6 4", "10 55", "50 12586269025", "90 1", "90 1440033597185408059", "90 2880067194370816120", "89 1000000000000000000"]
+solution = '''
+n, i = map(int, input().split())
+length = [0, 1, 1]
+while len(length) <= n:
+    length.append(length[-1] + length[-2])
+while n > 2:
+    if i <= length[n - 2]:
+        n -= 2
+    else:
+        i -= length[n - 2]
+        n -= 1
+print("A" if n == 1 else "B")
+'''
+vi.title = "Kí tự thứ i của chuỗi Fibonacci"
+vi.text = "Cho dãy xâu G₁ = A, G₂ = B, và mỗi xâu Gₙ từ G₃ trở đi là xâu đứng trước nó hai vị trí nối với xâu ngay trước nó: A, B, AB, BAB, ABBAB, … Gọi |Gₙ| là độ dài của Gₙ. Cho n và i, hãy tìm kí tự thứ i của Gₙ (đếm từ 1)."
+vi.input = "Một dòng chứa hai số nguyên n và i."
+vi.output = "Kí tự `A` hoặc `B`."
+vi.note = "Ví dụ 1: G₅ = ABBAB, kí tự thứ 3 là B."
+vi.hint = "Không cần viết cả xâu. Biết độ dài hai phần ghép thành Gₙ, bạn có biết kí tự thứ i nằm ở phần nào không?"
+vi.idea = "G₉₀ dài khoảng 3 × 10¹⁸ kí tự nên không thể dựng ra. Chỉ tính độ dài: chúng là các số Fibonacci. Nếu i không vượt quá độ dài phần đầu thì tìm tiếp trong phần đầu (số thứ tự giảm 2). Ngược lại, trừ độ dài đó khỏi i rồi tìm trong phần sau (số thứ tự giảm 1). Dừng khi đến G₁ hoặc G₂. Mỗi bước chỉ đi vào một phần: đó là giảm để trị."
+en.title = "Letter i of a Fibonacci word"
+en.text = "Take the words G₁ = A, G₂ = B, where every word Gₙ from G₃ on is the word two places before it, followed by the word just before it: A, B, AB, BAB, ABBAB, … Let |Gₙ| be the length of Gₙ. Given n and i, find letter i of Gₙ (counting from 1)."
+en.input = "One line with the two whole numbers n and i."
+en.output = "The letter `A` or `B`."
+en.note = "Example 1: G₅ = ABBAB, and its third letter is B."
+en.hint = "You do not have to write the whole word. If you know the lengths of the two parts of Gₙ, can you tell in which part letter i lies?"
+en.idea = "G₉₀ has about 3 × 10¹⁸ letters, too many to build. Compute only the lengths: they are the Fibonacci numbers. If i is not larger than the length of the first part, search there (the number of the word drops by 2). Otherwise subtract that length from i and search in the second part (it drops by 1). Stop at G₁ or G₂. Each step enters only one part: decrease and conquer."
+ja.title = "フィボナッチ文字列の i 番目の文字"
+ja.text = "文字列 G₁ = A、G₂ = B から始め、G₃ 以降の Gₙ は、2つ前の文字列のあとに1つ前の文字列をつなげたものとします。A、B、AB、BAB、ABBAB、… と続きます。|Gₙ| を Gₙ の長さとします。n と i が与えられるので、Gₙ の i 番目の文字（1から数える）を求めてください。"
+ja.input = "1行に2つの整数 n と i が与えられます。"
+ja.output = "文字 `A` または `B` を出力してください。"
+ja.note = "例1: G₅ = ABBAB の3番目の文字は B です。"
+ja.hint = "文字列全体を作る必要はありません。Gₙ を作る2つの部分の長さが分かれば、i 番目の文字がどちらにあるか分かりますか？"
+ja.idea = "G₉₀ は約 3 × 10¹⁸ 文字もあり、作れません。長さだけを計算します。長さはフィボナッチ数です。i が前の部分の長さ以下なら前の部分を調べます（番号は2減ります）。そうでなければ、その長さを i から引いて後ろの部分を調べます（番号は1減ります）。G₁ か G₂ に着いたら終わりです。毎回片方だけに進む減少統治法です。"
+
+[[problem]]
+id = "tta21"
+level = 1
+type = "math"
+limits = "1 ≤ n ≤ 90"
+samples = [["10", "55"], ["90", "2880067194370816120"]]
+tests = ["1", "2", "3", "4", "20", "46", "47", "75", "89"]
+solution = '''
+known = {1: 1, 2: 1}
+
+def fib(n):
+    if n not in known:
+        known[n] = fib(n - 1) + fib(n - 2)
+    return known[n]
+
+print(fib(int(input())))
+'''
+vi.title = "Số Fibonacci – đệ quy có nhớ"
+vi.text = "Dãy Fibonacci bắt đầu bằng F(1) = F(2) = 1; mỗi số sau bằng tổng hai số đứng ngay trước. Cho n, hãy tính F(n). Hãy viết bằng đệ quy có nhớ."
+vi.input = "Một số nguyên n."
+vi.output = "Giá trị F(n)."
+vi.note = "Ví dụ 1: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55."
+vi.hint = "Vẽ cây lời gọi để tính F(6) bằng đệ quy. F(3) được tính lại mấy lần?"
+vi.idea = "Đệ quy thẳng tính lại cùng một giá trị rất nhiều lần, nên n = 90 không bao giờ xong. Hãy lưu kết quả vào một bảng: trước khi tính, xem đã có trong bảng chưa; có rồi thì trả về ngay. Mỗi F(k) chỉ tính một lần, nên chỉ cần khoảng n bước. Đây là khung chung của quy hoạch động từ trên xuống. F(90) vừa số nguyên 64 bit."
+en.title = "Fibonacci numbers: recursion with memory"
+en.text = "The Fibonacci numbers start with F(1) = F(2) = 1, and every later number is the sum of the two just before it. Given n, compute F(n). Write it as a recursion that remembers its results."
+en.input = "One whole number n."
+en.output = "The value of F(n)."
+en.note = "Example 1: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55."
+en.hint = "Draw the tree of calls that computes F(6) by recursion. How often is F(3) computed?"
+en.idea = "Plain recursion computes the same values again and again, so n = 90 never finishes. Store the results in a table: before computing a value, look whether it is there, and if so return it at once. Every F(k) is computed only once, so about n steps are enough. This is the general pattern of top-down dynamic programming. F(90) fits into a 64-bit integer."
+ja.title = "フィボナッチ数（メモ化再帰）"
+ja.text = "フィボナッチ数列は F(1) = F(2) = 1 で始まり、そのあとの数は直前の2つの数の和です。n が与えられるので、F(n) を求めてください。結果を覚えておく再帰で書いてみましょう。"
+ja.input = "整数 n が与えられます。"
+ja.output = "F(n) の値を出力してください。"
+ja.note = "例1: 1、1、2、3、5、8、13、21、34、55 です。"
+ja.hint = "再帰で F(6) を求めるときの呼び出しを木の形に描いてみましょう。F(3) は何回計算されますか？"
+ja.idea = "ふつうの再帰は同じ値を何度も計算するので、n = 90 では終わりません。結果を表に保存します。計算する前に表を見て、あればすぐに返します。どの F(k) も1回しか計算しないので、約 n 回で済みます。これがトップダウンの動的計画法の基本形です。F(90) は64ビット整数に入ります。"
+
+[[problem]]
+id = "tta22"
+level = 2
+type = "optimum"
+limits = "1 ≤ n ≤ 1000; −10⁶ ≤ aᵢ ≤ 10⁶"
+samples = [["7\n-16 7 -3 0 -1 5 -4", "8\n2 6"]]
+tests = ["1\n-5", "4\n-3 -1 -2 -1", "4\n1 2 3 4", "5\n0 0 5 0 0", "7\n3 -3 3 -3 3 -5 3", "6\n-1 0 0 -1 0 -2", "6\n5 -9 2 3 -9 5"]
+generate = '''
+add(100, numbers(100, -5, 5))
+add(300, numbers(300, -50, 50))
+add(1000, numbers(1000, -10**6, 10**6))
+'''
+solution = '''
+n = int(input())
+a = list(map(int, input().split()))
+best = a[:]
+for i in range(1, n):
+    best[i] = max(a[i], a[i] + best[i - 1])
+end = best.index(max(best))
+start = end
+while start > 0 and best[start - 1] >= 0:
+    start -= 1
+print(best[end])
+print(start + 1, end + 1)
+'''
+vi.title = "Đoạn con tổng lớn nhất và vị trí của nó"
+vi.text = "Cho dãy a₁, a₂, …, aₙ. Hãy tìm đoạn liên tiếp gồm ít nhất một số có tổng lớn nhất, và in cả vị trí của đoạn. Nếu có nhiều đoạn như vậy, chọn đoạn kết thúc sớm nhất; nếu vẫn còn nhiều, chọn đoạn dài nhất."
+vi.input = "Dòng 1: số nguyên n. Dòng 2: n số nguyên."
+vi.output = "Dòng 1: tổng lớn nhất. Dòng 2: vị trí đầu và vị trí cuối của đoạn (đếm từ 1)."
+vi.note = "Ví dụ: đoạn từ vị trí 2 đến 6 là 7, −3, 0, −1, 5 có tổng 8."
+vi.hint = "Gọi f(i) là tổng lớn nhất của đoạn kết thúc đúng tại vị trí i. Biết f(i − 1) rồi, khi nào nên nối tiếp, khi nào nên bắt đầu lại?"
+vi.idea = "f(i) = max(aᵢ, aᵢ + f(i − 1)). Đáp án là f lớn nhất; lấy vị trí đầu tiên đạt giá trị đó làm điểm cuối. Truy vết: lùi sang trái chừng nào f của vị trí đứng trước không âm, vì khi đó nối thêm không làm tổng giảm. Chỉ cần hai vòng lặp, nhanh hơn chia để trị ở bài tta15."
+en.title = "The largest sum of a range and where it is"
+en.text = "Given a list a₁, a₂, …, aₙ, find the range of at least one number in a row with the largest sum, and print its position too. If there are several, choose the one that ends first; if there are still several, choose the longest."
+en.input = "Line 1: the whole number n. Line 2: n whole numbers."
+en.output = "Line 1: the largest sum. Line 2: the first and the last position of the range (counting from 1)."
+en.note = "Example: the range from position 2 to 6 is 7, −3, 0, −1, 5 with the sum 8."
+en.hint = "Let f(i) be the largest sum of a range that ends exactly at position i. If you know f(i − 1), when do you continue that range and when do you start a new one?"
+en.idea = "f(i) = max(aᵢ, aᵢ + f(i − 1)). The answer is the largest f; the first position that reaches it is the end. To find the start, go to the left as long as f of the position before is not negative, because then joining it does not make the sum smaller. Two loops are enough, which is faster than divide and conquer in exercise tta15."
+ja.title = "和が最大の区間とその位置"
+ja.text = "数列 a₁、a₂、…、aₙ から、1個以上の連続した区間のうち和が最大のものを求め、その位置も出力してください。複数あるときは最も早く終わるものを、それでも複数あるときは最も長いものを選びます。"
+ja.input = "1行目に整数 n、2行目に n 個の整数が与えられます。"
+ja.output = "1行目に和の最大値、2行目に区間の最初と最後の位置（1から数える）を出力してください。"
+ja.note = "例: 位置2から6までの 7、−3、0、−1、5 の和は8です。"
+ja.hint = "f(i) を、ちょうど位置 i で終わる区間の和の最大値とします。f(i − 1) が分かっているとき、続けるのはいつで、新しく始めるのはいつですか？"
+ja.idea = "f(i) = max(aᵢ, aᵢ + f(i − 1)) です。最大の f が答えで、それに最初に達した位置が区間の終わりです。始まりは、1つ前の位置の f が0以上である限り左へ戻って求めます。つなげても和が減らないからです。繰り返し2回で済むので、問題 tta15 の分割統治法より速くなります。"
+
+[[problem]]
+id = "tta23"
+level = 2
+type = "optimum"
+limits = "1 ≤ n ≤ 20; 1 ≤ x ≤ 2000; 1 ≤ dᵢ ≤ 2000; d₁ < d₂ < … < dₙ"
+samples = [["3 10\n1 5 7", "2\n5 5"], ["9 140\n1 10 21 34 70 100 350 1225 1500", "2\n70 70"]]
+tests = ["1 7\n2", "1 8\n2", "3 15\n7 8 9", "3 6\n1 3 4", "2 1\n2 3", "3 12\n2 4 6", "4 9\n2 5 6 7", "2 1999\n2 4"]
+generate = '''
+def case(n, x, low, high):
+    add([n, x], sorted(random.sample(range(low, high + 1), n)))
+case(5, 100, 2, 20)
+case(10, 997, 10, 100)
+case(20, 2000, 3, 300)
+case(20, 1999, 50, 2000)
+'''
+solution = '''
+n, x = map(int, input().split())
+coins = list(map(int, input().split()))
+fewest = [0] + [float("inf")] * x
+for amount in range(1, x + 1):
+    for coin in coins:
+        if coin <= amount:
+            fewest[amount] = min(fewest[amount], fewest[amount - coin] + 1)
+if fewest[x] == float("inf"):
+    print(-1)
+else:
+    used = []
+    while x:
+        coin = max(c for c in coins if c <= x and fewest[x - c] + 1 == fewest[x])
+        used.append(coin)
+        x -= coin
+    print(len(used))
+    print(*used)
+'''
+vi.title = "Đổi tiền với mệnh giá bất kì"
+vi.text = "Có n mệnh giá d₁, d₂, …, dₙ, mỗi loại không giới hạn số đồng. Hãy đổi đúng số tiền x bằng ít đồng nhất và in các đồng đã dùng từ lớn đến nhỏ. Nếu có nhiều cách ít đồng nhất, chọn cách có đồng đầu tiên lớn nhất; nếu vẫn bằng nhau thì xét đồng thứ hai, và cứ thế tiếp."
+vi.input = "Dòng 1: hai số n và x. Dòng 2: n mệnh giá tăng dần."
+vi.output = "Dòng 1: số đồng ít nhất, hoặc `-1` nếu không đổi được (khi đó không in dòng 2). Dòng 2: các đồng đã dùng, từ lớn đến nhỏ."
+vi.note = "Ví dụ 1: luôn trả đồng lớn nhất thì được 7 + 1 + 1 + 1, tới 4 đồng; 5 + 5 chỉ cần 2 đồng."
+vi.hint = "Giả sử đồng cuối cùng trả là 5. Khi đó phải đổi số tiền nào trước? Hãy làm như vậy với từng mệnh giá."
+vi.idea = "Gọi f(s) là số đồng ít nhất để đổi số tiền s: f(0) = 0 và f(s) = 1 + giá trị nhỏ nhất của f(s − dᵢ) trên các mệnh giá không lớn hơn s. Số tiền không đổi được có f bằng vô cùng. Truy vết: từ x, lặp lại việc chọn mệnh giá lớn nhất mà f(x − dᵢ) + 1 = f(x), in nó rồi trừ khỏi x."
+en.title = "Change with any coins"
+en.text = "There are n kinds of coins with the values d₁, d₂, …, dₙ, as many as you like of each. Pay exactly x with as few coins as possible and print the coins from large to small. If several ways need the fewest coins, choose the one with the largest first coin; if these are equal, compare the second coin, and so on."
+en.input = "Line 1: the two numbers n and x. Line 2: the n values in increasing order."
+en.output = "Line 1: the smallest number of coins, or `-1` if it is impossible (then there is no line 2). Line 2: the coins used, from large to small."
+en.note = "Example 1: always paying the largest coin gives 7 + 1 + 1 + 1, which is 4 coins; 5 + 5 needs only 2."
+en.hint = "Suppose the last coin you pay is a 5. Which amount do you have to pay before? Do the same for every coin."
+en.idea = "Let f(s) be the fewest coins for the amount s: f(0) = 0, and f(s) = 1 + the smallest f(s − dᵢ) over the coins that are not larger than s. An amount that cannot be paid has f = infinity. To find the coins, start at x and again and again take the largest coin with f(x − dᵢ) + 1 = f(x), print it and subtract it from x."
+ja.title = "どんな硬貨でも最小枚数で払う"
+ja.text = "額が d₁、d₂、…、dₙ の n 種類の硬貨が、それぞれ何枚でもあります。ちょうど x をできるだけ少ない枚数で払い、使った硬貨を大きい順に出力してください。最小枚数の払い方が複数あるときは、1枚目が最も大きいものを選び、同じなら2枚目、3枚目と順に比べます。"
+ja.input = "1行目に n と x、2行目に n 種類の額が小さい順に与えられます。"
+ja.output = "1行目に最小の枚数を出力してください。払えないときは `-1` だけを出力します（2行目はありません）。2行目に使った硬貨を大きい順に出力してください。"
+ja.note = "例1: いつも最大の硬貨で払うと 7 + 1 + 1 + 1 の4枚ですが、5 + 5 なら2枚です。"
+ja.hint = "最後に払う硬貨が5だとすると、その前に払っておく額はいくらですか？すべての硬貨で同じように考えてみましょう。"
+ja.idea = "f(s) を額 s を払う最小の枚数とします。f(0) = 0、f(s) は s 以下の硬貨についての f(s − dᵢ) の最小値に1を足したものです。払えない額の f は無限大とします。使った硬貨を求めるには、x から始めて、f(x − dᵢ) + 1 = f(x) となる最大の硬貨を選んで出力し、x から引くことを繰り返します。"
+
+[[problem]]
+id = "tta24"
+level = 2
+type = "optimum"
+limits = "1 ≤ n ≤ 1000; −10⁶ ≤ aᵢ ≤ 10⁶"
+samples = [["6\n2 0 6 1 2 9", "4\n0 1 2 9"]]
+tests = ["1\n5", "2\n1 2", "5\n1 2 3 4 5", "6\n5 4 1 2 3 0", "7\n10 1 9 2 8 3 7", "5\n3 3 1 2 3"]
+generate = '''
+def ways(a):
+    """The number of longest increasing subsequences."""
+    length, count = [1] * len(a), [1] * len(a)
+    for i in range(len(a)):
+        for j in range(i):
+            if a[j] < a[i]:
+                if length[j] + 1 > length[i]:
+                    length[i], count[i] = length[j] + 1, count[j]
+                elif length[j] + 1 == length[i]:
+                    count[i] += count[j]
+    return sum(c for l, c in zip(length, count) if l == max(length))
+
+def block(size, high):
+    while True:
+        a = numbers(size, 0, high)
+        if ways(a) == 1:
+            return a
+
+# Every block lies above the one before, so the only best choices join into the only best one.
+def case(blocks, size, high, tail):
+    a = [10**6]
+    for k in range(blocks):
+        a += [x + k * (high + 1) for x in block(size, high)]
+    a += range(-tail, 0)
+    add(len(a), a)
+case(1, 8, 20, 2)
+case(5, 8, 30, 6)
+case(30, 10, 40, 50)
+case(90, 10, 1000, 99)
+'''
+solution = '''
+n = int(input())
+a = list(map(int, input().split()))
+length, before = [1] * n, [-1] * n
+for i in range(n):
+    for j in range(i):
+        if a[j] < a[i] and length[j] + 1 > length[i]:
+            length[i], before[i] = length[j] + 1, j
+i = length.index(max(length))
+chosen = []
+while i >= 0:
+    chosen.append(a[i])
+    i = before[i]
+print(len(chosen))
+print(*reversed(chosen))
+'''
+vi.title = "Dãy con tăng dài nhất và truy vết"
+vi.text = "Cho dãy a₁, a₂, …, aₙ. Dãy con là dãy còn lại sau khi xóa đi một số phần tử (có thể không xóa gì) và giữ nguyên thứ tự. Hãy tìm dãy con tăng dần dài nhất, số sau phải lớn hơn hẳn số trước, rồi in dãy con đó. Dữ liệu đảm bảo chỉ có một dãy con dài nhất."
+vi.input = "Dòng 1: số nguyên n. Dòng 2: n số nguyên."
+vi.output = "Dòng 1: độ dài của dãy con. Dòng 2: các số của dãy con."
+vi.note = "Ví dụ: 2, 6, 9 chỉ dài 3, còn 0, 1, 2, 9 dài 4."
+vi.hint = "Nếu dãy con kết thúc đúng tại aᵢ, số đứng ngay trước nó có thể là những số nào?"
+vi.idea = "Gọi f(i) là độ dài dãy con tăng dài nhất kết thúc tại aᵢ: f(i) = 1 nếu không có số nào nhỏ hơn đứng trước, ngược lại f(i) = 1 + giá trị lớn nhất của f(j) với j < i và số ở vị trí j nhỏ hơn aᵢ. Mỗi lần cập nhật, nhớ vị trí j đã chọn. Bắt đầu từ vị trí có f lớn nhất, đi ngược theo các vị trí đã nhớ, rồi in theo thứ tự đảo lại."
+en.title = "The longest increasing subsequence itself"
+en.text = "Given a list a₁, a₂, …, aₙ. A subsequence is what remains after removing some numbers (or none) and keeping the order. Find the longest subsequence in which every number is larger than the one before, and print it. There is always exactly one longest subsequence."
+en.input = "Line 1: the whole number n. Line 2: n whole numbers."
+en.output = "Line 1: the length of the subsequence. Line 2: its numbers."
+en.note = "Example: 2, 6, 9 has only 3 numbers, but 0, 1, 2, 9 has 4."
+en.hint = "If the subsequence ends exactly at aᵢ, which numbers can stand just before it?"
+en.idea = "Let f(i) be the length of the longest increasing subsequence that ends at aᵢ: f(i) = 1 if no smaller number comes before, otherwise f(i) = 1 + the largest f(j) with j < i where the number at position j is smaller than aᵢ. Whenever you update f(i), remember the chosen j. Start at the position with the largest f, follow the remembered positions back, and print the numbers in reverse."
+ja.title = "最長増加部分列とその復元"
+ja.text = "数列 a₁、a₂、…、aₙ があります。部分列とは、いくつかの数を取り除き（取り除かなくてもよい）、順番を変えずに残したものです。後ろの数が前の数より必ず大きい部分列のうち、最も長いものを求めて出力してください。最も長いものは必ず1つだけです。"
+ja.input = "1行目に整数 n、2行目に n 個の整数が与えられます。"
+ja.output = "1行目に部分列の長さ、2行目に部分列の数を出力してください。"
+ja.note = "例: 2、6、9 の長さは3ですが、0、1、2、9 の長さは4です。"
+ja.hint = "部分列がちょうど aᵢ で終わるとき、その直前に来られるのはどの数ですか？"
+ja.idea = "f(i) を aᵢ で終わる最長の増加部分列の長さとします。前に小さい数がなければ f(i) = 1、あれば、j < i で位置 j の数が aᵢ より小さいものの中で最大の f(j) に1を足します。更新するたびに、選んだ位置 j を覚えておきます。f が最大の位置から、覚えた位置を順にたどって戻り、逆の順に出力します。"
+
+[[problem]]
+id = "tta25"
+level = 2
+type = "optimum"
+limits = "1 ≤ |x|, |y| ≤ 200"
+samples = [["abcb\nbdcab", "3\nbcb"]]
+tests = ["a\na", "abc\nabc", "abcdef\nbdf", "banana\nnana", "xaxbxc\nabcyyy", "abcde\nzzczz"]
+generate = '''
+def longest(x, y):
+    """All different longest common subsequences."""
+    table = [[{""} for _ in range(len(y) + 1)] for _ in range(len(x) + 1)]
+    for i, a in enumerate(x, 1):
+        for j, b in enumerate(y, 1):
+            found = table[i - 1][j] | table[i][j - 1]
+            if a == b:
+                found |= {s + a for s in table[i - 1][j - 1]}
+            size = max(map(len, found))
+            table[i][j] = {s for s in found if len(s) == size}
+    return table[-1][-1]
+
+# The parts share no letters, so the only best choices join into the only best one.
+def case(parts, size, letters):
+    first = second = ""
+    for k in range(parts):
+        while True:
+            x, y = (word(random.randint(size // 2, size), LETTERS[k * letters:(k + 1) * letters]) for _ in range(2))
+            if len(longest(x, y)) == 1 and longest(x, y) != {""}:
+                break
+        first, second = first + x, second + y
+    add(first, second)
+LETTERS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+case(1, 10, 3)
+case(5, 12, 4)
+case(13, 12, 4)
+case(17, 12, 3)
+'''
+solution = '''
+x, y = input(), input()
+n, m = len(x), len(y)
+best = [[0] * (m + 1) for _ in range(n + 1)]
+for i in range(1, n + 1):
+    for j in range(1, m + 1):
+        if x[i - 1] == y[j - 1]:
+            best[i][j] = best[i - 1][j - 1] + 1
+        else:
+            best[i][j] = max(best[i - 1][j], best[i][j - 1])
+common = []
+i, j = n, m
+while i and j:
+    if x[i - 1] == y[j - 1]:
+        common.append(x[i - 1])
+        i -= 1
+        j -= 1
+    elif best[i][j] == best[i - 1][j]:
+        i -= 1
+    else:
+        j -= 1
+print(len(common))
+print("".join(reversed(common)))
+'''
+vi.title = "Dãy con chung dài nhất và truy vết"
+vi.text = "Cho hai xâu x và y gồm các chữ cái. Dãy con của một xâu có được khi xóa một số kí tự (có thể không xóa gì) và giữ nguyên thứ tự. Hãy tìm xâu dài nhất vừa là dãy con của x, vừa là dãy con của y. Dữ liệu đảm bảo chỉ có một xâu như vậy và nó có ít nhất một kí tự."
+vi.input = "Dòng 1: xâu x. Dòng 2: xâu y."
+vi.output = "Dòng 1: độ dài dãy con chung dài nhất. Dòng 2: dãy con chung đó."
+vi.note = "Ví dụ: `bcb` lấy từ a`bcb` và `b`d`c`a`b`."
+vi.hint = "So hai kí tự cuối của x và y. Nếu chúng giống nhau thì sao? Nếu khác nhau thì chắc chắn bỏ được ít nhất một trong hai?"
+vi.idea = "Gọi f(i, j) là độ dài dãy con chung dài nhất của i kí tự đầu của x và j kí tự đầu của y. Hai kí tự cuối giống nhau: f(i, j) = f(i − 1, j − 1) + 1. Khác nhau: lấy số lớn hơn trong f(i − 1, j) và f(i, j − 1). Truy vết từ góc cuối bảng: kí tự giống nhau thì lấy và đi chéo, khác nhau thì đi về ô có cùng giá trị. Cuối cùng đảo ngược xâu thu được."
+en.title = "The longest common subsequence itself"
+en.text = "Given two words x and y made of letters. A subsequence of a word is what remains after removing some letters (or none) and keeping the order. Find the longest word that is a subsequence of both x and y. There is always exactly one, and it has at least one letter."
+en.input = "Line 1: the word x. Line 2: the word y."
+en.output = "Line 1: the length of the longest common subsequence. Line 2: the subsequence."
+en.note = "Example: `bcb` comes from a`bcb` and `b`d`c`a`b`."
+en.hint = "Compare the last letters of x and y. What if they are equal? If they differ, can at least one of them be dropped?"
+en.idea = "Let f(i, j) be the length of the longest common subsequence of the first i letters of x and the first j letters of y. If the last letters are equal, f(i, j) = f(i − 1, j − 1) + 1. If not, take the larger of f(i − 1, j) and f(i, j − 1). To find the word, start in the last corner of the table: for equal letters take the letter and go diagonally, otherwise go to the cell with the same value. Reverse the result at the end."
+ja.title = "最長共通部分列とその復元"
+ja.text = "英字からなる2つの文字列 x と y があります。部分列とは、いくつかの文字を取り除き（取り除かなくてもよい）、順番を変えずに残したものです。x と y の両方の部分列である最も長い文字列を求めてください。答えは必ず1つだけで、1文字以上あります。"
+ja.input = "1行目に文字列 x、2行目に文字列 y が与えられます。"
+ja.output = "1行目に最長共通部分列の長さ、2行目にその文字列を出力してください。"
+ja.note = "例: `bcb` は a`bcb` と `b`d`c`a`b` から取れます。"
+ja.hint = "x と y の最後の文字を比べます。同じならどうなりますか？違うなら、少なくともどちらか一方は捨てられますか？"
+ja.idea = "f(i, j) を、x の最初の i 文字と y の最初の j 文字の最長共通部分列の長さとします。最後の文字が同じなら f(i, j) = f(i − 1, j − 1) + 1、違えば f(i − 1, j) と f(i, j − 1) の大きいほうです。復元は表の最後の角から始め、文字が同じなら取って斜めに、違えば値が同じマスへ進みます。最後に逆の順に並べます。"
+
+[[problem]]
+id = "tta26"
+level = 3
+type = "optimum"
+limits = "2 ≤ n ≤ 12; 1 ≤ c(i, j) ≤ 1000 (i ≠ j)"
+samples = [["4\n0 10 15 20\n10 0 35 25\n15 35 0 30\n20 25 30 0", "80\n0 -> 1 -> 3 -> 2 -> 0"]]
+tests = ["2\n0 3\n4 0", "3\n0 1 9\n9 0 1\n1 9 0", "3\n0 9 1\n1 0 9\n9 1 0", "4\n0 1 1 1\n1 0 1 1\n1 1 0 1\n1 1 1 0"]
+generate = '''
+def case(n, size, same=False):
+    c = [[0 if i == j else random.randint(1, size) for j in range(n)] for i in range(n)]
+    if same:
+        c = [[c[min(i, j)][max(i, j)] for j in range(n)] for i in range(n)]
+    add(n, *c)
+case(5, 9)
+case(7, 100, True)
+case(9, 20)
+case(11, 1000, True)
+case(12, 1000)
+'''
+solution = '''
+n = int(input())
+c = [list(map(int, input().split())) for _ in range(n)]
+everything = 2 ** n - 1
+rest = [None] * (everything + 1)
+rest[everything] = [row[0] for row in c]
+for seen in range(everything - 2, 0, -2):
+    free = [j for j in range(n) if not seen >> j & 1]
+    rest[seen] = [
+        min(c[i][j] + rest[seen | 1 << j][j] for j in free) if seen >> i & 1 else 0
+        for i in range(n)
+    ]
+print(rest[1][0])
+place, seen, tour = 0, 1, [0]
+while seen != everything:
+    place = next(
+        j for j in range(n)
+        if not seen >> j & 1 and c[place][j] + rest[seen | 1 << j][j] == rest[seen][place]
+    )
+    seen |= 1 << place
+    tour.append(place)
+print(*tour, 0, sep=" -> ")
+'''
+vi.title = "Người du lịch (TSP) – quy hoạch động bitmask"
+vi.text = "Có n thành phố đánh số từ 0. Đi từ thành phố i đến thành phố j tốn c(i, j), có thể khác c(j, i). Hãy tìm hành trình bắt đầu ở 0, đi qua mỗi thành phố khác đúng một lần rồi quay về 0, với tổng chi phí nhỏ nhất. Nếu có nhiều hành trình tốt nhất, chọn hành trình có thành phố thứ hai nhỏ nhất; nếu vẫn bằng nhau thì xét thành phố thứ ba, và cứ thế tiếp."
+vi.input = "Dòng 1: số n. Mỗi dòng trong n dòng tiếp theo chứa n số: hàng i, cột j (đánh số từ 0) là c(i, j)."
+vi.output = "Dòng 1: chi phí nhỏ nhất. Dòng 2: hành trình, các thành phố cách nhau bằng ` -> `."
+vi.note = "Ví dụ: 10 + 25 + 30 + 15 = 80. Đi ngược lại cũng tốn 80, nhưng hành trình in ra có thành phố thứ hai là 1, nhỏ hơn 2."
+vi.hint = "Để biết cách đi tốt nhất cho phần còn lại, bạn cần biết thứ tự các thành phố đã qua, hay chỉ cần biết đã qua những thành phố nào và đang ở đâu?"
+vi.idea = "Gọi f(i, S) là chi phí nhỏ nhất để đi hết các thành phố chưa qua rồi về 0, khi đang ở i và đã qua tập S. Biểu diễn S bằng một số nguyên: bit j bằng 1 nếu đã qua j. Đã qua hết: f = c(i, 0). Ngược lại lấy giá trị nhỏ nhất của c(i, j) + f(j, S thêm j) trên các j chưa qua. Truy vết từ 0: mỗi bước chọn j nhỏ nhất đạt giá trị f. Có n × 2ⁿ trạng thái, ít hơn nhiều so với thử mọi thứ tự."
+en.title = "The travelling salesman (TSP) with bitmasks"
+en.text = "There are n cities, numbered from 0. Going from city i to city j costs c(i, j), which may differ from c(j, i). Find the cheapest tour that starts at 0, visits every other city exactly once and returns to 0. If several tours are best, choose the one with the smallest second city; if these are equal, compare the third city, and so on."
+en.input = "Line 1: the number n. Each of the next n lines has n numbers: row i, column j (counting from 0) is c(i, j)."
+en.output = "Line 1: the smallest cost. Line 2: the tour, with ` -> ` between the cities."
+en.note = "Example: 10 + 25 + 30 + 15 = 80. The opposite direction also costs 80, but the printed tour has the second city 1, smaller than 2."
+en.hint = "To know the best way for the rest of the tour, do you need the order of the cities you have seen, or only which ones they are and where you stand?"
+en.idea = "Let f(i, S) be the smallest cost to visit the remaining cities and return to 0 when you stand in i and have seen the set S. Write S as a whole number: bit j is 1 if you have seen j. When all are seen, f = c(i, 0). Otherwise take the smallest c(i, j) + f(j, S with j) over all j not seen yet. To find the tour, start at 0 and always choose the smallest j that reaches the value of f. There are n × 2ⁿ states, far fewer than all orders."
+ja.title = "巡回セールスマン問題（ビットDP）"
+ja.text = "0から番号の付いた n 個の町があります。町 i から町 j への費用は c(i, j) で、c(j, i) と異なることがあります。町0を出発し、ほかのすべての町をちょうど1回ずつ通って0に戻る、費用が最小の順路を求めてください。最適な順路が複数あるときは、2番目の町の番号が最も小さいものを選び、同じなら3番目、4番目と順に比べます。"
+ja.input = "1行目に n、続く n 行に n 個ずつ数が与えられ、i 行 j 列（0から数える）が c(i, j) です。"
+ja.output = "1行目に最小の費用、2行目に順路を ` -> ` で区切って出力してください。"
+ja.note = "例: 10 + 25 + 30 + 15 = 80 です。逆回りも80ですが、出力する順路は2番目の町が1で、2より小さくなっています。"
+ja.hint = "残りの最もよい回り方を決めるには、通った町の順番が必要ですか？それとも、どの町を通ったかと今いる町だけで十分ですか？"
+ja.idea = "f(i, S) を、町 i にいて集合 S の町を通り終えたとき、残りをすべて通って0に戻る最小の費用とします。S は整数で表し、町 j を通ったらビット j を1にします。すべて通ったら f = c(i, 0)、そうでなければ、まだ通っていない j についての c(i, j) + f(j, S に j を加えたもの) の最小値です。順路は0から始め、f の値になる最小の j を選んで求めます。状態は n × 2ⁿ 個で、すべての順番を試すよりずっと少なくなります。"
 
 [[problem]]
 id = "ttb01"

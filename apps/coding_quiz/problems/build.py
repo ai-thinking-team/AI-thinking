@@ -13,7 +13,7 @@ from . import BUILT, FOLDER, LANGUAGES, TYPES
 
 GROUP_ORDER = (
     "io", "branch", "loop", "number", "array", "prefix", "matrix", "string",
-    "recursion", "sorting", "stack", "map", "greedy", "dp", "graph", "applied1", "applied2",
+    "recursion", "sorting", "stack", "map", "greedy", "dp", "graph", "applied",
 )
 TEXTS = ("title", "text", "input", "output", "hint", "idea")
 MIN_TESTS = 8

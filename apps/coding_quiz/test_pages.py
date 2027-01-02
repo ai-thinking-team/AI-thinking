@@ -51,6 +51,14 @@ class ExerciseListTests(CodingTestCase):
         for order in ('nope', '-', '--name'):
             self.assertEqual(self.ids(order=order), everything[:30])
 
+    def test_a_group_is_shown_on_one_page(self):
+        longest = max(problems.groups(), key=lambda group: len(group.problems))
+        self.assertGreater(len(longest.problems), 30)
+        ids = [problem.id for problem in longest.problems]
+        self.assertEqual(self.ids(group=longest.id), ids)
+        page = self.client.get(reverse('coding_quiz:group', args=[longest.id])).context['page']
+        self.assertEqual([row['problem'].id for row in page], ids)
+
     def test_filters(self):
         self.assertEqual(self.ids(q='IO02'), ['io02'])
         for title in ('tổng HAI số', 'sum of two', '2つの数の和'):

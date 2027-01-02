@@ -100,7 +100,9 @@ def _exercise_list(request, group=''):
         for problem in found
     ]
     order = exercise_list.sort_rows(rows, request.GET.get('order', ''))
-    page = Paginator(rows, exercise_list.PAGE_SIZE).get_page(request.GET.get('page'))
+    # One group always fits on one page.
+    size = max(len(rows), 1) if filters['group'] else exercise_list.PAGE_SIZE
+    page = Paginator(rows, size).get_page(request.GET.get('page'))
     return render(request, 'coding_quiz/exercise_list.html', {
         'group': names.get(group),
         'groups': _groups(),
